@@ -87,8 +87,8 @@ msgstr "&முழுதாக பதிவேற்றப்படாத கோ
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>SMB, SFTP போன்ற நெறிமுறைகள் மூலம் முழுதாக பதிவேற்றப்படாத கோப்புகளைக் குறி.</"
@@ -628,8 +628,9 @@ msgid ""
 "the Trash can.</para>"
 msgstr ""
 "<para>கே.டீ.யீ.யின் அகற்றிடத்தை காலியாக்குதல் கே.டீ.யீ.யின் குப்பையை மட்டும் நீக்கும், "
-"ஆனால்<br> Finder-இல் அகற்றிடத்தை காலியாக்குதல் அனைத்தையும் நீக்கும்.</para><para>கே.டீ.யீ."
-"யின் அகற்றிட உருப்படிகள், அகற்றிடத்தில் KDE.trash என்ற ஒரு அடைவில் இருக்கும்.</para>"
+"ஆனால்<br> Finder-இல் அகற்றிடத்தை காலியாக்குதல் அனைத்தையும் நீக்கும்.</"
+"para><para>கே.டீ.யீ.யின் அகற்றிட உருப்படிகள், அகற்றிடத்தில் KDE.trash என்ற ஒரு அடைவில் "
+"இருக்கும்.</para>"
 
 #: trash/kcmtrash.cpp:249
 #, kde-format
@@ -1109,6 +1110,202 @@ msgstr "&உருத்தொகுதி:"
 msgid "Insert query placeholder"
 msgstr "கேள்விக்கான கொள்ளிடத்தை உள்ளிடு"
 
+#: proxy/ui/main.qml:33
+#, fuzzy, kde-format
+#| msgid ""
+#| "You have to restart the running applications for these changes to take "
+#| "effect."
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"இந்த மாற்றங்கள் செயல்பட, தற்போது ஓடிக்கொண்டிருக்கும் செயலிகளை நீங்கள் மீள்துவக்க வேண்டும்."
+
+#: proxy/ui/main.qml:49
+#, fuzzy, kde-format
+#| msgid "&No proxy"
+msgctxt "@label"
+msgid "No proxy"
+msgstr "பதிலி இல்லை"
+
+#: proxy/ui/main.qml:65
+#, fuzzy, kde-format
+#| msgid "&Detect proxy configuration automatically"
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "&பதிலியை தானாக அமை"
+
+#: proxy/ui/main.qml:75
+#, fuzzy, kde-format
+#| msgid ""
+#| "Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), "
+#| "is almost never the correct configuration. Enabling it when it is not "
+#| "required may slow down network access and make your network less secure. "
+#| "Your network administrator will know whether enabling it is required."
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"தானியக்க பதிலி அமைப்பு (WPAD, அதாவது Web Proxy Auto-Discovery எனப்படுவது) "
+"பெரும்பாலும் சிக்கல்களையே விளைவிக்கும். தேவையில்லாமல் இதை இயக்குவது, பிணையத்தை மெதுவாக "
+"செயல்பட வைக்கலாம், மேலும் அதன் பாதுகாப்பை பாதிக்கலாம். இது தேவையா என்பது உங்கள் பிணைய "
+"நிர்வாகிக்கு தெரிந்திருக்கும்."
+
+#: proxy/ui/main.qml:83
+#, fuzzy, kde-format
+#| msgid "&Use proxy auto configuration URL:"
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "இந்த பதிலி தானியக்க முகவரியை பயன்படுத்து:"
+
+#: proxy/ui/main.qml:104
+#, fuzzy, kde-format
+#| msgid "Cannot open file"
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "கோப்பை திறக்க முடியவில்லை"
+
+#: proxy/ui/main.qml:119
+#, fuzzy, kde-format
+#| msgid "Use s&ystem proxy configuration:"
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "இயக்குதள பதிலி அமைப்பை பயன்படுத்து:"
+
+#: proxy/ui/main.qml:129
+#, fuzzy, kde-format
+#| msgid "Auto D&etect"
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "தானாக கண்டுபிடி"
+
+#: proxy/ui/main.qml:137
+#, fuzzy, kde-format
+#| msgid "HTTP proxy:"
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP பதிலி:"
+
+#: proxy/ui/main.qml:143
+#, fuzzy, kde-format
+#| msgid "SSL proxy:"
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL பதிலி:"
+
+#: proxy/ui/main.qml:149
+#, fuzzy, kde-format
+#| msgid "FTP proxy:"
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP பதிலி:"
+
+#: proxy/ui/main.qml:155
+#, fuzzy, kde-format
+#| msgid "SOCKS proxy:"
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS பதிலி:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, fuzzy, kde-format
+#| msgid "Exceptions:"
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "விதிவிலக்குகள்:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr ""
+
+#: proxy/ui/main.qml:171
+#, fuzzy, kde-format
+#| msgid "Show the &value of the environment variables"
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "&சூழல் மாறிகளின் மதிப்புகளை காட்டு"
+
+#: proxy/ui/main.qml:178
+#, fuzzy, kde-format
+#| msgid "Use manually specified proxy configuration:"
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "கைமுறையாக குறிப்பிடும் பதிலி அமைப்பை பயன்படுத்து:"
+
+#: proxy/ui/main.qml:196
+#, fuzzy, kde-format
+#| msgid "HTTP proxy:"
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP பதிலி:"
+
+#: proxy/ui/main.qml:219
+#, fuzzy, kde-format
+#| msgid "Use this proxy server for a&ll protocols"
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "&அனைத்து நெறிமுறைகளுக்கும் இந்த பதிலி சேவையகத்தை பயன்படுத்து"
+
+#: proxy/ui/main.qml:233
+#, fuzzy, kde-format
+#| msgid "SSL proxy:"
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL பதிலி:"
+
+#: proxy/ui/main.qml:256
+#, fuzzy, kde-format
+#| msgid "FTP proxy:"
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP பதிலி:"
+
+#: proxy/ui/main.qml:279
+#, fuzzy, kde-format
+#| msgid "SOCKS proxy:"
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS பதிலி:"
+
+#: proxy/ui/main.qml:320
+#, fuzzy, kde-format
+#| msgid "Use proxy settings only for addresses in the exceptions list"
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "விதிவிலக்குகளின் பட்டியலில் உள்ள முகவரிகளுக்கு மட்டும் பதிலி அமைப்பை பயன்படுத்து"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr ""
+
+#: proxy/ui/main.qml:387
+#, fuzzy, kde-format
+#| msgid "Port:"
+msgctxt "@label"
+msgid "Port:"
+msgstr "புறை:"
+
+#: proxy/ui/main.qml:410
+#, fuzzy, kde-format
+#| msgid "Manual Proxy Configuration"
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "கைக்முறை பினாமி வடிவமைப்பு"
+
+#: proxy/ui/main.qml:411
+#, fuzzy, kde-format
+#| msgid "&Use proxy auto configuration URL:"
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "இந்த பதிலி தானியக்க முகவரியை பயன்படுத்து:"
+
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
 #~ "Check this box to select the highlighted Web search keyword as preferred."
@@ -1454,8 +1651,8 @@ msgstr "கேள்விக்கான கொள்ளிடத்தை உ�
 #~ "தொலை சேவையகத்திலிருந்து வரும் நினைவிகளை எவ்வாறு கையாள வேண்டும் என்பதை "
 #~ "தீர்மானிக்கும்: \n"
 #~ "<ul>\n"
-#~ "<li><b>கேள்</b> சேவையகம் ஒரு நினைவியை அமைக்க விரும்பும்போது என்ன செய்வதென்று கே.டீ."
-#~ "யீ. ஒவ்வொரு முறையும் உங்களிடம் கேட்கும்.</li>\n"
+#~ "<li><b>கேள்</b> சேவையகம் ஒரு நினைவியை அமைக்க விரும்பும்போது என்ன செய்வதென்று "
+#~ "கே.டீ.யீ. ஒவ்வொரு முறையும் உங்களிடம் கேட்கும்.</li>\n"
 #~ "<li><b>ஏற்றுக்கொள்</b> உங்களிடம் கேட்காமல் நினைவிகள் ஏற்கப்படும்.</li>\n"
 #~ "<li><b>அமர்வு முடியும் வரை ஏற்றுக்கொள்</b> நினைவிகள் ஏற்றுக்கொள்ளப் படும், ஆனால் "
 #~ "அமர்வு முடியும்போது காலாவதி ஆகும்.</li>\n"
@@ -1539,8 +1736,8 @@ msgstr "கேள்விக்கான கொள்ளிடத்தை உ�
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -2589,8 +2786,8 @@ msgstr "கேள்விக்கான கொள்ளிடத்தை உ�
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "UNIX இயக்குதளங்களால் பொதுவாக ஒரு கோப்பு அல்லது அடைவுக்கு இன்னொரு இடத்தில் வேறு "
 #~ "பெயரில் இணைப்பை உருவாக்க முடியும். முடிவில்லா சுழற்சியை உண்டாக்கும் இணைப்பு அல்லது "
@@ -2732,8 +2929,8 @@ msgstr "கேள்விக்கான கொள்ளிடத்தை உ�
 #~ "The requested device could not be uninitialized (\"unmounted\"). The "
 #~ "reported error was: <strong>%1</strong>"
 #~ msgstr ""
-#~ "கோரிய சாதனத்தை இறக்க (unmount செய்ய) முடியவில்லை. தெரிவிக்கப்பட்ட சிக்கல்: <strong>"
-#~ "%1</strong>"
+#~ "கோரிய சாதனத்தை இறக்க (unmount செய்ய) முடியவில்லை. தெரிவிக்கப்பட்ட சிக்கல்: "
+#~ "<strong>%1</strong>"
 
 #~ msgid ""
 #~ "The device may be busy, that is, still in use by another application or "
@@ -2971,12 +3168,13 @@ msgstr "கேள்விக்கான கொள்ளிடத்தை உ�
 #~ "தோல்வியடைந்திருக்கலாம்."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
-#~ "ஆதரிக்கப்படாத உறுதிப்பாடு முறையை பற்றி கே.டீ.யீ. குழுவுக்கு தெரிவிக்க, <a href="
-#~ "\"https://bugs.kde.org/\">https://bugs.kde.org/</a> என்ற இணையதளத்தில் ஒரு "
-#~ "பிழையறிக்கையை சமர்ப்பியுங்கள்."
+#~ "ஆதரிக்கப்படாத உறுதிப்பாடு முறையை பற்றி கே.டீ.யீ. குழுவுக்கு தெரிவிக்க, <a "
+#~ "href=\"https://bugs.kde.org/\">https://bugs.kde.org/</a> என்ற இணையதளத்தில் "
+#~ "ஒரு பிழையறிக்கையை சமர்ப்பியுங்கள்."
 
 #~ msgid "Request Aborted"
 #~ msgstr "கோரிக்கை கைவிடப்பட்டது"
@@ -3089,8 +3287,8 @@ msgstr "கேள்விக்கான கொள்ளிடத்தை உ�
 #~ msgstr "தற்காலிக கோப்புக்கு மறுபெயரிட முடியவில்லை"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "கோரிய செயல்பாட்டிற்கு <strong>%1</strong> என்ற ஒரு தற்காலிக கோப்பை உருவாக்கும் "
 #~ "தேவை இருந்தது, ஆனால் அதை உருவாக்க முடியவில்லை."
@@ -3586,9 +3784,9 @@ msgstr "கேள்விக்கான கொள்ளிடத்தை உ�
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>பதிவுடன் தொடர்புடைய இடமிது. முறையான எந்த முகவரியும் பயன்படுத்தப்படலாம். "
 #~ "உதாரணத்துக்கு:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp.kde.org/"
@@ -3752,8 +3950,8 @@ msgstr "கேள்விக்கான கொள்ளிடத்தை உ�
 #~ msgstr "இந்த சாதனத்தில் உள்ள ஒரு அல்லது பல கோப்புகள் ஏதோவொரு செயலியில் திறந்துள்ளன."
 
 #~ msgid ""
-#~ "One or more files on this device are opened in application <application>"
-#~ "\"%2\"</application>."
+#~ "One or more files on this device are opened in application "
+#~ "<application>\"%2\"</application>."
 #~ msgid_plural ""
 #~ "One or more files on this device are opened in following applications: "
 #~ "<application>%2</application>."
@@ -6505,9 +6703,9 @@ msgstr "கேள்விக்கான கொள்ளிடத்தை உ�
 
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "நீங்கள் இந்த உருப்படியை நிரந்தரமாக அழிக்க வேண்டுமா?<nl/><nl/><filename>%1</"
 #~ "filename><nl/><nl/><emphasis strong='true'>இந்த செயலை திரும்ப பெற முடியாது."
@@ -6671,9 +6869,9 @@ msgstr "கேள்விக்கான கொள்ளிடத்தை உ�
 #~ "adjust these settings."
 #~ msgstr ""
 #~ "<h1>பிணைய விருப்பத்தேர்வுகள்</h1> இணைய மற்றும் பிணைய இணைப்புகளை கே.டீ.யீ. செயலிகள் "
-#~ "பயன்படுத்தும்போது அவை எப்படி நடந்துகொள்ள வேண்டும் என்று நீங்கள் இங்கு குறிப்பிடலாம்."
-#~ "காலாவதி சிக்கல்கள் ஏற்பட்டாலோ, நீங்கள் ஒரு இணக்கியை (modem-ஐ) பயன்படுத்தினாலோ நீங்கள் "
-#~ "இந்த அமைப்புகளை மாற்ற விரும்பலாம்."
+#~ "பயன்படுத்தும்போது அவை எப்படி நடந்துகொள்ள வேண்டும் என்று நீங்கள் இங்கு "
+#~ "குறிப்பிடலாம்.காலாவதி சிக்கல்கள் ஏற்பட்டாலோ, நீங்கள் ஒரு இணக்கியை (modem-ஐ) "
+#~ "பயன்படுத்தினாலோ நீங்கள் இந்த அமைப்புகளை மாற்ற விரும்பலாம்."
 
 #~ msgid ""
 #~ "<h1>Proxy</h1><p>A proxy server is an intermediate program that sits "
@@ -7103,8 +7301,9 @@ msgstr "கேள்விக்கான கொள்ளிடத்தை உ�
 #~ msgstr ""
 #~ "<qt>\n"
 #~ "இங்கு நீங்கள் இயல்பான உலாவி அடையாளத்தை மாற்றலாம், அல்லது குறிப்பிட்ட "
-#~ "இணையதளத்துக்கு<code>(எ.கா. www.kde.org)</code> அல்லது ஆள்களத்துக்கு <code>(எ."
-#~ "கா. kde.org)</code> பயன்படுத்த வேண்டிய தனிப்பட்ட அடையாளத்தை அமைக்கலாம்.<p>\n"
+#~ "இணையதளத்துக்கு<code>(எ.கா. www.kde.org)</code> அல்லது ஆள்களத்துக்கு "
+#~ "<code>(எ.கா. kde.org)</code> பயன்படுத்த வேண்டிய தனிப்பட்ட அடையாளத்தை அமைக்கலாம்."
+#~ "<p>\n"
 #~ "ஒரு குறிப்பிட்ட இணையதளத்துக்கான உலாவி அடையாளத்தை புதிதாக அமைக்க, <code>புதியது</"
 #~ "code> என்ற பட்டனை அழுத்தி தேவையான விவரங்களை உள்ளிடுங்கள்.  ஏற்கனவே உள்ள பதிவை "
 #~ "மாற்ற, <code>மாற்று</code> என்ற பட்டனை அழுத்துங்கள். <code>நீக்கு</code> என்ற பட்டன், "
@@ -7678,12 +7877,12 @@ msgstr "கேள்விக்கான கொள்ளிடத்தை உ�
 #~ "பயன்படும். உங்களிடம் உள்தள்ன ப்பட்ட கணிப்பொறி <em>உலாவி சேவகன்</em> புலத்தை பூர்த்தி "
 #~ "செய்யவும். சம்பாவை இயக்க இது அவசியம். <em>ஒலிபரப்பு முகவரி</em> மற்றும்  <em>WINS "
 #~ "முகவரி</em> புலங்களும் இதில் இருக்கும்,'smb.conf' கோப்பிலிருந்து தேர்வுகளை படிக்க "
-#~ "முடியும்(smb.conf இன் இடைமுகம்) ஒலிபரப்பு விலாசம் தவறாக ஊகிக்கப்பட்டிருக்கலாம்."
-#~ "பொதுவாக WINS சேவகன் திறனை மேம்படுதுவதோடு வலையின் செயல்திறனை அதிகரிக்கும்."
-#~ "<p>கொடுக்கப்பட்ட சேவகனுக்கான இயல்பான பயனீட்டாளர்களை அறிவிக்கும். புதிய பனீட்டாளருக்கும் "
-#~ "தொடர்புடைய பகிர்வுக்கும் ஏற்ற புதிய பைன்டிங்களை உருவாக்கும். இதிலிருந்து  எதையும் "
-#~ "திருத்த முடியும். கடவுச்சொல் உங்கள் கணினியில் சேமிக்கப்படும். ஆனால் பாதுகாப்பு கருதி "
-#~ "இவைகள் படிக்க முடியாத படி இருக்கும்such.<p>"
+#~ "முடியும்(smb.conf இன் இடைமுகம்) ஒலிபரப்பு விலாசம் தவறாக "
+#~ "ஊகிக்கப்பட்டிருக்கலாம்.பொதுவாக WINS சேவகன் திறனை மேம்படுதுவதோடு வலையின் செயல்திறனை "
+#~ "அதிகரிக்கும்.<p>கொடுக்கப்பட்ட சேவகனுக்கான இயல்பான பயனீட்டாளர்களை அறிவிக்கும். புதிய "
+#~ "பனீட்டாளருக்கும் தொடர்புடைய பகிர்வுக்கும் ஏற்ற புதிய பைன்டிங்களை உருவாக்கும். "
+#~ "இதிலிருந்து  எதையும் திருத்த முடியும். கடவுச்சொல் உங்கள் கணினியில் சேமிக்கப்படும். "
+#~ "ஆனால் பாதுகாப்பு கருதி இவைகள் படிக்க முடியாத படி இருக்கும்such.<p>"
 
 #~ msgid ""
 #~ "Check this option if you want to have a system tray handle for your "
@@ -7771,9 +7970,9 @@ msgstr "கேள்விக்கான கொள்ளிடத்தை உ�
 #~ msgstr ""
 #~ "<qt>\n"
 #~ "அனைத்து குக்கிஸையும் பதிப்பு குக்கிஸாக செயல்படுத்து. பதிப்பு குக்கிஸ் ஒரு சிறு "
-#~ "துண்டு தரவுகல் அது தற்காலிகமாக உங்கள் கண்ணியில் சேமிக்கபடும் பயன்பாட்டை முடும் வரை(எ."
-#~ "கா.உங்கள் உலாவி) அதை பயன்படுத்தும். சாதாரன் குக்கிஸ் பொல், பதிப்பு குக்கிஸ் உங்கள் வன் "
-#~ "தட்டில் சேமிக்க படாது அல்லது மற்ற சேமிக்க் கூடிய இடம்.<p>\n"
+#~ "துண்டு தரவுகல் அது தற்காலிகமாக உங்கள் கண்ணியில் சேமிக்கபடும் பயன்பாட்டை முடும் "
+#~ "வரை(எ.கா.உங்கள் உலாவி) அதை பயன்படுத்தும். சாதாரன் குக்கிஸ் பொல், பதிப்பு குக்கிஸ் "
+#~ "உங்கள் வன் தட்டில் சேமிக்க படாது அல்லது மற்ற சேமிக்க் கூடிய இடம்.<p>\n"
 #~ "<u>குறிப்பு:</u> இந்த தேர்வை தேர்வு செய்வதன் மூலம் மற்ற உங்கள் முன்னிருப்பு குறிபிட்ட "
 #~ "விலாசத்துடன் குக்கிஸ் கொள்கை. எப்படியானாலும், இதை சேய்வதால் உங்கள் பாதுகாப்பை "
 #~ "அதிகறிக்கும் என் என்றால் அனைத்து குக்கிஸ் நீக்க படும் தற்பொதைய பதிப்பு முடிந்தவுடன்.\n"
@@ -7911,8 +8110,8 @@ msgstr "கேள்விக்கான கொள்ளிடத்தை உ�
 #~| "invalid or wildcard characters such as spaces, asterisks (*), or "
 #~| "question marks(?).<p><u>Examples of VALID entries:</u><br/><code>http://"
 #~| "mycompany.com, 192.168.10.1, mycompany.com, localhost, http://localhost</"
-#~| "code><p><u>Examples of INVALID entries:</u><br/><code>http://my company."
-#~| "com, http:/mycompany,com file:/localhost</code></qt>"
+#~| "code><p><u>Examples of INVALID entries:</u><br/><code>http://my "
+#~| "company.com, http:/mycompany,com file:/localhost</code></qt>"
 #~ msgid ""
 #~ "<qt>Make sure none of the addresses or URLs you specified contain invalid "
 #~ "or wildcard characters such as spaces, asterisks (*), or question "
@@ -7921,11 +8120,11 @@ msgstr "கேள்விக்கான கொள்ளிடத்தை உ�
 #~ "code><br /><br /><u>Examples of INVALID entries:</u><br /><code>http://my "
 #~ "company.com, http:/mycompany,com file:/localhost</code></qt>"
 #~ msgstr ""
-#~ "<qt> முகவரி சரியானது அல்ல அல்லது URLs இதன் கூற்று நிகரானது அல்ல."
-#~ "கேள்விக்குறிகள்[?]   <p><u>எடுத்துக்காட்டு தவறான நுழைவு:</u><br/><code>http://"
-#~ "mycompany.com, 192.168.10.1, mycompany,com, localhost, http://localhost</"
-#~ "code><p><u>Examples of INVALID entries:</u><br/><code>http://my company."
-#~ "com, http:/mycompany,com file:/localhost</code>"
+#~ "<qt> முகவரி சரியானது அல்ல அல்லது URLs இதன் கூற்று நிகரானது "
+#~ "அல்ல.கேள்விக்குறிகள்[?]   <p><u>எடுத்துக்காட்டு தவறான நுழைவு:</u><br/"
+#~ "><code>http://mycompany.com, 192.168.10.1, mycompany,com, localhost, "
+#~ "http://localhost</code><p><u>Examples of INVALID entries:</u><br/"
+#~ "><code>http://my company.com, http:/mycompany,com file:/localhost</code>"
 
 #~ msgid "Enter the URL or address that should use the above proxy settings:"
 #~ msgstr "FTP  -பதிமாற்று வழங்கனுக்கு முகவரியை உள்ளீடு செய்.."
@@ -7939,13 +8138,15 @@ msgstr "கேள்விக்கான கொள்ளிடத்தை உ�
 #~| msgid ""
 #~| "<qt>Enter a valid address or url.<p><b><u>NOTE:</u></b> Wildcard "
 #~| "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~| "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~| "kde.org</code>, then simply enter <code>.kde.org</code></qt>"
+#~| "match any host in the <code>.kde.org</code> domain, e.g. "
+#~| "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code></"
+#~| "qt>"
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt> சரியான முகவரியை நுழை அல்லது url.<p><b><u>குறிப்பு:</u></b> "
 #~ "சரிப்பர்ப்பு<code>*.kde.org</code> "
@@ -8073,9 +8274,9 @@ msgstr "கேள்விக்கான கொள்ளிடத்தை உ�
 #~ msgstr ""
 #~ "<qt>\n"
 #~ "நிலையான ப்ராக்சி இணைப்பை பயன்படுத்தவும்.<p>\n"
-#~ "இந்த இணைப்பு வேகமாக இருந்தாலும், இது HTTP 1.1 இல் மட்டுமே முழுமையாக செயல்படும்."
-#~ "WWWOfle மற்றும் ஜூக் ப்ளாஸ்டர் உள்ள non-HTTP 1.1 இணைப்பில் இதை <b>பயன்படுத்த வேண்டாம்</"
-#~ "b>\n"
+#~ "இந்த இணைப்பு வேகமாக இருந்தாலும், இது HTTP 1.1 இல் மட்டுமே முழுமையாக "
+#~ "செயல்படும்.WWWOfle மற்றும் ஜூக் ப்ளாஸ்டர் உள்ள non-HTTP 1.1 இணைப்பில் இதை "
+#~ "<b>பயன்படுத்த வேண்டாம்</b>\n"
 #~ "</qt>"
 
 #~ msgid "Use persistent connections to proxy"
@@ -8144,9 +8345,10 @@ msgstr "கேள்விக்கான கொள்ளிடத்தை உ�
 #~| "offered by the host. <i>Never</i> means that you will never have the "
 #~| "links to the services. In both cases you will not contact the host, so "
 #~| "nobody will ever regard you as an attacker.<br><br>More information "
-#~| "about <b>LISa</b> can be found at <a href=\"http://lisa-home.sourceforge."
-#~| "net\">the LISa Homepage</a> or contact Alexander Neundorf &lt;<a href="
-#~| "\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~| "about <b>LISa</b> can be found at <a href=\"http://lisa-"
+#~| "home.sourceforge.net\">the LISa Homepage</a> or contact Alexander "
+#~| "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</"
+#~| "a>&gt;."
 #~ msgid ""
 #~ "<h1>Local Network Browsing</h1>Here you setup your <b>\"Network "
 #~ "Neighborhood\"</b>. You can use either the LISa daemon and the lan:/ "
@@ -8159,19 +8361,19 @@ msgstr "கேள்விக்கான கொள்ளிடத்தை உ�
 #~ "are actually offered by the host. <i>Never</i> means that you will never "
 #~ "have the links to the services. In both cases you will not contact the "
 #~ "host, so nobody will ever regard you as an attacker.<br /><br />More "
-#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-home."
-#~ "sourceforge.net\">the LISa Homepage</a> or contact Alexander Neundorf &lt;"
-#~ "<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">the LISa Homepage</a> or contact Alexander "
+#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 #~ msgstr ""
-#~ "<h1>உள் இனைய உலாவி</h1>இங்கு உங்கள் அமைவுகலை அமைக்கலாம்<b>\"Network Neighborhood"
-#~ "\"</b>. ஒன்று LISa டேமொன் மற்றும் lan:/ ioslave, அல்லது ResLISa டேமொன் மற்றும் "
-#~ "rlan:/ ioslaveவை பயன்படுத்தும்.<br><br>அதை பற்றி <b>LAN ioslave</b> உருவமைப்பு:"
-#~ "<br> தேர்வு சேய்தால், ioslave, <i>இருந்தால்</i>, புறவனை திறக்கும் பொழுது இந்த "
-#~ "சேவையை புறவன் அதறிக்கிரதா என்று காண்பீக்கும். தயவுசேய்து குறிக்கவும் paranoid மக்கள் "
-#~ "இது ஒரு தாக்குதல் என்று நினைக்கும். <br><i>எப்பொதும்</i> சேவைக்கான இனைப்பை எப்பொதும் "
-#~ "பார்க்கலாம், புறவனால் வழங்க வில்லை என்றாலும் பாரவில்லை. <i>எப்பொதும் இல்லை</i> "
-#~ "எப்பொதும் சேவைக்கு இனைப்பு இருக்காது. இரண்டு விஷயத்திலும் புறவனை தேர்வு செய்ய "
-#~ "வேண்டூம், இதனால் எவறும் உங்களை தாக்குபவர என்று நினைக்க மாட்டார். <br><br>மேலும் "
+#~ "<h1>உள் இனைய உலாவி</h1>இங்கு உங்கள் அமைவுகலை அமைக்கலாம்<b>\"Network "
+#~ "Neighborhood\"</b>. ஒன்று LISa டேமொன் மற்றும் lan:/ ioslave, அல்லது ResLISa "
+#~ "டேமொன் மற்றும் rlan:/ ioslaveவை பயன்படுத்தும்.<br><br>அதை பற்றி <b>LAN ioslave</"
+#~ "b> உருவமைப்பு:<br> தேர்வு சேய்தால், ioslave, <i>இருந்தால்</i>, புறவனை திறக்கும் "
+#~ "பொழுது இந்த சேவையை புறவன் அதறிக்கிரதா என்று காண்பீக்கும். தயவுசேய்து குறிக்கவும் "
+#~ "paranoid மக்கள் இது ஒரு தாக்குதல் என்று நினைக்கும். <br><i>எப்பொதும்</i> சேவைக்கான "
+#~ "இனைப்பை எப்பொதும் பார்க்கலாம், புறவனால் வழங்க வில்லை என்றாலும் பாரவில்லை. <i>எப்பொதும் "
+#~ "இல்லை</i> எப்பொதும் சேவைக்கு இனைப்பு இருக்காது. இரண்டு விஷயத்திலும் புறவனை தேர்வு "
+#~ "செய்ய வேண்டூம், இதனால் எவறும் உங்களை தாக்குபவர என்று நினைக்க மாட்டார். <br><br>மேலும் "
 #~ "தகவலுக்கு <b>LISa</b> <a href=\"http://lisa-home.sourceforge.net\"> LISa "
 #~ "இல்ல பக்கத்தில் பார்க்கலாம்</a> அல்லது அலேக்ஸாண்டர் நுண்டராபை தொடர்பு கோள்ளவும் &lt;<a "
 #~ "href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."

@@ -79,8 +79,8 @@ msgstr "&pတစ်စိတ်တစ်ပိုင်း အပ်လုတ်
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>အက်စ်အမ်ဘီ၊ အက်စ်အက်ဖ်တီပီ နှင့် အခြားလုပ်ရိုးလုပ်ထုံးများ သုံး၍ တစ်ပိုင်းတစ်စ အပ်လုတ်တင်ထားသော "
@@ -317,9 +317,9 @@ msgstr ""
 "<qt>\n"
 "<p>အထက်ပါ ကြားခံ-သတ်မှတ်ချက်များကို အသုံးပြုခြင်းမှ ထုတ်ထားရန် ကော်မာခံ၍ရေးထားသော အိမ်ရှင်အမည်များ၊ "
 "အိုင်ပီလိပ်စာများ စာရင်း ထည့်သွင်းပါ။</p>\n"
-"<p> ဒိုမိန်းတစ်ခု၏အိမ်ရှင်အားလုံးကို ထုတ်ထားလိုပါက ဒိုမိန်းအမည်ကို '.'အားရှေ့မှခံ ရေးထည့်ပါ။ သာဓက။ ။<i>kde."
-"org</i>ဒိုမိန်းကို ထုတ်လိုပါက <i>.kde.org</i> ဟုရိုက်သွင်းပါ။ '*'၊ '?' ကဲ့သို့ ဖြစ်ချင်ရာဖြစ်၍ရသော "
-"အက္ခရာများကို လက်မခံပါ။</p>\n"
+"<p> ဒိုမိန်းတစ်ခု၏အိမ်ရှင်အားလုံးကို ထုတ်ထားလိုပါက ဒိုမိန်းအမည်ကို '.'အားရှေ့မှခံ ရေးထည့်ပါ။ သာဓက။ ။"
+"<i>kde.org</i>ဒိုမိန်းကို ထုတ်လိုပါက <i>.kde.org</i> ဟုရိုက်သွင်းပါ။ '*'၊ '?' ကဲ့သို့ "
+"ဖြစ်ချင်ရာဖြစ်၍ရသော အက္ခရာများကို လက်မခံပါ။</p>\n"
 "<p> အိုင်ပီလိပ်စာများလည်း ရိုက်သွင်းနိုင်သည်။ သာဓက။ ။127.0.0.1၊ 192.168.0.1/24</p>\n"
 "</qt>"
 
@@ -469,8 +469,8 @@ msgid ""
 "automatic discovery of this variable.</p></qt>"
 msgstr ""
 "<qt>စစ်စတမ်ပတ်ဝန်းကျင်-ကိန်းရှင် ရေးသွင်းပါ။ သာဓက။ ။ဆော့ခ်စ်ကြားခံဆာဗာ၏လိပ်စာကို သိမ်းဆည်းရန်သုံးသည့် "
-"<b>SOCKS_PROXY</b>။<p> အခြားနည်းအားဖြင့် ထိုကိန်းရှင်းကိုရှာရန် <b>&quot;"
-"အလိုအလျောက်ရှာဖွေ&quot;</b> ခလုတ်ကိုနှိပ်ကြည့်နိုင်သည်။</p></qt>"
+"<b>SOCKS_PROXY</b>။<p> အခြားနည်းအားဖြင့် ထိုကိန်းရှင်းကိုရှာရန် "
+"<b>&quot;အလိုအလျောက်ရှာဖွေ&quot;</b> ခလုတ်ကိုနှိပ်ကြည့်နိုင်သည်။</p></qt>"
 
 #. i18n: ectx: property (text), widget (QLabel, sysNoProxyLabel)
 #: proxy/kproxydlg.ui:557
@@ -1126,6 +1126,192 @@ msgstr "&Cအက္ခရာအစု -"
 msgid "Insert query placeholder"
 msgstr "မေးမြန်းချက်ဆိုင်ရာနေရာယူထားမှု ထည့်သွင်း"
 
+#: proxy/ui/main.qml:33
+#, fuzzy, kde-format
+#| msgid ""
+#| "You have to restart the running applications for these changes to take "
+#| "effect."
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr "ထိုပြောင်းလဲချက်များ သက်ဝင်စေရန် အပ္ပလီကေးရှင်းများကို ပြန်စတင်ရမည်။"
+
+#: proxy/ui/main.qml:49
+#, fuzzy, kde-format
+#| msgid "No Proxy"
+msgctxt "@label"
+msgid "No proxy"
+msgstr "ကြားခံမရှိ"
+
+#: proxy/ui/main.qml:65
+#, fuzzy, kde-format
+#| msgid "Detect proxy configuration automatically"
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "ဆ.သ.ရ-ကွန်ရက်ကြားခံပြင်ဆင်ချက်ကို အလိုအလျောက်ရှာမည်"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+
+#: proxy/ui/main.qml:83
+#, fuzzy, kde-format
+#| msgid "Use proxy auto configuration URL:"
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "ဆ.သ.ရ-ကွန်ရက်ကြားခံအလိုအလျောက်ပြင်ဆင်ချက် ယူအာအယ်လ် သုံးမည် -"
+
+#: proxy/ui/main.qml:104
+#, fuzzy, kde-format
+#| msgid "Cannot open file"
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "ဖိုင်လ်ဖွင့်မရပါ"
+
+#: proxy/ui/main.qml:119
+#, fuzzy, kde-format
+#| msgid "Use system proxy configuration:"
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "စစ်စတမ်၏ ဆ.သ.ရ-ကွန်ရက်ကြားခံ ပြင်ဆင်ချက်သုံးမည် -"
+
+#: proxy/ui/main.qml:129
+#, fuzzy, kde-format
+#| msgid "Auto D&etect"
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "အလိုအလျောက်ရှာရန်"
+
+#: proxy/ui/main.qml:137
+#, fuzzy, kde-format
+#| msgid "HTTP Proxy:"
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "အိပ်ချ်တီတီပီ ကြားခံ -"
+
+#: proxy/ui/main.qml:143
+#, fuzzy, kde-format
+#| msgid "SSL Proxy:"
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "အက်စ်အက်စ်အယ်လ် ကြားခံ -"
+
+#: proxy/ui/main.qml:149
+#, fuzzy, kde-format
+#| msgid "FTP Proxy:"
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "အက်တီပီ ကြားခံ -"
+
+#: proxy/ui/main.qml:155
+#, fuzzy, kde-format
+#| msgid "SOCKS Proxy:"
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "ဆော့ခ်စ်ကြားခံ -"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, fuzzy, kde-format
+#| msgid "Exceptions:"
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "ခြွင်းချက်များ -"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr ""
+
+#: proxy/ui/main.qml:171
+#, fuzzy, kde-format
+#| msgid "Show the &value of the environment variables"
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "&vစစ်စတမ်ပတ်ဝန်းကျင်-ကိန်းရှင်းများ၏ တန်ဖိုး ပြမည်"
+
+#: proxy/ui/main.qml:178
+#, fuzzy, kde-format
+#| msgid "Use manually specified proxy configuration:"
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "ကိုယ်တိုင် သေချာသတ်မှတ်ထားသော ဆ.သ.ရ-ကွန်ရက်ကြားခံ ပြင်ဆင်ချက်သုံးမည် -"
+
+#: proxy/ui/main.qml:196
+#, fuzzy, kde-format
+#| msgid "HTTP Proxy:"
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "အိပ်ချ်တီတီပီ ကြားခံ -"
+
+#: proxy/ui/main.qml:219
+#, fuzzy, kde-format
+#| msgid "Use this proxy server for a&ll protocols"
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "&lလုပ်ရိုးလုပ်ထုံးအားလုံးအတွက် ဤကြားခံဆာဗာကို အသုံးပြုမည်"
+
+#: proxy/ui/main.qml:233
+#, fuzzy, kde-format
+#| msgid "SSL Proxy:"
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "အက်စ်အက်စ်အယ်လ် ကြားခံ -"
+
+#: proxy/ui/main.qml:256
+#, fuzzy, kde-format
+#| msgid "FTP Proxy:"
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "အက်တီပီ ကြားခံ -"
+
+#: proxy/ui/main.qml:279
+#, fuzzy, kde-format
+#| msgid "SOCKS Proxy:"
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "ဆော့ခ်စ်ကြားခံ -"
+
+#: proxy/ui/main.qml:320
+#, fuzzy, kde-format
+#| msgid "Use proxy settings only for addresses in the Exceptions list"
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "ခြွင်းချက်များ စာရင်းတွင်ပါသော လိပ်စာများအတွက်သာ ကြားခံ-သတ်မှတ်ချက်များကို သုံးမည်"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr ""
+
+#: proxy/ui/main.qml:387
+#, fuzzy, kde-format
+#| msgid "Port:"
+msgctxt "@label"
+msgid "Port:"
+msgstr "ကွန်ရက်ဆိပ်ကမ်း -"
+
+#: proxy/ui/main.qml:410
+#, fuzzy, kde-format
+#| msgid "Proxy Authentication Failed."
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "ကြားခံ ယုံကြည်မှုရယူခြင်း မအောင်မြင်ပါ။"
+
+#: proxy/ui/main.qml:411
+#, fuzzy, kde-format
+#| msgid "Use proxy auto configuration URL:"
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "ဆ.သ.ရ-ကွန်ရက်ကြားခံအလိုအလျောက်ပြင်ဆင်ချက် ယူအာအယ်လ် သုံးမည် -"
+
 #, fuzzy
 #~| msgctxt "@info:tooltip"
 #~| msgid ""
@@ -1582,13 +1768,13 @@ msgstr "မေးမြန်းချက်ဆိုင်ရာနေရာယ
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
-#~ "ဤပေါ်လစီ သုံးသော အိမ်ရှင် သို့ ဒိုမိန်း ရေးသွင်းပါ။ သာဓက။ ။<b>www.kde.org</b>၊ <b>.kde."
-#~ "org</b>။\n"
+#~ "ဤပေါ်လစီ သုံးသော အိမ်ရှင် သို့ ဒိုမိန်း ရေးသွင်းပါ။ သာဓက။ ။<b>www.kde.org</b>၊ "
+#~ "<b>.kde.org</b>။\n"
 #~ "</qt>"
 
 #~ msgid "Site name:"
@@ -2615,8 +2801,8 @@ msgstr "မေးမြန်းချက်ဆိုင်ရာနေရာယ
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "ယူနစ်စ်-စစ်စတမ်ပတ်ဝန်းကျင်များသည် ဖိုင်လ်၊ သို့ ဖိုလ်ဒါ တစ်ခုကို မတူညီကွဲပြားသော အခြား အမည် နှင့်/သို့ "
 #~ "တည်နေရာ ဖြင့် လင့်ခ်ချိတ်နိုင်သည်။ တောင်းဆိုထားသော ကူးယူရန် လုပ်ဆောင်ချက်အတွင်း ကေဒီအီးသည် "
@@ -2965,9 +3151,9 @@ msgstr "မေးမြန်းချက်ဆိုင်ရာနေရာယ
 #~ "strong>, an Unknown Host error was encountered. An unknown host error "
 #~ "indicates that the requested name could not be located on the Internet."
 #~ msgstr ""
-#~ "သေချာသတ်မှတ်ထားသော ကြားခံ-အိမ်ရှင်ဆိုင်ရာအချက်အလက်များ ရယူနေစဥ်တွင် မသိသောအမှား \"<strong>"
-#~ "%1</strong>\" ဖြစ်ပေါ်ခဲ့သည်။ မသိသော အိမ်ရှင်အမှားသည် တောင်းဆိုသောအမည် အင်တာနက်ပေါ်တွင်မရှိသည်ကို "
-#~ "ပြသနေသည်။"
+#~ "သေချာသတ်မှတ်ထားသော ကြားခံ-အိမ်ရှင်ဆိုင်ရာအချက်အလက်များ ရယူနေစဥ်တွင် မသိသောအမှား "
+#~ "\"<strong>%1</strong>\" ဖြစ်ပေါ်ခဲ့သည်။ မသိသော အိမ်ရှင်အမှားသည် တောင်းဆိုသောအမည် "
+#~ "အင်တာနက်ပေါ်တွင်မရှိသည်ကို ပြသနေသည်။"
 
 #~ msgid ""
 #~ "There may have been a problem with your network configuration, "
@@ -2993,8 +3179,9 @@ msgstr "မေးမြန်းချက်ဆိုင်ရာနေရာယ
 #~ "ဆာဗာအသုံးပြုသော နည်းလမ်းကို မလုပ်ဆောင်နိုင်သောကြောင့်ဖြစ်သည်။"
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "အသုံးပြု၍မရသော ယုံကြည်မှုရယူခြင်းနည်းလမ်းအကြောင်း ကေဒီအီးအသင်းသိစေရန် <a href=\"https://"
 #~ "bugs.kde.org/\">https://bugs.kde.org/</a>သို့ ပြစ်ချက်အစီရင်ခံစာပို့ပါ။"
@@ -3106,8 +3293,8 @@ msgstr "မေးမြန်းချက်ဆိုင်ရာနေရာယ
 #~ msgstr "ယာယီဖိုင်လ်ကိုအမည်မပြောင်းနိုင်ခဲ့ပါ"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "တောင်းဆိုထားသော လုပ်ဆောင်ချက်သည် ယာယီဖိုင်လ် <strong>%1</strong>ကို ဖန်တီးရန်လိုအပ်သော်လည်း "
 #~ "၎င်းဖိုင်လ်ကို မဖန်တီးနိုင်ခဲ့ပါ။"
@@ -3209,8 +3396,8 @@ msgstr "မေးမြန်းချက်ဆိုင်ရာနေရာယ
 
 #, fuzzy
 #~| msgid ""
-#~| "klauncher could not find or start the plugin which provides the protocol."
-#~| "This means you may have an outdated version of the plugin."
+#~| "klauncher could not find or start the plugin which provides the "
+#~| "protocol.This means you may have an outdated version of the plugin."
 #~ msgid ""
 #~ "klauncher could not find or start the plugin which provides the protocol. "
 #~ "This means you may have an outdated version of the plugin."
@@ -3609,14 +3796,14 @@ msgstr "မေးမြန်းချက်ဆိုင်ရာနေရာယ
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>ဤအရာသည် စာရင်းမှတ်ချက်နှင့် သက်ဆိုင်သော တည်နေရာ ဖြစ်သည်။ မှန်ကန်သော ယူအာအယ်ဘ် မည်သည်မဆို "
-#~ "သုံးနိုင်သည်။ သာဓက။ ။<br /><br />%1<br />http://www.kde.org<br />ftp://ftp.kde."
-#~ "org/pub/kde/stable<br /><br />စာသားတည်းဖြတ်အတုံးဘေးနားက ခလုတ်ကို နှိပ်၍ ၎င်းယူအာအယ်လ်သို့ "
-#~ "သွားနိုင်သည်။</qt>"
+#~ "သုံးနိုင်သည်။ သာဓက။ ။<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />စာသားတည်းဖြတ်အတုံးဘေးနားက ခလုတ်ကို နှိပ်၍ "
+#~ "၎င်းယူအာအယ်လ်သို့ သွားနိုင်သည်။</qt>"
 
 #~ msgid "&Location:"
 #~ msgstr "&Lတည်နေရာ -"
@@ -4025,8 +4212,8 @@ msgstr "မေးမြန်းချက်ဆိုင်ရာနေရာယ
 #~ "keep this option enabled as it makes your files more manageable."
 #~ msgstr ""
 #~ "ဤရွေးချယ်ချက်သည် ဖိုင်လ်များကို တိုးချဲ့အမည်များဖြင့် သိမ်းဆည်းရာတွင် အသုံးတည့်သော အချို့စွမ်းရည်များကို "
-#~ "ဖွင့်ပေးသည် -<br /><ol><li>သင် သိမ်းဆည်းမည့် ဖိုင်လ်အမျိုးအစားကို ပြောင်းခဲ့လျှင် စာသားဧရိယာ <b>"
-#~ "%1</b> ထဲတွင် ဖော်ပြထားသော တိုးချဲ့အမည်မှန်သမျှကို အပ်ဒိတ်တင်သွားမည်။<br /><br /></"
+#~ "ဖွင့်ပေးသည် -<br /><ol><li>သင် သိမ်းဆည်းမည့် ဖိုင်လ်အမျိုးအစားကို ပြောင်းခဲ့လျှင် စာသားဧရိယာ "
+#~ "<b>%1</b> ထဲတွင် ဖော်ပြထားသော တိုးချဲ့အမည်မှန်သမျှကို အပ်ဒိတ်တင်သွားမည်။<br /><br /></"
 #~ "li><li>စာသားဧရိယာ <b>%2</b> ထဲတွင် မည်သည့်တိုးချဲ့အမည်မှ မဖော်ပြထားလျှင် <b>သိမ်းဆည်းမည်</b> "
 #~ "ကိုနှိပ်လိုက်သောအခါ၊ %3 ကို ဖိုင်လ်အမည်၏အဆုံးတွင် ထည့်ပေါင်းသွားမည် (ဖိုင်လ်အမည်မရှိနှင့်မှသာ)။ ဤတိုးချဲ့အမည်သည် "
 #~ "သင်သိမ်းဆည်းရန် ရွေးချယ်ထားသော ဖိုင်လ်အမျိုးအစားပေါ် မူတည်သည်။<br /><br />အကယ်၍ ကေဒီအီးက "
@@ -6452,9 +6639,9 @@ msgstr "မေးမြန်းချက်ဆိုင်ရာနေရာယ
 #~| "</emphasis>"
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "ဤအိုင်တမ်ကို အမြဲတမ်းအတွက် သင်တကယ်ဖျက်ပစ်ချင်ပြီလား။<nl/><filename>%1</filename><nl/><nl/"
 #~ "><emphasis strong='true'>ဤလုပ်ဆောင်ချက်ကို ပြန်ပြင်လို့မရပါ။</emphasis>"

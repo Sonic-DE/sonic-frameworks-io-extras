@@ -83,8 +83,8 @@ msgstr "សម្គាល់​ឯកសារ​ផ្ទុកឡើង​ម
 #| "will be removed once the transfer is complete.</p>"
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>សម្គាល់​ឯកសារ FTP ដែល​បាន​ផ្ទុក​ឡើង​មិន​ពេញលេញ ។</p><p>ពេល​ជម្រើស​នេះ​អនុញ្ញាត ឯកសារ​ដែល​បាន​"
@@ -333,9 +333,9 @@ msgstr ""
 "<p>បញ្ចូល​បញ្ជី​បំបែក​ដោយ​សញ្ញា​ក្បៀស​របស់​ឈ្មោះ​ម៉ាស៊ីន ឬ​អាសយដ្ឋាន ip ដែល​គួរតែ​ត្រូវ​បាន​មិន​រាប់បញ្ចូល​ពី​ការ​"
 "ប្រើការ​កំណត់​ប្រូកស៊ី​ខាងលើ ។</p>\n"
 "<p>ប្រសិនបើ​អ្នក​មិន​ចង់​រាប់​បញ្ចូល​ម៉ាស៊ីន​ទាំងអស់​សម្រាប់​ដែន​ដែល​បាន​ផ្ដល់ឲ្យ​ទេ អ្នក​គ្រាន់តែ​បញ្ចូល​ឈ្មោះ​ដែន​ដែល​"
-"នាំមុខ​ដោយ​សញ្ញា​ចុច (.) ជា​ការ​ស្រេច ។ ឧទាហរណ៍ ដើម្បី​មិន​រាប់​បញ្ចូល​ឈ្មោះ​ម៉ាស៊ីន​ទាំងអស់​សម្រាប់ <i>kde."
-"org</i>សូម​បញ្ចូល <i>.kde.org</i> ។ តួអក្សរ​ជំនួស​មួយ​ចំនួន​ដូចជា '*' ឬ '?' មិន​ត្រូវ​បាន​គាំទ្រ​ទេ "
-"ហើយ​វា​ក៏​នឹង​មិន​មាន​ប្រសិទ្ធភាព​អ្វី​ដែរ ។</p>\n"
+"នាំមុខ​ដោយ​សញ្ញា​ចុច (.) ជា​ការ​ស្រេច ។ ឧទាហរណ៍ ដើម្បី​មិន​រាប់​បញ្ចូល​ឈ្មោះ​ម៉ាស៊ីន​ទាំងអស់​សម្រាប់ "
+"<i>kde.org</i>សូម​បញ្ចូល <i>.kde.org</i> ។ តួអក្សរ​ជំនួស​មួយ​ចំនួន​ដូចជា '*' ឬ '?' មិន​ត្រូវ​បាន​"
+"គាំទ្រ​ទេ ហើយ​វា​ក៏​នឹង​មិន​មាន​ប្រសិទ្ធភាព​អ្វី​ដែរ ។</p>\n"
 "<p>លើសពីនេះទៀត អ្នក​ក៏​អាច​បញ្ចូល​អាសយដ្ឋាន IP បាន​ផង​ដែរ ឧទាហរណ៍ 127.0.0.1 និង​អាសយដ្ឋាន IP "
 "ដែល​មាន​បណ្ដាញ​រង ដូចជា 192.168.0.1/24.</p>\n"
 "</qt>"
@@ -525,8 +525,8 @@ msgid ""
 "to attempt an automatic discovery of this variable.</p></qt>"
 msgstr ""
 "<qt>បញ្ចូល​អថេរ​បរិស្ថាន ឧ. <b>NO_PROXY</b> ដែល​បាន​ប្រើ​ដើម្បី​រក្សា​ទុក​អាសយដ្ឋាន​របស់​តំបន់បណ្ដាញ "
-"ដែល​ការ​កំណត់​ប្រូកស៊ី​ខាងលើ​មិន​គួរ​ត្រូវ​បាន​ប្រើ ។<p>ជា​ជម្រើស អ្នក​អាច​ចុច​ប៊ូតុង <b>\"រក​ឃើញ​ស្វ័យប្រវត្តិ"
-"\"</b> ដើម្បី​ឲ្យ​វា​រក​ឃើញ​អថេរ​នេះ​ដោយ​ស្វ័យប្រវត្តិ ។</p></qt>"
+"ដែល​ការ​កំណត់​ប្រូកស៊ី​ខាងលើ​មិន​គួរ​ត្រូវ​បាន​ប្រើ ។<p>ជា​ជម្រើស អ្នក​អាច​ចុច​ប៊ូតុង <b>\"រក​ឃើញ​"
+"ស្វ័យប្រវត្តិ\"</b> ដើម្បី​ឲ្យ​វា​រក​ឃើញ​អថេរ​នេះ​ដោយ​ស្វ័យប្រវត្តិ ។</p></qt>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, showEnvValueCheckBox)
 #: proxy/kproxydlg.ui:583
@@ -1127,6 +1127,200 @@ msgstr ""
 msgid "Insert query placeholder"
 msgstr "របៀបត្របាញ់"
 
+#: proxy/ui/main.qml:33
+#, fuzzy, kde-format
+#| msgid ""
+#| "You have to restart the running applications for these changes to take "
+#| "effect."
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr "អ្នក​ត្រូវ​តែ​ចាប់ផ្តើម​កម្មវិធី​ដែល​កំពុង​រត់​ឡើង​វិញ ដើម្បី​ឲ្យ​ការ​ផ្លាស់ប្តូរ​ទាំងនេះ​មាន​ប្រសិទ្ធិភាព ។"
+
+#: proxy/ui/main.qml:49
+#, fuzzy, kde-format
+#| msgid "No Proxy"
+msgctxt "@label"
+msgid "No proxy"
+msgstr "គ្មាន​ប្រូកស៊ី"
+
+#  i18n: file kproxydlg_ui.ui line 94
+#: proxy/ui/main.qml:65
+#, fuzzy, kde-format
+#| msgid "Detect proxy configuration automatically"
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "រក​ឃើញ​ការ​កំណត់​រចនាសម្ព័ន្ធ​ប្រូកស៊ី​ដោយ​ស្វ័យប្រវត្តិ ៖"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+
+#  i18n: file kproxydlg_ui.ui line 94
+#: proxy/ui/main.qml:83
+#, fuzzy, kde-format
+#| msgid "Use proxy auto configuration URL:"
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "ប្រើ​ការ​កំណត់​រចនាសម្ព័ន្ធ​ប្រូកស៊ី URL ដោយ​ស្វ័យប្រវត្តិ ៖"
+
+#: proxy/ui/main.qml:104
+#, fuzzy, kde-format
+#| msgid "Cannot open file"
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "មិន​អាច​បើក​ឯកសារ​បាន​ទេ"
+
+#  i18n: file kproxydlg_ui.ui line 94
+#: proxy/ui/main.qml:119
+#, fuzzy, kde-format
+#| msgid "Use system proxy configuration:"
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "ប្រើ​ការ​កំណត់​រចនាសម្ព័ន្ធ​ប្រូកស៊ី​ប្រព័ន្ធ ៖"
+
+#  i18n: file envvarproxy_ui.ui line 102
+#: proxy/ui/main.qml:129
+#, fuzzy, kde-format
+#| msgid "Auto D&etect"
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "រក​ឃើញ​ស្វ័យ​ប្រវត្តិ"
+
+#: proxy/ui/main.qml:137
+#, fuzzy, kde-format
+#| msgid "HTTP Proxy:"
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "ប្រូកស៊ី HTTP ៖"
+
+#: proxy/ui/main.qml:143
+#, fuzzy, kde-format
+#| msgid "SSL Proxy:"
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "ប្រូកស៊ី SSL ៖"
+
+#: proxy/ui/main.qml:149
+#, fuzzy, kde-format
+#| msgid "FTP Proxy:"
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "ប្រូកស៊ី FTP ៖"
+
+#: proxy/ui/main.qml:155
+#, fuzzy, kde-format
+#| msgid "SOCKS Proxy:"
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "ប្រូកស៊ី SOCKS ៖"
+
+#  i18n: file manualproxy_ui.ui line 193
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, fuzzy, kde-format
+#| msgid "Exceptions:"
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "ករណី​លើកលែង ៖"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr ""
+
+#: proxy/ui/main.qml:171
+#, fuzzy, kde-format
+#| msgid "Show the &value of the environment variables"
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "បង្ហាញ​តម្លៃ​អថេរ​បរិស្ថាន"
+
+#: proxy/ui/main.qml:178
+#, fuzzy, kde-format
+#| msgid "Use manually specified proxy configuration:"
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "ប្រើ​ការ​កំណត់​រចនាសម្ព័ន្ធ​ប្រូកស៊ី​ដែល​បាន​បញ្ជាក់​ដោយ​ដៃ ៖"
+
+#: proxy/ui/main.qml:196
+#, fuzzy, kde-format
+#| msgid "HTTP Proxy:"
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "ប្រូកស៊ី HTTP ៖"
+
+#  i18n: file manualproxy_ui.ui line 175
+#: proxy/ui/main.qml:219
+#, fuzzy, kde-format
+#| msgid "Use this proxy server for a&ll protocols"
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "ប្រើ​ម៉ាស៊ីន​បម្រើ​ប្រូកស៊ី​នេះ​សម្រាប់​ពិធីការ​ទាំងអស់"
+
+#: proxy/ui/main.qml:233
+#, fuzzy, kde-format
+#| msgid "SSL Proxy:"
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "ប្រូកស៊ី SSL ៖"
+
+#: proxy/ui/main.qml:256
+#, fuzzy, kde-format
+#| msgid "FTP Proxy:"
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "ប្រូកស៊ី FTP ៖"
+
+#: proxy/ui/main.qml:279
+#, fuzzy, kde-format
+#| msgid "SOCKS Proxy:"
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "ប្រូកស៊ី SOCKS ៖"
+
+#  i18n: file manualproxy_ui.ui line 204
+#: proxy/ui/main.qml:320
+#, fuzzy, kde-format
+#| msgid "Use proxy settings only for addresses in the Exceptions list"
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "ប្រើ​ការ​កំណត់​ប្រូកស៊ី​សម្រាប់​អាសយដ្ឋាន​នៅ​ក្នុង​បញ្ជី​លើកលែង​តែប៉ុណ្ណោះ"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr ""
+
+#: proxy/ui/main.qml:387
+#, fuzzy, kde-format
+#| msgid "Port:"
+msgctxt "@label"
+msgid "Port:"
+msgstr "ច្រក ៖"
+
+#: proxy/ui/main.qml:410
+#, fuzzy, kde-format
+#| msgid "Proxy Authentication Failed."
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "ការផ្ទៀងផ្ទាត់ភាព​ត្រឹមត្រូវ​ប្រូកស៊ី​បាន​បរាជ័យ ។"
+
+#  i18n: file kproxydlg_ui.ui line 94
+#: proxy/ui/main.qml:411
+#, fuzzy, kde-format
+#| msgid "Use proxy auto configuration URL:"
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "ប្រើ​ការ​កំណត់​រចនាសម្ព័ន្ធ​ប្រូកស៊ី URL ដោយ​ស្វ័យប្រវត្តិ ៖"
+
 #, fuzzy
 #~| msgid "Default password:"
 #~ msgid "Search for Web search keywords"
@@ -1520,8 +1714,8 @@ msgstr "របៀបត្របាញ់"
 #  i18n: file policydlg_ui.ui line 35
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -2151,10 +2345,10 @@ msgstr "របៀបត្របាញ់"
 #~| "party maintainer of this software by submitting a high quality bug "
 #~| "report. If the software is provided by a third party, please contact "
 #~| "them directly. Otherwise, first look to see if the same bug has been "
-#~| "submitted by someone else by searching at the <a href=\"http://bugs.kde."
-#~| "org/\">KDE bug reporting website</a>. If not, take note of the details "
-#~| "given above, and include them in your bug report, along with as many "
-#~| "other details as you think might help."
+#~| "submitted by someone else by searching at the <a href=\"http://"
+#~| "bugs.kde.org/\">KDE bug reporting website</a>. If not, take note of the "
+#~| "details given above, and include them in your bug report, along with as "
+#~| "many other details as you think might help."
 #~ msgid ""
 #~ "When all else fails, please consider helping the KDE team or the third "
 #~ "party maintainer of this software by submitting a high quality bug "
@@ -2281,8 +2475,9 @@ msgstr "របៀបត្របាញ់"
 #~ msgstr ""
 #~ "<strong>U</strong>niform <strong>R</strong>esource <strong>L</"
 #~ "strong>ocator (URL) ដែល​អ្នក​បាន​បញ្ចូល​គឺ​ធ្វើ​ទ្រង់ទ្រាយ​មិនត្រឹមត្រូវ​ទេ ។ ទ្រង់ទ្រាយ URL ជាទូទៅ​"
-#~ "គឺ​ដូចតទៅ​នេះ ៖<blockquote><strong>protocol://user:password@www.example.org:"
-#~ "port/folder/filename.extension?query=value</strong></blockquote>"
+#~ "គឺ​ដូចតទៅ​នេះ ៖<blockquote><strong>protocol://"
+#~ "user:password@www.example.org:port/folder/filename.extension?query=value</"
+#~ "strong></blockquote>"
 
 #~ msgid "Unsupported Protocol %1"
 #~ msgstr "ពិធីការ %1 ដែល​មិន​គាំទ្រ"
@@ -2519,8 +2714,8 @@ msgstr "របៀបត្របាញ់"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "ជា​ទូទៅ បរិស្ថាន​យូនីក​អាច​តភ្ជាប់​ទៅ​ឯកសារ ឬ​ថត​ ដើម្បី​ផ្ដាច់​ឈ្មោះ និង/​ឬ​ទីតាំង ។ ក្នុង​កំឡុង​ពេល​ប្រតិបត្តិ​"
 #~ "ច្បាប់​ចម្លង​ដែល​បាន​ស្នើ KDE បាន​រកឃើញ​តំណ ឬ​ស៊េរី​តំណ​ដែល​បង្ហាញ​លទ្ធផល​រង្វិល​ជុំ​មិន​កំណត់ - មានន័យថា "
@@ -2625,8 +2820,8 @@ msgstr "របៀបត្របាញ់"
 #~ "The requested device could not be initialized (\"mounted\"). The reported "
 #~ "error was: <strong>%1</strong>"
 #~ msgstr ""
-#~ "មិនអាច​ចាប់ផ្ដើម (\"ម៉ោន\") ឧបករណ៍​ដែល​បាន​ស្នើ​បាន​ឡើយ ។ កំហុស​ដែល​បាន​រាយការណ៍​គឺ ៖ <strong>"
-#~ "%1</strong>"
+#~ "មិនអាច​ចាប់ផ្ដើម (\"ម៉ោន\") ឧបករណ៍​ដែល​បាន​ស្នើ​បាន​ឡើយ ។ កំហុស​ដែល​បាន​រាយការណ៍​គឺ ៖ "
+#~ "<strong>%1</strong>"
 
 #~ msgid ""
 #~ "The device may not be ready, for example there may be no media in a "
@@ -2899,11 +3094,13 @@ msgstr "របៀបត្របាញ់"
 
 #, fuzzy
 #~| msgid ""
-#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://bugs.kde."
-#~| "org/</a> to inform the KDE team of the unsupported authentication method."
+#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://"
+#~| "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~| "authentication method."
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "សូម​ផ្ញើ​កំហុស​ទៅ <a href=\"http://bugs.kde.org/\">http://bugs.kde.org/</a> ដើម្បី​"
 #~ "ជូន​ដំណឹង​ទៅ​ដល់​ក្រុម KDE អំពី​វិធីសាស្ត្រ​ផ្ទៀង​ផ្ទាត់​ដែល​មិន​បាន​គាំទ្រ ។"
@@ -3016,8 +3213,8 @@ msgstr "របៀបត្របាញ់"
 #~ msgstr "មិន​អាច​ប្តូរ​ឈ្មោះ​ឯកសារ​បណ្តោះ​អាសន្ន​បានឡើយ"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "ប្រតិបត្តិការ​ដែល​បាន​ស្នើ តម្រូវ​ឲ្យ​បង្កើត​ឯកសារ​បណ្តោះ​អាសន្ន <strong>%1</strong> ទោះបីជា​មិន​"
 #~ "អាច​បង្កើត​វា​បាន​ក៏ដោយ ។"
@@ -3523,9 +3720,9 @@ msgstr "របៀបត្របាញ់"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>នេះ​ជាទីតាំង​ដែលភ្ជាប់​ជាមួយ​ធាតុ ។ URL ដែលត្រឹមត្រូវ​គឺ​ត្រូវបាន​ប្រើ ។ ឧទាហរណ៍ ៖<br /"
 #~ "><br />%1<br />http://www.kde.org<br />ftp://ftp.kde.org/pub/kde/"
@@ -6291,9 +6488,9 @@ msgstr "របៀបត្របាញ់"
 #~| "cannot be undone."
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "តើ​អ្នកពិត​ជា​ចង់​លុប​ធាតុ​ទាំង​អស់​ពី​ធុង​សំរាម​ជា​អចិន្ត្រៃយ៍​ដែរ​ឬទេ ? សកម្មភាព​នេះ​មិនអាច​ធ្វើ​វិញ​បានទេ ។"
 

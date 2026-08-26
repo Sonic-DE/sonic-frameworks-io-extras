@@ -81,8 +81,8 @@ msgstr "ნაწილობრივ გადმოწერილი ფა�
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>SMB, SFTP და სხვა პროტოკოლებით ნაწილობრივ ატვირთული ფაილების დანიშვნა.</"
@@ -633,8 +633,8 @@ msgid ""
 msgstr ""
 "<para>KDE-ის სანაგვე ყუთის გასუფთავება მასში არსებულ მხოლოდ KDE-ის "
 "ელემენტებს წაშლის მაშინ, როცა<br>Finder-დან გასუფთავება სანაგვე ყუთს "
-"მთლიანად გაასუფთავებს.</para></para>KDE-ის სანაგვე ყუთის საქაღალდეს KDE."
-"trash ჰქვია და ის ნაგვის ყუთის საქაღალდეშია მოთავსებული.</para>"
+"მთლიანად გაასუფთავებს.</para></para>KDE-ის სანაგვე ყუთის საქაღალდეს "
+"KDE.trash ჰქვია და ის ნაგვის ყუთის საქაღალდეშია მოთავსებული.</para>"
 
 #: trash/kcmtrash.cpp:249
 #, kde-format
@@ -1127,6 +1127,176 @@ msgstr "სიმბოლოთა ნა&კრები:"
 msgid "Insert query placeholder"
 msgstr "შეიყვანეთ მოთხოვნის ადგილმჭერი"
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"ცვლილებების ძალაში შესასვლელად აუცილებელია გაშვებული აპლიკაციების "
+"გადატვირთვა."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "პროქსის გარეშე"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "პროქსის პარამეტრების ავტომატური მორგება"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"ავტომატური კონფიგურაცია, რომელიც ასევე ცნობილია, როგორც ვებპროქსის "
+"ავტომატური აღმოჩენა (WPAD), თითქმის არასდროსაა სწორი. მისმა ჩართვამ მაშინ, "
+"როცა ის საჭირო არაა, შეიძლება ქსელთან წვდომა შეანელოს და თქვენი ქსელი "
+"ნაკლებად დაცული გახადოს. ჰკითხეთ ქსელის ადმინისტრატორს, საჭიროა თუ არა, რომ "
+"ჩართოთ ის."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "პროქსის ავტომატური მორგების URL-ის გამოყენება"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "ფაილის არჩევა…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "პროქსის სისტემური კონფიგურაციის გამოყენება"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "ავტომტურად გამოცნობა"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP პროქსი:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL პროქსი:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP პროქსი:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS პროქსი:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "გამონაკლისები:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "IP მისამართების მძიმით გამოყოფილი სია"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "გარემოს ცვლადების მნიშვნელობის ჩვენება"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "პროქსის ხელით მითითებული კონფიგურაციის გამოყენება"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP პროქსი"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "ამ პროქსი სერვერის გამოყენება ყველა პროტოკოლისთვის"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL პროქსი"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP პროქსი"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS პროქსი"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr ""
+"პროქსის პარამეტრების, მხოლოდ, გამონაკლისების სიაში ჩამოთვლილი "
+"მისამართებისთვის გამოყენება"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "Url:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "პორტი:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "პროქსის ავტოკონფიგურაციის ფაილის გახსნა"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "პროქსის ავტომატური მორგების ფაილები (*.pac)"
+
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
 #~ "Check this box to select the highlighted Web search keyword as preferred."
@@ -1182,8 +1352,8 @@ msgstr "შეიყვანეთ მოთხოვნის ადგილ�
 #~ "<html><head/><body><p>აირჩიეთ ნაგულისხმევი ვების ძებნის საკვანძო სიტყვა. "
 #~ "</p><p>ეს აპლიკაციებს საშუალებას აძლევს, აკრეფილი სიტყვა ან ფრაზა ვებში "
 #~ "ძებნის მოთხოვნად გადააკეთოს, როცა მათი გაფილტვრა სწორ URL-ში შეუძლებელია. "
-#~ "</p><p>ამ ფუნქციონალის გასათიშად სიიდან <span style=\" font-weight:600;"
-#~ "\">არაფერი</span> აირჩიეთ. </p></body></html>"
+#~ "</p><p>ამ ფუნქციონალის გასათიშად სიიდან <span style=\" font-"
+#~ "weight:600;\">არაფერი</span> აირჩიეთ. </p></body></html>"
 
 #~ msgid "The minimum file size for keeping aborted downloads"
 #~ msgstr "მინიმალური ფაილის ზომა შეწყვეტილი გადმოწერების შესანარჩუნებლად"
@@ -1543,13 +1713,13 @@ msgstr "შეიყვანეთ მოთხოვნის ადგილ�
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
-#~ "შეიყვანეთ ჰოსტი ან დომენი, რომელზედაც ეს პოლიტიკა ვრცელდება. მაგ: <b>www."
-#~ "kde.org</b> ან <b>.kde.org</b>.\n"
+#~ "შეიყვანეთ ჰოსტი ან დომენი, რომელზედაც ეს პოლიტიკა ვრცელდება. მაგ: "
+#~ "<b>www.kde.org</b> ან <b>.kde.org</b>.\n"
 #~ "</qt>"
 
 #~ msgid "Site name:"

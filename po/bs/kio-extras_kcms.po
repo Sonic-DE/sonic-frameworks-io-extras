@@ -19,8 +19,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
-"%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Launchpad-Export-Date: 2013-01-16 05:32+0000\n"
 "X-Generator: Lokalize 21.12.3\n"
 
@@ -87,8 +87,8 @@ msgstr "OznaÄi &djelomiÄno poslane datoteke"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Označava delimično otpremljene datoteke preko SMB, SFTP i drugih "
@@ -509,9 +509,9 @@ msgid ""
 msgstr ""
 "<qt>Unesite promenljivu okruženja, npr. <b>NO_PROKSI</b>, koristi se za "
 "čuvanje adresa sajtova za koje ne bi trebalo da se koriste gornja "
-"podešavanja proksija. <p>Alternativno, možete da kliknete na dugme <b>&quot;"
-"Automatsko otkrivanje&quot;</b> da pokušate da automatski otkrijete ovu "
-"promenljivu.</p></qt>"
+"podešavanja proksija. <p>Alternativno, možete da kliknete na dugme "
+"<b>&quot;Automatsko otkrivanje&quot;</b> da pokušate da automatski otkrijete "
+"ovu promenljivu.</p></qt>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, showEnvValueCheckBox)
 #: proxy/kproxydlg.ui:583
@@ -546,8 +546,8 @@ msgstr ""
 "proksija (VPAD)</b>.<p>\n"
 "<b>BELEŠKA:</b> Ova opcija možda neće raditi ispravno ili uopšte neće raditi "
 "u nekim UNIKS/Linuk distribucijama. Ako naiđete na problem kada koristite "
-"ovu opciju, pogledajte odeljak sa čestim pitanjima na https://konkueror."
-"org.\n"
+"ovu opciju, pogledajte odeljak sa čestim pitanjima na https://"
+"konkueror.org.\n"
 "</qt>"
 
 #. i18n: ectx: property (text), widget (QRadioButton, autoDiscoverProxyRadioButton)
@@ -653,10 +653,10 @@ msgid ""
 "para><para>KDE's trash items will show up in a folder called KDE.trash, in "
 "the Trash can.</para>"
 msgstr ""
-"<para>Praznjenje KDE-ove kante za otpatke će ukloniti samo KDE-ov otpad,"
-"dok<br>pražnjenje smeća kroz Finder će sve izbrisati.</br>para><para>KDE-ove "
-"stavke smeća će se pojaviti u fascikli pod nazivom KDE.trash, ukantu za "
-"smeće.</para>"
+"<para>Praznjenje KDE-ove kante za otpatke će ukloniti samo KDE-ov "
+"otpad,dok<br>pražnjenje smeća kroz Finder će sve izbrisati.</"
+"br>para><para>KDE-ove stavke smeća će se pojaviti u fascikli pod nazivom "
+"KDE.trash, ukantu za smeće.</para>"
 
 #: trash/kcmtrash.cpp:249
 #, kde-format
@@ -1062,8 +1062,8 @@ msgstr ""
 "koji se traži može se navesti kao \\{@} ili \\{0}.<br/>\n"
 "Preporučeno je \\{@}, pošto uklanja sve promenljive upita (ime=vrednost) iz "
 "rezultujućeg stringa, dok će \\{0} biti zamenjen nepromenjenim string upita."
-"<br/>Možete koristiti \\{1} ... \\{n} da navedete određene reči iz upita i "
-"\\{name} da navedete vrednost koju daje 'name=value' u korisničkom upitu.<br/"
+"<br/>Možete koristiti \\{1} ... \\{n} da navedete određene reči iz upita i \\"
+"{name} da navedete vrednost koju daje 'name=value' u korisničkom upitu.<br/"
 ">Pored toga, moguće je navesti više referenci (imena, brojevi i stringovi) "
 "odjednom (\\{name1,name2,...,\"string\"}).<br/>Prva odgovarajuća vrednost "
 "(sa leve strane) će se koristiti kao vrednost zamene za rezultujući URI.<br/"
@@ -1165,6 +1165,194 @@ msgstr "&Set karaktera:"
 #, kde-format
 msgid "Insert query placeholder"
 msgstr "Umetni čuvar mesta za upit"
+
+#: proxy/ui/main.qml:33
+#, fuzzy, kde-format
+#| msgid ""
+#| "You have to restart the running applications for these changes to take "
+#| "effect."
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Morate restartovati trenutno aktivne aplikacije kako bi ove izmjene stupile "
+"na snagu."
+
+#: proxy/ui/main.qml:49
+#, fuzzy, kde-format
+#| msgid "No Proxy"
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Bez proxy-ja"
+
+#: proxy/ui/main.qml:65
+#, fuzzy, kde-format
+#| msgid "Detect proxy configuration automatically"
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Prepoznaj automatski konfiguraciju proksija"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+
+#: proxy/ui/main.qml:83
+#, fuzzy, kde-format
+#| msgid "Use proxy auto configuration URL:"
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Koristi proksi autokonfiguracijsku adresu:"
+
+#: proxy/ui/main.qml:104
+#, fuzzy, kde-format
+#| msgid "Cannot open file"
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Ne mogu da otvorim datoteku"
+
+#: proxy/ui/main.qml:119
+#, fuzzy, kde-format
+#| msgid "Use system proxy configuration:"
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Koristi sistemsku proksi konfiguraciju:"
+
+#: proxy/ui/main.qml:129
+#, fuzzy, kde-format
+#| msgid "Auto D&etect"
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Auto D&etekcija"
+
+#: proxy/ui/main.qml:137
+#, fuzzy, kde-format
+#| msgid "HTTP Proxy:"
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP Proxy:"
+
+#: proxy/ui/main.qml:143
+#, fuzzy, kde-format
+#| msgid "SSL Proxy:"
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL Proxy:"
+
+#: proxy/ui/main.qml:149
+#, fuzzy, kde-format
+#| msgid "FTP Proxy:"
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP Proxy:"
+
+#: proxy/ui/main.qml:155
+#, fuzzy, kde-format
+#| msgid "SOCKS Proxy:"
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS Proxy:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, fuzzy, kde-format
+#| msgid "Exceptions:"
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Izuzeci:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr ""
+
+#: proxy/ui/main.qml:171
+#, fuzzy, kde-format
+#| msgid "Show the &value of the environment variables"
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "PokaÅ¾i &vrijednost varijabli okruÅ¾enja"
+
+#: proxy/ui/main.qml:178
+#, fuzzy, kde-format
+#| msgid "Use manually specified proxy configuration:"
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Koristi ruÄno navedenu proksi konfiguraciju:"
+
+#: proxy/ui/main.qml:196
+#, fuzzy, kde-format
+#| msgid "HTTP Proxy:"
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP Proxy:"
+
+#: proxy/ui/main.qml:219
+#, fuzzy, kde-format
+#| msgid "Use this proxy server for a&ll protocols"
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Koristi proxy server za s&ve protokole"
+
+#: proxy/ui/main.qml:233
+#, fuzzy, kde-format
+#| msgid "SSL Proxy:"
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL Proxy:"
+
+#: proxy/ui/main.qml:256
+#, fuzzy, kde-format
+#| msgid "FTP Proxy:"
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP Proxy:"
+
+#: proxy/ui/main.qml:279
+#, fuzzy, kde-format
+#| msgid "SOCKS Proxy:"
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS Proxy:"
+
+#: proxy/ui/main.qml:320
+#, fuzzy, kde-format
+#| msgid "Use proxy settings only for addresses in the Exceptions list"
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Koristi proksi postavke samo za adrese u listi izuzetaka."
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr ""
+
+#: proxy/ui/main.qml:387
+#, fuzzy, kde-format
+#| msgid "Port:"
+msgctxt "@label"
+msgid "Port:"
+msgstr "Port:"
+
+#: proxy/ui/main.qml:410
+#, fuzzy, kde-format
+#| msgid "Proxy Authentication Failed."
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Autentifikacija proksija nije uspjela."
+
+#: proxy/ui/main.qml:411
+#, fuzzy, kde-format
+#| msgid "Use proxy auto configuration URL:"
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Koristi proksi autokonfiguracijsku adresu:"
 
 #, fuzzy
 #~| msgctxt "@info:tooltip"
@@ -1510,11 +1698,12 @@ msgstr "Umetni čuvar mesta za upit"
 #~ msgstr ""
 #~ "<qt>\n"
 #~ "Odbij tzv. kolaÄiÄ‡e treÄ‡e strane. Ovo su kolaÄiÄ‡i koji dolaze sa "
-#~ "sajtova razliÄitih od onog koji ste traÅ¾ili. Ako npr. posjetite <b>www."
-#~ "foobar.com</b> a ova opcija je ukljuÄena, samo kolaÄiÄ‡i koji dolaze sa "
-#~ "www.foobar.com Ä‡e biti obraÄ‘eni u skladu sa vaÅ¡im postavkama. Svi "
-#~ "ostali kolaÄiÄ‡i Ä‡e automatski biti odbijeni. Ovo smanjuje Å¡ansu da "
-#~ "operatori sajta sastavljaju profil o vaÅ¡im navikama surfanja.\n"
+#~ "sajtova razliÄitih od onog koji ste traÅ¾ili. Ako npr. posjetite "
+#~ "<b>www.foobar.com</b> a ova opcija je ukljuÄena, samo kolaÄiÄ‡i koji "
+#~ "dolaze sa www.foobar.com Ä‡e biti obraÄ‘eni u skladu sa vaÅ¡im "
+#~ "postavkama. Svi ostali kolaÄiÄ‡i Ä‡e automatski biti odbijeni. Ovo "
+#~ "smanjuje Å¡ansu da operatori sajta sastavljaju profil o vaÅ¡im navikama "
+#~ "surfanja.\n"
 #~ "</qt>"
 
 #~ msgid "Only acce&pt cookies from originating server"
@@ -1646,13 +1835,13 @@ msgstr "Umetni čuvar mesta za upit"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
-#~ "Unesite raÄunar ili domenu na koje se pravila odnose, npr. <b>www.kde."
-#~ "org</b> ili <b>.kde.org</b>.\n"
+#~ "Unesite raÄunar ili domenu na koje se pravila odnose, npr. "
+#~ "<b>www.kde.org</b> ili <b>.kde.org</b>.\n"
 #~ "</qt>"
 
 #~ msgid "Site name:"
@@ -2423,9 +2612,9 @@ msgstr "Umetni čuvar mesta za upit"
 #~ "This means that the contents of the requested file or folder <strong>%1</"
 #~ "strong> could not be retrieved, as read access could not be obtained."
 #~ msgstr ""
-#~ "<qt>Ovo znaÄi da sadrÅ¾aj zahtijevane datoteke ili direktorija <filename>"
-#~ "%1</filename> ne moÅ¾e biti dobavljen jer nije mogao biti obezbjeÄ‘en "
-#~ "pristup za Äitanje.</qt>"
+#~ "<qt>Ovo znaÄi da sadrÅ¾aj zahtijevane datoteke ili direktorija "
+#~ "<filename>%1</filename> ne moÅ¾e biti dobavljen jer nije mogao biti "
+#~ "obezbjeÄ‘en pristup za Äitanje.</qt>"
 
 #~ msgid "You may not have permissions to read the file or open the folder."
 #~ msgstr "MoÅ¾da nemate dozvole da Äitate datoteku ili otvorite direktorij."
@@ -2473,8 +2662,8 @@ msgstr "Umetni čuvar mesta za upit"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an internal error."
 #~ msgstr ""
-#~ "Program na vaÅ¡em raÄunaru koji obezbjeÄ‘uje pristup protokolu <strong>"
-#~ "%1</strong> prijavio je unutraÅ¡nju greÅ¡ku."
+#~ "Program na vaÅ¡em raÄunaru koji obezbjeÄ‘uje pristup protokolu "
+#~ "<strong>%1</strong> prijavio je unutraÅ¡nju greÅ¡ku."
 
 #~ msgid "Improperly Formatted URL"
 #~ msgstr "Nepravilno formatiran URL"
@@ -2487,8 +2676,8 @@ msgstr "Umetni čuvar mesta za upit"
 #~ "strong></blockquote>"
 #~ msgstr ""
 #~ "<qt><strong>U</strong>niformni <strong>r</strong>esursni <strong>l</"
-#~ "strong>okator (URL) koji ste unijeli nije ispravno formatiran. Format URLâ"
-#~ "€‘a je u opÅ¡tem sluÄaju ovakav: <blockquote><filename>protokol://"
+#~ "strong>okator (URL) koji ste unijeli nije ispravno formatiran. Format "
+#~ "URLâ€‘a je u opÅ¡tem sluÄaju ovakav: <blockquote><filename>protokol://"
 #~ "korisnik:lozinka@www.primjer.org:port/fascikla/ime.nastavak?"
 #~ "upit=vrijednost</filename></blockquote></qt>"
 
@@ -2751,8 +2940,8 @@ msgstr "Umetni čuvar mesta za upit"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "Unix okruÅ¾enja obiÄno mogu da poveÅ¾u datoteku ili direktorij sa drugim "
 #~ "imenom i/ili lokacijom. U toku zahtijevanog kopiranja, KDE je otkrio vezu "
@@ -3099,8 +3288,8 @@ msgstr "Umetni čuvar mesta za upit"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has unexpectedly terminated."
 #~ msgstr ""
-#~ "Program na vaÅ¡em raÄunaru koji obezbjeÄ‘uje pristup protokolu <strong>"
-#~ "%1</strong> neoÄekivano je prekinut."
+#~ "Program na vaÅ¡em raÄunaru koji obezbjeÄ‘uje pristup protokolu "
+#~ "<strong>%1</strong> neoÄekivano je prekinut."
 
 #~ msgid "Out of Memory"
 #~ msgstr "Nema memorije"
@@ -3109,8 +3298,8 @@ msgstr "Umetni čuvar mesta za upit"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol could not obtain the memory required to continue."
 #~ msgstr ""
-#~ "Program na vaÅ¡em raÄunaru koji obezbjeÄ‘uje pristup protokolu <strong>"
-#~ "%1</strong> nije mogao da dobije memoriju potrebnu za nastavak."
+#~ "Program na vaÅ¡em raÄunaru koji obezbjeÄ‘uje pristup protokolu "
+#~ "<strong>%1</strong> nije mogao da dobije memoriju potrebnu za nastavak."
 
 #~ msgid "Unknown Proxy Host"
 #~ msgstr "Nepoznat proksi domaÄ‡in"
@@ -3120,9 +3309,9 @@ msgstr "Umetni čuvar mesta za upit"
 #~ "strong>, an Unknown Host error was encountered. An unknown host error "
 #~ "indicates that the requested name could not be located on the Internet."
 #~ msgstr ""
-#~ "Za vrijeme dobavljanja informacije o zadatom proksi domaÄ‡inu, <strong>"
-#~ "%1</strong>, doÅ¡lo je do greÅ¡ke â€žnepoznat domaÄ‡inâ€œ. Ova greÅ¡ka "
-#~ "znaÄi da zahtijevano ime nije moglo da se pronaÄ‘e na Internetu."
+#~ "Za vrijeme dobavljanja informacije o zadatom proksi domaÄ‡inu, "
+#~ "<strong>%1</strong>, doÅ¡lo je do greÅ¡ke â€žnepoznat domaÄ‡inâ€œ. Ova "
+#~ "greÅ¡ka znaÄi da zahtijevano ime nije moglo da se pronaÄ‘e na Internetu."
 
 #~ msgid ""
 #~ "There may have been a problem with your network configuration, "
@@ -3149,11 +3338,13 @@ msgstr "Umetni čuvar mesta za upit"
 #~ "metod koji server koristi."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
-#~ "Prijavite grešku na <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> da obavestite KDE tim o nepodržanom metodu autentifikacije."
+#~ "Prijavite grešku na <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> da obavestite KDE tim o nepodržanom metodu "
+#~ "autentifikacije."
 
 #~ msgid "Request Aborted"
 #~ msgstr "Zahtjev je otkazan"
@@ -3202,9 +3393,9 @@ msgstr "Umetni čuvar mesta za upit"
 #~ "dodeljenog za zahtjev na sljedeÄ‡i naÄin: <ul><li>vrijeme za "
 #~ "uspostavljanje veze: %1 sek.</li><li>vrijeme za prijem odgovora: %2 sek.</"
 #~ "li><li>vrijeme za pristup proksi serverima: %3 sek.</li></ul>Imajte na "
-#~ "umu da ove vrijednosti moÅ¾ete izmijeniti u Sistemskim postavkama KDEâ"
-#~ "€‘a, pod <interface>MreÅ¾ne postavke->Postavke povezivanja</interface>.</"
-#~ "qt>"
+#~ "umu da ove vrijednosti moÅ¾ete izmijeniti u Sistemskim postavkama "
+#~ "KDEâ€‘a, pod <interface>MreÅ¾ne postavke->Postavke povezivanja</"
+#~ "interface>.</qt>"
 
 #~ msgid "The server was too busy responding to other requests to respond."
 #~ msgstr ""
@@ -3268,8 +3459,8 @@ msgstr "Umetni čuvar mesta za upit"
 #~ msgstr "Ne mogu da preimenujem privremenu datoteku"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "<qt>Postupak je zahtijevao stvaranje privremene datoteke <filename>%1</"
 #~ "filename>, ali se to nije moglo izvesti.</qt>"
@@ -3384,8 +3575,8 @@ msgstr "Umetni čuvar mesta za upit"
 
 #, fuzzy
 #~| msgid ""
-#~| "klauncher could not find or start the plugin which provides the protocol."
-#~| "This means you may have an outdated version of the plugin."
+#~| "klauncher could not find or start the plugin which provides the "
+#~| "protocol.This means you may have an outdated version of the plugin."
 #~ msgid ""
 #~ "klauncher could not find or start the plugin which provides the protocol. "
 #~ "This means you may have an outdated version of the plugin."
@@ -3798,13 +3989,13 @@ msgstr "Umetni čuvar mesta za upit"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Ovo je lokacija pridruÅ¾ena stavki. MoÅ¾e biti zadat bilo koji "
-#~ "ispravan URL, na primjer:<br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />Klikom na dugme pored polja za unos "
+#~ "ispravan URL, na primjer:<br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />Klikom na dugme pored polja za unos "
 #~ "teksta moÅ¾ete pregledati navedeni URL.</qt>"
 
 #~ msgid "&Location:"
@@ -5739,8 +5930,8 @@ msgstr "Umetni čuvar mesta za upit"
 
 #~ msgid "<qt>Select the program you want to use to open the file<br/>%1</qt>"
 #~ msgstr ""
-#~ "<qt>Izaberite program koji želite da koristite za otvaranje datoteke<br/>"
-#~ "%1</qt>"
+#~ "<qt>Izaberite program koji želite da koristite za otvaranje datoteke<br/"
+#~ ">%1</qt>"
 
 #, fuzzy
 #~ msgid "<qt>Select the program you want to use to open the file.</qt>"
@@ -5956,8 +6147,8 @@ msgstr "Umetni čuvar mesta za upit"
 #~ "Examples: a dial up application (KPPP) would be \"Dial up tool\"."
 #~ msgstr ""
 #~ "Unesite ovdje opis programa, na osnovu njegove namjene. Na primjer: "
-#~ "program za modemsko pozivanje na Internet (KPPP) mogao bi se opisati kao â"
-#~ "€žModemom na Internetâ€œ."
+#~ "program za modemsko pozivanje na Internet (KPPP) mogao bi se opisati kao "
+#~ "â€žModemom na Internetâ€œ."
 
 #~ msgid "&Description:"
 #~ msgstr "&Opis:"
@@ -6866,9 +7057,9 @@ msgstr "Umetni čuvar mesta za upit"
 #~| "</emphasis>"
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Da li zaista želite da trajno izbrišete ovu stavku?<nl/><filename>%1</"
 #~ "filename><nl/><nl/><emphasis strong='true'>Ova radnja se ne može opozvati."
@@ -7116,8 +7307,8 @@ msgstr "Umetni čuvar mesta za upit"
 #~ "reasons, you may not want to do that, as entries with passwords are "
 #~ "clearly indicated as such.</p>"
 #~ msgstr ""
-#~ "<h1>Windows Shares</h1><p>Aplikacije koje koriste SMB kioslave (npr."
-#~ "Konqueror) mogu pristupiti zajedničkim Microsoft Windows sistemima "
+#~ "<h1>Windows Shares</h1><p>Aplikacije koje koriste SMB kioslave "
+#~ "(npr.Konqueror) mogu pristupiti zajedničkim Microsoft Windows sistemima "
 #~ "datoteka, akoispravno konfiguriran.</p><p>Ovdje možete navesti "
 #~ "vjerodajnice za koje se koristepristupiti zajedničkim resursima. Lozinke "
 #~ "će biti pohranjene lokalno i šifrovanetako da budu nečitljivi ljudskom "
@@ -7218,8 +7409,8 @@ msgstr "Umetni čuvar mesta za upit"
 #~ "<qt>Unable to run the command specified. The file or folder <b>%1</b> "
 #~ "does not exist.</qt>"
 #~ msgstr ""
-#~ "<qt>Ne mogu da izvrÅ¡im zadatu naredbu. Datoteka ili direktorij <filename>"
-#~ "%1</filename> ne postoji.</qt>"
+#~ "<qt>Ne mogu da izvrÅ¡im zadatu naredbu. Datoteka ili direktorij "
+#~ "<filename>%1</filename> ne postoji.</qt>"
 
 #~ msgid "Could not find any application or handler for %1"
 #~ msgstr "Nije moguće pronaći nijednu aplikaciju ili obrađivač za %1"
@@ -7652,9 +7843,9 @@ msgstr "Umetni čuvar mesta za upit"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
-#~ "Ð£Ð½ÐµÑÐ¸Ñ‚Ðµ ÑÐ°Ñ˜Ñ‚ Ð¸Ð»Ð¸ Ð¸Ð¼Ðµ Ð´Ð¾Ð¼ÐµÐ½Ð° Ñƒ ÐºÐ¾Ñ˜Ð¸Ð¼Ð° Ð±Ð¸ Ñ‚Ñ"
-#~ "€ÐµÐ±Ð°Ð»Ð¾ Ð´Ð° Ð»Ð°Ð¶Ð½Ð¸ Ð¿Ñ€ÐµÑ‚Ñ€Ð°Ð¶Ð¸Ð²Ð°Ñ‡Ð° Ð¸Ð´ÐµÐ½Ñ‚Ð¸Ñ„Ð¸ÐºÐ"
-#~ "°Ñ†Ð¸Ñ˜Ñƒ ÑÐµ ÐºÐ¾Ñ€Ð¸ÑÑ‚Ð¸.<p>\n"
+#~ "Ð£Ð½ÐµÑÐ¸Ñ‚Ðµ ÑÐ°Ñ˜Ñ‚ Ð¸Ð»Ð¸ Ð¸Ð¼Ðµ Ð´Ð¾Ð¼ÐµÐ½Ð° Ñƒ ÐºÐ¾Ñ˜Ð¸Ð¼Ð° Ð±Ð¸ "
+#~ "Ñ‚Ñ€ÐµÐ±Ð°Ð»Ð¾ Ð´Ð° Ð»Ð°Ð¶Ð½Ð¸ Ð¿Ñ€ÐµÑ‚Ñ€Ð°Ð¶Ð¸Ð²Ð°Ñ‡Ð° Ð¸Ð"
+#~ "´ÐµÐ½Ñ‚Ð¸Ñ„Ð¸ÐºÐ°Ñ†Ð¸Ñ˜Ñƒ ÑÐµ ÐºÐ¾Ñ€Ð¸ÑÑ‚Ð¸.<p>\n"
 #~ "<u>NAPOMENA:</u> DÅ¾okeri poput \\\"*,?\\\" nije dozvoljeno: umesto toga, "
 #~ "koristite adresu sajta na gornjem nivou za generiÄko poklapanje, na "
 #~ "primjer, ako Å¾elite da svi KDE-sajtovi da dobiju laÅ¾nu identifikaciju "
@@ -8247,8 +8438,8 @@ msgstr "Umetni čuvar mesta za upit"
 #~ "\">bookmarks:/</a>.</p>"
 #~ msgstr ""
 #~ "<h1>Moje oznake</h1><p>Ovaj modul vam omoguÄ‡ava da podesite poÄetnu "
-#~ "stranicu oznaka</p><p>PoÄetnoj stranici moÅ¾ete pristupiti sa <a href="
-#~ "\"bookmarks:/\">bookmarks:/</a>.</p>"
+#~ "stranicu oznaka</p><p>PoÄetnoj stranici moÅ¾ete pristupiti sa <a "
+#~ "href=\"bookmarks:/\">bookmarks:/</a>.</p>"
 
 #~ msgid ""
 #~ "If this option is unchecked, bookmarks at the root of the hierarchy (not "

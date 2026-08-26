@@ -15,8 +15,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n"
-"%100==4 ? 2 : 3;\n"
+"Plural-Forms: nplurals=4; plural=n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || "
+"n%100==4 ? 2 : 3;\n"
 
 #: ksaveioconfig.cpp:36
 #, kde-format
@@ -86,8 +86,8 @@ msgstr "Zdźěla &pósłane dataje markěrować"
 #| "will be removed once the transfer is complete.</p>"
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Markěruje zdźěla pósłane FTP-dataje.</p><p>Z tutej opciju změja "
@@ -1130,6 +1130,189 @@ msgstr ""
 msgid "Insert query placeholder"
 msgstr ""
 
+#: proxy/ui/main.qml:33
+#, fuzzy, kde-format
+#| msgid ""
+#| "You have to restart the running applications for these changes to take "
+#| "effect."
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Dyrbiće aplikacije znowa startować, zo bychu so tute změny wuskutkowali."
+
+#: proxy/ui/main.qml:49
+#, fuzzy, kde-format
+#| msgid "Proxy:"
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Proxy:"
+
+#: proxy/ui/main.qml:65
+#, fuzzy, kde-format
+#| msgid "U&se proxy configuration URL:"
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "URL za připrawjenski skript za proxy w&užiwać:"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+
+#: proxy/ui/main.qml:83
+#, fuzzy, kde-format
+#| msgid "U&se proxy configuration URL:"
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "URL za připrawjenski skript za proxy w&užiwać:"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr ""
+
+#: proxy/ui/main.qml:119
+#, fuzzy, kde-format
+#| msgid "U&se proxy configuration URL:"
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "URL za připrawjenski skript za proxy w&užiwać:"
+
+#: proxy/ui/main.qml:129
+#, fuzzy, kde-format
+#| msgid "Auto &Detect"
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Awtomatisce &namakać"
+
+#: proxy/ui/main.qml:137
+#, fuzzy, kde-format
+#| msgid "Proxy:"
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "Proxy:"
+
+#: proxy/ui/main.qml:143
+#, fuzzy, kde-format
+#| msgid "Proxy:"
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "Proxy:"
+
+#: proxy/ui/main.qml:149
+#, fuzzy, kde-format
+#| msgid "Proxy:"
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "Proxy:"
+
+#: proxy/ui/main.qml:155
+#, fuzzy, kde-format
+#| msgid "Proxy:"
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "Proxy:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, fuzzy, kde-format
+#| msgid "New Exception"
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Nowe wuwzaće"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr ""
+
+#: proxy/ui/main.qml:171
+#, fuzzy, kde-format
+#| msgid "Show the &value of the environment variables"
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Hódnoty &wokolinowych wariablow pokazać"
+
+#: proxy/ui/main.qml:178
+#, fuzzy, kde-format
+#| msgid "A&utomatically detect proxy configuration"
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "A&wtomatiske zwěsćenje proxy-nastajenjow"
+
+#: proxy/ui/main.qml:196
+#, fuzzy, kde-format
+#| msgid "Proxy:"
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "Proxy:"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr ""
+
+#: proxy/ui/main.qml:233
+#, fuzzy, kde-format
+#| msgid "Proxy:"
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "Proxy:"
+
+#: proxy/ui/main.qml:256
+#, fuzzy, kde-format
+#| msgid "Proxy:"
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "Proxy:"
+
+#: proxy/ui/main.qml:279
+#, fuzzy, kde-format
+#| msgid "Proxy:"
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "Proxy:"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr ""
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr ""
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr ""
+
+#: proxy/ui/main.qml:410
+#, fuzzy, kde-format
+#| msgid "Manual Proxy Configuration"
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Manuelna konfiguracija proxyja"
+
+#: proxy/ui/main.qml:411
+#, fuzzy, kde-format
+#| msgid "U&se proxy configuration URL:"
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "URL za připrawjenski skript za proxy w&užiwać:"
+
 #, fuzzy
 #~| msgid "&Repeat password:"
 #~ msgid "Search for Web search keywords"
@@ -1363,9 +1546,9 @@ msgstr ""
 #~ msgstr ""
 #~ "<qt>Wotpokazuje placki třećich. To su placki, kiž pochadźeja z hinašeho "
 #~ "serwera hač toho, na kotrymž runje sće. Na př., hdyž wopytujeće runje "
-#~ "<b>www.mamlenje.com</b> z tutej opciju, so jenož placki wot www.mamlenje."
-#~ "com akzeptuja.  Wšě druhe so wotpokazuja. To redukuje šansu, zo móža "
-#~ "druzy profil wo wašich internetowych zwučenosćach zestajeć.\n"
+#~ "<b>www.mamlenje.com</b> z tutej opciju, so jenož placki wot "
+#~ "www.mamlenje.com akzeptuja.  Wšě druhe so wotpokazuja. To redukuje šansu, "
+#~ "zo móža druzy profil wo wašich internetowych zwučenosćach zestajeć.\n"
 #~ "</qt>"
 
 #~ msgid "Only acce&pt cookies from originating server"
@@ -2041,10 +2224,10 @@ msgstr ""
 #~| "party maintainer of this software by submitting a high quality bug "
 #~| "report. If the software is provided by a third party, please contact "
 #~| "them directly. Otherwise, first look to see if the same bug has been "
-#~| "submitted by someone else by searching at the <a href=\"http://bugs.kde."
-#~| "org/\">KDE bug reporting website</a>. If not, take note of the details "
-#~| "given above, and include them in your bug report, along with as many "
-#~| "other details as you think might help."
+#~| "submitted by someone else by searching at the <a href=\"http://"
+#~| "bugs.kde.org/\">KDE bug reporting website</a>. If not, take note of the "
+#~| "details given above, and include them in your bug report, along with as "
+#~| "many other details as you think might help."
 #~ msgid ""
 #~ "When all else fails, please consider helping the KDE team or the third "
 #~ "party maintainer of this software by submitting a high quality bug "
@@ -2210,8 +2393,8 @@ msgstr ""
 #~ "href=\"https://store.kde.org/\">https://store.kde.org</a>."
 #~ msgstr ""
 #~ "Móžeće w interneće KDE-program (tak pomjenowany kioslave abo ioslave) "
-#~ "pytać, kiž tutón protokol podpěruje. Pyta so mjez druhim w <a href="
-#~ "\"http://apps.kde.com/\">http://apps.kde.com/</a> a <a href=\"http://"
+#~ "pytać, kiž tutón protokol podpěruje. Pyta so mjez druhim w <a "
+#~ "href=\"http://apps.kde.com/\">http://apps.kde.com/</a> a <a href=\"http://"
 #~ "freshmeat.net/\">http://freshmeat.net/</a>."
 
 #~ msgid "URL Does Not Refer to a Resource."
@@ -2419,8 +2602,8 @@ msgstr ""
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "UNIX-systemy móža zwjetša link (wotkaz) na dataju abo zapisk tworić. KDE "
 #~ "je wotkaz namakał, kiž rezultuje w bjezkónčnym wotkazowanju, to rěka, zo "
@@ -2525,8 +2708,8 @@ msgstr ""
 #~ "The requested device could not be initialized (\"mounted\"). The reported "
 #~ "error was: <strong>%1</strong>"
 #~ msgstr ""
-#~ "Pominany grat njehodźeše so přihotować (\"montować\"). Zmylk bě: <strong>"
-#~ "%1</strong>"
+#~ "Pominany grat njehodźeše so přihotować (\"montować\"). Zmylk bě: "
+#~ "<strong>%1</strong>"
 
 #~ msgid ""
 #~ "The device may not be ready, for example there may be no media in a "
@@ -2809,11 +2992,13 @@ msgstr ""
 
 #, fuzzy
 #~| msgid ""
-#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://bugs.kde."
-#~| "org/</a> to inform the KDE team of the unsupported authentication method."
+#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://"
+#~| "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~| "authentication method."
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Prošu ropraw pola <a href=\"http://bugs.kde.org/\">http://bugs.kde.org/</"
 #~ "a> wo tutym zmylku."
@@ -2873,8 +3058,8 @@ msgstr ""
 #~ "Hačrunjež je so server kontaktował, njeje za postajeny čas žana wotmołwa "
 #~ "přišła: <ul><li>timeout za nastajenje zwiska: %1 sek.</li> <li>timeout za "
 #~ "dóstawanje wotmołwy: %2 sek.</li> <li>timeout za přistup na proxyjowy "
-#~ "server: %3 sek.</li> Tute nastajenja móžeće w KDE-konfiguraciji pod syć -"
-#~ "> konfiguracija změnić."
+#~ "server: %3 sek.</li> Tute nastajenja móžeće w KDE-konfiguraciji pod syć "
+#~ "-> konfiguracija změnić."
 
 #~ msgid "The server was too busy responding to other requests to respond."
 #~ msgstr "Server bě přećeženy z druhimi nadawkami."
@@ -2886,8 +3071,8 @@ msgstr ""
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an unknown error: %2."
 #~ msgstr ""
-#~ "Program na tutym computeru, kiž zaruča přistup na <strong>%1</strong> -"
-#~ "protokol je na njeznaty zmylk storčił: %2."
+#~ "Program na tutym computeru, kiž zaruča přistup na <strong>%1</strong> "
+#~ "-protokol je na njeznaty zmylk storčił: %2."
 
 #~ msgid "Unknown Interruption"
 #~ msgstr "Njeznate přetorhnjenje"
@@ -2896,8 +3081,8 @@ msgstr ""
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an interruption of an unknown type: %2."
 #~ msgstr ""
-#~ "Program na tutym computeru, kiž zaruča přistup na <strong>%1</strong> -"
-#~ "protokol je na njeznate přetorhnjenje storčił: %2."
+#~ "Program na tutym computeru, kiž zaruča přistup na <strong>%1</strong> "
+#~ "-protokol je na njeznate přetorhnjenje storčił: %2."
 
 #~ msgid "Could Not Delete Original File"
 #~ msgstr "Njemóžach originalnu dataju zničić"
@@ -2937,8 +3122,8 @@ msgstr ""
 #~ msgstr "Njemóžach temporarnu dataju přemjenować"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "Pominana akcija sej žadaše stworjenje nachwilneje dataje <strong>%1</"
 #~ "strong>, kiž so pak njehodźeše stworić."
@@ -3454,9 +3639,9 @@ msgstr ""
 #~| "browse to an appropriate URL.</qt>"
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>To je městno, kiž so ze zapodaćom zwjazuje. Kóždy walidny URL móže so "
 #~ "wužiwać. Na přikład <p>%1<br>http://ww.kde.org<br>ftp://ftp.kde.org/pub/"
@@ -6817,8 +7002,8 @@ msgstr ""
 #~ "\">bookmarks:/</a>.</p>"
 #~ msgstr ""
 #~ "<h1>Moje lubuški</h1><p>Tutón modul dowoli Wam domjacu stronu lubuškow "
-#~ "připrawić.</p><p>Domjaca strona lubuškow namaka so na <a href="
-#~ "\"bookmarks:/\">bookmarks:/</a>.</p>"
+#~ "připrawić.</p><p>Domjaca strona lubuškow namaka so na <a "
+#~ "href=\"bookmarks:/\">bookmarks:/</a>.</p>"
 
 #~ msgid ""
 #~ "If this option is unchecked, bookmarks at the root of the hierarchy (not "
@@ -7069,13 +7254,15 @@ msgstr ""
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>Zapodajće korektnu adresu abo URL.<br /><br /><b><u>Kedźbu</u></b> "
 #~ "Jokerowe pismiki kaž <code>*.kde.org</code> njejsu podpěrane. Hdyž chceće "
-#~ "kóždy serwer w domenje <code>.kde.org</code>, na př. <code>printing.kde."
-#~ "org</code>, potom zapodajće prosće <code>.kde.org</code>.</qt>"
+#~ "kóždy serwer w domenje <code>.kde.org</code>, na př. "
+#~ "<code>printing.kde.org</code>, potom zapodajće prosće <code>.kde.org</"
+#~ "code>.</qt>"
 
 #~ msgid ""
 #~ "The address of the automatic proxy configuration script is invalid. "
@@ -7192,9 +7379,9 @@ msgstr ""
 #~ "are actually offered by the host. <i>Never</i> means that you will never "
 #~ "have the links to the services. In both cases you will not contact the "
 #~ "host, so nobody will ever regard you as an attacker.<br /><br />More "
-#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-home."
-#~ "sourceforge.net\">the LISa Homepage</a> or contact Alexander Neundorf &lt;"
-#~ "<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">the LISa Homepage</a> or contact Alexander "
+#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 #~ msgstr ""
 #~ "<h1>Listowanje lokalneje syće</h1>Tu móžeće swoje <b>\"susodstwo</b> "
 #~ "nastajić. Móžeće pak LISa-demon a lan:/ioslave wužiwać abo ResLISa demon "
@@ -7206,8 +7393,8 @@ msgstr ""
 #~ "njepokazuja. We woběmaj padomaj so serwer njekontaktuje, tak zo Was "
 #~ "nichtó ženje za nadběhowarja njezměje.<br /><br /> Wjace informacije wo "
 #~ "<b>LISa</b> namakaće na <a href=\"http://lisa-home.sourceforge.net\">the "
-#~ "LISa Homepage</a> abo skontaktujće Alexandera Neundorfa &lt;<a href="
-#~ "\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "LISa Homepage</a> abo skontaktujće Alexandera Neundorfa &lt;<a "
+#~ "href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 
 #~ msgid "&Windows Shares"
 #~ msgstr "&Windows Shares"

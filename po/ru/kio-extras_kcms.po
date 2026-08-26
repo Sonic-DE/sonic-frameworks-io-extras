@@ -31,8 +31,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Lokalize 26.04.2\n"
-"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
-"%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : "
+"n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Environment: kde\n"
 "X-Accelerator-Marker: &\n"
@@ -102,8 +102,8 @@ msgstr "&Помечать частично загруженные файлы"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Помечать частично загруженные файлы SMB, SFTP или другим протоколам.</p> "
@@ -336,8 +336,8 @@ msgstr ""
 "<p>Введите перечень имён узлов или IP-адресов, для которых не следует "
 "использовать указанные выше настройки прокси.</p>\n"
 "<p>Если нужно исключить все узлы указанного домена, просто введите доменное "
-"имя с точкой перед именем. Например, чтобы исключить все узлы для <i>kde."
-"org</i>, укажите <i>.kde.org</i>. Шаблоны (например, «*» или «?») не "
+"имя с точкой перед именем. Например, чтобы исключить все узлы для "
+"<i>kde.org</i>, укажите <i>.kde.org</i>. Шаблоны (например, «*» или «?») не "
 "поддерживаются и не будут обрабатываться.</p>\n"
 "<p>Кроме того, можно указать IP-адреса, например 127.0.0.1, а также IP-"
 "адреса в подсети, например 192.168.0.1/24.</p>\n"
@@ -1053,8 +1053,8 @@ msgstr ""
 "замещён строкой в неизменном виде. <br/>Можно использовать \\{1} … \\{n} для "
 "ссылки на конкретные слова из поиска и \\{name} для задания запроса в виде "
 "name=value.\n"
-"<br/> Кроме того, можно указывать имена, числа и строки одновременно "
-"(\\{name1,name2,…,\"string\"}).\n"
+"<br/> Кроме того, можно указывать имена, числа и строки одновременно (\\"
+"{name1,name2,…,\"string\"}).\n"
 "<br/>Первое совпадающее значение (начиная слева) будет использовано для "
 "задания адреса URI.\n"
 "<br/>Строку в кавычках можно использовать по умолчанию, если никакие другие "
@@ -1134,6 +1134,175 @@ msgstr "&Кодировка:"
 #, kde-format
 msgid "Insert query placeholder"
 msgstr "Вставить шаблон запроса"
+
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Чтобы изменения вступили в действие, нужно перезапустить уже запущенные "
+"приложения."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Не использовать прокси-сервер"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Автоматическое обнаружение и настройка прокси"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Использование автоматической настройки, также известной как Web Proxy Auto-"
+"Discovery (WPAD), почти никогда не является правильным выбором. Её  "
+"включение, когда это не требуется, может замедлить доступ к сети и сделать  "
+"вашу сеть менее защищённой. Уточните у своего сетевого администратора,  "
+"требуется ли её использование."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Автоматическая настройка по указанному URL"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Выбрать файл…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Использовать общесистемные параметры прокси"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Автоопределение"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP-прокси:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL-прокси:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP-прокси:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS-прокси:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Исключения:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Список IP-адресов, разделённых запятыми"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Показать значения переменных окружения"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Использовать заданные параметры"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP-прокси"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Использовать этот прокси-сервер для всех протоколов"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL-прокси"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP-прокси"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS-прокси"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr ""
+"Использовать настройки прокси только для адресов из списка «Исключения»"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Порт:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Открыть файл автоматической настройки прокси"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Файлы автоматической настройки прокси (*.pac)"
 
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
@@ -1579,8 +1748,8 @@ msgstr "Вставить шаблон запроса"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -1636,8 +1805,8 @@ msgstr "Вставить шаблон запроса"
 #~ msgctxt "EMAIL OF TRANSLATORS"
 #~ msgid "Your emails"
 #~ msgstr ""
-#~ "mok@kde.ru,leon@asplinux.ru,shafff@ukr.net,overmind88@gmail.com,skull@kde."
-#~ "ru,kekcuha@gmail.com,translation-team@basealt.ru"
+#~ "mok@kde.ru,leon@asplinux.ru,shafff@ukr.net,overmind88@gmail.com,skull@kde.ru,kekcuha@gmail.com,translation-"
+#~ "team@basealt.ru"
 
 #~ msgid "Could not modify the ownership of file %1"
 #~ msgstr "Не удалось сменить владельца файла %1"
@@ -2421,8 +2590,9 @@ msgstr "Вставить шаблон запроса"
 #~ msgstr ""
 #~ "Введённый вами <strong>U</strong>niform <strong>R</strong>esource "
 #~ "<strong>L</strong>ocator (URL) сформирован неверно. Формат URL должен "
-#~ "быть таким:<blockquote><strong>protocol://user:password@www.example.org:"
-#~ "port/folder/filename.extension?query=value</strong></blockquote>"
+#~ "быть таким:<blockquote><strong>protocol://"
+#~ "user:password@www.example.org:port/folder/filename.extension?query=value</"
+#~ "strong></blockquote>"
 
 #~ msgid "Unsupported Protocol %1"
 #~ msgstr "Протокол %1 не поддерживается"
@@ -2670,8 +2840,8 @@ msgstr "Вставить шаблон запроса"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "В системах UNIX возможно сделать файл или папку ссылкой на файл или папку "
 #~ "с другим именем. При выполнении операции копирования была обнаружена "
@@ -3062,8 +3232,9 @@ msgstr "Вставить шаблон запроса"
 #~ "поддерживается компонентом KDE, реализующим протокол %1."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Заполните отчёт об ошибке на <a href=\"https://bugs.kde.org/\">https://"
 #~ "bugs.kde.org/</a>, чтобы проинформировать команду KDE о не поддерживаемом "
@@ -3079,8 +3250,8 @@ msgstr "Вставить шаблон запроса"
 #~ "The program on the server which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an internal error: %2."
 #~ msgstr ""
-#~ "Программа на сервере, которая предоставляет доступ по протоколу <strong>"
-#~ "%1</strong>, сообщила о внутренней ошибке: %2."
+#~ "Программа на сервере, которая предоставляет доступ по протоколу "
+#~ "<strong>%1</strong>, сообщила о внутренней ошибке: %2."
 
 #~ msgid ""
 #~ "This is most likely to be caused by a bug in the server program. Please "
@@ -3129,8 +3300,8 @@ msgstr "Вставить шаблон запроса"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an unknown error: %2."
 #~ msgstr ""
-#~ "Программа на вашем компьютере, предоставляющая доступ к протоколу <strong>"
-#~ "%1</strong>, сообщила о прерывании с неизвестным кодом ошибки: %2."
+#~ "Программа на вашем компьютере, предоставляющая доступ к протоколу "
+#~ "<strong>%1</strong>, сообщила о прерывании с неизвестным кодом ошибки: %2."
 
 #~ msgid "Unknown Interruption"
 #~ msgstr "Неизвестное прерывание"
@@ -3139,8 +3310,8 @@ msgstr "Вставить шаблон запроса"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an interruption of an unknown type: %2."
 #~ msgstr ""
-#~ "Программа на вашем компьютере, предоставляющая доступ к протоколу <strong>"
-#~ "%1</strong>, сообщила о прерывании с неизвестным кодом ошибки: %2."
+#~ "Программа на вашем компьютере, предоставляющая доступ к протоколу "
+#~ "<strong>%1</strong>, сообщила о прерывании с неизвестным кодом ошибки: %2."
 
 #~ msgid "Could Not Delete Original File"
 #~ msgstr "Ошибка удаления оригинального файла"
@@ -3173,15 +3344,15 @@ msgstr "Вставить шаблон запроса"
 #~ "The requested operation required the renaming of the original file "
 #~ "<strong>%1</strong>, however it could not be renamed."
 #~ msgstr ""
-#~ "Для требуемой операции необходимо переименование исходного файла <strong>"
-#~ "%1</strong>, но он не может быть переименован."
+#~ "Для требуемой операции необходимо переименование исходного файла "
+#~ "<strong>%1</strong>, но он не может быть переименован."
 
 #~ msgid "Could Not Rename Temporary File"
 #~ msgstr "Ошибка переименования временного файла"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "Для требуемой операции необходимо создание временного файла <strong>%1</"
 #~ "strong>, но он не может быть создан."
@@ -3687,9 +3858,9 @@ msgstr "Вставить шаблон запроса"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Адрес, связанный с записью. Может быть использован любой "
 #~ "действительный URL. Например:<br /><br />%1<br />http://www.kde.org<br /"
@@ -3854,8 +4025,8 @@ msgstr "Вставить шаблон запроса"
 #~ msgstr "Один или несколько файлов на этом носителе открыты в приложениях."
 
 #~ msgid ""
-#~ "One or more files on this device are opened in application <application>"
-#~ "\"%2\"</application>."
+#~ "One or more files on this device are opened in application "
+#~ "<application>\"%2\"</application>."
 #~ msgid_plural ""
 #~ "One or more files on this device are opened in following applications: "
 #~ "<application>%2</application>."
@@ -5966,8 +6137,8 @@ msgstr "Вставить шаблон запроса"
 #~ "Could not save properties due to insufficient write access to:<nl/"
 #~ "><filename>%1</filename>."
 #~ msgstr ""
-#~ "Не удалось сохранить свойства. У вас нет прав для записи в <nl/><filename>"
-#~ "%1</filename>."
+#~ "Не удалось сохранить свойства. У вас нет прав для записи в <nl/"
+#~ "><filename>%1</filename>."
 
 #~ msgid "Properties for %1"
 #~ msgstr "Свойства %1"
@@ -6710,9 +6881,9 @@ msgstr "Вставить шаблон запроса"
 
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Безвозвратно удалить этот объект?<nl/><nl/><filename>%1</filename><nl/"
 #~ "><nl/><emphasis strong='true'>Это действие невозможно отменить.</emphasis>"
@@ -6952,12 +7123,12 @@ msgstr "Вставить шаблон запроса"
 #~ "<h1>Расширенные возможности браузера</h1> В этом модуле настраиваются "
 #~ "некоторые дополнительные возможности браузера KDE. <h2>Ключевые слова веб-"
 #~ "поиска</h2>Это сокращения, используемые для быстрого запуска поисковых "
-#~ "машин в Интернете. Например, набрав в строке адреса браузера «duckduckgo:"
-#~ "frobozz» или «dd:frobozz», вы отправите запрос на поисковую систему "
-#~ "DuckDuckGo, и браузер покажет результаты поиска слова «frobozz». Можно "
-#~ "делать ещё проще: нажмите Alt+F2 (если вы не меняли данную комбинацию "
-#~ "клавиш) и наберите это сокращение в появившейся строке для открытия "
-#~ "браузера с результатами поиска."
+#~ "машин в Интернете. Например, набрав в строке адреса браузера "
+#~ "«duckduckgo:frobozz» или «dd:frobozz», вы отправите запрос на поисковую "
+#~ "систему DuckDuckGo, и браузер покажет результаты поиска слова «frobozz». "
+#~ "Можно делать ещё проще: нажмите Alt+F2 (если вы не меняли данную "
+#~ "комбинацию клавиш) и наберите это сокращение в появившейся строке для "
+#~ "открытия браузера с результатами поиска."
 
 #~ msgctxt "@info:whatsthis"
 #~ msgid ""
@@ -6972,11 +7143,11 @@ msgstr "Вставить шаблон запроса"
 #~ msgstr ""
 #~ "<para>В этом модуле настраиваются ключевые слова для веб-поиска. Они "
 #~ "упрощают обращение к поисковым машинам в Интернете. Например, чтобы найти "
-#~ "информацию о проекте KDE в Google, достаточно просто ввести <emphasis>gg:"
-#~ "KDE</emphasis> или <emphasis>google:KDE</emphasis>.</para><para>Выбрав "
-#~ "поисковую систему по умолчанию, вы сможете выполнять поисковые запросы, "
-#~ "просто вводя слова или фразы в строке в приложениях с поддержкой этой "
-#~ "возможности, например в Konqueror.</para>"
+#~ "информацию о проекте KDE в Google, достаточно просто ввести "
+#~ "<emphasis>gg:KDE</emphasis> или <emphasis>google:KDE</emphasis>.</"
+#~ "para><para>Выбрав поисковую систему по умолчанию, вы сможете выполнять "
+#~ "поисковые запросы, просто вводя слова или фразы в строке в приложениях с "
+#~ "поддержкой этой возможности, например в Konqueror.</para>"
 
 #~ msgid "Using sub-URLs with %1 is not supported."
 #~ msgstr "Использование под-адресов при помощи %1 не поддерживается."
@@ -8088,8 +8259,8 @@ msgstr "Вставить шаблон запроса"
 #~ "\">bookmarks:/</a>.</p>"
 #~ msgstr ""
 #~ "<h1>Закладки</h1><p>Этот модуль позволяет настроить показ списка закладок "
-#~ "как домашней страницы.</p> <p>Список закладок находится по адресу <a href="
-#~ "\"bookmarks:/\">bookmarks:/</a>.</p>"
+#~ "как домашней страницы.</p> <p>Список закладок находится по адресу <a "
+#~ "href=\"bookmarks:/\">bookmarks:/</a>.</p>"
 
 #~ msgid ""
 #~ "If this option is unchecked, bookmarks at the root of the hierarchy (not "
@@ -8321,14 +8492,15 @@ msgstr "Вставить шаблон запроса"
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>Введите действительный адрес или URL.<br /><br /><b><u>Примечание:</"
 #~ "u></b> Шаблоны, такие как <code>*.kde.org</code> не поддерживаются. Если "
 #~ "вы хотите, чтобы соответствовал любой узел из домена <code>.kde.org</"
-#~ "code>, например <code>printing.kde.org</code>, введите просто <code>.kde."
-#~ "org</code>.</qt>"
+#~ "code>, например <code>printing.kde.org</code>, введите просто "
+#~ "<code>.kde.org</code>.</qt>"
 
 #~ msgid ""
 #~ "The address of the automatic proxy configuration script is invalid. "
@@ -8516,9 +8688,9 @@ msgstr "Вставить шаблон запроса"
 #~ "are actually offered by the host. <i>Never</i> means that you will never "
 #~ "have the links to the services. In both cases you will not contact the "
 #~ "host, so nobody will ever regard you as an attacker.<br /><br />More "
-#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-home."
-#~ "sourceforge.net\">the LISa Homepage</a> or contact Alexander Neundorf &lt;"
-#~ "<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">the LISa Homepage</a> or contact Alexander "
+#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 #~ msgstr ""
 #~ "<h1>Обзор локальной сети</h1>Здесь вы можете настроить своё <b>Сетевое "
 #~ "окружение</b>. Вы можете использовать либо демон LISa и модуль ввода-"
@@ -8531,9 +8703,10 @@ msgstr "Вставить шаблон запроса"
 #~ "предоставляются они узлом или нет. <i>Никогда</i> означает, что вы "
 #~ "никогда не будете видеть ссылки на службы. В обоих случаях узел не будет "
 #~ "сканироваться, и вы не будете приняты за злоумышленника.<br /><br />Более "
-#~ "подробно о <b>LISa</b> можно узнать на <a href=\"http://lisa-home."
-#~ "sourceforge.net\">домашней странице LISa</a> или связаться с Alexander "
-#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "подробно о <b>LISa</b> можно узнать на <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">домашней странице LISa</a> или связаться с "
+#~ "Alexander Neundorf &lt;<a "
+#~ "href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 
 #~ msgid "&Windows Shares"
 #~ msgstr "Ресурсы &Windows"

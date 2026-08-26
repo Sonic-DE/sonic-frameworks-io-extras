@@ -13,9 +13,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: KBabel 1.11.4\n"
-"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
-"%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || n%10>=5 && n%10<=9 || n"
-"%100>=11 && n%100<=14 ? 2 : 3);\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || n%10>=5 && n%10<=9 || "
+"n%100>=11 && n%100<=14 ? 2 : 3);\n"
 "X-Crowdin-Project: fc57ad16a28d02dea100ceb1c60de14e\n"
 "X-Crowdin-Project-ID: 136\n"
 "X-Crowdin-Language: be\n"
@@ -84,8 +84,8 @@ msgstr "Пазначаць &часткова спампаваныя файлы"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Пазначаць часткова спампаваныя файлы праз SMB, SFTP і іншыя пратаколы.</"
@@ -1123,6 +1123,192 @@ msgstr "&Кадаванне:"
 msgid "Insert query placeholder"
 msgstr "Уставіць запаўняльнік запыту"
 
+#: proxy/ui/main.qml:33
+#, fuzzy, kde-format
+#| msgid ""
+#| "You have to restart the running applications for these changes to take "
+#| "effect."
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr "Каб змены набылі моц, трэба перазапусціць запушчаныя праграмы."
+
+#: proxy/ui/main.qml:49
+#, fuzzy, kde-format
+#| msgid "No proxy"
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Няма проксі"
+
+#: proxy/ui/main.qml:65
+#, fuzzy, kde-format
+#| msgid "Detect proxy configuration automatically"
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Аўтаматычна наладжваць проксі"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+
+#: proxy/ui/main.qml:83
+#, fuzzy, kde-format
+#| msgid "Use proxy auto configuration URL:"
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Выкарыстоўваць URL-адрас для аўтаматычнага наладжвання проксі:"
+
+#: proxy/ui/main.qml:104
+#, fuzzy, kde-format
+#| msgid "Cannot open file"
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Не ўдалося адкрыць файл"
+
+#: proxy/ui/main.qml:119
+#, fuzzy, kde-format
+#| msgid "Use system proxy configuration:"
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Выкарыстоўваць сістэмную канфігурацыю проксі:"
+
+#: proxy/ui/main.qml:129
+#, fuzzy, kde-format
+#| msgid "Auto D&etect"
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Аўтаматычнае &выяўленне"
+
+#: proxy/ui/main.qml:137
+#, fuzzy, kde-format
+#| msgid "HTTP proxy:"
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP-проксі:"
+
+#: proxy/ui/main.qml:143
+#, fuzzy, kde-format
+#| msgid "SSL proxy:"
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL-проксі:"
+
+#: proxy/ui/main.qml:149
+#, fuzzy, kde-format
+#| msgid "FTP proxy:"
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP-проксі:"
+
+#: proxy/ui/main.qml:155
+#, fuzzy, kde-format
+#| msgid "SOCKS proxy:"
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS-проксі:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, fuzzy, kde-format
+#| msgid "Exceptions:"
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Выключэнні:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr ""
+
+#: proxy/ui/main.qml:171
+#, fuzzy, kde-format
+#| msgid "Show the &value of the environment variables"
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Паказаць &значэнні зменных асяроддзя"
+
+#: proxy/ui/main.qml:178
+#, fuzzy, kde-format
+#| msgid "Use manually specified proxy configuration:"
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Выкарыстоўваць уласнаручна вызначаную канфігурацыю проксі:"
+
+#: proxy/ui/main.qml:196
+#, fuzzy, kde-format
+#| msgid "HTTP proxy:"
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP-проксі:"
+
+#: proxy/ui/main.qml:219
+#, fuzzy, kde-format
+#| msgid "Use this proxy server for a&ll protocols"
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Выкарыстоўваць гэты проксі-сервер для &ўсіх пратаколаў"
+
+#: proxy/ui/main.qml:233
+#, fuzzy, kde-format
+#| msgid "SSL proxy:"
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL-проксі:"
+
+#: proxy/ui/main.qml:256
+#, fuzzy, kde-format
+#| msgid "FTP proxy:"
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP-проксі:"
+
+#: proxy/ui/main.qml:279
+#, fuzzy, kde-format
+#| msgid "SOCKS proxy:"
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS-проксі:"
+
+#: proxy/ui/main.qml:320
+#, fuzzy, kde-format
+#| msgid "Use proxy settings only for addresses in the exceptions list"
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Выкарыстоўваць налады проксі толькі для адрасоў са спіса выключэнняў"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr ""
+
+#: proxy/ui/main.qml:387
+#, fuzzy, kde-format
+#| msgid "Port:"
+msgctxt "@label"
+msgid "Port:"
+msgstr "Порт:"
+
+#: proxy/ui/main.qml:410
+#, fuzzy, kde-format
+#| msgid "Manual Proxy Configuration"
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Самастойнае настаўленне проксі"
+
+#: proxy/ui/main.qml:411
+#, fuzzy, kde-format
+#| msgid "Use proxy auto configuration URL:"
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Выкарыстоўваць URL-адрас для аўтаматычнага наладжвання проксі:"
+
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
 #~ "Check this box to select the highlighted Web search keyword as preferred."
@@ -1580,13 +1766,13 @@ msgstr "Уставіць запаўняльнік запыту"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
-#~ "Увядзіце хост або дамен, да якога ўжываецца гэтая палітыка, напр. <b>www."
-#~ "kde.org</b> або <b>.kde.org</b>.\n"
+#~ "Увядзіце хост або дамен, да якога ўжываецца гэтая палітыка, напр. "
+#~ "<b>www.kde.org</b> або <b>.kde.org</b>.\n"
 #~ " </qt>"
 
 #~ msgid "Site name:"
@@ -2317,11 +2503,11 @@ msgstr "Уставіць запаўняльнік запыту"
 #~ "распрацоўніку гэтага праграмнага забеспячэння, адправіўшы падрабязную "
 #~ "справаздачу пра хібу. Калі праграмнае забеспячэнне падаецца трэцім бокам, "
 #~ "звярніцеся непасрэдна да іх. Спачатку паглядзіце, ці не была апісаная тая "
-#~ "ж хіба іншым чалавекам. Гэта можна зрабіць на <a href=\"https://bugs.kde."
-#~ "org/\">сайце сістэмы адсочвання хібаў KDE</a>. Калі такой справаздачы "
-#~ "няма і вы вырашылі яе адправіць, звярніце ўвагу на звесткі, пададзеныя "
-#~ "вышэй, і ўключыце іх у сваю справаздачу разам з іншымі звесткамі, якія "
-#~ "могуць нам дапамагчы."
+#~ "ж хіба іншым чалавекам. Гэта можна зрабіць на <a href=\"https://"
+#~ "bugs.kde.org/\">сайце сістэмы адсочвання хібаў KDE</a>. Калі такой "
+#~ "справаздачы няма і вы вырашылі яе адправіць, звярніце ўвагу на звесткі, "
+#~ "пададзеныя вышэй, і ўключыце іх у сваю справаздачу разам з іншымі "
+#~ "звесткамі, якія могуць нам дапамагчы."
 
 #~ msgid "There may have been a problem with your network connection."
 #~ msgstr "Магчыма, узнікла праблема з сеткавым злучэннем."
@@ -2430,9 +2616,9 @@ msgstr "Уставіць запаўняльнік запыту"
 #~ msgstr ""
 #~ "<strong>U</strong>niform <strong>R</strong>esource <strong>L</"
 #~ "strong>locator (URL), які вы ўвялі, быў няправільна адфарматаваны. Фармат "
-#~ "URL звычайна наступны:<blockquote><strong>protocol://user:password@www."
-#~ "example.org:port/folder/filename.extension?query=value</strong></"
-#~ "blockquote>"
+#~ "URL звычайна наступны:<blockquote><strong>protocol://"
+#~ "user:password@www.example.org:port/folder/filename.extension?query=value</"
+#~ "strong></blockquote>"
 
 #~ msgid "Unsupported Protocol %1"
 #~ msgstr "Пратакол %1 не падтрымліваецца"
@@ -2625,8 +2811,8 @@ msgstr "Уставіць запаўняльнік запыту"
 #~ "This means that an attempt to enter (in other words, to open) the "
 #~ "requested folder <strong>%1</strong> was rejected."
 #~ msgstr ""
-#~ "Гэта азначае, што спроба перайсці (адкрыць) у запытаны каталог <strong>"
-#~ "%1</strong> была адхіленая."
+#~ "Гэта азначае, што спроба перайсці (адкрыць) у запытаны каталог "
+#~ "<strong>%1</strong> была адхіленая."
 
 #~ msgid "Folder Listing Unavailable"
 #~ msgstr "Спіс недаступны"
@@ -2679,8 +2865,8 @@ msgstr "Уставіць запаўняльнік запыту"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "У асяроддзях UNIX звычайна можна звязаць файл або каталог з асобнай "
 #~ "назвай і(або) размяшчэннем. Падчас выканання аперацыі капіявання "
@@ -3082,8 +3268,9 @@ msgstr "Уставіць запаўняльнік запыту"
 #~ "праграмай KDE, якая рэалізуе пратакол %1."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Каб паведаміць камандзе KDE пра метад аўтэнтыфікацыі, які не "
 #~ "падтрымліваецца, адпраўце справаздачу на <a href=\"https://bugs.kde.org/"
@@ -3172,8 +3359,8 @@ msgstr "Уставіць запаўняльнік запыту"
 #~ "strong> could not be deleted."
 #~ msgstr ""
 #~ "Запытаная аперацыя патрабавала выдалення арыгінальнага файла. Хутчэй за "
-#~ "ўсё, пры завяршэнні аперацыі перамяшчэння файла. Арыгінальны файл <strong>"
-#~ "%1</strong> не ўдалося выдаліць."
+#~ "ўсё, пры завяршэнні аперацыі перамяшчэння файла. Арыгінальны файл "
+#~ "<strong>%1</strong> не ўдалося выдаліць."
 
 #~ msgid "Could Not Delete Temporary File"
 #~ msgstr "Не ўдалося выдаліць часовы файл"
@@ -3194,15 +3381,15 @@ msgstr "Уставіць запаўняльнік запыту"
 #~ "The requested operation required the renaming of the original file "
 #~ "<strong>%1</strong>, however it could not be renamed."
 #~ msgstr ""
-#~ "Запытаная аперацыя патрабавала змены назвы арыгінальнага файла <strong>"
-#~ "%1</strong>, але назву не ўдалося змяніць."
+#~ "Запытаная аперацыя патрабавала змены назвы арыгінальнага файла "
+#~ "<strong>%1</strong>, але назву не ўдалося змяніць."
 
 #~ msgid "Could Not Rename Temporary File"
 #~ msgstr "Не ўдалося змяніць назву часовага файла"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "Запытаная аперацыя патрабавала стварэння часовага файла <strong>%1</"
 #~ "strong>, але яго не ўдалося стварыць."
@@ -3705,9 +3892,9 @@ msgstr "Уставіць запаўняльнік запыту"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Гэта размяшчэнне, звязанае з запісам. Можна выкарыстоўваць любы "
 #~ "сапраўдны URL. Напрыклад:<br /><br />%1<br />http://www.kde.org<br /"
@@ -3873,8 +4060,8 @@ msgstr "Уставіць запаўняльнік запыту"
 #~ msgstr "Адзін або некалькі файлаў на гэтай прыладзе адкрытыя ў праграме."
 
 #~ msgid ""
-#~ "One or more files on this device are opened in application <application>"
-#~ "\"%2\"</application>."
+#~ "One or more files on this device are opened in application "
+#~ "<application>\"%2\"</application>."
 #~ msgid_plural ""
 #~ "One or more files on this device are opened in following applications: "
 #~ "<application>%2</application>."
@@ -4170,8 +4357,8 @@ msgstr "Уставіць запаўняльнік запыту"
 #~ "keep this option enabled as it makes your files more manageable."
 #~ msgstr ""
 #~ "Гэты параметр уключае некаторыя зручныя функцыі для захавання файлаў з "
-#~ "пашырэннямі:<br /><ol><li>Любое пашырэнне, пазначанае ў тэкставым полі <b>"
-#~ "%1</b>абновіцца, калі вы зменіце тып файла для захавання.<br /><br /></"
+#~ "пашырэннямі:<br /><ol><li>Любое пашырэнне, пазначанае ў тэкставым полі "
+#~ "<b>%1</b>абновіцца, калі вы зменіце тып файла для захавання.<br /><br /></"
 #~ "li><li>Калі ў тэкставым полі <b>%2</b> не пазначана пашырэнне, то пры "
 #~ "націсканні <b>Захаваць</b> у канец назвы файла (калі яна яшчэ не існуе) "
 #~ "дадасца %3. Гэтае пашырэнне заснавана на тыпе файла, які вы абралі для "
@@ -5637,8 +5824,8 @@ msgstr "Уставіць запаўняльнік запыту"
 
 #~ msgid "<qt>Select the program you want to use to open the file<br/>%1</qt>"
 #~ msgstr ""
-#~ "<qt>Абярыце праграму, якую хочаце выкарыстоўваць для адкрыцця файла<br/>"
-#~ "%1</qt>"
+#~ "<qt>Абярыце праграму, якую хочаце выкарыстоўваць для адкрыцця файла<br/"
+#~ ">%1</qt>"
 
 #, fuzzy
 #~| msgid "<qt>Select the program you want to use to open the file.</qt>"
@@ -6770,9 +6957,9 @@ msgstr "Уставіць запаўняльнік запыту"
 
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Сапраўды хочаце назаўсёды выдаліць элемент?<nl/><nl/><filename>%1</"
 #~ "filename><nl/><nl/><emphasis strong='true'>Гэтае дзеянне нельга скасаваць."
@@ -7013,10 +7200,10 @@ msgstr "Уставіць запаўняльнік запыту"
 #~ "<h1>Палепшаны агляд</h1> У гэтым модулі вы можаце наладзіць некаторыя "
 #~ "палепшаныя функцыі агляду ў KDE. <h2>Ключавыя словы сеціўнага пошуку</"
 #~ "h2>Ключавыя словы сеціўнага пошуку - гэта хуткі спосаб карыстання "
-#~ "сістэмамі пошуку. Напрыклад, увядзіце \"duckduckgo:frobozz\" або \"dd:"
-#~ "frobozz\", і ваш вэб-браўзер выканае пошук у DuckDuckGo па слове \"frobozz"
-#~ "\". Яшчэ прасцей: проста націсніце Alt+F2 (калі вы не змянілі спалучэнне "
-#~ "клавіш) і ўвядзіце скарот у дыялогавым акне выканання загаду."
+#~ "сістэмамі пошуку. Напрыклад, увядзіце \"duckduckgo:frobozz\" або "
+#~ "\"dd:frobozz\", і ваш вэб-браўзер выканае пошук у DuckDuckGo па слове "
+#~ "\"frobozz\". Яшчэ прасцей: проста націсніце Alt+F2 (калі вы не змянілі "
+#~ "спалучэнне клавіш) і ўвядзіце скарот у дыялогавым акне выканання загаду."
 
 #~ msgctxt "@info:whatsthis"
 #~ msgid ""

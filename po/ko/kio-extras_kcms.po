@@ -80,8 +80,8 @@ msgstr "부분적으로 업로드된 파일 표시(&P)"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>업로드가 완료되지 않은 SMB, SFTP 및 기타 파일에 표시합니다.</p><p>이 설정"
@@ -313,9 +313,9 @@ msgstr ""
 "<p>위의 프록시 설정을 사용할 때 제외할 호스트 이름 또는 IP 주소의 쉼표로 구분"
 "된 목록을 입력하십시오.</p>\n"
 "<p>지정한 도메인의 모든 호스트를 제외하려면 점 앞에 도메인 이름을 입력하기만 "
-"하면 됩니다. 예를 들어 <i>kde.org</i>의 모든 호스트를 제외하려면 <i>.kde."
-"org</i>를 입력하십시오. '*' 또는 '?' 같은 와일드카드 문자는 효과가 없습니다."
-"</p>\n"
+"하면 됩니다. 예를 들어 <i>kde.org</i>의 모든 호스트를 제외하려면 "
+"<i>.kde.org</i>를 입력하십시오. '*' 또는 '?' 같은 와일드카드 문자는 효과가 없"
+"습니다.</p>\n"
 "<p>또한 IP 주소를 입력할 수도 있습니다. 예: 127.0.0.1 및 서브넷이 있는 IP 주"
 "소(예: 192.168.0.1/24)</p>\n"
 "</qt>"
@@ -1011,13 +1011,13 @@ msgstr ""
 "검색 엔진에서 검색을 수행하는 데 사용할 URI를 여기에 입력하십시오. <br />전"
 "체 검색어 텍스트는 \\{@} 또는 \\{0}로 지정할 수 있습니다.<br />\n"
 "결과 문자열에서 모든 이름=값 형식으로 되어 있는 문자열을 삭제하는 \\{@}을 사"
-"용하는 것을 추천합니다. \\{0}은 수정되지 않은 쿼리 문자열로 대체됩니다.<br />"
-"\\{1}에서 \\{n}까지를 사용해서 쿼리의 특정한 단어를 지정할 수 있으며, 사용자 "
-"쿼리의 'name=value'의 값을 얻으려면 \\{name}을 사용할 수 있습니다.<br />참조 "
-"여러 개(이름, 숫자, 문자열)를 한 번에 지정할 수도 있습니다.(\\{name1,"
-"name2,...,\"string\"})<br />URI로 대체되는 값은 왼쪽에서 오른쪽 순으로 첫 번"
-"째로 일치하는 것입니다.<br />왼쪽에서 값을 찾을 수 없다면 따옴표로 둘러싼 문"
-"자열을 기본값으로 사용합니다.\n"
+"용하는 것을 추천합니다. \\{0}은 수정되지 않은 쿼리 문자열로 대체됩니다.<br /"
+">\\{1}에서 \\{n}까지를 사용해서 쿼리의 특정한 단어를 지정할 수 있으며, 사용"
+"자 쿼리의 'name=value'의 값을 얻으려면 \\{name}을 사용할 수 있습니다.<br />참"
+"조 여러 개(이름, 숫자, 문자열)를 한 번에 지정할 수도 있습니다.(\\"
+"{name1,name2,...,\"string\"})<br />URI로 대체되는 값은 왼쪽에서 오른쪽 순으"
+"로 첫 번째로 일치하는 것입니다.<br />왼쪽에서 값을 찾을 수 없다면 따옴표로 둘"
+"러싼 문자열을 기본값으로 사용합니다.\n"
 "</qt>"
 
 #. i18n: ectx: property (text), widget (QLabel, lbQuery)
@@ -1092,6 +1092,171 @@ msgstr "문자 인코딩(&C):"
 #, kde-format
 msgid "Insert query placeholder"
 msgstr "쿼리 자리 비움자 삽입"
+
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr "변경 사항을 적용하려면 실행 중인 앱을 다시 시작해야 합니다."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "프록시 없음"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "프록시 설정 자동 감지"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"WPAD(웹 프록시 자동 발견)로도 알려진 자동 설정은 대부분 경우 사용할 필요가 없"
+"습니다. 필요하지 않은 경우에 이 설정을 활성화하면 네트워크를 느리게 할 수도 "
+"있으며 네트워크의 보안을 악화시킵니다. 설정 활성화 필요 여부는 네트워크 관리"
+"자에게 문의하십시오."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "프록시 자동 설정 URL 사용"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "파일 선택…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "시스템 프록시 설정 사용"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "자동 감지"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP 프록시:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL 프록시:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP 프록시:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS 프록시:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "예외:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "쉼표로 구분된 IP 주소 목록"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "환경 변수 값 보기"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "수동 프록시 설정 사용"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP 프록시"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "모든 프로토콜에 같은 프록시 서버 사용"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL 프록시"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP 프록시"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS 프록시"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "예외 목록에 있는 항목만 프록시 사용"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "포트:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "프록시 자동 설정 파일 열기"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "프록시 자동 설정 파일 (*.pac)"
 
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
@@ -1377,11 +1542,11 @@ msgstr "쿼리 자리 비움자 삽입"
 #~ msgstr ""
 #~ "<qt>\n"
 #~ "일명 제 3자 쿠키라 불리는 쿠키를 거부합니다. 이 쿠키는 현재 탐색 중인 사이"
-#~ "트 밖에서 만든 쿠키를 말합니다. 예를 들어, 이 설정을 사용하는 동안 <b>www."
-#~ "foobar.com</b>이라는 사이트를 방문한다면, www.foobar.com에서 만들어진 쿠키"
-#~ "만이 사용자의 설정에 따라 처리됩니다. 그 외 다른 곳에서 만든 쿠키는 거부됩"
-#~ "니다. 사이트 관리자가 사용자의 인터넷 탐색 성향을 쉽게 파악하지 못하도록 "
-#~ "합니다.\n"
+#~ "트 밖에서 만든 쿠키를 말합니다. 예를 들어, 이 설정을 사용하는 동안 "
+#~ "<b>www.foobar.com</b>이라는 사이트를 방문한다면, www.foobar.com에서 만들어"
+#~ "진 쿠키만이 사용자의 설정에 따라 처리됩니다. 그 외 다른 곳에서 만든 쿠키"
+#~ "는 거부됩니다. 사이트 관리자가 사용자의 인터넷 탐색 성향을 쉽게 파악하지 "
+#~ "못하도록 합니다.\n"
 #~ "</qt>"
 
 #~ msgid "Only acce&pt cookies from originating server"
@@ -1511,8 +1676,8 @@ msgstr "쿼리 자리 비움자 삽입"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -2554,8 +2719,8 @@ msgstr "쿼리 자리 비움자 삽입"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "유닉스 환경에서는 어떤 한 파일과 다른 파일을 연결할 수 있습니다. 요청한 복"
 #~ "사 작업을 처리하는 중 KDE에서 무한히 반복되는 링크를 감지했습니다. 이는 파"
@@ -2939,11 +3104,12 @@ msgstr "쿼리 자리 비움자 삽입"
 #~ "에서 서버가 사용 중인 방법을 지원하지 않기 때문에 인증에 실패했습니다."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
-#~ "지원되지 않는 인증 방법을 KDE 팀에 알리려면 <a href=\"https://bugs.kde."
-#~ "org/\">https://bugs.kde.org/</a> 사이트에 버그를 제출하십시오."
+#~ "지원되지 않는 인증 방법을 KDE 팀에 알리려면 <a href=\"https://"
+#~ "bugs.kde.org/\">https://bugs.kde.org/</a> 사이트에 버그를 제출하십시오."
 
 #~ msgid "Request Aborted"
 #~ msgstr "요청 중단됨"
@@ -3053,8 +3219,8 @@ msgstr "쿼리 자리 비움자 삽입"
 #~ msgstr "임시 파일 이름을 바꿀 수 없음"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "요청한 작업을 실행하는 중 <strong>%1</strong>의 임시 파일을 만들어야 했지"
 #~ "만 만들 수 없었습니다."
@@ -3542,9 +3708,9 @@ msgstr "쿼리 자리 비움자 삽입"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>항목과 연결된 위치입니다. 임의의 올바른 URL을 사용할 수 있습니다. 예:"
 #~ "<br /><br />%1<br />http://www.kde.org<br />ftp://ftp.kde.org/pub/kde/"
@@ -3708,8 +3874,8 @@ msgstr "쿼리 자리 비움자 삽입"
 #~ msgstr "이 장치에 있는 하나 이상의 파일이 다른 프로그램에서 열려 있습니다."
 
 #~ msgid ""
-#~ "One or more files on this device are opened in application <application>"
-#~ "\"%2\"</application>."
+#~ "One or more files on this device are opened in application "
+#~ "<application>\"%2\"</application>."
 #~ msgid_plural ""
 #~ "One or more files on this device are opened in following applications: "
 #~ "<application>%2</application>."
@@ -5365,9 +5531,9 @@ msgstr "쿼리 자리 비움자 삽입"
 #~ "program is not listed, enter the name or click the browse button.</qt>"
 #~ msgstr ""
 #~ "<qt><b>%1</b>을(를) 여는 데 사용할 프로그램을 선택하십시오. 프로그램이 목"
-#~ "록에 없으면 이름을 입력하거나 찾아보기 단추를 클릭하십시오.</qt>|/|<qt><b>"
-#~ "%1</b>$[을를 %1] 여는 데 사용할 프로그램을 선택하십시오. 프로그램이 목록"
-#~ "에 없으면 이름을 입력하거나 찾아보기 단추를 클릭하십시오.</qt>"
+#~ "록에 없으면 이름을 입력하거나 찾아보기 단추를 클릭하십시오.</qt>|/|"
+#~ "<qt><b>%1</b>$[을를 %1] 여는 데 사용할 프로그램을 선택하십시오. 프로그램"
+#~ "이 목록에 없으면 이름을 입력하거나 찾아보기 단추를 클릭하십시오.</qt>"
 
 #~ msgid ""
 #~ "Choose the name of the program with which to open the selected files."
@@ -5730,8 +5896,8 @@ msgstr "쿼리 자리 비움자 삽입"
 #~ "Could not save properties due to insufficient write access to:<nl/"
 #~ "><filename>%1</filename>."
 #~ msgstr ""
-#~ "다음에 쓸 충분한 권한이 없어서 속성을 저장할 수 없습니다:<nl/><filename>"
-#~ "%1</filename>."
+#~ "다음에 쓸 충분한 권한이 없어서 속성을 저장할 수 없습니다:<nl/"
+#~ "><filename>%1</filename>."
 
 #~ msgid "Properties for %1"
 #~ msgstr "%1 속성"
@@ -6430,9 +6596,9 @@ msgstr "쿼리 자리 비움자 삽입"
 
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "이 항목을 완전히 삭제하시겠습니까?<nl/><nl/><filename>%1</filename><nl/"
 #~ "><nl/><emphasis strong='true'>이 작업은 실행 취소할 수 없습니다.</"
@@ -7125,9 +7291,9 @@ msgstr "쿼리 자리 비움자 삽입"
 #~ "가짜 브라우저 ID를 사용할 사이트 또는 도메인 이름을 입력하십시오.<p>\n"
 #~ "<u>참고:</u> \\\"*,?\\\"와 같은 와일드카드 구문은 허용되지 않습니다. 대신 "
 #~ "사이트의 최상위 주소를 사용하여 일반적인 일치 항목을 만들 수 있습니다. 예"
-#~ "를 들어, 모든 KDE 사이트에 가짜 브라우저 식별 정보를 보내려면 <code>.kde."
-#~ "org</code>라고 입력합니다. 그렇게 하면 <code>kde.org</code>로 끝나는 모든 "
-#~ "KDE 사이트에 가짜 ID를 전송합니다.</p>\n"
+#~ "를 들어, 모든 KDE 사이트에 가짜 브라우저 식별 정보를 보내려면 "
+#~ "<code>.kde.org</code>라고 입력합니다. 그렇게 하면 <code>kde.org</code>로 "
+#~ "끝나는 모든 KDE 사이트에 가짜 ID를 전송합니다.</p>\n"
 #~ "</qt>"
 
 #~ msgid "&When browsing the following site:"

@@ -81,8 +81,8 @@ msgstr "Қисман ёзиб олинган файлларни &белгила�
 #| "will be removed once the transfer is complete.</p>"
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Қисман ёзиб олинган FTP файлларни белгилайди.</p><p>Агар бу параметр "
@@ -1003,6 +1003,192 @@ msgstr ""
 msgid "Insert query placeholder"
 msgstr ""
 
+#: proxy/ui/main.qml:33
+#, fuzzy, kde-format
+#| msgid ""
+#| "You have to restart the running applications for these changes to take "
+#| "effect."
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Ўзгаришлар кучга кириши учун ишлаётган дастурларни қайтадан ишга "
+"туширишингиз керак."
+
+#: proxy/ui/main.qml:49
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@label"
+msgid "No proxy"
+msgstr "&Прокси"
+
+#: proxy/ui/main.qml:65
+#, fuzzy, kde-format
+#| msgid "U&se the following proxy configuration URL"
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Қуйида&ги прокси мослама URL'дан фойдаланиш"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+
+#: proxy/ui/main.qml:83
+#, fuzzy, kde-format
+#| msgid "U&se the following proxy configuration URL"
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Қуйида&ги прокси мослама URL'дан фойдаланиш"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr ""
+
+#: proxy/ui/main.qml:119
+#, fuzzy, kde-format
+#| msgid "U&se the following proxy configuration URL"
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Қуйида&ги прокси мослама URL'дан фойдаланиш"
+
+#: proxy/ui/main.qml:129
+#, fuzzy, kde-format
+#| msgid "Auto &Detect"
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "&Авто-аниқлаш"
+
+#: proxy/ui/main.qml:137
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "&Прокси"
+
+#: proxy/ui/main.qml:143
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "&Прокси"
+
+#: proxy/ui/main.qml:149
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "&Прокси"
+
+#: proxy/ui/main.qml:155
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "&Прокси"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, fuzzy, kde-format
+#| msgid "E&xceptions"
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Қоидадан т&ашқари ҳолатлар"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr ""
+
+#: proxy/ui/main.qml:171
+#, fuzzy, kde-format
+#| msgid "Show the &value of the environment variables"
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Муҳит ўзгарувчиларнинг қийматини &кўрсатиш"
+
+#: proxy/ui/main.qml:178
+#, fuzzy, kde-format
+#| msgid "A&utomatically detect proxy configuration"
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Прокси &мосламасини авто-аниқлаш"
+
+#: proxy/ui/main.qml:196
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "&Прокси"
+
+#: proxy/ui/main.qml:219
+#, fuzzy, kde-format
+#| msgid "&Use the same proxy server for all protocols"
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Ҳамма про&токоллар учун битта прокси серверини ишлатиш"
+
+#: proxy/ui/main.qml:233
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "&Прокси"
+
+#: proxy/ui/main.qml:256
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "&Прокси"
+
+#: proxy/ui/main.qml:279
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "&Прокси"
+
+#: proxy/ui/main.qml:320
+#, fuzzy, kde-format
+#| msgid "Use proxy only for entries in this list"
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Рўйхатдагилар учун проксини ишлатиш"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr ""
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr ""
+
+#: proxy/ui/main.qml:410
+#, fuzzy, kde-format
+#| msgid "Manual Proxy Configuration"
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Проксини қўлбола мослаш"
+
+#: proxy/ui/main.qml:411
+#, fuzzy, kde-format
+#| msgid "U&se the following proxy configuration URL"
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Қуйида&ги прокси мослама URL'дан фойдаланиш"
+
 #, fuzzy
 #~| msgid "Default password:"
 #~ msgid "Search for Web search keywords"
@@ -1208,8 +1394,8 @@ msgstr ""
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -2109,8 +2295,8 @@ msgstr ""
 
 #, fuzzy
 #~| msgid ""
-#~| "An attempt to alter the permissions on the specified resource <strong>"
-#~| "%1</strong> failed."
+#~| "An attempt to alter the permissions on the specified resource "
+#~| "<strong>%1</strong> failed."
 #~ msgid ""
 #~ "An attempt to change the ownership of the specified resource <strong>%1</"
 #~ "strong> failed."
@@ -5495,8 +5681,8 @@ msgstr ""
 #~| "invalid or wildcard characters such as spaces, asterisks (*), or "
 #~| "question marks(?).<p><u>Examples of VALID entries:</u><br/><code>http://"
 #~| "mycompany.com, 192.168.10.1, mycompany.com, localhost, http://localhost</"
-#~| "code><p><u>Examples of INVALID entries:</u><br/><code>http://my company."
-#~| "com, http:/mycompany,com file:/localhost</code></qt>"
+#~| "code><p><u>Examples of INVALID entries:</u><br/><code>http://my "
+#~| "company.com, http:/mycompany,com file:/localhost</code></qt>"
 #~ msgid ""
 #~ "<qt>Make sure none of the addresses or URLs you specified contain invalid "
 #~ "or wildcard characters such as spaces, asterisks (*), or question "

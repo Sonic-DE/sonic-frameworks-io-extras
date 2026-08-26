@@ -20,8 +20,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Lokalize 23.04.3\n"
-"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
-"%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : "
+"n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 
 #: ksaveioconfig.cpp:36
 #, kde-format
@@ -87,8 +87,8 @@ msgstr "Позначати &частково вивантажені файли"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Позначає частково вивантажені за допомогою SMB, SFTP та інших протоколів "
@@ -123,8 +123,8 @@ msgid ""
 "will be removed once the transfer is complete.</p>"
 msgstr ""
 "<p>Частково вивантажені з FTP файли будуть позначені.</p> <p>Якщо цей пункт "
-"буде позначено, назви частково вивантажених файлів міститимуть суфікс «."
-"part». Цей суфікс буде вилучено після завершення отримання файла.</p>"
+"буде позначено, назви частково вивантажених файлів міститимуть суфікс "
+"«.part». Цей суфікс буде вилучено після завершення отримання файла.</p>"
 
 #. i18n: ectx: property (whatsThis), widget (QWidget, ProxyDialogUI)
 #: proxy/kproxydlg.ui:20
@@ -1045,18 +1045,18 @@ msgid ""
 "</qt>"
 msgstr ""
 "<qt>\n"
-"Введіть URI рушія пошуку.<br/>Весь текст для пошуку може бути задано як "
-"\\{@} або \\{0}.<br/>\n"
+"Введіть URI рушія пошуку.<br/>Весь текст для пошуку може бути задано як \\"
+"{@} або \\{0}.<br/>\n"
 "Вираз \\{@} є рекомендованим, оскільки він вилучає всі змінні запиту "
 "(name=value) з рядка результату, а вираз \\{0} буде заміщено незмінним "
 "рядком запиту<br/> ви можете скористатися \\{1} ... \\{n}, щоб вказати "
 "окремі слова з запиту та \\{name}, щоб вказати значення, надане парою "
 "«name=value» в запиті користувача.<br/>Окрім цього, є можливість вказати "
-"декілька посилань (назви, числа та рядки) одразу (\\{name1,name2,...,\"string"
-"\"}).<br/>Перше відповідне значення (починаючи з лівого боку) буде "
-"використане для заміни значення для вихідного URI.<br/>Якщо відповідних "
-"значень у лівій частині списку посилань не знайдено, може бути використане "
-"типове значення — рядок у лапках.\n"
+"декілька посилань (назви, числа та рядки) одразу (\\"
+"{name1,name2,...,\"string\"}).<br/>Перше відповідне значення (починаючи з "
+"лівого боку) буде використане для заміни значення для вихідного URI.<br/"
+">Якщо відповідних значень у лівій частині списку посилань не знайдено, може "
+"бути використане типове значення — рядок у лапках.\n"
 "</qt>"
 
 #. i18n: ectx: property (text), widget (QLabel, lbQuery)
@@ -1134,6 +1134,172 @@ msgstr "&Кодування символів:"
 msgid "Insert query placeholder"
 msgstr "Вставити замінник запиту"
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr "Перезапустіть запущені програми, щоб ці зміни набули для них чинності."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Без проксі"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Визначити налаштування проксі у автоматичному режимі"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Автоматичне налаштовування, також відоме як Web Proxy Auto-Discovery (WPAD), "
+"майже завжди є неправильним варіантом. Його вмикання, якщо у цьому немає "
+"потреби, може уповільнити доступ до мережі і зашкодити захисту вашого "
+"з'єднання. Зверніться до вашого адміністратора мережі, щоб дізнатися, чи "
+"справді вмикання цього варіанта є необхідним."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Використати адресу автоматичного налаштування проксі"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Вибрати файл…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Використати налаштування системного проксі"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Автоматичне визначення"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP-проксі:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL-проксі:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP-проксі:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS-проксі:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Винятки:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Список відокремлених комами IP-адрес"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Показати значення змінних середовища"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Використовувати вказані налаштування проксі"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP-проксі"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Використовувати цей проксі-сервер для всіх протоколів"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL-проксі"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP-проксі"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS-проксі"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Використовувати проксі тільки для адрес зі списку винятків"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "Адреса:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Порт:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Використати файл автоматичного налаштовування проксі"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "файли автоматичного налаштування проксі (*.pac)"
+
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
 #~ "Check this box to select the highlighted Web search keyword as preferred."
@@ -1161,8 +1327,8 @@ msgstr "Вставити замінник запиту"
 #~ "ключових слів пошуку в інтернеті. Одним з таких ключових слів є ключове "
 #~ "слово для пошуку за допомогою рушія Google™. Щоб скористатися ним, просто "
 #~ "введіть ключове слово «gg» (без лапок), роздільник ключового слова та "
-#~ "рядок, який слід знайти. Приклад: <span style=\" font-weight:600;\">gg:"
-#~ "KDE</span>.</p></body></html>"
+#~ "рядок, який слід знайти. Приклад: <span style=\" font-"
+#~ "weight:600;\">gg:KDE</span>.</p></body></html>"
 
 #~ msgid "Search for Web search keywords"
 #~ msgstr "Пошук ключових слів пошуку в інтернеті"
@@ -1591,8 +1757,8 @@ msgstr "Вставити замінник запиту"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "Введіть назву машини або домену, до якого застосовується правила. "
@@ -1928,8 +2094,8 @@ msgstr "Вставити замінник запиту"
 #~ "%1"
 #~ msgstr ""
 #~ "Внутрішня помилка\n"
-#~ "Будь ласка, надішліть звіт про помилку за допомогою сайта https://bugs."
-#~ "kde.org\n"
+#~ "Будь ласка, надішліть звіт про помилку за допомогою сайта https://"
+#~ "bugs.kde.org\n"
 #~ "%1"
 
 #~ msgid "Malformed URL %1."
@@ -2219,8 +2385,8 @@ msgstr "Вставити замінник запиту"
 #~ msgstr ""
 #~ "Невідомий код помилки %1\n"
 #~ "%2\n"
-#~ "Будь ласка, вишліть повний звіт про помилку за допомогою https://bugs.kde."
-#~ "org."
+#~ "Будь ласка, вишліть повний звіт про помилку за допомогою https://"
+#~ "bugs.kde.org."
 
 #~ msgctxt "@info url"
 #~ msgid "(unknown)"
@@ -2682,8 +2848,8 @@ msgstr "Вставити замінник запиту"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "У UNIX-системах можливо робити посилання на файл або теку. Під час "
 #~ "копіювання було знайдено посилання або серія посилань, що замикається "
@@ -3081,8 +3247,9 @@ msgstr "Вставити замінник запиту"
 #~ "підтримується програмою KDE, яка реалізує роботу з протоколом %1."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Створіть, будь ласка, звіт про помилку на <a href=\"https://bugs.kde.org/"
 #~ "\">https://bugs.kde.org/</a>, щоб сповістити розробників про метод "
@@ -3201,8 +3368,8 @@ msgstr "Вставити замінник запиту"
 #~ msgstr "Неможливо перейменувати тимчасовий файл"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "Виконання дії потребує створення тимчасового файла <strong>%1</strong>, "
 #~ "але його не вдається створити."
@@ -3303,8 +3470,8 @@ msgstr "Вставити замінник запиту"
 #~ "The KIO worker which provides access to the <strong>%1</strong> protocol "
 #~ "could not be started. This is usually due to technical reasons."
 #~ msgstr ""
-#~ "Не вдалося запустити обробник KIO, який надає доступ до протоколу <strong>"
-#~ "%1</strong>. Здебільшого, таке трапляється з технічних причин."
+#~ "Не вдалося запустити обробник KIO, який надає доступ до протоколу "
+#~ "<strong>%1</strong>. Здебільшого, таке трапляється з технічних причин."
 
 #~ msgid ""
 #~ "klauncher could not find or start the plugin which provides the protocol. "
@@ -3708,9 +3875,9 @@ msgstr "Вставити замінник запиту"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Це адреса з якою буде пов'язано запис. Сюди можна ввести будь-яку "
 #~ "чинну адресу URL. Наприклад:<br /><br />%1<br />http://www.kde.org<br /"
@@ -3874,8 +4041,8 @@ msgstr "Вставити замінник запиту"
 #~ msgstr "Один або декілька файлів з цього пристрою відкрито у програмі."
 
 #~ msgid ""
-#~ "One or more files on this device are opened in application <application>"
-#~ "\"%2\"</application>."
+#~ "One or more files on this device are opened in application "
+#~ "<application>\"%2\"</application>."
 #~ msgid_plural ""
 #~ "One or more files on this device are opened in following applications: "
 #~ "<application>%2</application>."
@@ -4170,8 +4337,8 @@ msgstr "Вставити замінник запиту"
 #~ "Цей параметр вмикає деякі зручні можливості для збереження файлів з "
 #~ "суфіксами:<br /><ol><li>Будь-які суфікси, вказані в ділянці тексту <b>%1</"
 #~ "b>, буде оновлено, якщо ви зміните тип файла для зберігання. <br /><br /"
-#~ "></li><li>Якщо при натисканні кнопки <b>Зберегти</b>, в ділянці тексту <b>"
-#~ "%2</b> суфікс не буде вказано, наприкінці назви файла буде додано %3 "
+#~ "></li><li>Якщо при натисканні кнопки <b>Зберегти</b>, в ділянці тексту "
+#~ "<b>%2</b> суфікс не буде вказано, наприкінці назви файла буде додано %3 "
 #~ "(якщо файл ще не існує). Це суфікс буде визначено за вибраним типом "
 #~ "файла. <br /><br />Якщо ви не хочете, щоб KDE додавало суфікс до назви "
 #~ "файла, ви можете або зняти позначку з цього пункту, або заблокувати його "
@@ -5372,8 +5539,8 @@ msgstr "Вставити замінник запиту"
 #~ "Do you really want to move this item to the Trash?<nl/><filename>%1</"
 #~ "filename>"
 #~ msgstr ""
-#~ "Ви справді хочете пересунути цей об'єкт до теки смітника?<nl/><filename>"
-#~ "%1</filename>"
+#~ "Ви справді хочете пересунути цей об'єкт до теки смітника?<nl/"
+#~ "><filename>%1</filename>"
 
 #~ msgid "Do you really want to move this item to the Trash?"
 #~ msgid_plural "Do you really want to move these %1 items to the Trash?"
@@ -6740,9 +6907,9 @@ msgstr "Вставити замінник запиту"
 
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Ви справді хочете остаточно вилучити цей об'єкт?<nl/><nl/><filename>%1</"
 #~ "filename><nl/><nl/><emphasis strong='true'>Відновити вилучені таким чином "
@@ -7514,9 +7681,9 @@ msgstr "Вставити замінник запиту"
 #~ "<p><u>УВАГА:</u> Синтаксис шаблонів, наприклад \\«*,?\\» НЕДОЗВОЛЕНИЙ. "
 #~ "Замість цього введіть зовнішню частину адреси сайта для загального "
 #~ "встановлення відповідності. Наприклад, якщо ви хочете, щоб всі сайти KDE "
-#~ "отримували фальшиву ідентифікацію навігатора, просто введіть <code>kde."
-#~ "org</code>. Тоді фальшива ідентифікація буде відсилатися на всі сайти, "
-#~ "адреси яких закінчуються на <code>kde.org</code>.</p>\n"
+#~ "отримували фальшиву ідентифікацію навігатора, просто введіть "
+#~ "<code>kde.org</code>. Тоді фальшива ідентифікація буде відсилатися на всі "
+#~ "сайти, адреси яких закінчуються на <code>kde.org</code>.</p>\n"
 #~ "</qt>"
 
 #~ msgid "&When browsing the following site:"

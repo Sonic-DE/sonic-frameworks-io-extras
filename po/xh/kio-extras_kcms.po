@@ -88,13 +88,13 @@ msgstr "Phawula &iifayile ezilayishwe ngaphezulu ngomkhethe"
 #| "will be removed once the transfer is complete.</p>"
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Iimphawu ngomkhethe iifayile ezilayishwe ngaphezulu.</p><p>Xa olukhetho "
-"lwenziwe, ifayile ezilayishwe ngaphezulu ngomkhethe zizakuba ne \".iqhekeza"
-"\" ulongezo. Olulongezo lizakususwa xa unikezelo lugqibekile.</p>"
+"lwenziwe, ifayile ezilayishwe ngaphezulu ngomkhethe zizakuba ne "
+"\".iqhekeza\" ulongezo. Olulongezo lizakususwa xa unikezelo lugqibekile.</p>"
 
 #: netpref/netpref.cpp:51
 #, kde-format
@@ -123,8 +123,8 @@ msgid ""
 "will be removed once the transfer is complete.</p>"
 msgstr ""
 "<p>Iimphawu ngomkhethe iifayile ezilayishwe ngaphezulu.</p><p>Xa olukhetho "
-"lwenziwe, ifayile ezilayishwe ngaphezulu ngomkhethe zizakuba ne \".iqhekeza"
-"\" ulongezo. Olulongezo lizakususwa xa unikezelo lugqibekile.</p>"
+"lwenziwe, ifayile ezilayishwe ngaphezulu ngomkhethe zizakuba ne "
+"\".iqhekeza\" ulongezo. Olulongezo lizakususwa xa unikezelo lugqibekile.</p>"
 
 #. i18n: ectx: property (whatsThis), widget (QWidget, ProxyDialogUI)
 #: proxy/kproxydlg.ui:20
@@ -1030,6 +1030,184 @@ msgstr ""
 msgid "Insert query placeholder"
 msgstr ""
 
+#: proxy/ui/main.qml:33
+#, fuzzy, kde-format
+#| msgid ""
+#| "You have to restart the running applications for these changes to take "
+#| "effect."
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Kufuneka uqale kwakhona isicelo esisebenzayo xa ufuna olutshintsho lusebenze."
+
+#: proxy/ui/main.qml:49
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@label"
+msgid "No proxy"
+msgstr "&Into enegunya lokusebenzela omnye"
+
+#: proxy/ui/main.qml:65
+#, fuzzy, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Sebenzisa &isazisi esilandelayo:"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+
+#: proxy/ui/main.qml:83
+#, fuzzy, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Sebenzisa &isazisi esilandelayo:"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr ""
+
+#: proxy/ui/main.qml:119
+#, fuzzy, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Sebenzisa &isazisi esilandelayo:"
+
+#: proxy/ui/main.qml:129
+#, fuzzy, kde-format
+#| msgid "Auto &Detect"
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "&Bhaqa Ngokuzenzekelayo"
+
+#: proxy/ui/main.qml:137
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "&Into enegunya lokusebenzela omnye"
+
+#: proxy/ui/main.qml:143
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "&Into enegunya lokusebenzela omnye"
+
+#: proxy/ui/main.qml:149
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "&Into enegunya lokusebenzela omnye"
+
+#: proxy/ui/main.qml:155
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "&Into enegunya lokusebenzela omnye"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, fuzzy, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Ezizodwa"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr ""
+
+#: proxy/ui/main.qml:171
+#, fuzzy, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Cwangcisa kuqala &izahluko zemeko-bume"
+
+#: proxy/ui/main.qml:178
+#, fuzzy, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Ifayile yoshicilelo olubhaqiweyo oluze&nzekelayo"
+
+#: proxy/ui/main.qml:196
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "&Into enegunya lokusebenzela omnye"
+
+#: proxy/ui/main.qml:219
+#, fuzzy, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr ""
+"Sebenzisa umncedisi onegunya lokusebenzela omnye yayo yonke imithetho "
+"elandelwayo"
+
+#: proxy/ui/main.qml:233
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "&Into enegunya lokusebenzela omnye"
+
+#: proxy/ui/main.qml:256
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "&Into enegunya lokusebenzela omnye"
+
+#: proxy/ui/main.qml:279
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "&Into enegunya lokusebenzela omnye"
+
+#: proxy/ui/main.qml:320
+#, fuzzy, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Sebenzisa kuphela umntu onegunya kolu luhlu"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr ""
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr ""
+
+#: proxy/ui/main.qml:410
+#, fuzzy, kde-format
+#| msgid "Manual Proxy Configuration"
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Uqwalaselo Lwencwadi Yomntu onegunya lokusebenzela omnye"
+
+#: proxy/ui/main.qml:411
+#, fuzzy, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Sebenzisa &isazisi esilandelayo:"
+
 #, fuzzy
 #~| msgid "Default password:"
 #~ msgid "Search for Web search keywords"
@@ -1358,8 +1536,8 @@ msgstr ""
 #, fuzzy
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "Ngenisa igama lenxuwa okanye ithambeka apho inkqubo izakufakwa khona. "
@@ -1609,8 +1787,8 @@ msgstr ""
 #~ "%1"
 #~ msgstr ""
 #~ "Imposiso Yangaphakathi\n"
-#~ "Nceda thumela ingxelo epheleleyo ye gciwane epheleleyo ku http://bugs.kde."
-#~ "org\n"
+#~ "Nceda thumela ingxelo epheleleyo ye gciwane epheleleyo ku http://"
+#~ "bugs.kde.org\n"
 #~ "%1"
 
 #, fuzzy
@@ -2014,10 +2192,10 @@ msgstr ""
 #~| "party maintainer of this software by submitting a high quality bug "
 #~| "report. If the software is provided by a third party, please contact "
 #~| "them directly. Otherwise, first look to see if the same bug has been "
-#~| "submitted by someone else by searching at the <a href=\"http://bugs.kde."
-#~| "org/\">KDE bug reporting website</a>. If not, take note of the details "
-#~| "given above, and include them in your bug report, along with as many "
-#~| "other details as you think might help."
+#~| "submitted by someone else by searching at the <a href=\"http://"
+#~| "bugs.kde.org/\">KDE bug reporting website</a>. If not, take note of the "
+#~| "details given above, and include them in your bug report, along with as "
+#~| "many other details as you think might help."
 #~ msgid ""
 #~ "When all else fails, please consider helping the KDE team or the third "
 #~ "party maintainer of this software by submitting a high quality bug "
@@ -2082,8 +2260,9 @@ msgstr ""
 #~ "This means that the contents of the requested file or folder <strong>%1</"
 #~ "strong> could not be retrieved, as read access could not be obtained."
 #~ msgstr ""
-#~ "Lento itheta ukeba umpakati wefayili efunekayo okanye idirectory <strong>"
-#~ "%1</strong> ayifumanekanga, ngokuba ukufundwa kwe access ayifumanekanga."
+#~ "Lento itheta ukeba umpakati wefayili efunekayo okanye idirectory "
+#~ "<strong>%1</strong> ayifumanekanga, ngokuba ukufundwa kwe access "
+#~ "ayifumanekanga."
 
 #, fuzzy
 #~ msgid "You may not have permissions to read the file or open the folder."
@@ -2186,8 +2365,8 @@ msgstr ""
 #~ msgstr ""
 #~ "Uyakwazi ukwenza uphendlo kwi Internet ye KDE yodweliso lwenkqubo (ibizwa "
 #~ "i kioslave okanye ioslave) encedisa iprotocol. Indwo zokukhngela ziquka "
-#~ "<a href=\"http://apps.kde.com/\">http://apps.kde.com/</a> ne <a href="
-#~ "\"http://freshmeat.net/\">http://freshmeat.net/</a>."
+#~ "<a href=\"http://apps.kde.com/\">http://apps.kde.com/</a> ne <a "
+#~ "href=\"http://freshmeat.net/\">http://freshmeat.net/</a>."
 
 #~ msgid "URL Does Not Refer to a Resource."
 #~ msgstr "URL Ayibekisanga Kwicebo."
@@ -2427,8 +2606,8 @@ msgstr ""
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "UNIX imekobume ziqhele ukukhonkca ifayile okanye isilawulo kwigama "
 #~ "elisecaleni ne/okanye indawo ekuyo. Ngexesha lokukhuphela isicelo, i KDE "
@@ -2774,8 +2953,8 @@ msgstr ""
 
 #, fuzzy
 #~| msgid ""
-#~| "An attempt to alter the permissions on the specified resource <strong>"
-#~| "%1</strong> failed."
+#~| "An attempt to alter the permissions on the specified resource "
+#~| "<strong>%1</strong> failed."
 #~ msgid ""
 #~ "An attempt to change the ownership of the specified resource <strong>%1</"
 #~ "strong> failed."
@@ -2852,14 +3031,16 @@ msgstr ""
 
 #, fuzzy
 #~| msgid ""
-#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://bugs.kde."
-#~| "org/</a> to inform the KDE team of the unsupported authentication method."
+#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://"
+#~| "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~| "authentication method."
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
-#~ "Nceda fayila igciwane kwi <a href=\"http://bugs.kde.org/\">http://bugs."
-#~ "kde.org/</a> ukwazisa iqela le KDE ngendlela yobubhali engaxhaswanga."
+#~ "Nceda fayila igciwane kwi <a href=\"http://bugs.kde.org/\">http://"
+#~ "bugs.kde.org/</a> ukwazisa iqela le KDE ngendlela yobubhali engaxhaswanga."
 
 #~ msgid "Request Aborted"
 #~ msgstr "Izicelo Zilahliwe"
@@ -2932,8 +3113,8 @@ msgstr ""
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an unknown error: %2."
 #~ msgstr ""
-#~ "Indlela yokusebenza ye khompyutha yakho enikezela unikezelo kwi <strong>"
-#~ "%1</strong> umthetho olandelwayo ochaze imposiso engaziwayo: %2."
+#~ "Indlela yokusebenza ye khompyutha yakho enikezela unikezelo kwi "
+#~ "<strong>%1</strong> umthetho olandelwayo ochaze imposiso engaziwayo: %2."
 
 #~ msgid "Unknown Interruption"
 #~ msgstr "Uphazamiso Olungaziwayo"
@@ -2983,8 +3164,8 @@ msgstr ""
 #~ msgstr "Ayinakuyinika Ifayile Yetutyana Igama kwakhona"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "Umsebenzi ucele ukuba wenze ifayile yethubana <strong>%1</strong>, kodwa "
 #~ "ayenzekanga."
@@ -3550,14 +3731,14 @@ msgstr ""
 #~| "browse to an appropriate URL.</qt>"
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Le yindawo eyamaniswe nongeniso. Nayiphi na i URL esebenzayo "
-#~ "ingasebenziswa. Umzekelelo:<p>%1<br>http://www.kde.org<br>ftp://ftp.kde."
-#~ "org/pub/kde/stable<p>Ngokunqakraza kwiqosha elisecaleni kwebhokisi "
-#~ "yokuhlela umbhalo ungakhangela incwadi kwi URL eyiyo.</qt>"
+#~ "ingasebenziswa. Umzekelelo:<p>%1<br>http://www.kde.org<br>ftp://"
+#~ "ftp.kde.org/pub/kde/stable<p>Ngokunqakraza kwiqosha elisecaleni "
+#~ "kwebhokisi yokuhlela umbhalo ungakhangela incwadi kwi URL eyiyo.</qt>"
 
 #~ msgid "&Location:"
 #~ msgstr "&Indawo ekuyo:"
@@ -3999,8 +4180,8 @@ msgstr ""
 #, fuzzy
 #~ msgid "<qt>The template file <b>%1</b> does not exist.</qt>"
 #~ msgstr ""
-#~ "<qt>Ayikwazi ukusebenzisa umyalelo ochaziweyo. Ifayile okanye ulawulo <b>"
-#~ "%1</b> ayisekho.</qt>"
+#~ "<qt>Ayikwazi ukusebenzisa umyalelo ochaziweyo. Ifayile okanye ulawulo "
+#~ "<b>%1</b> ayisekho.</qt>"
 
 #, fuzzy
 #~ msgid "Create link to URL"
@@ -4159,8 +4340,8 @@ msgstr ""
 #~ "Unable to make file \"%1\" executable.\n"
 #~ "%2."
 #~ msgstr ""
-#~ "<qt>Ayikwazi ukusebenzisa umyalelo ochaziweyo. Ifayile okanye ulawulo <b>"
-#~ "%1</b> ayisekho.</qt>"
+#~ "<qt>Ayikwazi ukusebenzisa umyalelo ochaziweyo. Ifayile okanye ulawulo "
+#~ "<b>%1</b> ayisekho.</qt>"
 
 #~ msgid "The desktop entry file %1 has no Type=... entry."
 #~ msgstr "Ifayile yongeno ye desktop %1 ayina hlobo=... ungeno."
@@ -4817,8 +4998,8 @@ msgstr ""
 #, fuzzy
 #~ msgid "<qt><b>%1</b> does not have a home folder.</qt>"
 #~ msgstr ""
-#~ "<qt>Ayikwazi ukusebenzisa umyalelo ochaziweyo. Ifayile okanye ulawulo <b>"
-#~ "%1</b> ayisekho.</qt>"
+#~ "<qt>Ayikwazi ukusebenzisa umyalelo ochaziweyo. Ifayile okanye ulawulo "
+#~ "<b>%1</b> ayisekho.</qt>"
 
 #, fuzzy
 #~| msgid "<qt>You do not have permission to run <b>%1</b>.</qt>"
@@ -6147,8 +6328,8 @@ msgstr ""
 #~ "<qt>Unable to run the command specified. The file or folder <b>%1</b> "
 #~ "does not exist.</qt>"
 #~ msgstr ""
-#~ "<qt>Ayikwazi ukusebenzisa umyalelo ochaziweyo. Ifayile okanye ulawulo <b>"
-#~ "%1</b> ayisekho.</qt>"
+#~ "<qt>Ayikwazi ukusebenzisa umyalelo ochaziweyo. Ifayile okanye ulawulo "
+#~ "<b>%1</b> ayisekho.</qt>"
 
 #, fuzzy
 #~ msgid "Could not find any application or handler for %1"
@@ -7005,8 +7186,8 @@ msgstr ""
 #, fuzzy
 #~ msgid "<qt>The file or folder <b>%1</b> does not exist.</qt>"
 #~ msgstr ""
-#~ "<qt>Ayikwazi ukusebenzisa umyalelo ochaziweyo. Ifayile okanye ulawulo <b>"
-#~ "%1</b> ayisekho.</qt>"
+#~ "<qt>Ayikwazi ukusebenzisa umyalelo ochaziweyo. Ifayile okanye ulawulo "
+#~ "<b>%1</b> ayisekho.</qt>"
 
 #, fuzzy
 #~ msgid "Advanced options"
@@ -7420,9 +7601,9 @@ msgstr ""
 #~ "are actually offered by the host. <i>Never</i> means that you will never "
 #~ "have the links to the services. In both cases you will not contact the "
 #~ "host, so nobody will ever regard you as an attacker.<br /><br />More "
-#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-home."
-#~ "sourceforge.net\">the LISa Homepage</a> or contact Alexander Neundorf &lt;"
-#~ "<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">the LISa Homepage</a> or contact Alexander "
+#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 #~ msgstr ""
 #~ "<h1>LAN Ukhangelo</h1Apha ungacwangcisa eyakho <b>\"Umsebenzi womnatha "
 #~ "woBumelwane\"</b>, ungasebenzisa noba yi LISa daemon kunye ne lan:/ "
@@ -7434,10 +7615,10 @@ msgstr ""
 #~ "eenkonzo noba anikezelwe yinginginya. <i>Sobe</i> ithetha ukuba awusobe "
 #~ "ubenamakhonkco kwiinkonzo. Kwimizekelo yomibini awunakuqhagamshela "
 #~ "nginginya, ukuze kungabikho mntu onokuphonononga njengomhlaseli."
-#~ "<br><br>Olungaphezulu ulwazi malunga <b>LISa</b> ingafumaneka e  <a href="
-#~ "\"http://lisa-home.sourceforge.net\">the LISa Homepage</a> okanye "
-#~ "qhagamshela u Alexander Neundorf &lt;<a href=\"mailto:neundorf@kde.org"
-#~ "\">neundorf@kde.org</a>&gt;."
+#~ "<br><br>Olungaphezulu ulwazi malunga <b>LISa</b> ingafumaneka e  <a "
+#~ "href=\"http://lisa-home.sourceforge.net\">the LISa Homepage</a> okanye "
+#~ "qhagamshela u Alexander Neundorf &lt;<a "
+#~ "href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 
 #~ msgid "&Windows Shares"
 #~ msgstr "&Ulwahlulo lwe Windows"

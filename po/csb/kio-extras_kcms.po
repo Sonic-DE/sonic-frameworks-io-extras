@@ -90,8 +90,8 @@ msgstr "Zaznaczë &dzélowò sélóné lopczi"
 #| "will be removed once the transfer is complete.</p>"
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Zaznaczô dzélowô wësłóné lopczi FTP.</p><p>Pò włączeniu ti òptacëji w "
@@ -1129,6 +1129,192 @@ msgstr ""
 msgid "Insert query placeholder"
 msgstr ""
 
+#: proxy/ui/main.qml:33
+#, fuzzy, kde-format
+#| msgid ""
+#| "You have to restart the running applications for these changes to take "
+#| "effect."
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Je nót zrëszëc znowa programë brëkùjącé tich nastôwów, bë ne zjinaczi òstałë "
+"przëjãté."
+
+#: proxy/ui/main.qml:49
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@label"
+msgid "No proxy"
+msgstr "&Pòstrzédnik (Proxy)"
+
+#: proxy/ui/main.qml:65
+#, fuzzy, kde-format
+#| msgid "U&se proxy configuration URL:"
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Ùżëjë adre&së kònfigùracëji proxy:"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+
+#: proxy/ui/main.qml:83
+#, fuzzy, kde-format
+#| msgid "U&se proxy configuration URL:"
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Ùżëjë adre&së kònfigùracëji proxy:"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr ""
+
+#: proxy/ui/main.qml:119
+#, fuzzy, kde-format
+#| msgid "U&se proxy configuration URL:"
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Ùżëjë adre&së kònfigùracëji proxy:"
+
+#: proxy/ui/main.qml:129
+#, fuzzy, kde-format
+#| msgid "Auto &Detect"
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Aùtomatné &rozpòznanié"
+
+#: proxy/ui/main.qml:137
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "&Pòstrzédnik (Proxy)"
+
+#: proxy/ui/main.qml:143
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "&Pòstrzédnik (Proxy)"
+
+#: proxy/ui/main.qml:149
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "&Pòstrzédnik (Proxy)"
+
+#: proxy/ui/main.qml:155
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "&Pòstrzédnik (Proxy)"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, fuzzy, kde-format
+#| msgid "E&xceptions"
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "&Wëjimczi"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr ""
+
+#: proxy/ui/main.qml:171
+#, fuzzy, kde-format
+#| msgid "Show the &value of the environment variables"
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Wëskrzëni wôrtnotë &zmiennëch òkrãżô"
+
+#: proxy/ui/main.qml:178
+#, fuzzy, kde-format
+#| msgid "A&utomatically detect proxy configuration"
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Wëkrëjë kònfigùracëjã &aùtomatno"
+
+#: proxy/ui/main.qml:196
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "&Pòstrzédnik (Proxy)"
+
+#: proxy/ui/main.qml:219
+#, fuzzy, kde-format
+#| msgid "&Use the same proxy server for all protocols"
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "&Ten sóm pòstrzédnik dlô wszëtczich protokòlów"
+
+#: proxy/ui/main.qml:233
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "&Pòstrzédnik (Proxy)"
+
+#: proxy/ui/main.qml:256
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "&Pòstrzédnik (Proxy)"
+
+#: proxy/ui/main.qml:279
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "&Pòstrzédnik (Proxy)"
+
+#: proxy/ui/main.qml:320
+#, fuzzy, kde-format
+#| msgid "Use proxy only for entries in this list"
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Brëkùjë pòstrzédniczącegò serwera le dlô wpisënków z lëstë"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr ""
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr ""
+
+#: proxy/ui/main.qml:410
+#, fuzzy, kde-format
+#| msgid "Manual Proxy Configuration"
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Rãcznô kònfigùracëjô pòstrzédnika"
+
+#: proxy/ui/main.qml:411
+#, fuzzy, kde-format
+#| msgid "U&se proxy configuration URL:"
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Ùżëjë adre&së kònfigùracëji proxy:"
+
 #, fuzzy
 #~| msgid "Default password:"
 #~ msgid "Search for Web search keywords"
@@ -1505,8 +1691,8 @@ msgstr ""
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt> Pòdôj miono serwera abò domenë dlô ti pòliticzi, np. <b>www.kde.org</"
@@ -2138,10 +2324,10 @@ msgstr ""
 #~| "party maintainer of this software by submitting a high quality bug "
 #~| "report. If the software is provided by a third party, please contact "
 #~| "them directly. Otherwise, first look to see if the same bug has been "
-#~| "submitted by someone else by searching at the <a href=\"http://bugs.kde."
-#~| "org/\">KDE bug reporting website</a>. If not, take note of the details "
-#~| "given above, and include them in your bug report, along with as many "
-#~| "other details as you think might help."
+#~| "submitted by someone else by searching at the <a href=\"http://"
+#~| "bugs.kde.org/\">KDE bug reporting website</a>. If not, take note of the "
+#~| "details given above, and include them in your bug report, along with as "
+#~| "many other details as you think might help."
 #~ msgid ""
 #~ "When all else fails, please consider helping the KDE team or the third "
 #~ "party maintainer of this software by submitting a high quality bug "
@@ -2419,8 +2605,8 @@ msgstr ""
 #~ "An unknown host error indicates that the server with the requested name, "
 #~ "<strong>%1</strong>, could not be located on the Internet."
 #~ msgstr ""
-#~ "Fela \"Nieznónô serwera\" òznôczô, że serwera o pòdónym mionie <strong>"
-#~ "%1</strong> nie òsta nalazłô w Internece."
+#~ "Fela \"Nieznónô serwera\" òznôczô, że serwera o pòdónym mionie "
+#~ "<strong>%1</strong> nie òsta nalazłô w Internece."
 
 #~ msgid ""
 #~ "The name that you typed, %1, may not exist: it may be incorrectly typed."
@@ -2463,8 +2649,8 @@ msgstr ""
 #~ "This means that an attempt to enter (in other words, to open) the "
 #~ "requested folder <strong>%1</strong> was rejected."
 #~ msgstr ""
-#~ "Òznôczô to, że próba òtemkniscô (wéńdzeniô do) żądónegò kataloga <strong>"
-#~ "%1</strong> òsta òdrzuconô."
+#~ "Òznôczô to, że próba òtemkniscô (wéńdzeniô do) żądónegò kataloga "
+#~ "<strong>%1</strong> òsta òdrzuconô."
 
 #~ msgid "Folder Listing Unavailable"
 #~ msgstr "Wëskrzënianié zamkłoscë kataloga nie je przistãpné"
@@ -2516,8 +2702,8 @@ msgstr ""
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "W ùniksowëch òkrãżach mòże zwëczajno ùsôdzac zlënkòwania do lopków ë "
 #~ "katalogów pòd jinszim mionã ë/abò w jinszim katalogù. KDE wëkrëło taczé "
@@ -2867,8 +3053,8 @@ msgstr ""
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol could not obtain the memory required to continue."
 #~ msgstr ""
-#~ "Programie na twòjim kòmpùtrze, stojący za przistãpã do protokółu <strong>"
-#~ "%1</strong>, felëje dosc pòdrãczny pamiãcë bë jisc z robòtą dali."
+#~ "Programie na twòjim kòmpùtrze, stojący za przistãpã do protokółu "
+#~ "<strong>%1</strong>, felëje dosc pòdrãczny pamiãcë bë jisc z robòtą dali."
 
 #~ msgid "Unknown Proxy Host"
 #~ msgstr "Nieznóny pòstrzédniczący serwer (proxy)"
@@ -2899,11 +3085,13 @@ msgstr ""
 
 #, fuzzy
 #~| msgid ""
-#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://bugs.kde."
-#~| "org/</a> to inform the KDE team of the unsupported authentication method."
+#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://"
+#~| "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~| "authentication method."
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Proszã wësłąc rapòrt ò felë na adresã <a href=\"http://bugs.kde.org/"
 #~ "\">http://bugs.kde.org/</a>, dôwając karnie KDE wiadło ò nieòbsłëgiwóny "
@@ -3359,13 +3547,13 @@ msgstr ""
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Lokalizacëjô sparłaczonô ze skrodzëną. Mòżlëwé je ùżëcé "
-#~ "dowólnegòbezzmiłkòwegò URL, na przëmiôr <br /><br />%1<br />http://www."
-#~ "kde.org<br /> ftp://ftp.kde.org/pub/kde/stable<br /><br />Knąpa kòl "
+#~ "dowólnegòbezzmiłkòwegò URL, na przëmiôr <br /><br />%1<br />http://"
+#~ "www.kde.org<br /> ftp://ftp.kde.org/pub/kde/stable<br /><br />Knąpa kòl "
 #~ "edicejnegò pòla zezwôlô wëbrac pasowny URL.</qt>"
 
 #~ msgid "&Location:"
@@ -3662,8 +3850,8 @@ msgstr ""
 #~ "hidden files</li><li>the Places panel</li><li>file previews</"
 #~ "li><li>separating folders from files</li></ul></qt>"
 #~ msgstr ""
-#~ "<qt>To je menu kònfigùracëji òkna wëbiérkù lopków. W menu przistãpné sã m."
-#~ "jin. òptacëje òpisëwôjącé: <ul><li>ôrt zortowaniô lopków</li> <li>ôrt "
+#~ "<qt>To je menu kònfigùracëji òkna wëbiérkù lopków. W menu przistãpné sã "
+#~ "m.jin. òptacëje òpisëwôjącé: <ul><li>ôrt zortowaniô lopków</li> <li>ôrt "
 #~ "wëzdrzatkù (ikònë/lësta)</li><li>wëskrzënianié zataconëch lopków</"
 #~ "li><li>listew chùtczégò przistãpù</li><li>pòdzérk lopków</"
 #~ "li><li>rozparłãczanié katalogów òd lopków</li></ul></qt>"
@@ -5136,8 +5324,8 @@ msgstr ""
 #~ msgstr ""
 #~ "<qt>\n"
 #~ "Tuwò mòże mòdifikòwac domëszlną identifikacëjã przezérnika, abò tã dlô "
-#~ "dónegò serwera, np. <code>www.kde.org</code> abò domenë, np. <code>kde."
-#~ "org</code>.\n"
+#~ "dónegò serwera, np. <code>www.kde.org</code> abò domenë, np. "
+#~ "<code>kde.org</code>.\n"
 #~ "<p>Bë dodac nową identifikacëjô dla wëbrónegò serwera, je nót klëknąc "
 #~ "<code>Nowô</code> ë wpisac pasowną wëdowiédzã. Bë zmienic "
 #~ "identifikacëjãjaką ju dô, je nót ùżëc knąpë <code>Zmieni</code>. Knapa "
@@ -5249,8 +5437,8 @@ msgstr ""
 #~| "instead, use the top level address of a site to make generic matches; "
 #~| "for example, if you want all KDE sites to receive a fake browser "
 #~| "identification, you would enter <code>.kde.org</code> - the fake "
-#~| "identity would then be sent to any KDE site that ends with <code>kde."
-#~| "org</code>.\n"
+#~| "identity would then be sent to any KDE site that ends with "
+#~| "<code>kde.org</code>.\n"
 #~| "</qt>"
 #~ msgid ""
 #~ "<qt>\n"
@@ -5580,8 +5768,8 @@ msgstr ""
 #~ "\">bookmarks:/</a>.</p>"
 #~ msgstr ""
 #~ "<h1>Mòjé Załóżczi</h1><p>Nen mòdul zezwôlô na kònfigùracëjã domôcy starnë "
-#~ "załóżków.</p><p>Domôcô starna załóżków je przëstspnô na <a href="
-#~ "\"bookmarks:/\">bookmarks:/</a>.</p>"
+#~ "załóżków.</p><p>Domôcô starna załóżków je przëstspnô na <a "
+#~ "href=\"bookmarks:/\">bookmarks:/</a>.</p>"
 
 #~ msgid "&Show bookmarks without folder"
 #~ msgstr "&Pòkażë załóżczi bez katalogów"
@@ -5804,8 +5992,9 @@ msgstr ""
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>Proszã wpisac pòprôwną adresã abò URL.<br/><br/><b><u>BÔCZËNK:</u></"
 #~ "b> Dzëczé kôrtë, taczé jakno <code>*.kde.org</code> nie są wspieróné. Abë "
@@ -5990,9 +6179,9 @@ msgstr ""
 #~ "are actually offered by the host. <i>Never</i> means that you will never "
 #~ "have the links to the services. In both cases you will not contact the "
 #~ "host, so nobody will ever regard you as an attacker.<br /><br />More "
-#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-home."
-#~ "sourceforge.net\">the LISa Homepage</a> or contact Alexander Neundorf &lt;"
-#~ "<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">the LISa Homepage</a> or contact Alexander "
+#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 #~ msgstr ""
 #~ "<h1>Przezéranié môlowi sécë</h1> Nastôwë <b>\"Sécowégò òkrãżô\"</b>. Mòże "
 #~ "brëkòwac ùsłëżnotë LISa z procedurą wé/wi lan:/, abò ùsłëżnotë ResLISa z "
@@ -6005,10 +6194,10 @@ msgstr ""
 #~ "prôwdzë przëstãpné. <br/><i>Nigdë</i> òznaczô że lënków ni bãdze widzec. "
 #~ "W òbadwóch przëtrôfkach ni bãdą sprôwdzóné ùsłëżnotë daleczégò kòmpùtra, "
 #~ "przec o nie bãdze sã ùznóném za hackera.<br/><br/>Wicy wëdowiédzë ò "
-#~ "ùsłëżnoce <b>LISa</b> mòże nalezc na <a href=\"http://lisa-home."
-#~ "sourceforge.net\">domôcy starnie LISa</a> abò parłącząc sã z Alexandrã "
-#~ "Neundorfã &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</"
-#~ "a>&gt;."
+#~ "ùsłëżnoce <b>LISa</b> mòże nalezc na <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">domôcy starnie LISa</a> abò parłącząc sã z "
+#~ "Alexandrã Neundorfã &lt;<a "
+#~ "href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 
 #~ msgid "&Windows Shares"
 #~ msgstr "Dostónczi sécë &Windows"

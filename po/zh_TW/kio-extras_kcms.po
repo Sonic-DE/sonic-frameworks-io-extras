@@ -86,8 +86,8 @@ msgstr "標記部分上傳的檔案(&P)"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>標記已經透過 SMB、SFTP 與其他協定部分上傳的檔案。</p><p>當此啟用選項時，只"
@@ -610,8 +610,8 @@ msgid ""
 "the Trash can.</para>"
 msgstr ""
 "<para>清空 KDE 的垃圾桶將只會移除 KDE 的垃圾桶項目， 而<br/>透過 Finder 清空"
-"垃圾桶將會刪除所有東西。</para><para>KDE 的垃圾桶項目將會顯示在一個稱為 KDE."
-"trash 的資料夾中，其 在垃圾桶中。</para>"
+"垃圾桶將會刪除所有東西。</para><para>KDE 的垃圾桶項目將會顯示在一個稱為 "
+"KDE.trash 的資料夾中，其 在垃圾桶中。</para>"
 
 #: trash/kcmtrash.cpp:249
 #, kde-format
@@ -772,8 +772,8 @@ msgstr ""
 "<para>「網路搜尋關鍵字」讓您快速地在網路上搜尋或查單字。它們能在 Plasma 的 "
 "<application>KRunner</application> 搜尋、<application>Konqueror</"
 "application> 的位址列，以及其他有支援的應用程式中使用。舉例來說，要在 Google "
-"搜尋引擎上搜尋 KDE 的資訊，可以輸入 <icode>gg:KDE</icode> 或是 <icode>google:"
-"KDE</icode>。</para>"
+"搜尋引擎上搜尋 KDE 的資訊，可以輸入 <icode>gg:KDE</icode> 或是 "
+"<icode>google:KDE</icode>。</para>"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbEnableShortcuts)
 #: webshortcuts/ikwsopts_ui.ui:17
@@ -1072,6 +1072,170 @@ msgstr "字元集(&C)："
 msgid "Insert query placeholder"
 msgstr "插入查詢佔位符"
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr "要重新啟動執行中的程式才能讓這些改變生效。"
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "沒有代理伺服器"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "自動偵測代理伺服器設定"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"「自動設定」，又稱為「網路代理伺服器自動探尋」(WPAD)，基本上幾乎從來都不會是"
+"正確的設定值。不需要的時候啟用它可能會使網路存取變慢，同時讓網路變得更不安"
+"全。您的網路管理員會知道是否有需要啟用它。"
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "使用代理伺服器自動設定網址"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "選擇檔案…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "使用系統代理伺服器設定"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "自動偵測"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP 代理伺服器："
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL 代理伺服器："
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP 代理伺服器："
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS 代理伺服器："
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "例外："
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "IP 位址列表，以逗號分隔"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "顯示環境變數的值"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "使用手動指定的代理伺服器設定"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP 代理伺服器"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "為所有協定使用此代理伺服器"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL 代理伺服器"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP 代理伺服器"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS 代理伺服器"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "只為例外清單中的地址使用代理伺服器設定"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "網址："
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "連接埠："
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "開啟代理伺服器自動設定檔案"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "代理伺服器自動設定檔案 (*.pac)"
+
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
 #~ "Check this box to select the highlighted Web search keyword as preferred."
@@ -1119,8 +1283,8 @@ msgstr "插入查詢佔位符"
 #~ msgstr ""
 #~ "<html><head/><body><p>選取預設的網路搜尋關鍵字。</p><p>這讓應用程式在沒辦"
 #~ "法從輸入的詞彙或詞組產生正確的網址時，可以自動將其轉換為網路搜尋關鍵字查"
-#~ "詢。</p><p>要關閉此功能，請在清單中選擇「<span style=\" font-weight:600;"
-#~ "\">無</span>」。</p></body></html>"
+#~ "詢。</p><p>要關閉此功能，請在清單中選擇「<span style=\" font-"
+#~ "weight:600;\">無</span>」。</p></body></html>"
 
 #~ msgid "The minimum file size for keeping aborted downloads"
 #~ msgstr "保留中斷下載的最低檔案大小"
@@ -1352,9 +1516,9 @@ msgstr "插入查詢佔位符"
 #~ msgstr ""
 #~ "<qt>\n"
 #~ "拒絕所謂的第三方 cookies。這些 cookies 是由您正在瀏覽的網站以外的網站所產"
-#~ "生的。比方說當您參觀 <b>www.foobar.com</b> 時選取了這個選項，只有來自 www."
-#~ "foobar.com 的 cookies 才會被處理。所有其他的 cookies 會被自動拒絕。這減少"
-#~ "了網站管理者收集您每日瀏覽習慣的機會。\n"
+#~ "生的。比方說當您參觀 <b>www.foobar.com</b> 時選取了這個選項，只有來自 "
+#~ "www.foobar.com 的 cookies 才會被處理。所有其他的 cookies 會被自動拒絕。這"
+#~ "減少了網站管理者收集您每日瀏覽習慣的機會。\n"
 #~ "</qt>"
 
 #~ msgid "Only acce&pt cookies from originating server"
@@ -1481,8 +1645,8 @@ msgstr "插入查詢佔位符"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -1533,8 +1697,8 @@ msgstr "插入查詢佔位符"
 #~ msgctxt "EMAIL OF TRANSLATORS"
 #~ msgid "Your emails"
 #~ msgstr ""
-#~ "kenduest@i18n.linux.org.tw,pesder.liao@msa.hinet.net,s9321028@ncnu.edu."
-#~ "tw, s8321414@gmail.com*,pan93412@gmail.com,mail@kisaragi-hiu.com"
+#~ "kenduest@i18n.linux.org.tw,pesder.liao@msa.hinet.net,s9321028@ncnu.edu.tw, "
+#~ "s8321414@gmail.com*,pan93412@gmail.com,mail@kisaragi-hiu.com"
 
 #~ msgid "Could not modify the ownership of file %1"
 #~ msgstr "無法變更檔案 %1 的擁有者"
@@ -2481,8 +2645,8 @@ msgstr "插入查詢佔位符"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "在 UNIX 環境下，通常可以把檔案或資料夾連結至其他的名稱或位置。 正當進行要"
 #~ "求的複製動作時，KDE 偵測到一個或一系列的連結， 形成無限循環──也就是說，該"
@@ -2847,8 +3011,9 @@ msgstr "插入查詢佔位符"
 #~ "所提供的授權方式，KDE 程式所實做的 %1 協定中並不支援。"
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "請在 <a href=\"https://bugs.kde.org/\">https://bugs.kde.org/</a> 做一個錯"
 #~ "誤登記，以便告知 KDE 團隊這個不被支援的驗證方式。"
@@ -2955,8 +3120,8 @@ msgstr "插入查詢佔位符"
 #~ msgstr "無法重新命名暫存檔案"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "要求的作業需要建立一個暫存檔案 <strong>%1</strong>，然而現在無法建立該暫存"
 #~ "檔案。"
@@ -3436,12 +3601,12 @@ msgstr "插入查詢佔位符"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
-#~ "<qt>這是此項目所關聯的位置。可以使用任何有效的網址。例如<br /><br />"
-#~ "%1<br />http://www.kde.org<br /> ftp://ftp.kde.org/pub/kde/stable<br /"
+#~ "<qt>這是此項目所關聯的位置。可以使用任何有效的網址。例如<br /><br /"
+#~ ">%1<br />http://www.kde.org<br /> ftp://ftp.kde.org/pub/kde/stable<br /"
 #~ "><br /> 按下文字編輯方塊旁邊的按鈕可以讓您瀏覽合適的網址。</qt>"
 
 #~ msgid "&Location:"
@@ -3600,8 +3765,8 @@ msgstr "插入查詢佔位符"
 #~ msgstr "裝置上的一或多個檔案正被應用程式開啟。"
 
 #~ msgid ""
-#~ "One or more files on this device are opened in application <application>"
-#~ "\"%2\"</application>."
+#~ "One or more files on this device are opened in application "
+#~ "<application>\"%2\"</application>."
 #~ msgid_plural ""
 #~ "One or more files on this device are opened in following applications: "
 #~ "<application>%2</application>."
@@ -6249,9 +6414,9 @@ msgstr "插入查詢佔位符"
 
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "您真的要從垃圾桶中永久刪除這個項目嗎？<nl/><nl/><filename>%1</"
 #~ "filename><nl/><nl/><emphasis strong='true'>此動作無法復原。</emphasis>"

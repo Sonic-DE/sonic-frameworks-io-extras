@@ -65,8 +65,8 @@ msgid ""
 "While a file is being uploaded its extension is \".part\". When fully "
 "uploaded it is renamed to its real name."
 msgstr ""
-"Tijdens het verzenden van een bestand wordt het voorzien van de extensie \"*."
-"part\". Als het bestand volledig is verzonden wordt deze extensie weer "
+"Tijdens het verzenden van een bestand wordt het voorzien van de extensie "
+"\"*.part\". Als het bestand volledig is verzonden wordt deze extensie weer "
 "verwijderd en de oorspronkelijke naam van het bestand hersteld."
 
 #: netpref/netpref.cpp:26
@@ -83,8 +83,8 @@ msgstr "Gedeeltelijk ver&zonden bestanden markeren"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Markeert bestanden die gedeeltelijk zijn geüpload via SMB, SFTP en andere "
@@ -1051,12 +1051,12 @@ msgstr ""
 "<br/>De gehele tekst waarnaar gezocht zal worden kan worden gespecificeerd "
 "als \\{@} of \\{0}.<br/>Aanbevolen wordt \\{@}, omdat deze alle "
 "zoekvariabelen (naam=waarde) uit de resultaattekst verwijdert, terwijl \\{0} "
-"vervangen zal worden door de ongewijzigde zoektekst.<br/>U kunt \\{1} ... "
-"\\{n} gebruiken om bepaalde woorden uit de zoekopdracht te specificeren, en "
-"\\{naam} gebruiken om een waarde die opgegeven wordt door 'naam=waarde' in "
-"de zoekopdracht te specificeren.<br/>Daarnaast is het mogelijk om meerdere "
-"referenties (namen, getallen en tekenreeksen) in een keer te specificeren "
-"(\\{naam1,naam2,...,\"tekenreeks\"}).<br/>De eerste overeenkomende waarde "
+"vervangen zal worden door de ongewijzigde zoektekst.<br/>U kunt \\{1} ... \\"
+"{n} gebruiken om bepaalde woorden uit de zoekopdracht te specificeren, en \\"
+"{naam} gebruiken om een waarde die opgegeven wordt door 'naam=waarde' in de "
+"zoekopdracht te specificeren.<br/>Daarnaast is het mogelijk om meerdere "
+"referenties (namen, getallen en tekenreeksen) in een keer te specificeren (\\"
+"{naam1,naam2,...,\"tekenreeks\"}).<br/>De eerste overeenkomende waarde "
 "(vanaf links gezien) zal gebruikt worden als vervangingswaarde voor het "
 "resulterende URI-adres.<br/>Een tekenreeks tussen aanhalingstekens kan "
 "worden gebruikt als standaardwaarde als er, vanaf links gezien, niets "
@@ -1142,6 +1142,175 @@ msgstr "&Tekenset:"
 msgid "Insert query placeholder"
 msgstr "Plaatshouder voor zoekopdracht invoegen"
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Start actieve toepassingen opnieuw op om deze wijzigingen voor die "
+"toepassingen van kracht te laten worden."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Geen proxy"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Proxyconfiguratie automatisch detecteren"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Automatisch configuratie, ook bekend als Web Proxy Auto-Discovery (WPAD), "
+"wordt bijna nooit de juiste configuratie. Het inschakelen wanneer het niet "
+"vereist is kan toegang tot het netwerk vertragen en maakt uw netwerk minder "
+"veilig. Uw netwerkbeheerder zal weten of inschakelen vereist is."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "URL voor automatische proxyconfiguratie gebruiken:"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Bestand kiezen…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "De systeemproxyconfiguratie gebruiken"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Autodetecteren"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP-proxy:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL-proxy:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP-proxy:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS-proxy:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Uitzonderingen:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Kommagescheiden lijst met IP-adressen"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Waarde van de omgevingsvariabelen tonen"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Handmatige gespecificeerde proxyconfiguratie gebruiken"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP-proxy"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Deze proxyserver voor alle protocollen gebruiken"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL-proxy"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP-proxy"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS-proxy"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr ""
+"Proxy-instellingen alleen gebruiken voor adressen uit deze "
+"uitzonderingenlijst"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "Url:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Poort:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Proxy-autoconfiguratiebestand openen"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Proxy-autoconfiguratiebestanden (*.pac)"
+
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
 #~ "Check this box to select the highlighted Web search keyword as preferred."
@@ -1198,8 +1367,8 @@ msgstr "Plaatshouder voor zoekopdracht invoegen"
 #~ "p><p>Dit stelt toepassingen in staat automatisch het ingetypte woord of "
 #~ "zin te converteren naar zoekopdrachten met webzoektrefwoorden wanneer ze "
 #~ "niet gefilterd kunnen worden naar een juiste URL. </p><p>Om deze "
-#~ "functionaliteit uit te schakelen selecteer <span style=\" font-weight:600;"
-#~ "\">Geen</span> uit de lijst. </p></body></html>"
+#~ "functionaliteit uit te schakelen selecteer <span style=\" font-"
+#~ "weight:600;\">Geen</span> uit de lijst. </p></body></html>"
 
 #~ msgid "The minimum file size for keeping aborted downloads"
 #~ msgstr ""
@@ -1591,8 +1760,8 @@ msgstr "Plaatshouder voor zoekopdracht invoegen"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -2422,8 +2591,8 @@ msgstr "Plaatshouder voor zoekopdracht invoegen"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an internal error."
 #~ msgstr ""
-#~ "Het programma op uw computer dat toegang levert tot het protocol <strong>"
-#~ "%1</strong> heeft een interne fout gemeld."
+#~ "Het programma op uw computer dat toegang levert tot het protocol "
+#~ "<strong>%1</strong> heeft een interne fout gemeld."
 
 #~ msgid "Improperly Formatted URL"
 #~ msgstr "Ongeldig URL-adres"
@@ -2438,8 +2607,9 @@ msgstr "Plaatshouder voor zoekopdracht invoegen"
 #~ "Het URL-adres (<strong>U</strong>niversal <strong>R</strong>esource "
 #~ "<strong>L</strong>ocator) dat u invoerde is niet juist opgesteld. De "
 #~ "opmaak van een URL-adres is over het algemeen als volgt: "
-#~ "<blockquote><strong>protocol://gebruiker@wachtwoord:www.voorbeeld.nl:"
-#~ "poort/map/bestandsnaam.extensie?variabele=waarde</strong></blockquote>"
+#~ "<blockquote><strong>protocol://"
+#~ "gebruiker@wachtwoord:www.voorbeeld.nl:poort/map/bestandsnaam.extensie?"
+#~ "variabele=waarde</strong></blockquote>"
 
 #~ msgid "Unsupported Protocol %1"
 #~ msgstr "Niet ondersteund protocol: %1"
@@ -2468,8 +2638,8 @@ msgstr "Plaatshouder voor zoekopdracht invoegen"
 #~ msgstr ""
 #~ "U kunt een zoekactie uitvoeren op het internet voor een KDE-programma "
 #~ "(KIO-worker genaamd) dat dit protocol ondersteunt. De plaatsen waar u "
-#~ "kunt zoeken omvatten <a href=\"https://store.kde.org/\">https://store.kde."
-#~ "org</a>."
+#~ "kunt zoeken omvatten <a href=\"https://store.kde.org/\">https://"
+#~ "store.kde.org</a>."
 
 #~ msgid "URL Does Not Refer to a Resource."
 #~ msgstr "Het URL-adres verwijst niet naar een bron."
@@ -2695,8 +2865,8 @@ msgstr "Plaatshouder voor zoekopdracht invoegen"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "In UNIX-omgevingen is het over het algemeen mogelijk om een bestand of "
 #~ "map te koppelen aan een andere naam en/of locatie. Tijdens het kopiëren "
@@ -3089,10 +3259,10 @@ msgstr "Plaatshouder voor zoekopdracht invoegen"
 #~ "strong>, an Unknown Host error was encountered. An unknown host error "
 #~ "indicates that the requested name could not be located on the Internet."
 #~ msgstr ""
-#~ "Tijdens het ophalen van informatie over de opgegeven proxy-host, <strong>"
-#~ "%1</strong> deed zich de fout \"Onbekende host\" voor. Een onbekende-host-"
-#~ "fout geeft aan dat de gevraagde naam niet kon worden teruggevonden op het "
-#~ "internet."
+#~ "Tijdens het ophalen van informatie over de opgegeven proxy-host, "
+#~ "<strong>%1</strong> deed zich de fout \"Onbekende host\" voor. Een "
+#~ "onbekende-host-fout geeft aan dat de gevraagde naam niet kon worden "
+#~ "teruggevonden op het internet."
 
 #~ msgid ""
 #~ "There may have been a problem with your network configuration, "
@@ -3119,13 +3289,14 @@ msgstr "Plaatshouder voor zoekopdracht invoegen"
 #~ "wordt ondersteund door het KDE-programma dat het protocol %1 aanlevert."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
-#~ "U wordt vriendelijk verzocht zo mogelijk een bugrapport naar <a href="
-#~ "\"https://bugs.kde.org/\">http://bugs.kde.org/</a> te sturen om het KDE-"
-#~ "team op te hoogte te stellen van de authenticatiemethode die niet wordt "
-#~ "ondersteund."
+#~ "U wordt vriendelijk verzocht zo mogelijk een bugrapport naar <a "
+#~ "href=\"https://bugs.kde.org/\">http://bugs.kde.org/</a> te sturen om het "
+#~ "KDE-team op te hoogte te stellen van de authenticatiemethode die niet "
+#~ "wordt ondersteund."
 
 #~ msgid "Request Aborted"
 #~ msgstr "Verzoek afgebroken"
@@ -3137,8 +3308,8 @@ msgstr "Plaatshouder voor zoekopdracht invoegen"
 #~ "The program on the server which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an internal error: %2."
 #~ msgstr ""
-#~ "Het programma op de server dat toegang verleent tot het protocol <strong>"
-#~ "%1</strong> heeft een interne fout gegeven: %2."
+#~ "Het programma op de server dat toegang verleent tot het protocol "
+#~ "<strong>%1</strong> heeft een interne fout gegeven: %2."
 
 #~ msgid ""
 #~ "This is most likely to be caused by a bug in the server program. Please "
@@ -3244,8 +3415,8 @@ msgstr "Plaatshouder voor zoekopdracht invoegen"
 #~ msgstr "Het tijdelijke bestand kon niet worden hernoemd"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "De gevraagde handeling vereist het aanmaken van een tijdelijk bestand, "
 #~ "<strong>%1</strong>, maar dit kon niet worden aangemaakt."
@@ -3763,15 +3934,15 @@ msgstr "Plaatshouder voor zoekopdracht invoegen"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Dit is de locatie waar het item u naar toe zal leiden. U kunt elk "
-#~ "geldig URL-adres gebruiken. Bijvoorbeeld: <br /><br />%1<br />http://www."
-#~ "kde.org<br />ftp://ftp.kde.org/pub/kde/stable<br /><br />Door op de knop "
-#~ "naast het tekstinvoervak te klikken kunt u bladeren naar het juiste URL-"
-#~ "adres.</qt>"
+#~ "geldig URL-adres gebruiken. Bijvoorbeeld: <br /><br />%1<br />http://"
+#~ "www.kde.org<br />ftp://ftp.kde.org/pub/kde/stable<br /><br />Door op de "
+#~ "knop naast het tekstinvoervak te klikken kunt u bladeren naar het juiste "
+#~ "URL-adres.</qt>"
 
 #~ msgid "&Location:"
 #~ msgstr "&Locatie:"
@@ -3933,8 +4104,8 @@ msgstr "Plaatshouder voor zoekopdracht invoegen"
 #~ "Een of meer bestanden op dit apparaat zijn in een toepassing geopend"
 
 #~ msgid ""
-#~ "One or more files on this device are opened in application <application>"
-#~ "\"%2\"</application>."
+#~ "One or more files on this device are opened in application "
+#~ "<application>\"%2\"</application>."
 #~ msgid_plural ""
 #~ "One or more files on this device are opened in following applications: "
 #~ "<application>%2</application>."
@@ -6766,9 +6937,9 @@ msgstr "Plaatshouder voor zoekopdracht invoegen"
 
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Wilt u dit item permanent verwijderen?<nl/><nl/><filename>%1</"
 #~ "filename><nl/><nl/><nl/><emphasis strong='true'>Deze actie kan niet "
@@ -7018,12 +7189,12 @@ msgstr "Plaatshouder voor zoekopdracht invoegen"
 #~ "<para>In deze module kunt u de functionaliteit van het webzoektrefwoord "
 #~ "instellen. Webzoektrefwoorden maken het u mogelijk om iets op te zoeken "
 #~ "op het internet. Bijvoorbeeld, om informatie over het KDE-project te "
-#~ "zoeken met behulp van de zoekmachine Google, typ eenvoudig <emphasis>gg:"
-#~ "KDE</emphasis> of <emphasis>google:KDE</emphasis> in de locatiebalk.</"
-#~ "para><para>Als u een standaard zoekmachine selecteert, dan kunt zoeken op "
-#~ "gewone woorden of uitdrukkingen door deze in te typen in het invoerwidget "
-#~ "van toepassingen die ingebouwde ondersteuning hebben voor deze "
-#~ "functionaliteit, bijv. Konqueror.</para>"
+#~ "zoeken met behulp van de zoekmachine Google, typ eenvoudig "
+#~ "<emphasis>gg:KDE</emphasis> of <emphasis>google:KDE</emphasis> in de "
+#~ "locatiebalk.</para><para>Als u een standaard zoekmachine selecteert, dan "
+#~ "kunt zoeken op gewone woorden of uitdrukkingen door deze in te typen in "
+#~ "het invoerwidget van toepassingen die ingebouwde ondersteuning hebben "
+#~ "voor deze functionaliteit, bijv. Konqueror.</para>"
 
 #~ msgid "Using sub-URLs with %1 is not supported."
 #~ msgstr "Het gebruik van sub-URL-adressen met %1 wordt niet ondersteund."
@@ -7077,8 +7248,8 @@ msgstr "Plaatshouder voor zoekopdracht invoegen"
 #~ "<qt>Unable to run the command specified. The file or folder <b>%1</b> "
 #~ "does not exist.</qt>"
 #~ msgstr ""
-#~ "<qt>Kan de opgegeven opdracht niet uitvoeren. Het bestand of de map <b>"
-#~ "%1</b> bestaat niet.</qt>"
+#~ "<qt>Kan de opgegeven opdracht niet uitvoeren. Het bestand of de map "
+#~ "<b>%1</b> bestaat niet.</qt>"
 
 #~ msgid "Could not find any application or handler for %1"
 #~ msgstr "Kon geen enkele toepassing of behandelaar voor %1 vinden"

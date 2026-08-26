@@ -87,8 +87,8 @@ msgstr "&Deelwies hoochlaadt Dateien markeren"
 #| "will be removed once the transfer is complete.</p>"
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Markeert deelwies hoochlaadte FTP-Dateien.</p><p>Wenn anmaakt, kriegt "
@@ -488,9 +488,9 @@ msgid ""
 "automatic discovery of this variable.</p></qt>"
 msgstr ""
 "<qt>Giff den Naam vun de Ümgevenvariable in, de de Adress vun den SOCKS-"
-"Proxyserver bargt, a.B. <b>SOCKS_PROXY</b>.<p>Du kannst ok op den Knoop <b>"
-"\"Autom. opdecken\"</b> klicken, wenn Du de Variable automaatsch söken laten "
-"wullt.</p></qt>"
+"Proxyserver bargt, a.B. <b>SOCKS_PROXY</b>.<p>Du kannst ok op den Knoop "
+"<b>\"Autom. opdecken\"</b> klicken, wenn Du de Variable automaatsch söken "
+"laten wullt.</p></qt>"
 
 #. i18n: ectx: property (text), widget (QLabel, sysNoProxyLabel)
 #: proxy/kproxydlg.ui:557
@@ -1067,10 +1067,11 @@ msgstr ""
 "\\{1} ... \\{n} bruken, wenn Du enkelte Wöör ut den Sööktext angeven wullt, "
 "för \\{Naam} warrt de Weert inföögt, de mit „Naam=Weert“ binnen den Sööktext "
 "angeven is.<br/>Wenn Du mehr as een Weert (Naams, Tallen, Tekenkeden) op "
-"eenmaal angeven wullt, kannst Du dit bruken: \\{Naam1,Naam2,...,\"Tekenkeed"
-"\"}.<br/>De eerste passen Weert (vun links) warrt as Utwessel-Weert för de "
-"Resultaat-Adress bruukt.<br/>En Tekenkeed in Goosfööt kann as Standardweert "
-"bruukt warrn, wenn sik keen passen Weert finnen lett.\n"
+"eenmaal angeven wullt, kannst Du dit bruken: \\"
+"{Naam1,Naam2,...,\"Tekenkeed\"}.<br/>De eerste passen Weert (vun links) "
+"warrt as Utwessel-Weert för de Resultaat-Adress bruukt.<br/>En Tekenkeed in "
+"Goosfööt kann as Standardweert bruukt warrn, wenn sik keen passen Weert "
+"finnen lett.\n"
 "</qt>"
 
 #. i18n: ectx: property (text), widget (QLabel, lbQuery)
@@ -1166,6 +1167,195 @@ msgstr "&Tekensett:"
 msgid "Insert query placeholder"
 msgstr "Anfraag-Platzholler infögen"
 
+#: proxy/ui/main.qml:33
+#, fuzzy, kde-format
+#| msgid ""
+#| "You have to restart the running applications for these changes to take "
+#| "effect."
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Du muttst de Programmen nieg starten, de al löppt, anners warrt de Ännern "
+"nich övernahmen."
+
+#: proxy/ui/main.qml:49
+#, fuzzy, kde-format
+#| msgid "No Proxy"
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Keen Proxy"
+
+#: proxy/ui/main.qml:65
+#, fuzzy, kde-format
+#| msgid "Detect proxy configuration automatically"
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Proxy-Instellen automaatsch opdecken"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+
+#: proxy/ui/main.qml:83
+#, fuzzy, kde-format
+#| msgid "Use proxy auto configuration URL:"
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "URL för automaatsche Proxy-Instellen:"
+
+#: proxy/ui/main.qml:104
+#, fuzzy, kde-format
+#| msgid "Cannot open file"
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Datei lett sik nich opmaken"
+
+#: proxy/ui/main.qml:119
+#, fuzzy, kde-format
+#| msgid "Use system proxy configuration:"
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Systeemproxy-Instellen bruken:"
+
+#: proxy/ui/main.qml:129
+#, fuzzy, kde-format
+#| msgid "Auto D&etect"
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Autom. &opdecken"
+
+#: proxy/ui/main.qml:137
+#, fuzzy, kde-format
+#| msgid "HTTP Proxy:"
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP-Proxy:"
+
+#: proxy/ui/main.qml:143
+#, fuzzy, kde-format
+#| msgid "SSL Proxy:"
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL-Proxy:"
+
+#: proxy/ui/main.qml:149
+#, fuzzy, kde-format
+#| msgid "FTP Proxy:"
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP-Proxy:"
+
+#: proxy/ui/main.qml:155
+#, fuzzy, kde-format
+#| msgid "SOCKS Proxy:"
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS-Proxy:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, fuzzy, kde-format
+#| msgid "Exceptions:"
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Utnahmen:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr ""
+
+#: proxy/ui/main.qml:171
+#, fuzzy, kde-format
+#| msgid "Show the &value of the environment variables"
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Wiest de Weerten vun de Ümgeven-&Variabeln"
+
+#: proxy/ui/main.qml:178
+#, fuzzy, kde-format
+#| msgid "Use manually specified proxy configuration:"
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "De vun Hand angeven Proxy-Instellen bruken:"
+
+#: proxy/ui/main.qml:196
+#, fuzzy, kde-format
+#| msgid "HTTP Proxy:"
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP-Proxy:"
+
+#: proxy/ui/main.qml:219
+#, fuzzy, kde-format
+#| msgid "Use this proxy server for a&ll protocols"
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Dissen Proxyserver för a&ll Protokollen bruken"
+
+#: proxy/ui/main.qml:233
+#, fuzzy, kde-format
+#| msgid "SSL Proxy:"
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL-Proxy:"
+
+#: proxy/ui/main.qml:256
+#, fuzzy, kde-format
+#| msgid "FTP Proxy:"
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP-Proxy:"
+
+#: proxy/ui/main.qml:279
+#, fuzzy, kde-format
+#| msgid "SOCKS Proxy:"
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS-Proxy:"
+
+#: proxy/ui/main.qml:320
+#, fuzzy, kde-format
+#| msgid "Use proxy settings only for addresses in the Exceptions list"
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Proxy-Instellen bloots för de Adressen in de Utnahmen-List bruken"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr ""
+
+#: proxy/ui/main.qml:387
+#, fuzzy, kde-format
+#| msgid "Port:"
+msgctxt "@label"
+msgid "Port:"
+msgstr "Port:"
+
+#: proxy/ui/main.qml:410
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Manual Proxy Configuration"
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Proxy vun Hand instellen"
+
+#: proxy/ui/main.qml:411
+#, fuzzy, kde-format
+#| msgid "Use proxy auto configuration URL:"
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "URL för automaatsche Proxy-Instellen:"
+
 #, fuzzy
 #~| msgctxt "@info:tooltip"
 #~| msgid ""
@@ -1189,8 +1379,8 @@ msgstr "Anfraag-Platzholler infögen"
 #~| "online or on your hard drive. </p><p>KDE comes with many predefined Web "
 #~| "shortcuts. One such Web shortcut is the Google (TM) search shortcut. To "
 #~| "use it, you simply type the keyword 'gg' followed by the keyword "
-#~| "delimiter and the search term, e.g. <span style=\" font-weight:600;\">gg:"
-#~| "KDE</span>.</p></body></html>"
+#~| "delimiter and the search term, e.g. <span style=\" font-"
+#~| "weight:600;\">gg:KDE</span>.</p></body></html>"
 #~ msgid ""
 #~ "<html><head/><body><p>Enable or disable Web search keywords. </p><p>Web "
 #~ "search keywords allow you to quickly access or search for information "
@@ -1205,8 +1395,8 @@ msgstr "Anfraag-Platzholler infögen"
 #~ "Fastplaat togriepen oder dor na söken.</p><p>Binnen KDE sünd al en Barg "
 #~ "Söökafkörten vörweg instellt. Een dorvun is de för Google (TM). Wullt Du "
 #~ "ehr bruken, kannst Du eenfach dat Slötelwoort \"gg\", dat Trennteken un "
-#~ "denn den Söökutdruck ingeven, so as hier: <span style=\" font-weight:600;"
-#~ "\">gg:KDE</span>.</p></body></html>"
+#~ "denn den Söökutdruck ingeven, so as hier: <span style=\" font-"
+#~ "weight:600;\">gg:KDE</span>.</p></body></html>"
 
 #, fuzzy
 #~| msgid "Search for shortcut"
@@ -1232,8 +1422,8 @@ msgstr "Anfraag-Platzholler infögen"
 #~| "<html><head/><body><p>Select a default web shortcut. </p><p>This allows "
 #~| "applications to automatically convert the typed word or phrase to web "
 #~| "shortcut queries when they cannot be filtered into a proper URL. </"
-#~| "p><p>To disable this functionality select <span style=\" font-weight:600;"
-#~| "\">None</span> from the list. </p></body></html>"
+#~| "p><p>To disable this functionality select <span style=\" font-"
+#~| "weight:600;\">None</span> from the list. </p></body></html>"
 #~ msgid ""
 #~ "<html><head/><body><p>Select a default Web search keyword. </p><p>This "
 #~ "allows applications to automatically convert the typed word or phrase to "
@@ -1244,8 +1434,8 @@ msgstr "Anfraag-Platzholler infögen"
 #~ "<html><head/><body><p>En Standard-Söökafkörten utsöken</p><p>Dor köönt "
 #~ "Programmen ingeven Wöör oder Utdrück na Söökafkörten-Anfragen mit "
 #~ "ümwanneln, wenn se dor keen propper URL vun maken köönt.</p><p>Wullt Du "
-#~ "disse Funkschoon nich bruken, söök man <span style=\" font-weight:600;"
-#~ "\">Keen</span> op de List ut.</p></body></html>"
+#~ "disse Funkschoon nich bruken, söök man <span style=\" font-"
+#~ "weight:600;\">Keen</span> op de List ut.</p></body></html>"
 
 #, fuzzy
 #~| msgid "1 day %2"
@@ -1596,13 +1786,13 @@ msgstr "Anfraag-Platzholler infögen"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
-#~ "Giff den Server oder de Domään in, op de de Regel anwendt warrn schall, a."
-#~ "B. <b>www.kde.org</b> oder <b>.kde.org</b>.\n"
+#~ "Giff den Server oder de Domään in, op de de Regel anwendt warrn schall, "
+#~ "a.B. <b>www.kde.org</b> oder <b>.kde.org</b>.\n"
 #~ "</qt>"
 
 #~ msgid "Site name:"
@@ -2228,10 +2418,10 @@ msgstr "Anfraag-Platzholler infögen"
 #~| "party maintainer of this software by submitting a high quality bug "
 #~| "report. If the software is provided by a third party, please contact "
 #~| "them directly. Otherwise, first look to see if the same bug has been "
-#~| "submitted by someone else by searching at the <a href=\"http://bugs.kde."
-#~| "org/\">KDE bug reporting website</a>. If not, take note of the details "
-#~| "given above, and include them in your bug report, along with as many "
-#~| "other details as you think might help."
+#~| "submitted by someone else by searching at the <a href=\"http://"
+#~| "bugs.kde.org/\">KDE bug reporting website</a>. If not, take note of the "
+#~| "details given above, and include them in your bug report, along with as "
+#~| "many other details as you think might help."
 #~ msgid ""
 #~ "When all else fails, please consider helping the KDE team or the third "
 #~ "party maintainer of this software by submitting a high quality bug "
@@ -2372,8 +2562,9 @@ msgstr "Anfraag-Platzholler infögen"
 #~ "De vun Di angeven URL (\"<strong>U</strong>niform <strong>R</"
 #~ "strong>esource <strong>L</strong>ocator\", Eenheitlich Ressource-"
 #~ "Oortangaav) harr nich dat richtige Formaat. Dat Formaat vun en URL is "
-#~ "normalerwies dit:<blockquote><strong>protokoll://bruker:passwoort@www."
-#~ "bispeel.org:port/orner/datei.ennen?parameter=weert</strong></blockquote>"
+#~ "normalerwies dit:<blockquote><strong>protokoll://"
+#~ "bruker:passwoort@www.bispeel.org:port/orner/datei.ennen?parameter=weert</"
+#~ "strong></blockquote>"
 
 #~ msgid "Unsupported Protocol %1"
 #~ msgstr "Protokoll %1 nich ünnerstütt"
@@ -2409,8 +2600,8 @@ msgstr "Anfraag-Platzholler infögen"
 #~ "Du kannst in't Internet na en KDE-In-/Utgaavmoduul söken (en so nöömte "
 #~ "\"ioslave\" oder \"kioslave\"), de dit Protokoll ünnerstütt. Steden, "
 #~ "woneem Du söken kannst, sünd a.B. <a href=\"http://kde-apps.org/\">http://"
-#~ "kde-apps.org/</a> un <a href=\"http://freshmeat.net/\">http://freshmeat."
-#~ "net/</a>."
+#~ "kde-apps.org/</a> un <a href=\"http://freshmeat.net/\">http://"
+#~ "freshmeat.net/</a>."
 
 #~ msgid "URL Does Not Refer to a Resource."
 #~ msgstr "URL gifft keen Ressource an"
@@ -2444,8 +2635,8 @@ msgstr "Anfraag-Platzholler infögen"
 #~ "The requested action is not supported by the KDE program which is "
 #~ "implementing the <strong>%1</strong> protocol."
 #~ msgstr ""
-#~ "De angeven Akschoon warrt vun dat KDE-Programm, dat dat Protokoll <strong>"
-#~ "%1</strong> verföögbor maakt, nich ünnerstütt."
+#~ "De angeven Akschoon warrt vun dat KDE-Programm, dat dat Protokoll "
+#~ "<strong>%1</strong> verföögbor maakt, nich ünnerstütt."
 
 #~ msgid ""
 #~ "This error is very much dependent on the KDE program. The additional "
@@ -2634,8 +2825,8 @@ msgstr "Anfraag-Platzholler infögen"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "UNIX-Dateisystemen köönt Dateien un Ornern normalerwies ünner en anner "
 #~ "Naam oder Oort verföögbor maken (\"Link\"). Wielt dat anfraagte Koperen "
@@ -3016,9 +3207,9 @@ msgstr "Anfraag-Platzholler infögen"
 #~ "strong>, an Unknown Host error was encountered. An unknown host error "
 #~ "indicates that the requested name could not be located on the Internet."
 #~ msgstr ""
-#~ "Wielt dat Halen vun Informatschonen över den angeven Proxyreekner <strong>"
-#~ "%1</strong>, geev dat den Fehler \"Reekner nich begäng\". Dat bedüüdt, "
-#~ "dat sik keen Reekner mit dissen Naam in't Internet finnen lett."
+#~ "Wielt dat Halen vun Informatschonen över den angeven Proxyreekner "
+#~ "<strong>%1</strong>, geev dat den Fehler \"Reekner nich begäng\". Dat "
+#~ "bedüüdt, dat sik keen Reekner mit dissen Naam in't Internet finnen lett."
 
 #~ msgid ""
 #~ "There may have been a problem with your network configuration, "
@@ -3046,11 +3237,13 @@ msgstr "Anfraag-Platzholler infögen"
 
 #, fuzzy
 #~| msgid ""
-#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://bugs.kde."
-#~| "org/</a> to inform the KDE team of the unsupported authentication method."
+#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://"
+#~| "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~| "authentication method."
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Vertell den KDE-Koppel, dat dat en nich ünnerstütt Metood för "
 #~ "Identiteetpröven gifft: Mell den Fehler op <a href=\"http://bugs.kde.org/"
@@ -3138,8 +3331,8 @@ msgstr "Anfraag-Platzholler infögen"
 #~ "strong> could not be deleted."
 #~ msgstr ""
 #~ "För de anfraagte Akschoon mutt de Orginaaldatei wegdaan warrn, "
-#~ "wohrschienlich an't Enn vun en Dateiverschuven. De Orginaaldatei <strong>"
-#~ "%1</strong> lett sik nich wegdoon."
+#~ "wohrschienlich an't Enn vun en Dateiverschuven. De Orginaaldatei "
+#~ "<strong>%1</strong> lett sik nich wegdoon."
 
 #~ msgid "Could Not Delete Temporary File"
 #~ msgstr "Temporeerdatei lett sik nich wegdoon"
@@ -3167,8 +3360,8 @@ msgstr "Anfraag-Platzholler infögen"
 #~ msgstr "Temporeerdatei lett sik nich ümnömen"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "För de nafraagte Akschoon mutt en temporere Datei <strong>%1</strong> "
 #~ "opstellt warrn, man se lett sik nich opstellen."
@@ -3690,14 +3883,14 @@ msgstr "Anfraag-Platzholler infögen"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Disse Steed warrt den Indrag towiest. Du kannst jichtenseen gellen "
-#~ "URL bruken, a.B.:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />Wenn Du op denn Knoop rechterhand vun "
-#~ "dat Ingaavfeld klickst, kannst Du de Steed utsöken.</qt>"
+#~ "URL bruken, a.B.:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />Wenn Du op denn Knoop rechterhand "
+#~ "vun dat Ingaavfeld klickst, kannst Du de Steed utsöken.</qt>"
 
 #~ msgid "&Location:"
 #~ msgstr "&Oort:"
@@ -6632,9 +6825,9 @@ msgstr "Anfraag-Platzholler infögen"
 #~| "cannot be undone."
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Wullt Du redig all Indrääg ut de Affalltünn duerhaftig wegdoon? Dit lett "
 #~ "sik nich torüchnehmen."
@@ -8181,8 +8374,8 @@ msgstr "Anfraag-Platzholler infögen"
 #~ msgstr ""
 #~ "<qt>Wenn Du weten wullt, na welk Variabelnnaams bi dat automaatsche "
 #~ "Opdecken söcht warrt, klick op OK, denn op den Fixhülp-Knoop (\"?\") "
-#~ "binnen den Titelbalken vun den verleden Dialoog un denn noch op den <b>"
-#~ "\"Autom. opdecken\"</b>-Knoop.</qt>"
+#~ "binnen den Titelbalken vun den verleden Dialoog un denn noch op den "
+#~ "<b>\"Autom. opdecken\"</b>-Knoop.</qt>"
 
 #~ msgctxt "@title:window"
 #~ msgid "Automatic Proxy Variable Detection"
@@ -8254,8 +8447,9 @@ msgstr "Anfraag-Platzholler infögen"
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>Giff en gellen Adress oder URL in.<br /><br /><b><u>Beacht:</u></b> "
 #~ "Platzholltekens as in <code>*.kde.org</code> warrt nich ünnerstütt. Wenn "
@@ -8447,9 +8641,9 @@ msgstr "Anfraag-Platzholler infögen"
 #~ "are actually offered by the host. <i>Never</i> means that you will never "
 #~ "have the links to the services. In both cases you will not contact the "
 #~ "host, so nobody will ever regard you as an attacker.<br /><br />More "
-#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-home."
-#~ "sourceforge.net\">the LISa Homepage</a> or contact Alexander Neundorf &lt;"
-#~ "<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">the LISa Homepage</a> or contact Alexander "
+#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 #~ msgstr ""
 #~ "<h1>Lokaal Nettwarkkieker</h1> Hier kannst Du Dien <b>\"Nettwark-"
 #~ "Naverschap\"</b> inrichten. Du kannst den LISa-Dämoon un dat \"lan:/\"-"
@@ -8462,10 +8656,11 @@ msgstr "Anfraag-Platzholler infögen"
 #~ "wat de nu vun den Reekner anbeedt warrt oder nich. <i>Nienich</i> "
 #~ "bedüüdt, dat de Links nich wiest warrt. Bi beed Metoden warrt keen "
 #~ "Kontakt na den Reekner opnahmen, keeneen warrt Di as en Angreper sehn."
-#~ "<br /><br />Mehr Informatschonen över <b>LISa</b> kannst Du op de <a href="
-#~ "\"http://lisa-home.sourceforge.net\">LISa-Tohuussiet</a> finnen, oder Du "
-#~ "kannst ok Alexander Neundorf &lt;<a href=\"mailto:neundorf@kde.org"
-#~ "\">neundorf@kde.org</a>&gt; en Nettbreef tostüern."
+#~ "<br /><br />Mehr Informatschonen över <b>LISa</b> kannst Du op de <a "
+#~ "href=\"http://lisa-home.sourceforge.net\">LISa-Tohuussiet</a> finnen, "
+#~ "oder Du kannst ok Alexander Neundorf &lt;<a "
+#~ "href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt; en Nettbreef "
+#~ "tostüern."
 
 #~ msgid "&Windows Shares"
 #~ msgstr "&Windows-Freegaven"

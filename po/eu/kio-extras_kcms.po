@@ -88,8 +88,8 @@ msgstr "Markatu &partzialki igotako fitxategiak"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Markatzen ditu SMB, SFTP eta beste protokolo batzuen bidez partzialki "
@@ -782,11 +782,10 @@ msgid "Preferred"
 msgstr "Hobetsia"
 
 #: webshortcuts/ikwsopts.cpp:104
-#, fuzzy, kde-kuit-format
-#| msgid "Choose a delimiter to mark the Web search keyword."
+#, kde-kuit-format
 msgctxt "@info:tooltip"
 msgid "Check to select this web search keyword as preferred."
-msgstr "Hautatu web bilaketako gako-hitza markatzeko mugatzaile bat."
+msgstr "Markatu web bilaketako gako-hitz hau hobetsi gisa hautatzeko."
 
 #: webshortcuts/ikwsopts.cpp:224
 #, kde-format
@@ -810,6 +809,12 @@ msgid ""
 "the KDE project using the Google search engine, you can simply type "
 "<icode>gg:KDE</icode> or <icode>google:KDE</icode>.</para>"
 msgstr ""
+"Web bilaketako gako-hitzei esker, Interneten bilaketak edo hitzen kontsultak "
+"azkar egin ditzakezu. Plasmako <application>KRunner</application> bilaketan, "
+"<application>Konqueror</application>en helbide-barran eta onartzen dituzten "
+"gainerako aplikazio guztietan erabil daitezke. Adibidez, Google bilatzailea "
+"erabiliz KDE proiektuari buruzko informazioa bilatzeko, nahikoa da "
+"<icode>gg:KDE</icode> edo <icode>google:KDE</icode> idaztea."
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbEnableShortcuts)
 #: webshortcuts/ikwsopts_ui.ui:17
@@ -818,6 +823,8 @@ msgid ""
 "Check to recognise and use the web search keywords in applications that can "
 "use them"
 msgstr ""
+"Markatu aukera hau web bilaketako gako-hitzak ezagutu eta erabiltzeko, "
+"horiek onartzen dituzten aplikazioetan."
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbEnableShortcuts)
 #: webshortcuts/ikwsopts_ui.ui:20
@@ -829,7 +836,7 @@ msgstr "&Gaitu web bilaketako gako-hitzak"
 #: webshortcuts/ikwsopts_ui.ui:36
 #, kde-format
 msgid "<a href=\"whatsthis\">How do these work?</a>"
-msgstr ""
+msgstr "<a href=\"whatsthis\">Hau nola dabil?</a>"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbUseSelectedShortcutsOnly)
 #: webshortcuts/ikwsopts_ui.ui:52
@@ -841,6 +848,11 @@ msgid ""
 "Konqueror when text on a page is selected) will only show the preferred "
 "keywords.</p>"
 msgstr ""
+"<p>Markatu aukera hau beheko zerrendan hautatutako web bilaketako gako-hitz "
+"hobetsiak soilik erabiltzeko.</p><p> Aukera hau markatuta badago, web "
+"bilaketako gako-hitz kopuru mugatu bat baino erakutsi ezin duten aplikazioek "
+"(adibidez, <application>Konqueror</application>rek orrialde bateko testua "
+"hautatuta dagoenean) gako-hitz hobetsiak baino ez dituzte erakutsiko.</p>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbUseSelectedShortcutsOnly)
 #: webshortcuts/ikwsopts_ui.ui:55
@@ -905,6 +917,11 @@ msgid ""
 "example in Konqueror's address bar.  This keyword will be used for the "
 "search. To disable this feature select <tt>(None)</tt> from the list.</p>"
 msgstr ""
+"<p>Hautatu web bilaketako gako-hitz lehenetsi bat.</p><p> Sartutako testua "
+"ezagutzen ez badute automatikoki bilaketa egiten duten aplikazioek erabil "
+"dezakete, adibidez, Konquerorren helbide-barran. Gako-hitz hau bilatzeko "
+"erabiliko da. Eginbide hau desgaitzeko, hautatu zerrendako <tt>(Bat ere ez)</"
+"tt> aukera.</p>"
 
 #. i18n: ectx: property (text), widget (QLabel, lbDelimiter)
 #: webshortcuts/ikwsopts_ui.ui:202
@@ -914,15 +931,12 @@ msgstr "Ga&ko-hitz mugatzailea:"
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, cmbDelimiter)
 #: webshortcuts/ikwsopts_ui.ui:221
-#, fuzzy, kde-format
-#| msgid ""
-#| "Choose the delimiter that separates the keyword from the phrase or word "
-#| "to be searched."
+#, kde-format
 msgid ""
 "Choose the delimiter to separate the keyword from the phrase or word to be "
 "searched."
 msgstr ""
-"Hautatu gako-hitza bilatu beharreko esalditik edo hitzetik banatzen duen "
+"Hautatu gako-hitza bilatu beharreko esalditik edo hitzetik banatzeko "
 "mugatzailea."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cmbDelimiter)
@@ -1033,8 +1047,8 @@ msgstr ""
 ">Bilatu beharreko testu osoa \\{@} edo \\{0} gisa zehaztu daiteke.<br/>\n"
 "Gomendatua \\{@} da, itaun aldagai guztiak (izena=balioa) emaitzako katetik "
 "kentzen dituelako, non \\{0} aldatu gabeko itaun katearekin ordezkatuko den."
-"<br/>\\{1} ... \\{n} erabili ditzakezu itauneko zenbait hitz zehazteko eta "
-"\\{izena} erabiltzailearen itaunean 'izena=balioa' bidez emandako balio bat "
+"<br/>\\{1} ... \\{n} erabili ditzakezu itauneko zenbait hitz zehazteko eta \\"
+"{izena} erabiltzailearen itaunean 'izena=balioa' bidez emandako balio bat "
 "zehazteko.<br/>Gainera erreferentzia ugari zehaztu daitezke (izenak, "
 "zenbakiak eta kateak) batera (\\{izena1,izena2,...,\"katea\"}).<br/>Bat "
 "datorren lehenengo balioa (ezkerretik) erabiliko da emaitza URIaren "
@@ -1118,6 +1132,205 @@ msgstr "&Karaktere-multzoa:"
 #, kde-format
 msgid "Insert query placeholder"
 msgstr "Txertatu itauneko leku-marka"
+
+#: proxy/ui/main.qml:33
+#, fuzzy, kde-format
+#| msgid ""
+#| "You have to restart the running applications for these changes to take "
+#| "effect."
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Aldaketak ezar daitezen exekutatzen ari diren aplikazioak berrabiarazi behar "
+"dituzu."
+
+#: proxy/ui/main.qml:49
+#, fuzzy, kde-format
+#| msgid "&No proxy"
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Ordezkaririk e&z"
+
+#: proxy/ui/main.qml:65
+#, fuzzy, kde-format
+#| msgid "&Detect proxy configuration automatically"
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Ordezkari-konfigurazioa automatikoki &hauteman"
+
+#: proxy/ui/main.qml:75
+#, fuzzy, kde-format
+#| msgid ""
+#| "Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), "
+#| "is almost never the correct configuration. Enabling it when it is not "
+#| "required may slow down network access and make your network less secure. "
+#| "Your network administrator will know whether enabling it is required."
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Konfigurazio automatikoa, Web-ordezkari aurkikuntza automatikoa (WPAD - Web "
+"Proxy Auto-Discovery), ez da ia inoiz konfigurazio zuzena. Beharrezkoa ez "
+"denean gaitzeak sarerako sarbidea mantsotu dezake eta zure sarearen "
+"segurtasuna murriztuko du. Sareko zure administratzaileak jakingo du gaitzea "
+"beharrezkoa den."
+
+#: proxy/ui/main.qml:83
+#, fuzzy, kde-format
+#| msgid "&Use proxy auto configuration URL:"
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Era&bili proxya automatikoki konfiguratzeko URLa:"
+
+#: proxy/ui/main.qml:104
+#, fuzzy, kde-format
+#| msgid "Cannot open file"
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Ezin da fitxategia ireki"
+
+#: proxy/ui/main.qml:119
+#, fuzzy, kde-format
+#| msgid "Use s&ystem proxy configuration:"
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Erabili siste&maren ordezkari-konfigurazioa:"
+
+#: proxy/ui/main.qml:129
+#, fuzzy, kde-format
+#| msgid "Auto D&etect"
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Automatikoki haut&eman"
+
+#: proxy/ui/main.qml:137
+#, fuzzy, kde-format
+#| msgid "HTTP proxy:"
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP ordezkaria:"
+
+#: proxy/ui/main.qml:143
+#, fuzzy, kde-format
+#| msgid "SSL proxy:"
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL ordezkaria:"
+
+#: proxy/ui/main.qml:149
+#, fuzzy, kde-format
+#| msgid "FTP proxy:"
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP ordezkaria:"
+
+#: proxy/ui/main.qml:155
+#, fuzzy, kde-format
+#| msgid "SOCKS proxy:"
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS ordezkaria:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, fuzzy, kde-format
+#| msgid "Exceptions:"
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Salbuespenak:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr ""
+
+#: proxy/ui/main.qml:171
+#, fuzzy, kde-format
+#| msgid "Show the &value of the environment variables"
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Erakutsi inguruneko aldagaien &balioak"
+
+#: proxy/ui/main.qml:178
+#, fuzzy, kde-format
+#| msgid "Use manually specified proxy configuration:"
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Erabili eskuz zehaztutako proxy ezarpena:"
+
+#: proxy/ui/main.qml:196
+#, fuzzy, kde-format
+#| msgid "HTTP proxy:"
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP ordezkaria:"
+
+#: proxy/ui/main.qml:219
+#, fuzzy, kde-format
+#| msgid "Use this proxy server for a&ll protocols"
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Erabili proxy zerbitzari hau protokolo gu&ztietarako"
+
+#: proxy/ui/main.qml:233
+#, fuzzy, kde-format
+#| msgid "SSL proxy:"
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL ordezkaria:"
+
+#: proxy/ui/main.qml:256
+#, fuzzy, kde-format
+#| msgid "FTP proxy:"
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP ordezkaria:"
+
+#: proxy/ui/main.qml:279
+#, fuzzy, kde-format
+#| msgid "SOCKS proxy:"
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS ordezkaria:"
+
+#: proxy/ui/main.qml:320
+#, fuzzy, kde-format
+#| msgid "Use proxy settings only for addresses in the exceptions list"
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Erabili ordezkari ezarpenak salbuespen-zerrendako helbideekin bakarrik"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr ""
+
+#: proxy/ui/main.qml:387
+#, fuzzy, kde-format
+#| msgid "Port:"
+msgctxt "@label"
+msgid "Port:"
+msgstr "Ataka:"
+
+#: proxy/ui/main.qml:410
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Manual Proxy Configuration"
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Proxy-aren eskuzko konfigurazioa"
+
+#: proxy/ui/main.qml:411
+#, fuzzy, kde-format
+#| msgid "&Use proxy auto configuration URL:"
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Era&bili proxya automatikoki konfiguratzeko URLa:"
 
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
@@ -1425,8 +1638,8 @@ msgstr "Txertatu itauneko leku-marka"
 #~ "<qt>\n"
 #~ "Ukatu hirugarrengoen cookie deritzenak. Hauek zu arakatzen ari zaren ez "
 #~ "beste gune batean sortutako cookie-ak dira. Adibidez, <b>www.foobar.com</"
-#~ "b> bisitatzen baduzu aukera hau hautatuta dagoelarik, zure ezarpenek www."
-#~ "foobar.com-en sortutako cookie-ak baino ez ditu prozesatuko. Beste "
+#~ "b> bisitatzen baduzu aukera hau hautatuta dagoelarik, zure ezarpenek "
+#~ "www.foobar.com-en sortutako cookie-ak baino ez ditu prozesatuko. Beste "
 #~ "edonongo cookie-ak ezetsiko dira. Honek murrizten ditu gune operatzaileek "
 #~ "zure eguneroko arakatze ohiturei buruzko profila eraikitzeko aukerak.\n"
 #~ "</qt>"
@@ -1566,8 +1779,8 @@ msgstr "Txertatu itauneko leku-marka"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -2401,9 +2614,9 @@ msgstr "Txertatu itauneko leku-marka"
 #~ msgstr ""
 #~ "Sartu duzun <strong>URLa</strong> (Uniform Resource Locator) ez dago "
 #~ "behar bezala osaturik. Hona hemen URL arrunt baten itxura: "
-#~ "<blockquote><strong>protokoloa://erabiltzailea:pasahitza@www.adibidea.org:"
-#~ "ataka/karpeta/fitxategiizena.hedapena?kontsulta=balioa</strong></"
-#~ "blockquote>"
+#~ "<blockquote><strong>protokoloa://"
+#~ "erabiltzailea:pasahitza@www.adibidea.org:ataka/karpeta/"
+#~ "fitxategiizena.hedapena?kontsulta=balioa</strong></blockquote>"
 
 #~ msgid "Unsupported Protocol %1"
 #~ msgstr "Ez da %1 protokoloa onartzen"
@@ -2652,8 +2865,8 @@ msgstr "Txertatu itauneko leku-marka"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "UNIX inguruneak karpeta edo fitxategi bat beste izen edo kokapen batekin "
 #~ "esteka bidez lotzeko gauza izan ohi dira. Eskatutako kopiatzeko "
@@ -3054,11 +3267,12 @@ msgstr "Txertatu itauneko leku-marka"
 #~ "inplementatzen duen KDE programak onartzen."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
-#~ "Erregistratu akats bat <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> helbidean, KDE taldeari onartzen ez den autentifikazio "
+#~ "Erregistratu akats bat <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> helbidean, KDE taldeari onartzen ez den autentifikazio "
 #~ "metodoaren berri emateko."
 
 #~ msgid "Request Aborted"
@@ -3110,8 +3324,8 @@ msgstr "Txertatu itauneko leku-marka"
 #~ "denbora-mugetan:<ul> <li>Konexioa ezartzeko denbora-muga: %1 segundo</li> "
 #~ "<li>Erantzuna jasotzeko denbora-muga: %2 segundo</li> <li>Proxy "
 #~ "zerbitzariak atzitzeko denbora-muga: %3 segundo</li> </ul> Jakizu denbora-"
-#~ "muga hauek alda ditzakezula KDEren Sistema-ezarpenetan, Sareko ezarpenak -"
-#~ "> Konexioaren hobespenak hautatuz."
+#~ "muga hauek alda ditzakezula KDEren Sistema-ezarpenetan, Sareko ezarpenak "
+#~ "-> Konexioaren hobespenak hautatuz."
 
 #~ msgid "The server was too busy responding to other requests to respond."
 #~ msgstr ""
@@ -3159,8 +3373,8 @@ msgstr "Txertatu itauneko leku-marka"
 #~ "<strong>%1</strong> could not be deleted."
 #~ msgstr ""
 #~ "Eskatutako eragiketak aldi baterako fitxategi bat sortzea behar zuen, "
-#~ "fitxategi berria zama-jaitsi bitartean gordetzeko. Aldi baterako <strong>"
-#~ "%1</strong> fitxategi hau ezin izan du ezabatu."
+#~ "fitxategi berria zama-jaitsi bitartean gordetzeko. Aldi baterako "
+#~ "<strong>%1</strong> fitxategi hau ezin izan du ezabatu."
 
 #~ msgid "Could Not Rename Original File"
 #~ msgstr "Ezin izan du jatorrizko fitxategia berrizendatu"
@@ -3176,8 +3390,8 @@ msgstr "Txertatu itauneko leku-marka"
 #~ msgstr "Ezin izan du aldi baterako fitxategia berrizendatu"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "Eskatutako eragiketak aldi baterako <strong>%1</strong> fitxategia "
 #~ "sortzea behar zuen, baina ezin izan du sortu."
@@ -3683,9 +3897,9 @@ msgstr "Txertatu itauneko leku-marka"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Hau da sarrerarekin elkartutako kokalekua. Baliodun edozein URL "
 #~ "erabil daiteke. Adibidez:<br /><br />%1<br />http://www.kde.org<br /"
@@ -3851,14 +4065,14 @@ msgstr "Txertatu itauneko leku-marka"
 #~ "Gailu honetako fitxategi bat edo gehiago irekita dago aplikazio batean."
 
 #~ msgid ""
-#~ "One or more files on this device are opened in application <application>"
-#~ "\"%2\"</application>."
+#~ "One or more files on this device are opened in application "
+#~ "<application>\"%2\"</application>."
 #~ msgid_plural ""
 #~ "One or more files on this device are opened in following applications: "
 #~ "<application>%2</application>."
 #~ msgstr[0] ""
-#~ "Gailu honetako fitxategi bat edo gehiago irekita dago <application>"
-#~ "\"%2\"</application> aplikazioan."
+#~ "Gailu honetako fitxategi bat edo gehiago irekita dago "
+#~ "<application>\"%2\"</application> aplikazioan."
 #~ msgstr[1] ""
 #~ "Gailu honetako fitxategi bat edo gehiago irekita dago ondoko "
 #~ "aplikazioetan: <application>\"%2\"</application>."
@@ -5763,9 +5977,9 @@ msgstr "Txertatu itauneko leku-marka"
 #~ "started. This visual feedback may appear as a busy cursor or in the "
 #~ "taskbar."
 #~ msgstr ""
-#~ "Hautatu aukera hau zure aplikazioa abiatu dela jakinaraztea nahi baduzu."
-#~ "Jakinarazpen ikusgarria kurtsore lanpetu gisa edo ataza-barran ager "
-#~ "daiteke."
+#~ "Hautatu aukera hau zure aplikazioa abiatu dela jakinaraztea nahi "
+#~ "baduzu.Jakinarazpen ikusgarria kurtsore lanpetu gisa edo ataza-barran "
+#~ "ager daiteke."
 
 #~ msgid "Enable launch feedback"
 #~ msgstr "Gaitu abiarazte berrelikadura"
@@ -6647,9 +6861,9 @@ msgstr "Txertatu itauneko leku-marka"
 
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Benetan ezabatu nahi duzu elementu hau betirako?<nl/><nl/><filename>%1</"
 #~ "filename><nl/><nl/><emphasis strong='true'>Ekintza hau ezin da desegin.</"
@@ -6689,13 +6903,13 @@ msgstr "Txertatu itauneko leku-marka"
 #~ "delete them instead?<nl/><nl/><emphasis strong='true'>This action cannot "
 #~ "be undone.</emphasis>"
 #~ msgstr[0] ""
-#~ "%1 elementu hau zakarrontzira eramatea huts egin du handiegia delako."
-#~ "Horren ordez betirako ezabatu?<nl/><emphasis strong='true'>Ekintza hau "
-#~ "ezin da desegin.</emphasis>"
+#~ "%1 elementu hau zakarrontzira eramatea huts egin du handiegia "
+#~ "delako.Horren ordez betirako ezabatu?<nl/><emphasis strong='true'>Ekintza "
+#~ "hau ezin da desegin.</emphasis>"
 #~ msgstr[1] ""
-#~ "%1 elementu hauek zakarrontzira eramatea huts egin du handiegiak direlako."
-#~ "Horren ordez betirako ezabatu?<nl/><emphasis strong='true'>Ekintza hau "
-#~ "ezin da desegin.</emphasis>"
+#~ "%1 elementu hauek zakarrontzira eramatea huts egin du handiegiak "
+#~ "direlako.Horren ordez betirako ezabatu?<nl/><emphasis "
+#~ "strong='true'>Ekintza hau ezin da desegin.</emphasis>"
 
 #~ msgctxt "@info"
 #~ msgid "Do you really want to move this %1 item to the Trash?"
@@ -8179,8 +8393,8 @@ msgstr "Txertatu itauneko leku-marka"
 #~ "izartxoak, galdera-markak...) ez dutela.<br /><br /><u>BALIOZKO "
 #~ "adibidezko sarrerak:</u><br/><code>http://nireenpresa.com, 192.168.10.1, "
 #~ "nireenpresa.com, localhost, http://localhost</code><br /><br /"
-#~ "><u>BALIOGABEKO adibidezko sarrerak:</u><br /><code>http://nire enpresa."
-#~ "com, http:/nireenpresa,com fitxategia:/localhost</code></qt>"
+#~ "><u>BALIOGABEKO adibidezko sarrerak:</u><br /><code>http://nire "
+#~ "enpresa.com, http:/nireenpresa,com fitxategia:/localhost</code></qt>"
 
 #~ msgid "Enter the URL or address that should use the above proxy settings:"
 #~ msgstr "Sartu goiko proxy ezarpenak erabiliko dituen URL edo helbidea:"
@@ -8195,8 +8409,9 @@ msgstr "Txertatu itauneko leku-marka"
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>Sartu baliozko helbide edo URL bat.<br /><br /><b><u>OHARRA:</u></b> "
 #~ "Komodinen bat-egitea (adibidez <code>*.kde.org</code>) ez da onartzen. "

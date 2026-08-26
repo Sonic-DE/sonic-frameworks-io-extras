@@ -90,8 +90,8 @@ msgstr "Foar in diel fer&stjoerde triemmen markearje"
 #| "will be removed once the transfer is complete.</p>"
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Markearret FTP-triemmen dy foar in diel ferstjoerd binne nei de tsjinner."
@@ -1143,6 +1143,192 @@ msgstr ""
 msgid "Insert query placeholder"
 msgstr ""
 
+#: proxy/ui/main.qml:33
+#, fuzzy, kde-format
+#| msgid ""
+#| "You have to restart the running applications for these changes to take "
+#| "effect."
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Om dizze ynstellings te aktivearjen moat de rinnende applikaasjes werstart "
+"wurde."
+
+#: proxy/ui/main.qml:49
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@label"
+msgid "No proxy"
+msgstr "&Proxy"
+
+#: proxy/ui/main.qml:65
+#, fuzzy, kde-format
+#| msgid "U&se proxy configuration URL:"
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Dit URL-adres foar de proksykonfiguraasje brûke:"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+
+#: proxy/ui/main.qml:83
+#, fuzzy, kde-format
+#| msgid "U&se proxy configuration URL:"
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Dit URL-adres foar de proksykonfiguraasje brûke:"
+
+#: proxy/ui/main.qml:104
+#, fuzzy, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Kin de triem %1 net iepenje."
+
+#: proxy/ui/main.qml:119
+#, fuzzy, kde-format
+#| msgid "U&se proxy configuration URL:"
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Dit URL-adres foar de proksykonfiguraasje brûke:"
+
+#: proxy/ui/main.qml:129
+#, fuzzy, kde-format
+#| msgid "Auto &Detect"
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Auto-ûnt&dekke"
+
+#: proxy/ui/main.qml:137
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "&Proxy"
+
+#: proxy/ui/main.qml:143
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "&Proxy"
+
+#: proxy/ui/main.qml:149
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "&Proxy"
+
+#: proxy/ui/main.qml:155
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "&Proxy"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, fuzzy, kde-format
+#| msgid "E&xceptions"
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "U&tsûnderings"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr ""
+
+#: proxy/ui/main.qml:171
+#, fuzzy, kde-format
+#| msgid "Show the &value of the environment variables"
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Wearde fan de omjouwings%fariabele sjen litte"
+
+#: proxy/ui/main.qml:178
+#, fuzzy, kde-format
+#| msgid "A&utomatically detect proxy configuration"
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Proxykonfiguraasje a&utomatysk ûntdekke"
+
+#: proxy/ui/main.qml:196
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "&Proxy"
+
+#: proxy/ui/main.qml:219
+#, fuzzy, kde-format
+#| msgid "&Use the same proxy server for all protocols"
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "De&selde proxy brûke foar alle protokollen"
+
+#: proxy/ui/main.qml:233
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "&Proxy"
+
+#: proxy/ui/main.qml:256
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "&Proxy"
+
+#: proxy/ui/main.qml:279
+#, fuzzy, kde-format
+#| msgid "&Proxy"
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "&Proxy"
+
+#: proxy/ui/main.qml:320
+#, fuzzy, kde-format
+#| msgid "Use proxy only for entries in this list"
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Proxy allinnich brûke foar items yn dizze list"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr ""
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr ""
+
+#: proxy/ui/main.qml:410
+#, fuzzy, kde-format
+#| msgid "Manual Proxy Configuration"
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Proxy konfiguraasje mei de hân ynstelle"
+
+#: proxy/ui/main.qml:411
+#, fuzzy, kde-format
+#| msgid "U&se proxy configuration URL:"
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Dit URL-adres foar de proksykonfiguraasje brûke:"
+
 #, fuzzy
 #~| msgid "Default password:"
 #~ msgid "Search for Web search keywords"
@@ -1364,8 +1550,8 @@ msgstr ""
 #~ "<qt>\n"
 #~ "Saneamde koekjes fan tredden ôfkarre. Dit binne koekjes dy net ôfkomstich "
 #~ "binne fan de side dy't jo besikje. Bygelyks, as jo de side <b>www.kde.nl</"
-#~ "b> besjogge mei dizze opsje ynskeakele, dan sille allinne koekjes fan www."
-#~ "kde.nl neffens jo ynstellings ferwurke wurde. Alle oare koekjes sille "
+#~ "b> besjogge mei dizze opsje ynskeakele, dan sille allinne koekjes fan "
+#~ "www.kde.nl neffens jo ynstellings ferwurke wurde. Alle oare koekjes sille "
 #~ "automatysk ôfkarre wurde. Hjirmei beheinne jo de kâns dat sidebehearders "
 #~ "in profiel opbouwe kinne fan jo dagelikse ynternetgewoanten.\n"
 #~ "</qt>"
@@ -1540,8 +1726,8 @@ msgstr ""
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -2189,10 +2375,10 @@ msgstr ""
 #~| "party maintainer of this software by submitting a high quality bug "
 #~| "report. If the software is provided by a third party, please contact "
 #~| "them directly. Otherwise, first look to see if the same bug has been "
-#~| "submitted by someone else by searching at the <a href=\"http://bugs.kde."
-#~| "org/\">KDE bug reporting website</a>. If not, take note of the details "
-#~| "given above, and include them in your bug report, along with as many "
-#~| "other details as you think might help."
+#~| "submitted by someone else by searching at the <a href=\"http://"
+#~| "bugs.kde.org/\">KDE bug reporting website</a>. If not, take note of the "
+#~| "details given above, and include them in your bug report, along with as "
+#~| "many other details as you think might help."
 #~ msgid ""
 #~ "When all else fails, please consider helping the KDE team or the third "
 #~ "party maintainer of this software by submitting a high quality bug "
@@ -2367,8 +2553,9 @@ msgstr ""
 #~ msgstr ""
 #~ "Jo kinne in sykaksje útfiere op it Ynternet foar in KDE-programma (kio-"
 #~ "slave of ioslave neamt) dat dit protokol stipet. De plakken wêr't jo "
-#~ "sykje kinne binne û.o. <a href=\"http://kde-apps.org/\">http://kde-apps."
-#~ "org</a> en <a href=\"http://freshmeat.net/\">http://freshmeat.net</a>."
+#~ "sykje kinne binne û.o. <a href=\"http://kde-apps.org/\">http://kde-"
+#~ "apps.org</a> en <a href=\"http://freshmeat.net/\">http://freshmeat.net</"
+#~ "a>."
 
 #~ msgid "URL Does Not Refer to a Resource."
 #~ msgstr "URL-adres ferwiist net nei in boarne."
@@ -2399,8 +2586,8 @@ msgstr ""
 #~ "The requested action is not supported by the KDE program which is "
 #~ "implementing the <strong>%1</strong> protocol."
 #~ msgstr ""
-#~ "De frege aksje wurdt net stipe troch it KDE-programma dat it protokol <b>"
-#~ "%1</b> oanlevere hat."
+#~ "De frege aksje wurdt net stipe troch it KDE-programma dat it protokol "
+#~ "<b>%1</b> oanlevere hat."
 
 #~ msgid ""
 #~ "This error is very much dependent on the KDE program. The additional "
@@ -2588,8 +2775,8 @@ msgstr ""
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "Yn UNIX-kriten is it meastentiids mooglik om in triem of map te keppeljen "
 #~ "oan in oare namme en/of lokaasje. Under it kopiearjen detektearre KDE in "
@@ -2940,8 +3127,8 @@ msgstr ""
 
 #, fuzzy
 #~| msgid ""
-#~| "An attempt to alter the permissions on the specified resource <strong>"
-#~| "%1</strong> failed."
+#~| "An attempt to alter the permissions on the specified resource "
+#~| "<strong>%1</strong> failed."
 #~ msgid ""
 #~ "An attempt to change the ownership of the specified resource <strong>%1</"
 #~ "strong> failed."
@@ -2965,8 +3152,8 @@ msgstr ""
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has unexpectedly terminated."
 #~ msgstr ""
-#~ "It programma op jo kompjûter dat tagong ferlient oan it protokol <strong>"
-#~ "%1</strong> waard ûnferwachte beëinige."
+#~ "It programma op jo kompjûter dat tagong ferlient oan it protokol "
+#~ "<strong>%1</strong> waard ûnferwachte beëinige."
 
 #~ msgid "Out of Memory"
 #~ msgstr "Te min ûnthâld"
@@ -2975,8 +3162,9 @@ msgstr ""
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol could not obtain the memory required to continue."
 #~ msgstr ""
-#~ "It programma op jo kompjûter dat tagong ferlient oan it protokol <strong>"
-#~ "%1</strong> koe it ûnthâld, fereaske om fierder te gean, net reservearje."
+#~ "It programma op jo kompjûter dat tagong ferlient oan it protokol "
+#~ "<strong>%1</strong> koe it ûnthâld, fereaske om fierder te gean, net "
+#~ "reservearje."
 
 #~ msgid "Unknown Proxy Host"
 #~ msgstr "Unbekende proksy-host"
@@ -3016,15 +3204,17 @@ msgstr ""
 
 #, fuzzy
 #~| msgid ""
-#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://bugs.kde."
-#~| "org/</a> to inform the KDE team of the unsupported authentication method."
+#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://"
+#~| "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~| "authentication method."
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
-#~ "Graach in programmearflater-rapport stjoere nei <a href=\"http://bugs.kde."
-#~ "org/\">http://bugs.kde.org/</a>om it KDE-team op de hichte te stellen fan "
-#~ "de autentifikaasjemetoade dy 't net stipe wurdt."
+#~ "Graach in programmearflater-rapport stjoere nei <a href=\"http://"
+#~ "bugs.kde.org/\">http://bugs.kde.org/</a>om it KDE-team op de hichte te "
+#~ "stellen fan de autentifikaasjemetoade dy 't net stipe wurdt."
 
 #~ msgid "Request Aborted"
 #~ msgstr "Fersyk ôfbrutsen"
@@ -3155,11 +3345,11 @@ msgstr ""
 #~ msgstr "De orizjinele triem koe net op'e nij beneamd wurde"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
-#~ "De frege hanneling fereaske in oanmeitsjen fan in tydlike triem, <strong>"
-#~ "%1</strong>, mar dy koe net oanmakke wurde."
+#~ "De frege hanneling fereaske in oanmeitsjen fan in tydlike triem, "
+#~ "<strong>%1</strong>, mar dy koe net oanmakke wurde."
 
 #~ msgid "Could Not Create Link"
 #~ msgstr "De keppeling koe net makke wurde"
@@ -3703,9 +3893,9 @@ msgstr ""
 #~| "browse to an appropriate URL.</qt>"
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Dit is de lokaasje dêr 't de ynfier jo bringe sil. Jo kinne elts "
 #~ "jildich URL-adres brûke. Bygelyks<p>%1 <br>http://www.kde.org<br>ftp://"
@@ -7330,8 +7520,8 @@ msgstr ""
 #~| "instead, use the top level address of a site to make generic matches; "
 #~| "for example, if you want all KDE sites to receive a fake browser "
 #~| "identification, you would enter <code>.kde.org</code> - the fake "
-#~| "identity would then be sent to any KDE site that ends with <code>kde."
-#~| "org</code>.\n"
+#~| "identity would then be sent to any KDE site that ends with "
+#~| "<code>kde.org</code>.\n"
 #~| "</qt>"
 #~ msgid ""
 #~ "<qt>\n"
@@ -7862,8 +8052,8 @@ msgstr ""
 #~ "\">bookmarks:/</a>.</p>"
 #~ msgstr ""
 #~ "<h1>Myn blêdwizers</h1><p>Dizze module lit jo it blêdwizer thúsblêd "
-#~ "ynstelle.</p><p>It blêdwizer thúsblêd is tagonglik op <a href="
-#~ "\"bookmarks:/\">blêdwizers:/</a>.</p>"
+#~ "ynstelle.</p><p>It blêdwizer thúsblêd is tagonglik op <a "
+#~ "href=\"bookmarks:/\">blêdwizers:/</a>.</p>"
 
 #~ msgid ""
 #~ "If this option is unchecked, bookmarks at the root of the hierarchy (not "
@@ -8121,8 +8311,9 @@ msgstr ""
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>Fier in jildich (URL-)adres yn. <br /><br /><b><u>Taljochting:</u></"
 #~ "b> jokertekens lykas <code>*.kde.nl</code> wurde net stipe. As jo wolle "
@@ -8136,8 +8327,8 @@ msgstr ""
 #~ "will be ignored."
 #~ msgstr ""
 #~ "It adres fan it skript mei de automatyske proxykonfiguraasje is "
-#~ "ûnjildich. Herstel dit foardat jo trochgean. Oars geane de feroarings dy;"
-#~ "t jo makke ha ferlern."
+#~ "ûnjildich. Herstel dit foardat jo trochgean. Oars geane de feroarings "
+#~ "dy;t jo makke ha ferlern."
 
 #~ msgid ""
 #~ "<qt>The proxy settings you specified are invalid.<br /><br />Please click "
@@ -8322,9 +8513,9 @@ msgstr ""
 #~ "are actually offered by the host. <i>Never</i> means that you will never "
 #~ "have the links to the services. In both cases you will not contact the "
 #~ "host, so nobody will ever regard you as an attacker.<br /><br />More "
-#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-home."
-#~ "sourceforge.net\">the LISa Homepage</a> or contact Alexander Neundorf &lt;"
-#~ "<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">the LISa Homepage</a> or contact Alexander "
+#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 #~ msgstr ""
 #~ "<h1>Lokaal-netwurk-blêdzje</h1>Hjir kinne jo <b>\"Netwurkomjouwing\"</b> "
 #~ "ynstelle. Jo kinne de LISa-daemon en de io-slave \"lan:/\" of de ResLISa-"
@@ -8337,10 +8528,10 @@ msgstr ""
 #~ "of net oanbean wurde troch de host. <i>Nea</i> jout oan dat jo nea "
 #~ "keppelings nei de tsjinsten hawwe. Yn beide gefallen nimme jo gjin "
 #~ "kontakt op mei de host, sa dat gjinien jo mear oansjochtt as in oanfoller."
-#~ "<br /><br />Mear ynformaasje oer <b>LISa</b> kinne jo fine op <a href="
-#~ "\"http://lisa-home.sourceforge.net\">LISa's webside</a>. Of nim kontakt "
-#~ "op mei Alexander Neundorf &lt;<a href=\"mailto:neundorf@kde.org"
-#~ "\">neundorf@kde.org</a>&gt;."
+#~ "<br /><br />Mear ynformaasje oer <b>LISa</b> kinne jo fine op <a "
+#~ "href=\"http://lisa-home.sourceforge.net\">LISa's webside</a>. Of nim "
+#~ "kontakt op mei Alexander Neundorf &lt;<a "
+#~ "href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 
 #~ msgid "&Windows Shares"
 #~ msgstr "&Windows-netwurk"

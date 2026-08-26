@@ -82,8 +82,8 @@ msgstr "&Markera delvis uppladdade filer"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Markerar filer delvis uppladdade via SMB, SFTP och andra protokoll.</"
@@ -774,11 +774,10 @@ msgid "Preferred"
 msgstr "Föredragna"
 
 #: webshortcuts/ikwsopts.cpp:104
-#, fuzzy, kde-kuit-format
-#| msgid "Choose a delimiter to mark the Web search keyword."
+#, kde-kuit-format
 msgctxt "@info:tooltip"
 msgid "Check to select this web search keyword as preferred."
-msgstr "Välj en avgränsare för att markera webbsökningsnyckelordet."
+msgstr "Markera för att välja webbsökningsnyckelordet som föredraget."
 
 #: webshortcuts/ikwsopts.cpp:224
 #, kde-format
@@ -802,6 +801,12 @@ msgid ""
 "the KDE project using the Google search engine, you can simply type "
 "<icode>gg:KDE</icode> or <icode>google:KDE</icode>.</para>"
 msgstr ""
+"<para>Webbsökningsnyckelord gör det möjligt att snabbt söka eller slå upp "
+"ord på Internet. De fungerar vid sökning i Plasmas <application>Kör program</"
+"application>, på adressraden i <application>Konqueror</application> och i "
+"alla andra program som stöder dem. För att till exempel söka efter "
+"information om KDE-projektet med hjälp av Googles sökgränssnitt kan man helt "
+"enkelt skriva <icode>gg:KDE</icode> eller <icode>google:KDE</icode>.</para>"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbEnableShortcuts)
 #: webshortcuts/ikwsopts_ui.ui:17
@@ -810,6 +815,8 @@ msgid ""
 "Check to recognise and use the web search keywords in applications that can "
 "use them"
 msgstr ""
+"Markera för att känna igen och använda webbsökord i program som kan använda "
+"dem"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbEnableShortcuts)
 #: webshortcuts/ikwsopts_ui.ui:20
@@ -821,7 +828,7 @@ msgstr "Aktivera w&ebbsökningsnyckelord"
 #: webshortcuts/ikwsopts_ui.ui:36
 #, kde-format
 msgid "<a href=\"whatsthis\">How do these work?</a>"
-msgstr ""
+msgstr "<a href=\"whatsthis\">Hur fungerar de här?</a>"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbUseSelectedShortcutsOnly)
 #: webshortcuts/ikwsopts_ui.ui:52
@@ -833,6 +840,10 @@ msgid ""
 "Konqueror when text on a page is selected) will only show the preferred "
 "keywords.</p>"
 msgstr ""
+"<p>Markera för att bara använda de föredragna sökorden för webbsökning, som "
+"valts i listan nedan, där det behövs.</p><p>Om det är markerat visar program "
+"som bara kan använda ett begränsat antal sökord (till exempel Konqueror när "
+"text på en sida är markerad) bara de föredragna sökorden.</p>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbUseSelectedShortcutsOnly)
 #: webshortcuts/ikwsopts_ui.ui:55
@@ -897,6 +908,10 @@ msgid ""
 "example in Konqueror's address bar.  This keyword will be used for the "
 "search. To disable this feature select <tt>(None)</tt> from the list.</p>"
 msgstr ""
+"<p>Använd ett förvalt webbsökningsnyckelord.</p><p>Det kan användas av "
+"program som automatiskt söker om inmatningen inte känns igen, till exempel "
+"på adressraden i Konqueror. Nyckelordet användas för sökningen. För att "
+"inaktivera funktionen, välj <tt>(Inget)</tt> i listan.</p>"
 
 #. i18n: ectx: property (text), widget (QLabel, lbDelimiter)
 #: webshortcuts/ikwsopts_ui.ui:202
@@ -906,10 +921,7 @@ msgstr "Nyc&kelordsavgränsning:"
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, cmbDelimiter)
 #: webshortcuts/ikwsopts_ui.ui:221
-#, fuzzy, kde-format
-#| msgid ""
-#| "Choose the delimiter that separates the keyword from the phrase or word "
-#| "to be searched."
+#, kde-format
 msgid ""
 "Choose the delimiter to separate the keyword from the phrase or word to be "
 "searched."
@@ -1111,6 +1123,171 @@ msgstr "Te&ckenuppsättning:"
 msgid "Insert query placeholder"
 msgstr "Infoga frågemarkör"
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr "Starta om program som körs för att ändringarna ska få effekt för dem."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Ingen proxy"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Detektera proxyinställning automatiskt"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Automatisk inställning, även känd som Web Proxy Auto-Discovery (WPAD), är "
+"nästan aldrig den rätta inställningen. Att aktivera det när det inte behövs "
+"kan sakta ner nätverksåtkomst och göra nätverket mindre säkert. Din "
+"nätverksadministratör vet om det måste aktiveras."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Använd webbadress för automatisk proxyinställning"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Välj fil…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Använd systemets proxyinställning"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Detektera automatiskt"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP-proxy:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL-proxy:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP-proxy:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS-proxy:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Undantag:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Lista av IP-adresser åtskilda av kommatecken"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Visa värdena för miljövariabler"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Använd manuellt angiven proxyinställning"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP-proxy"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Använd den här proxyservern för alla protokoll"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL-proxy"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP-proxy"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS-proxy"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Använd enbart proxyinställningar för adresser i undantagslistan"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "Webbadress:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Port:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Öppna automatisk proxyinställningsfil"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Automatiska proxyinställningsfiler (*.pac)"
+
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
 #~ "Check this box to select the highlighted Web search keyword as preferred."
@@ -1165,8 +1342,9 @@ msgstr "Infoga frågemarkör"
 #~ "<html><head/><body><p>Välj ett förvalt webbsökningsnyckelord.</p><p>Det "
 #~ "låter program automatiskt konvertera det inskrivna ordet eller meningen "
 #~ "till förfrågningar med webbsökningsnyckelord när de inte kan filtreras "
-#~ "till en riktig webbadress.</p><p>Välj <span style=\" font-weight:600;"
-#~ "\">Inget</span> i listan för att inaktivera funktionen.</p></body></html>"
+#~ "till en riktig webbadress.</p><p>Välj <span style=\" font-"
+#~ "weight:600;\">Inget</span> i listan för att inaktivera funktionen.</p></"
+#~ "body></html>"
 
 #~ msgid "The minimum file size for keeping aborted downloads"
 #~ msgstr "Den minimala filstorleken för att behålla avbrutna nerladdningar"
@@ -1556,8 +1734,8 @@ msgstr "Infoga frågemarkör"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -1610,9 +1788,7 @@ msgstr "Infoga frågemarkör"
 
 #~ msgctxt "EMAIL OF TRANSLATORS"
 #~ msgid "Your emails"
-#~ msgstr ""
-#~ "d96reftl@dtek.chalmers.se,awl@hem.passagen.se,pelinstr@algonet.se,"
-#~ "newzella@linux.nu,stefan.asserhall@gmail.com"
+#~ msgstr "d96reftl@dtek.chalmers.se,awl@hem.passagen.se,pelinstr@algonet.se,newzella@linux.nu,stefan.asserhall@gmail.com"
 
 #~ msgid "Could not modify the ownership of file %1"
 #~ msgstr "Kunde inte ändra ägare av filen %1"
@@ -2283,8 +2459,8 @@ msgstr "Infoga frågemarkör"
 #~ "tredjepartsutvecklaren av den här programvaran genom att skicka in en "
 #~ "felrapport av hög kvalitet. Om programvaran tillhandahålls av tredjepart, "
 #~ "kontakta dem direkt. Annars, titta först om samma fel redan har "
-#~ "rapporterats av någon annan genom att leta på <a href=\"https://bugs.kde."
-#~ "org/\">KDE:s webbplats för felrapportering</a>. Om inte, notera "
+#~ "rapporterats av någon annan genom att leta på <a href=\"https://"
+#~ "bugs.kde.org/\">KDE:s webbplats för felrapportering</a>. Om inte, notera "
 #~ "informationen som anges ovan och ta med den i felrapporten, tillsammans "
 #~ "med så mycket övrig information som du tror kan vara till hjälp."
 
@@ -2434,8 +2610,8 @@ msgstr "Infoga frågemarkör"
 #~ msgstr ""
 #~ "Du kan söka på Internet efter KDE-program (som kallas kioslave eller "
 #~ "ioslave) som stödjer det här protokollet. Platser att leta på omfattar <a "
-#~ "href=\"https://kde-apps.org/\">https://kde-apps.org/</a> och <a href="
-#~ "\"http://freshmeat.net/\">http://freshmeat.net/</a>."
+#~ "href=\"https://kde-apps.org/\">https://kde-apps.org/</a> och <a "
+#~ "href=\"http://freshmeat.net/\">http://freshmeat.net/</a>."
 
 #~ msgid "URL Does Not Refer to a Resource."
 #~ msgstr "Webbadressen anger inte en resurs."
@@ -2554,8 +2730,8 @@ msgstr "Infoga frågemarkör"
 #~ "An unknown host error indicates that the server with the requested name, "
 #~ "<strong>%1</strong>, could not be located on the Internet."
 #~ msgstr ""
-#~ "Felet okänd värddator anger att servern med det begärda namnet <strong>"
-#~ "%1</strong>, inte kunde hittas på Internet."
+#~ "Felet okänd värddator anger att servern med det begärda namnet "
+#~ "<strong>%1</strong>, inte kunde hittas på Internet."
 
 #~ msgid ""
 #~ "The name that you typed, %1, may not exist: it may be incorrectly typed."
@@ -2657,8 +2833,8 @@ msgstr "Infoga frågemarkör"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "Unix-miljöer kan vanligtvis länka en fil eller katalog till ett annat "
 #~ "namn och/eller plats. Under den begärda kopieringen, upptäckte KDE en "
@@ -3063,8 +3239,9 @@ msgstr "Infoga frågemarkör"
 #~ "inte stöds av KDE-programmet som implementerar protokollet %1."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Skicka gärna en felrapport till <a href=\"https://bugs.kde.org/\">https://"
 #~ "bugs.kde.org/</a>, för att informera KDE-gruppen om metoden för "
@@ -3168,8 +3345,8 @@ msgstr "Infoga frågemarkör"
 #~ "<strong>%1</strong> could not be deleted."
 #~ msgstr ""
 #~ "Den begärda åtgärden krävde att en tillfällig fil skapades där den nya "
-#~ "filen sparades medan den laddades ner. Den här tillfälliga filen <strong>"
-#~ "%1</strong>, kunde inte tas bort."
+#~ "filen sparades medan den laddades ner. Den här tillfälliga filen "
+#~ "<strong>%1</strong>, kunde inte tas bort."
 
 #~ msgid "Could Not Rename Original File"
 #~ msgstr "Kunde inte byta namn på ursprunglig fil"
@@ -3185,8 +3362,8 @@ msgstr "Infoga frågemarkör"
 #~ msgstr "Kunde inte byta namn på tillfällig fil"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "Den begärda åtgärden krävde att en tillfällig fil, <strong>%1</strong>, "
 #~ "skapades, men den kunde inte skapas."
@@ -3298,8 +3475,8 @@ msgstr "Infoga frågemarkör"
 
 #, fuzzy
 #~| msgid ""
-#~| "klauncher could not find or start the plugin which provides the protocol."
-#~| "This means you may have an outdated version of the plugin."
+#~| "klauncher could not find or start the plugin which provides the "
+#~| "protocol.This means you may have an outdated version of the plugin."
 #~ msgid ""
 #~ "klauncher could not find or start the plugin which provides the protocol. "
 #~ "This means you may have an outdated version of the plugin."
@@ -3704,14 +3881,15 @@ msgstr "Infoga frågemarkör"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Det här är platsen som hör ihop med en knapp. Alla giltiga "
-#~ "webbadresser kan användas. Till exempel:<br /><br />%1<br />http://kde."
-#~ "org<br />ftp://ftp.kde.org/pub/kde/stable<br /><br />Genom att klicka på "
-#~ "knappen intill textrutan kan du bläddra till en lämplig webbadress.</qt>"
+#~ "webbadresser kan användas. Till exempel:<br /><br />%1<br />http://"
+#~ "kde.org<br />ftp://ftp.kde.org/pub/kde/stable<br /><br />Genom att klicka "
+#~ "på knappen intill textrutan kan du bläddra till en lämplig webbadress.</"
+#~ "qt>"
 
 #~ msgid "&Location:"
 #~ msgstr "&Plats:"
@@ -5325,8 +5503,8 @@ msgstr "Infoga frågemarkör"
 #~ "Do you really want to move this item to the Trash?<nl/><filename>%1</"
 #~ "filename>"
 #~ msgstr ""
-#~ "Vill du verkligen flytta detta objekt till papperskorgen?<nl/><filename>"
-#~ "%1</filename>"
+#~ "Vill du verkligen flytta detta objekt till papperskorgen?<nl/"
+#~ "><filename>%1</filename>"
 
 #~ msgid "Do you really want to move this item to the Trash?"
 #~ msgid_plural "Do you really want to move these %1 items to the Trash?"
@@ -6676,9 +6854,9 @@ msgstr "Infoga frågemarkör"
 #~| "</emphasis>"
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Vill du verkligen ta bort detta objekt permanent?<nl/><filename>%1</"
 #~ "filename><nl/><nl/><emphasis strong='true'>Åtgärden kan inte ångras.</"
@@ -8052,8 +8230,8 @@ msgstr "Infoga frågemarkör"
 #~ "\">bookmarks:/</a>.</p>"
 #~ msgstr ""
 #~ "<h1>Mina bokmärken</h1><p>Den här modulen låter dig ställa in bokmärkenas "
-#~ "hemsida.</p><p>Bokmärkenas hemsida är tillgänglig som <a href="
-#~ "\"bookmarks:/\">bookmarks:/</a>.</p>"
+#~ "hemsida.</p><p>Bokmärkenas hemsida är tillgänglig som <a "
+#~ "href=\"bookmarks:/\">bookmarks:/</a>.</p>"
 
 #~ msgid ""
 #~ "If this option is unchecked, bookmarks at the root of the hierarchy (not "
@@ -8182,9 +8360,9 @@ msgstr "Infoga frågemarkör"
 #~ "platforms, such system proxy settings are usually defined through "
 #~ "environment variables. The following environment variables are detected "
 #~ "and used when present: <span style=\" font-weight:600;\">HTTP_PROXY</"
-#~ "span>,  <span style=\" font-weight:600;\">HTTPS_PROXY</span>, <span style="
-#~ "\" font-weight:600;\">FTP_PROXY</span>, <span style=\" font-weight:600;"
-#~ "\">NO_PROXY.</span></p>\n"
+#~ "span>,  <span style=\" font-weight:600;\">HTTPS_PROXY</span>, <span "
+#~ "style=\" font-weight:600;\">FTP_PROXY</span>, <span style=\" font-"
+#~ "weight:600;\">NO_PROXY.</span></p>\n"
 #~ "<p style=\"-qt-paragraph-type:empty; margin-top:12px; margin-bottom:12px; "
 #~ "margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"
 #~ "\"></p></body></html>"
@@ -8212,10 +8390,10 @@ msgstr "Infoga frågemarkör"
 #~ "right:0px; -qt-block-indent:0; text-indent:0px;\">På Unix- och Linux-"
 #~ "plattformar definieras oftast sådana systemproxyinställningar via "
 #~ "miljövariabler. Följande miljövariabler detekteras och används om de "
-#~ "finns: <span style=\" font-weight:600;\">HTTP_PROXY</span>,  <span style="
-#~ "\" font-weight:600;\">HTTPS_PROXY</span>, <span style=\" font-weight:600;"
-#~ "\">FTP_PROXY</span>, <span style=\" font-weight:600;\">NO_PROXY.</span></"
-#~ "p>\n"
+#~ "finns: <span style=\" font-weight:600;\">HTTP_PROXY</span>,  <span "
+#~ "style=\" font-weight:600;\">HTTPS_PROXY</span>, <span style=\" font-"
+#~ "weight:600;\">FTP_PROXY</span>, <span style=\" font-"
+#~ "weight:600;\">NO_PROXY.</span></p>\n"
 #~ "<p style=\"-qt-paragraph-type:empty; margin-top:12px; margin-bottom:12px; "
 #~ "margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"
 #~ "\"></p></body></html>"
@@ -8282,8 +8460,8 @@ msgstr "Infoga frågemarkör"
 #~ "</style></head><body style=\" font-family:'Bitstream Vera Sans'; font-"
 #~ "size:9pt; font-weight:400; font-style:normal;\">\n"
 #~ "<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-"
-#~ "right:0px; -qt-block-indent:0; text-indent:0px;\">Ange miljövariabeln, t."
-#~ "ex. <span style=\" font-weight:600;\">NO_PROXY</span>, som används för "
+#~ "right:0px; -qt-block-indent:0; text-indent:0px;\">Ange miljövariabeln, "
+#~ "t.ex. <span style=\" font-weight:600;\">NO_PROXY</span>, som används för "
 #~ "att lagra adressen till platser där proxyservern inte ska användas.</p>\n"
 #~ "<p style=\" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-"
 #~ "right:0px; -qt-block-indent:0; text-indent:0px;\">Som ett alternativ kan "
@@ -8322,9 +8500,9 @@ msgstr "Infoga frågemarkör"
 #~ "font-family:'Sans Serif';\"></p>\n"
 #~ "<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-"
 #~ "right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-"
-#~ "family:'Sans Serif';\">Additionally, you can also enter IP addresses, e."
-#~ "g. 127.0.0.1 and IP addresses with a subnet, e.g. 192.168.0.1/24.</span></"
-#~ "p>\n"
+#~ "family:'Sans Serif';\">Additionally, you can also enter IP addresses, "
+#~ "e.g. 127.0.0.1 and IP addresses with a subnet, e.g. 192.168.0.1/24.</"
+#~ "span></p>\n"
 #~ "<p style=\"-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; "
 #~ "margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; "
 #~ "font-family:'Sans Serif';\"></p></body></html>"
@@ -8506,10 +8684,10 @@ msgstr "Infoga frågemarkör"
 #~ "<qt>Försäkra dig om att ingen av adresserna eller webbadresserna du angav "
 #~ "innehåller felaktiga tecken eller jokertecken såsom mellanslag, "
 #~ "asterisker (*) eller frågetecken (?).<br /><br /><u>Exempel på GILTIGA "
-#~ "värden:</u><br /><code>http://mitt_foretag.se, 192.168.10.1, mitt_foretag."
-#~ "se, localhost, http://localhost</code><br /><br /><u>Exempel på felaktiga "
-#~ "värden:</u><br /><code>http://mitt foretag.se, http:/mitt_foretag,se "
-#~ "file:/localhost</code></qt>"
+#~ "värden:</u><br /><code>http://mitt_foretag.se, 192.168.10.1, "
+#~ "mitt_foretag.se, localhost, http://localhost</code><br /><br /><u>Exempel "
+#~ "på felaktiga värden:</u><br /><code>http://mitt foretag.se, http:/"
+#~ "mitt_foretag,se file:/localhost</code></qt>"
 
 #~ msgid "Enter the URL or address that should use the above proxy settings:"
 #~ msgstr ""
@@ -8526,8 +8704,9 @@ msgstr "Infoga frågemarkör"
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>Skriv in en giltig adress eller webbadress.<br /><br /"
 #~ "><b><u>Observera:</u></b>Matchning med jokertecken som <code>*.kde.org</"
@@ -8722,9 +8901,9 @@ msgstr "Infoga frågemarkör"
 #~ "are actually offered by the host. <i>Never</i> means that you will never "
 #~ "have the links to the services. In both cases you will not contact the "
 #~ "host, so nobody will ever regard you as an attacker.<br /><br />More "
-#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-home."
-#~ "sourceforge.net\">the LISa Homepage</a> or contact Alexander Neundorf &lt;"
-#~ "<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">the LISa Homepage</a> or contact Alexander "
+#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 #~ msgstr ""
 #~ "<h1>Bläddring i lokalt nätverk</h1>Här ställer du in ditt <b>\"Nätverk\"</"
 #~ "b>. Du kan antingen använda LISa-demonen och lan:/ I/O-slaven eller "
@@ -8737,10 +8916,10 @@ msgstr "Infoga frågemarkör"
 #~ "värddatorn eller inte. <i>Aldrig</i> betyder att du aldrig kommer att ha "
 #~ "några länkar till tjänsterna. I båda fallen kommer du inte att ansluta "
 #~ "till värddatorn, så ingen kan någonsin anse att du försöker göra en "
-#~ "attack.<br /><br />Mer information om <b>LISa</b> hittar du på <a href="
-#~ "\"http://lisa-home.sourceforge.net\">LISas hemsida</a> eller genom att "
-#~ "kontakta Alexander Neundorf &lt;<a href=\"mailto:neundorf@kde.org"
-#~ "\">neundorf@kde.org</a>&gt;."
+#~ "attack.<br /><br />Mer information om <b>LISa</b> hittar du på <a "
+#~ "href=\"http://lisa-home.sourceforge.net\">LISas hemsida</a> eller genom "
+#~ "att kontakta Alexander Neundorf &lt;<a "
+#~ "href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 
 #~ msgid "&Windows Shares"
 #~ msgstr "Utdelade &Windows-kataloger"

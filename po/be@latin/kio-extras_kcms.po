@@ -13,9 +13,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: KBabel 1.11.4\n"
-"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
-"%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || n%10>=5 && n%10<=9 || n"
-"%100>=11 && n%100<=14 ? 2 : 3);\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || n%10>=5 && n%10<=9 || "
+"n%100>=11 && n%100<=14 ? 2 : 3);\n"
 "X-Crowdin-Project: 86ff119b1606fcaa910d6b44fc14b611\n"
 "X-Crowdin-Project-ID: 127\n"
 "X-Crowdin-Language: be\n"
@@ -83,8 +83,8 @@ msgstr "Paznačać &častkova spampavanyja fajly"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Paznačać častkova spampavanyja fajly praz SMB, SFTP i inšyja pratakoly.</"
@@ -1107,11 +1107,11 @@ msgstr "&Nazva:"
 #| "unmodified query string.<br/>You can use \\{1} ... \\{n} to specify "
 #| "certain words from the query and \\{name} to specify a value given by "
 #| "name=value in the user query.<br/>In addition it is possible to specify "
-#| "multiple references (names, numbers and strings) at once (\\{name1,"
-#| "name2,...,\"string\"}).<br/>The first matching value (from the left) will "
-#| "be used as the substitution value for the resulting URI.<br/>A quoted "
-#| "string can be used as the default value if nothing matches from the left "
-#| "of the reference list.\n"
+#| "multiple references (names, numbers and strings) at once (\\"
+#| "{name1,name2,...,\"string\"}).<br/>The first matching value (from the "
+#| "left) will be used as the substitution value for the resulting URI.<br/>A "
+#| "quoted string can be used as the default value if nothing matches from "
+#| "the left of the reference list.\n"
 #| "</qt>"
 msgid ""
 "<qt>\n"
@@ -1237,6 +1237,192 @@ msgstr "&Kadavannie:"
 #, kde-format
 msgid "Insert query placeholder"
 msgstr "Ustavić zapaŭniaĺnik zapytu"
+
+#: proxy/ui/main.qml:33
+#, fuzzy, kde-format
+#| msgid ""
+#| "You have to restart the running applications for these changes to take "
+#| "effect."
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr "Kab zmieny nabyli moc, treba pierazapuscić zapuščanyja prahramy."
+
+#: proxy/ui/main.qml:49
+#, fuzzy, kde-format
+#| msgid "No Proxy"
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Niama proksi"
+
+#: proxy/ui/main.qml:65
+#, fuzzy, kde-format
+#| msgid "Detect proxy configuration automatically"
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Aŭtamatyčna naladžvać proksi"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+
+#: proxy/ui/main.qml:83
+#, fuzzy, kde-format
+#| msgid "Use proxy auto configuration URL:"
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Vykarystoŭvać URL-adras dlia aŭtamatyčnaha naladžvannia proksi:"
+
+#: proxy/ui/main.qml:104
+#, fuzzy, kde-format
+#| msgid "Cannot open file"
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Nie ŭdalosia adkryć fajl"
+
+#: proxy/ui/main.qml:119
+#, fuzzy, kde-format
+#| msgid "Use system proxy configuration:"
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Vykarystoŭvać sistemnuju kanfihuracyju proksi:"
+
+#: proxy/ui/main.qml:129
+#, fuzzy, kde-format
+#| msgid "Auto D&etect"
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Aŭtamatyčnaje &vyjaŭliennie"
+
+#: proxy/ui/main.qml:137
+#, fuzzy, kde-format
+#| msgid "HTTP Proxy:"
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP proksi:"
+
+#: proxy/ui/main.qml:143
+#, fuzzy, kde-format
+#| msgid "SSL Proxy:"
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "Proksi SSL:"
+
+#: proxy/ui/main.qml:149
+#, fuzzy, kde-format
+#| msgid "FTP Proxy:"
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "Proksi FTP:"
+
+#: proxy/ui/main.qml:155
+#, fuzzy, kde-format
+#| msgid "SOCKS Proxy:"
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS proksi:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, fuzzy, kde-format
+#| msgid "Exceptions:"
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Vykliučenni:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr ""
+
+#: proxy/ui/main.qml:171
+#, fuzzy, kde-format
+#| msgid "Show the &value of the environment variables"
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Pakazać &značenni zmiennych asiaroddzia"
+
+#: proxy/ui/main.qml:178
+#, fuzzy, kde-format
+#| msgid "Use manually specified proxy configuration:"
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Vykarystoŭvać ulasnaručna vyznačanuju kanfihuracyju proksi:"
+
+#: proxy/ui/main.qml:196
+#, fuzzy, kde-format
+#| msgid "HTTP Proxy:"
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP proksi:"
+
+#: proxy/ui/main.qml:219
+#, fuzzy, kde-format
+#| msgid "Use this proxy server for a&ll protocols"
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Vykarystoŭvać hety proksi-siervier dlia &ŭsich pratakolaŭ"
+
+#: proxy/ui/main.qml:233
+#, fuzzy, kde-format
+#| msgid "SSL Proxy:"
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "Proksi SSL:"
+
+#: proxy/ui/main.qml:256
+#, fuzzy, kde-format
+#| msgid "FTP Proxy:"
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "Proksi FTP:"
+
+#: proxy/ui/main.qml:279
+#, fuzzy, kde-format
+#| msgid "SOCKS Proxy:"
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS proksi:"
+
+#: proxy/ui/main.qml:320
+#, fuzzy, kde-format
+#| msgid "Use proxy settings only for addresses in the Exceptions list"
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Vykarystoŭvać nalady proksi toĺki dlia adrasoŭ sa spisa vykliučenniaŭ"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr ""
+
+#: proxy/ui/main.qml:387
+#, fuzzy, kde-format
+#| msgid "Port:"
+msgctxt "@label"
+msgid "Port:"
+msgstr "Port:"
+
+#: proxy/ui/main.qml:410
+#, fuzzy, kde-format
+#| msgid "Manual Proxy Configuration"
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Samastojnaje nastaŭliennie proksi"
+
+#: proxy/ui/main.qml:411
+#, fuzzy, kde-format
+#| msgid "Use proxy auto configuration URL:"
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Vykarystoŭvać URL-adras dlia aŭtamatyčnaha naladžvannia proksi:"
 
 #, fuzzy
 #~| msgctxt "@info:tooltip"
@@ -1752,8 +1938,8 @@ msgstr "Ustavić zapaŭniaĺnik zapytu"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -2639,8 +2825,8 @@ msgstr "Ustavić zapaŭniaĺnik zapytu"
 #~ msgstr ""
 #~ "<strong>U</strong>niform <strong>R</strong>esource <strong>L</"
 #~ "strong>locator (URL), jaki vy ŭviali, byŭ niapraviĺna adfarmatavany. "
-#~ "Farmat URL zvyčajna nastupny:<blockquote><strong>protocol://user:"
-#~ "password@www.example.org:port/folder/filename.extension?query=value</"
+#~ "Farmat URL zvyčajna nastupny:<blockquote><strong>protocol://"
+#~ "user:password@www.example.org:port/folder/filename.extension?query=value</"
 #~ "strong></blockquote>"
 
 #~ msgid "Unsupported Protocol %1"
@@ -2848,8 +3034,8 @@ msgstr "Ustavić zapaŭniaĺnik zapytu"
 #~ "This means that an attempt to enter (in other words, to open) the "
 #~ "requested folder <strong>%1</strong> was rejected."
 #~ msgstr ""
-#~ "Heta aznačaje, što sproba pierajsci (adkryć) u zapytany kataloh <strong>"
-#~ "%1</strong> byla adchilienaja."
+#~ "Heta aznačaje, što sproba pierajsci (adkryć) u zapytany kataloh "
+#~ "<strong>%1</strong> byla adchilienaja."
 
 #~ msgid "Folder Listing Unavailable"
 #~ msgstr "Spis niedastupny"
@@ -2902,8 +3088,8 @@ msgstr "Ustavić zapaŭniaĺnik zapytu"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "U asiaroddziach UNIX zvyčajna možna zviazać fajl abo kataloh z asobnaj "
 #~ "nazvaj i(abo) razmiaščenniem. Padčas vykanannia apieracyi kapijavannia "
@@ -3315,8 +3501,9 @@ msgstr "Ustavić zapaŭniaĺnik zapytu"
 #~ "padtrymlivajecca prahramaj KDE, jakaja realizuje pratakol %1."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Kab paviedamić kamandzie KDE pra mietad aŭtentyfikacyi, jaki nie "
 #~ "padtrymlivajecca, adpraŭcie spravazdaču na <a href=\"https://bugs.kde.org/"
@@ -3332,8 +3519,8 @@ msgstr "Ustavić zapaŭniaĺnik zapytu"
 #~ "The program on the server which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an internal error: %2."
 #~ msgstr ""
-#~ "Prahrama na sierviery, jakaja zabiaspiečvaje dostup da pratakola <strong>"
-#~ "%1</strong>, paviedamila pra ŭnutranuju pamylku: %2."
+#~ "Prahrama na sierviery, jakaja zabiaspiečvaje dostup da pratakola "
+#~ "<strong>%1</strong>, paviedamila pra ŭnutranuju pamylku: %2."
 
 #~ msgid ""
 #~ "This is most likely to be caused by a bug in the server program. Please "
@@ -3430,15 +3617,15 @@ msgstr "Ustavić zapaŭniaĺnik zapytu"
 #~ "The requested operation required the renaming of the original file "
 #~ "<strong>%1</strong>, however it could not be renamed."
 #~ msgstr ""
-#~ "Zapytanaja apieracyja patrabavala zmieny nazvy aryhinaĺnaha fajla <strong>"
-#~ "%1</strong>, alie nazvu nie ŭdalosia zmianić."
+#~ "Zapytanaja apieracyja patrabavala zmieny nazvy aryhinaĺnaha fajla "
+#~ "<strong>%1</strong>, alie nazvu nie ŭdalosia zmianić."
 
 #~ msgid "Could Not Rename Temporary File"
 #~ msgstr "Nie ŭdalosia zmianić nazvu časovaha fajla"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "Zapytanaja apieracyja patrabavala stvarennia časovaha fajla <strong>%1</"
 #~ "strong>, alie jaho nie ŭdalosia stvaryć."
@@ -3555,8 +3742,8 @@ msgstr "Ustavić zapaŭniaĺnik zapytu"
 
 #, fuzzy
 #~| msgid ""
-#~| "klauncher could not find or start the plugin which provides the protocol."
-#~| "This means you may have an outdated version of the plugin."
+#~| "klauncher could not find or start the plugin which provides the "
+#~| "protocol.This means you may have an outdated version of the plugin."
 #~ msgid ""
 #~ "klauncher could not find or start the plugin which provides the protocol. "
 #~ "This means you may have an outdated version of the plugin."
@@ -3969,9 +4156,9 @@ msgstr "Ustavić zapaŭniaĺnik zapytu"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Heta razmiaščennie, zviazanaje z zapisam. Možna vykarystoŭvać liuby "
 #~ "sapraŭdny URL. Napryklad:<br /><br />%1<br />http://www.kde.org<br /"
@@ -5677,8 +5864,8 @@ msgstr "Ustavić zapaŭniaĺnik zapytu"
 #~ "Do you really want to move this item to the Trash?<nl/><filename>%1</"
 #~ "filename>"
 #~ msgstr ""
-#~ "Sapraŭdy chočacie pieramiascić hety eliemient u smietnicu?<nl/><filename>"
-#~ "%1</filename>"
+#~ "Sapraŭdy chočacie pieramiascić hety eliemient u smietnicu?<nl/"
+#~ "><filename>%1</filename>"
 
 #, fuzzy
 #~| msgid "Do you really want to move this item to the Trash?"
@@ -7112,9 +7299,9 @@ msgstr "Ustavić zapaŭniaĺnik zapytu"
 #~| "emphasis>"
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Sapraŭdy chočacie nazaŭsiody vydalić eliemient?<nl/><filename>%1</"
 #~ "filename><nl/><nl/><emphasis strong=true>Hetaje dziejannie nieĺha "
@@ -7346,10 +7533,10 @@ msgstr "Ustavić zapaŭniaĺnik zapytu"
 #~ "cookie. Napryklad, vy možacie ŭchvalić usie fajly cookie z vašaha "
 #~ "ŭliubionana handliovaha sajta. Dlia hetaha vam treba pierajsci na hety "
 #~ "kankretny sajt i, kali pierad vami zjavicca dyjalohavaje akno cookie, "
-#~ "nacisnuć na <i> Hety damien </i>, va ŭkladcy \"Užyć da\" abrać \"Uchvalić"
-#~ "\" abo prosta ŭviesci nazvu sajta va ŭkladcy <i> Palityka adnosna damiena "
-#~ "</i> i abrać uchvaliennie. Heta dasć vam mahčymasć atrymlivać fajly "
-#~ "cookie z nadziejnych veb-sajtaŭ biez pacviardžennia.</p>"
+#~ "nacisnuć na <i> Hety damien </i>, va ŭkladcy \"Užyć da\" abrać "
+#~ "\"Uchvalić\" abo prosta ŭviesci nazvu sajta va ŭkladcy <i> Palityka "
+#~ "adnosna damiena </i> i abrać uchvaliennie. Heta dasć vam mahčymasć "
+#~ "atrymlivać fajly cookie z nadziejnych veb-sajtaŭ biez pacviardžennia.</p>"
 
 #~ msgid ""
 #~ "<h1>Network Preferences</h1>Here you can define the behavior of KDE "
@@ -7424,11 +7611,11 @@ msgstr "Ustavić zapaŭniaĺnik zapytu"
 #~ "<h1>Paliepšany ahliad</h1> U hetym moduli vy možacie naladzić niekatoryja "
 #~ "paliepšanyja funkcyi ahliadu ŭ KDE. <h2>Kliučavyja slovy sieciŭnaha "
 #~ "pošuku</h2>Kliučavyja slovy sieciŭnaha pošuku - heta chutki sposab "
-#~ "karystannia sistemami pošuku. Napryklad, uviadzicie \"duckduckgo:frobozz"
-#~ "\" abo \"dd:frobozz\", i vaš veb-braŭzier vykanaje pošuk u DuckDuckGo pa "
-#~ "slovie \"frobozz\". Jašče prasciej: prosta nacisnicie Alt+F2 (kali vy nie "
-#~ "zmianili spalučennie klaviš) i ŭviadzicie skarot u dyjalohavym aknie "
-#~ "vykanannia zahadu."
+#~ "karystannia sistemami pošuku. Napryklad, uviadzicie "
+#~ "\"duckduckgo:frobozz\" abo \"dd:frobozz\", i vaš veb-braŭzier vykanaje "
+#~ "pošuk u DuckDuckGo pa slovie \"frobozz\". Jašče prasciej: prosta "
+#~ "nacisnicie Alt+F2 (kali vy nie zmianili spalučennie klaviš) i ŭviadzicie "
+#~ "skarot u dyjalohavym aknie vykanannia zahadu."
 
 #~ msgctxt "@info:whatsthis"
 #~ msgid ""

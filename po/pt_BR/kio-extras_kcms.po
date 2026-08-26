@@ -92,8 +92,8 @@ msgstr "Marcar arquivos &parcialmente enviados"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Marca arquivos FTP parcialmente enviados através do SMB, SFTP e outros "
@@ -825,8 +825,8 @@ msgstr ""
 "<application>KRunner</application> do Plasma, na barra de endereços do "
 "<application>Konqueror</application> e em qualquer outro aplicativo que as "
 "suporte. Por exemplo, para pesquisar informações sobre o projeto KDE usando "
-"o mecanismo de busca do Google, você pode simplesmente digitar <icode>gg:"
-"KDE</icode> ou <icode>google:KDE</icode>.</para>"
+"o mecanismo de busca do Google, você pode simplesmente digitar "
+"<icode>gg:KDE</icode> ou <icode>google:KDE</icode>.</para>"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbEnableShortcuts)
 #: webshortcuts/ikwsopts_ui.ui:17
@@ -1063,11 +1063,11 @@ msgstr ""
 "texto de pesquisa não-modificado.<br/>Você pode usar \\{1} ... \\{n} para "
 "especificar certas palavras da pesquisa e \\{nome} para especificar um valor "
 "dado por 'nome=valor' na pesquisa do usuário.<br/>Adicionalmente é possível "
-"especificar múltiplas referências (nomes, números e texto) de uma vez "
-"(\\{nome1,nome2,...,\"texto\"}).<br/>O primeiro valor correspondente (a "
-"partir da esquerda) será usado como valor de substituição para a URI "
-"resultante.<br/>Um texto entre aspas pode ser usado como valor padrão se "
-"nada combinar a partir da esquerda da lista de referência.\n"
+"especificar múltiplas referências (nomes, números e texto) de uma vez (\\"
+"{nome1,nome2,...,\"texto\"}).<br/>O primeiro valor correspondente (a partir "
+"da esquerda) será usado como valor de substituição para a URI resultante.<br/"
+">Um texto entre aspas pode ser usado como valor padrão se nada combinar a "
+"partir da esquerda da lista de referência.\n"
 "</qt>"
 
 #. i18n: ectx: property (text), widget (QLabel, lbQuery)
@@ -1150,6 +1150,175 @@ msgstr "&Conjunto de caracteres:"
 msgid "Insert query placeholder"
 msgstr "Insere o item de substituição da pesquisa"
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Reinicie os aplicativos em execução para que essas alterações entrem em "
+"vigor neles."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Sem proxy"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Detectar automaticamente a configuração do proxy"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Configuração Automática, também conhecida como Descoberta Automática de "
+"Proxy na Web (WPAD), quase nunca é a configuração correta. Habilitá-la "
+"quando não é necessária pode diminuir a velocidade do acesso à rede e tornar "
+"sua rede menos segura. Seu administrador de rede saberá se habilitá-la é "
+"necessário."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Usar URL de configuração automática do proxy"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Escolher arquivo…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Usar configuração de proxy do sistema"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Detectar automaticamente"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "Proxy HTTP:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "Proxy SSL:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "Proxy FTP:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "Proxy SOCKS:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Exceções:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Lista de endereços IP separados por vírgulas"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Mostrar o valor das variáveis de ambiente"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Usar configuração de proxy especificada manualmente"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "Proxy HTTP"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Usar este servidor proxy para todos os protocolos"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "Proxy SSL"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "Proxy FTP"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "Proxy SOCKS"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr ""
+"Usar configurações de proxy apenas para os endereços da lista de exceções"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Porta:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Abrir arquivo de configuração automática de proxy"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Arquivos de configuração automática de proxy (*.pac)"
+
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
 #~ "Check this box to select the highlighted Web search keyword as preferred."
@@ -1207,8 +1376,8 @@ msgstr "Insere o item de substituição da pesquisa"
 #~ "padrão.</p><p>Isto permite aos aplicativos converterem automaticamente a "
 #~ "palavra ou frase digitada para pesquisa com palavras-chave de pesquisa na "
 #~ "web, quando não possam ser filtradas para uma URL adequada.</p><p>Para "
-#~ "desativar esta funcionalidade, selecione <span style=\" font-weight:600;"
-#~ "\">Nenhum</span> na lista. </p></body></html>"
+#~ "desativar esta funcionalidade, selecione <span style=\" font-"
+#~ "weight:600;\">Nenhum</span> na lista. </p></body></html>"
 
 #~ msgid "The minimum file size for keeping aborted downloads"
 #~ msgstr "O tamanho mínimo de arquivo para manter downloads interrompidos"
@@ -1612,8 +1781,8 @@ msgstr "Insere o item de substituição da pesquisa"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -2332,9 +2501,9 @@ msgstr "Insere o item de substituição da pesquisa"
 #~ "deste software, através da submissão de um relatório de erros de alta "
 #~ "qualidade. Se o software é fornecido por terceiros, por favor, contate-os "
 #~ "diretamente. Caso contrário, primeiramente procure ver se o mesmo erro "
-#~ "foi relatado por outra pessoa, através de uma pesquisa no <a href="
-#~ "\"https://bugs.kde.org/\">Página de relatórios de erros do KDE </a>. Se "
-#~ "não existir um relatório para o problema em questão, tome nota dos "
+#~ "foi relatado por outra pessoa, através de uma pesquisa no <a "
+#~ "href=\"https://bugs.kde.org/\">Página de relatórios de erros do KDE </a>. "
+#~ "Se não existir um relatório para o problema em questão, tome nota dos "
 #~ "detalhes fornecidos anteriormente, e inclua-os em seu relatório de erro, "
 #~ "juntamente com todos os outros detalhes que você acredita que possam "
 #~ "ajudar."
@@ -2386,9 +2555,9 @@ msgstr "Insere o item de substituição da pesquisa"
 #~ "This means that the contents of the requested file or folder <strong>%1</"
 #~ "strong> could not be retrieved, as read access could not be obtained."
 #~ msgstr ""
-#~ "Isto quer dizer que o conteúdo do arquivo ou pasta requisitados <strong>"
-#~ "%1</strong> não pôde ser recuperado, pois não existe acesso para leitura "
-#~ "do mesmo."
+#~ "Isto quer dizer que o conteúdo do arquivo ou pasta requisitados "
+#~ "<strong>%1</strong> não pôde ser recuperado, pois não existe acesso para "
+#~ "leitura do mesmo."
 
 #~ msgid "You may not have permissions to read the file or open the folder."
 #~ msgstr "Você pode não ter permissões para ler o arquivo ou abrir a pasta."
@@ -2414,9 +2583,9 @@ msgstr "Insere o item de substituição da pesquisa"
 #~ "strong> protocol could not be found or started. This is usually due to "
 #~ "technical reasons."
 #~ msgstr ""
-#~ "O programa no seu computador que fornece acesso para o protocolo <strong>"
-#~ "%1</strong> não pode ser encontrado ou iniciado. Isto ocorre normalmente "
-#~ "por razões técnicas."
+#~ "O programa no seu computador que fornece acesso para o protocolo "
+#~ "<strong>%1</strong> não pode ser encontrado ou iniciado. Isto ocorre "
+#~ "normalmente por razões técnicas."
 
 #~ msgid ""
 #~ "The program which provides compatibility with this protocol may not have "
@@ -2481,8 +2650,8 @@ msgstr "Insere o item de substituição da pesquisa"
 #~ msgstr ""
 #~ "Você pode fazer uma pesquisa na Internet por um plugin de software "
 #~ "(chamado de \"KIO worker\") que suporte este protocolo. Os locais para "
-#~ "pesquisa incluem <a href=\"https://store.kde.org/\">https://store.kde."
-#~ "org</a>."
+#~ "pesquisa incluem <a href=\"https://store.kde.org/\">https://"
+#~ "store.kde.org</a>."
 
 #~ msgid "URL Does Not Refer to a Resource."
 #~ msgstr "A URL não referencia um recurso."
@@ -2602,8 +2771,8 @@ msgstr "Insere o item de substituição da pesquisa"
 #~ "An unknown host error indicates that the server with the requested name, "
 #~ "<strong>%1</strong>, could not be located on the Internet."
 #~ msgstr ""
-#~ "Um erro de máquina desconhecida indica que o servidor com o nome <strong>"
-#~ "%1</strong> não pôde ser localizado na Internet."
+#~ "Um erro de máquina desconhecida indica que o servidor com o nome "
+#~ "<strong>%1</strong> não pôde ser localizado na Internet."
 
 #~ msgid ""
 #~ "The name that you typed, %1, may not exist: it may be incorrectly typed."
@@ -2706,8 +2875,8 @@ msgstr "Insere o item de substituição da pesquisa"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "Ambientes UNIX são geralmente capazes de vincular (link) um arquivo ou "
 #~ "pasta para um nome e/ou localização separado. Durante a operação de cópia "
@@ -3012,8 +3181,9 @@ msgstr "Insere o item de substituição da pesquisa"
 #~ "The specified request asked that the transfer of file <strong>%1</strong> "
 #~ "be resumed at a certain point of the transfer. This was not possible."
 #~ msgstr ""
-#~ "A requisição especificada pediu que a transferência do arquivo <strong>"
-#~ "%1</strong> fosse continuada de um certo ponto. Isto não foi possível."
+#~ "A requisição especificada pediu que a transferência do arquivo "
+#~ "<strong>%1</strong> fosse continuada de um certo ponto. Isto não foi "
+#~ "possível."
 
 #~ msgid "The protocol, or the server, may not support file resuming."
 #~ msgstr ""
@@ -3118,8 +3288,9 @@ msgstr "Insere o item de substituição da pesquisa"
 #~ "suportado pelo programa do KDE, implementando o protocolo %1."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Por favor, envie um relatório para <a href=\"https://bugs.kde.org/"
 #~ "\">https://bugs.kde.org/</a>, para informar ao time do KDE sobre o método "
@@ -3190,8 +3361,8 @@ msgstr "Insere o item de substituição da pesquisa"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an unknown error: %2."
 #~ msgstr ""
-#~ "O programa no seu computador que fornece acesso para o protocolo <strong>"
-#~ "%1</strong> reportou um erro desconhecido: %2."
+#~ "O programa no seu computador que fornece acesso para o protocolo "
+#~ "<strong>%1</strong> reportou um erro desconhecido: %2."
 
 #~ msgid "Unknown Interruption"
 #~ msgstr "Interrupção desconhecida"
@@ -3200,8 +3371,8 @@ msgstr "Insere o item de substituição da pesquisa"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an interruption of an unknown type: %2."
 #~ msgstr ""
-#~ "O programa no seu computador que fornece acesso para o protocolo <strong>"
-#~ "%1</strong> reportou uma interrupção de tipo desconhecido: %2."
+#~ "O programa no seu computador que fornece acesso para o protocolo "
+#~ "<strong>%1</strong> reportou uma interrupção de tipo desconhecido: %2."
 
 #~ msgid "Could Not Delete Original File"
 #~ msgstr "Não foi possível excluir o arquivo original"
@@ -3234,15 +3405,15 @@ msgstr "Insere o item de substituição da pesquisa"
 #~ "The requested operation required the renaming of the original file "
 #~ "<strong>%1</strong>, however it could not be renamed."
 #~ msgstr ""
-#~ "A operação requisitada depende da renomeação do arquivo original <strong>"
-#~ "%1</strong>, entretanto, ele não pôde ser renomeado."
+#~ "A operação requisitada depende da renomeação do arquivo original "
+#~ "<strong>%1</strong>, entretanto, ele não pôde ser renomeado."
 
 #~ msgid "Could Not Rename Temporary File"
 #~ msgstr "Não foi possível renomear o arquivo temporário"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "A operação requisitada necessita da criação de um arquivo temporário "
 #~ "<strong>%1</strong>, entretanto, ele não pôde ser criado."
@@ -3747,9 +3918,9 @@ msgstr "Insere o item de substituição da pesquisa"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Esta é a localização associada à entrada. Qualquer URL válida pode "
 #~ "ser usada. Por exemplo:<br /><br />%1<br />http://www.kde.org<br />ftp://"
@@ -3914,8 +4085,8 @@ msgstr "Insere o item de substituição da pesquisa"
 #~ msgstr "Um ou mais arquivos estão abertos dentro de um aplicativo."
 
 #~ msgid ""
-#~ "One or more files on this device are opened in application <application>"
-#~ "\"%2\"</application>."
+#~ "One or more files on this device are opened in application "
+#~ "<application>\"%2\"</application>."
 #~ msgid_plural ""
 #~ "One or more files on this device are opened in following applications: "
 #~ "<application>%2</application>."
@@ -5108,8 +5279,8 @@ msgstr "Insere o item de substituição da pesquisa"
 #~ "'url' trash:/\""
 #~ msgstr ""
 #~ "O programa auxiliar para o tratamento da lixeira do KDE.\n"
-#~ "Nota: para mover os arquivos para a lixeira, não utilize o ktrash, e sim o"
-#~ "\"kioclient move 'url' trash:/\""
+#~ "Nota: para mover os arquivos para a lixeira, não utilize o ktrash, e sim "
+#~ "o\"kioclient move 'url' trash:/\""
 
 #~ msgid "Empty the contents of the trash"
 #~ msgstr "Limpa o conteúdo da lixeira"
@@ -6750,9 +6921,9 @@ msgstr "Insere o item de substituição da pesquisa"
 
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Deseja realmente excluir este item de forma permanente?<nl/><nl/"
 #~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>Esta ação não "
@@ -7513,9 +7684,9 @@ msgstr "Insere o item de substituição da pesquisa"
 #~ "permitidos. Em vez disso, digite o endereço de mais alto nível do site, "
 #~ "fazendo combinações genéricas para todas as localizações encontradas "
 #~ "abaixo dele. Por exemplo, se você deseja que todos os sites do KDE "
-#~ "recebam uma identificação de navegador falsa, você deve digitar <code>kde."
-#~ "org</code> - a identidade falsa seria então enviada para qualquer site do "
-#~ "KDE que finalize com <code>kde.org</code>.</p>\n"
+#~ "recebam uma identificação de navegador falsa, você deve digitar "
+#~ "<code>kde.org</code> - a identidade falsa seria então enviada para "
+#~ "qualquer site do KDE que finalize com <code>kde.org</code>.</p>\n"
 #~ "</qt>"
 
 #~ msgid "&When browsing the following site:"

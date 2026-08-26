@@ -151,8 +151,8 @@ msgstr "Marcar os ficheiros enviados &parcialmente"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Marca os ficheiros de SMB, SFTP e doutros protocolos parcialmente "
@@ -187,8 +187,9 @@ msgid ""
 "will be removed once the transfer is complete.</p>"
 msgstr ""
 "<p>Marca os ficheiros de FTP parcialmente enviados.</p><p>Quando esta opção "
-"estiver activa, os ficheiros enviados parcialmente irão ter uma extensão \"."
-"part\". Esta extensão será removida assim que a transferência terminar.</p>"
+"estiver activa, os ficheiros enviados parcialmente irão ter uma extensão "
+"\".part\". Esta extensão será removida assim que a transferência terminar.</"
+"p>"
 
 #. i18n: ectx: property (whatsThis), widget (QWidget, ProxyDialogUI)
 #: proxy/kproxydlg.ui:20
@@ -397,9 +398,9 @@ msgstr ""
 "'proxy' acima.</p>\n"
 "<p>Se deseja excluir todas as máquinas para um dado domínio, então basta "
 "introduzir o nome do domínio antecedido de um ponto. Por exemplo, para "
-"excluir todos os nomes de máquinas para o <i>kde.org</i>, indique <i>.kde."
-"org</i>. Os caracteres especiais como o '*' e o '?' não são suportados e não "
-"farão efeito.</p>\n"
+"excluir todos os nomes de máquinas para o <i>kde.org</i>, indique "
+"<i>.kde.org</i>. Os caracteres especiais como o '*' e o '?' não são "
+"suportados e não farão efeito.</p>\n"
 "<p>Adicionalmente, também poderá introduzir endereços IP, p.ex., 127.0.0.1 e "
 "endereços IP dentro de uma sub-rede, p.ex. 192.168.0.1/24.</p>\n"
 "</qt>"
@@ -716,8 +717,8 @@ msgid ""
 msgstr ""
 "<para>Se esvaziar o caixote do lixo do KDE, só irá remover os itens no lixo "
 "do KDE, enquanto<br/>se esvaziar o Lixo através do Finder, irá remover tudo."
-"</para><para>Os itens no lixo do KDE irão aparecer numa pasta chamada 'KDE."
-"trash' na pasta de Lixo.</para>"
+"</para><para>Os itens no lixo do KDE irão aparecer numa pasta chamada "
+"'KDE.trash' na pasta de Lixo.</para>"
 
 #: trash/kcmtrash.cpp:249
 #, kde-format
@@ -1238,6 +1239,195 @@ msgstr "&Codificação:"
 msgid "Insert query placeholder"
 msgstr "Inserir o item de substituição da pesquisa"
 
+#: proxy/ui/main.qml:33
+#, fuzzy, kde-format
+#| msgid ""
+#| "You have to restart the running applications for these changes to take "
+#| "effect."
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Terá de reiniciar as aplicações em execução para estas alterações fazerem "
+"efeito."
+
+#: proxy/ui/main.qml:49
+#, fuzzy, kde-format
+#| msgid "No Proxy"
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Sem 'Proxy'"
+
+#: proxy/ui/main.qml:65
+#, fuzzy, kde-format
+#| msgid "Detect proxy configuration automatically"
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Detectar automaticamente a configuração do 'proxy'"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+
+#: proxy/ui/main.qml:83
+#, fuzzy, kde-format
+#| msgid "Use proxy auto configuration URL:"
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Usar o URL de configuração automática do 'proxy':"
+
+#: proxy/ui/main.qml:104
+#, fuzzy, kde-format
+#| msgid "Cannot open file"
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Não é possível aceder ao ficheiro"
+
+#: proxy/ui/main.qml:119
+#, fuzzy, kde-format
+#| msgid "Use system proxy configuration:"
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Usar a configuração do 'proxy' do sistema:"
+
+#: proxy/ui/main.qml:129
+#, fuzzy, kde-format
+#| msgid "Auto D&etect"
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "D&etectar Automaticamente"
+
+#: proxy/ui/main.qml:137
+#, fuzzy, kde-format
+#| msgid "HTTP Proxy:"
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "'Proxy' de HTTP:"
+
+#: proxy/ui/main.qml:143
+#, fuzzy, kde-format
+#| msgid "SSL Proxy:"
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "'Proxy' de SSL:"
+
+#: proxy/ui/main.qml:149
+#, fuzzy, kde-format
+#| msgid "FTP Proxy:"
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "'Proxy' de FTP:"
+
+#: proxy/ui/main.qml:155
+#, fuzzy, kde-format
+#| msgid "SOCKS Proxy:"
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "'Proxy' de SOCKS:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, fuzzy, kde-format
+#| msgid "Exceptions:"
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Excepções:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr ""
+
+#: proxy/ui/main.qml:171
+#, fuzzy, kde-format
+#| msgid "Show the &value of the environment variables"
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Mostrar o &valor das variáveis de ambiente"
+
+#: proxy/ui/main.qml:178
+#, fuzzy, kde-format
+#| msgid "Use manually specified proxy configuration:"
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Usar a configuração do 'proxy' definida manualmente:"
+
+#: proxy/ui/main.qml:196
+#, fuzzy, kde-format
+#| msgid "HTTP Proxy:"
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "'Proxy' de HTTP:"
+
+#: proxy/ui/main.qml:219
+#, fuzzy, kde-format
+#| msgid "Use this proxy server for a&ll protocols"
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Usar este servidor 'proxy' para &todos os protocolos"
+
+#: proxy/ui/main.qml:233
+#, fuzzy, kde-format
+#| msgid "SSL Proxy:"
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "'Proxy' de SSL:"
+
+#: proxy/ui/main.qml:256
+#, fuzzy, kde-format
+#| msgid "FTP Proxy:"
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "'Proxy' de FTP:"
+
+#: proxy/ui/main.qml:279
+#, fuzzy, kde-format
+#| msgid "SOCKS Proxy:"
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "'Proxy' de SOCKS:"
+
+#: proxy/ui/main.qml:320
+#, fuzzy, kde-format
+#| msgid "Use proxy settings only for addresses in the Exceptions list"
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr ""
+"Usar a configuração do 'proxy' apenas para os endereços na lista de Excepções"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr ""
+
+#: proxy/ui/main.qml:387
+#, fuzzy, kde-format
+#| msgid "Port:"
+msgctxt "@label"
+msgid "Port:"
+msgstr "Porto:"
+
+#: proxy/ui/main.qml:410
+#, fuzzy, kde-format
+#| msgid "Proxy Authentication Failed."
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "A Autenticação do 'Proxy' Falhou."
+
+#: proxy/ui/main.qml:411
+#, fuzzy, kde-format
+#| msgid "Use proxy auto configuration URL:"
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Usar o URL de configuração automática do 'proxy':"
+
 #, fuzzy
 #~| msgctxt "@info:tooltip"
 #~| msgid ""
@@ -1318,8 +1508,8 @@ msgstr "Inserir o item de substituição da pesquisa"
 #~ "predefinido.</p><p>Isto permite às aplicações converterem automaticamente "
 #~ "a palavra ou frase escrita para pesquisa com palavras-chave de pesquisa "
 #~ "na Web, quando não possam ser filtradas para um URL adequado.</p><p>Para "
-#~ "desactivar esta funcionalidade, seleccione <span style=\" font-weight:600;"
-#~ "\">Nenhuma</span> na lista. </p></body></html>"
+#~ "desactivar esta funcionalidade, seleccione <span style=\" font-"
+#~ "weight:600;\">Nenhuma</span> na lista. </p></body></html>"
 
 #, fuzzy
 #~| msgid " byte"
@@ -1722,13 +1912,13 @@ msgstr "Inserir o item de substituição da pesquisa"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
-#~ "Indique a máquina ou domínio em que se aplica este domínio, p.ex., <b>www."
-#~ "kde.org</b> ou <b>.kde.org</b>.\n"
+#~ "Indique a máquina ou domínio em que se aplica este domínio, p.ex., "
+#~ "<b>www.kde.org</b> ou <b>.kde.org</b>.\n"
 #~ "</qt>"
 
 #~ msgid "Site name:"
@@ -2516,9 +2706,9 @@ msgstr "Inserir o item de substituição da pesquisa"
 #~ "strong> protocol could not be found or started. This is usually due to "
 #~ "technical reasons."
 #~ msgstr ""
-#~ "O programa no seu computador que oferece o acesso ao protocolo <strong>"
-#~ "%1</strong> não pôde ser encontrado ou iniciado. Isto deve-se normalmente "
-#~ "a razões técnicas."
+#~ "O programa no seu computador que oferece o acesso ao protocolo "
+#~ "<strong>%1</strong> não pôde ser encontrado ou iniciado. Isto deve-se "
+#~ "normalmente a razões técnicas."
 
 #~ msgid ""
 #~ "The program which provides compatibility with this protocol may not have "
@@ -2536,8 +2726,8 @@ msgstr "Inserir o item de substituição da pesquisa"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an internal error."
 #~ msgstr ""
-#~ "O programa no seu computador que oferece o acesso ao protocolo <strong>"
-#~ "%1</strong> devolveu um erro interno."
+#~ "O programa no seu computador que oferece o acesso ao protocolo "
+#~ "<strong>%1</strong> devolveu um erro interno."
 
 #~ msgid "Improperly Formatted URL"
 #~ msgstr "URL Formatado Incorrectamente"
@@ -2582,8 +2772,8 @@ msgstr "Inserir o item de substituição da pesquisa"
 #~ msgstr ""
 #~ "Pode efectuar uma pesquisa na Internet por um programa do KDE (ou módulo "
 #~ "do KIO) que suporte este protocolo. Os locais a procurar incluem o <a "
-#~ "href=\"https://kde-apps.org/\">https://kde-apps.org/</a> e o <a href="
-#~ "\"http://freshmeat.net/\">http://freshmeat.net/</a>."
+#~ "href=\"https://kde-apps.org/\">https://kde-apps.org/</a> e o <a "
+#~ "href=\"http://freshmeat.net/\">http://freshmeat.net/</a>."
 
 #~ msgid "URL Does Not Refer to a Resource."
 #~ msgstr "O URL não Referencia um Recurso."
@@ -2802,8 +2992,8 @@ msgstr "Inserir o item de substituição da pesquisa"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "Os ambientes UNIX têm normalmente a possibilidade de ligar um ficheiro ou "
 #~ "pasta a um nome e/ou localização separados. Durante a operação de cópia, "
@@ -2893,8 +3083,8 @@ msgstr "Inserir o item de substituição da pesquisa"
 #~ "of accessing the specific resource, <strong>%1%2</strong>."
 #~ msgstr ""
 #~ "O <b>U</b>niversal <b>R</b>esource <b>L</b>ocation (URL) que indicou não "
-#~ "referencia um mecanismo válido de acesso ao recurso específico, <strong>"
-#~ "%1%2</strong>."
+#~ "referencia um mecanismo válido de acesso ao recurso específico, "
+#~ "<strong>%1%2</strong>."
 
 #~ msgid ""
 #~ "KDE is able to communicate through a protocol within a protocol. This "
@@ -3158,8 +3348,8 @@ msgstr "Inserir o item de substituição da pesquisa"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has unexpectedly terminated."
 #~ msgstr ""
-#~ "O programa no seu computador que oferece o acesso ao protocolo <strong>"
-#~ "%1</strong> terminou inesperadamente."
+#~ "O programa no seu computador que oferece o acesso ao protocolo "
+#~ "<strong>%1</strong> terminou inesperadamente."
 
 #~ msgid "Out of Memory"
 #~ msgstr "Falta de Memória"
@@ -3168,8 +3358,9 @@ msgstr "Inserir o item de substituição da pesquisa"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol could not obtain the memory required to continue."
 #~ msgstr ""
-#~ "O programa no seu computador que oferece o acesso ao protocolo <strong>"
-#~ "%1</strong> não conseguiu obter a memória necessária para continuar."
+#~ "O programa no seu computador que oferece o acesso ao protocolo "
+#~ "<strong>%1</strong> não conseguiu obter a memória necessária para "
+#~ "continuar."
 
 #~ msgid "Unknown Proxy Host"
 #~ msgstr "Servidor 'Proxy' Desconhecido"
@@ -3209,8 +3400,9 @@ msgstr "Inserir o item de substituição da pesquisa"
 #~ "usar não é suportado pelo programa do KDE que implementa o protocolo %1."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Por favor submeta este erro em <a href=\"https://bugs.kde.org/\">https://"
 #~ "bugs.kde.org/</a>, de forma a comunicar à equipa do KDE qual o método de "
@@ -3279,8 +3471,8 @@ msgstr "Inserir o item de substituição da pesquisa"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an unknown error: %2."
 #~ msgstr ""
-#~ "O programa no seu computador que oferece o acesso ao protocolo <strong>"
-#~ "%1</strong> devolveu um erro desconhecido: %2."
+#~ "O programa no seu computador que oferece o acesso ao protocolo "
+#~ "<strong>%1</strong> devolveu um erro desconhecido: %2."
 
 #~ msgid "Unknown Interruption"
 #~ msgstr "Interrupção Desconhecida"
@@ -3289,8 +3481,8 @@ msgstr "Inserir o item de substituição da pesquisa"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an interruption of an unknown type: %2."
 #~ msgstr ""
-#~ "O programa no seu computador que oferece o acesso ao protocolo <strong>"
-#~ "%1</strong> devolveu uma interrupção de tipo desconhecido: %2."
+#~ "O programa no seu computador que oferece o acesso ao protocolo "
+#~ "<strong>%1</strong> devolveu uma interrupção de tipo desconhecido: %2."
 
 #~ msgid "Could Not Delete Original File"
 #~ msgstr "Não Foi Possível Apagar o Ficheiro Original"
@@ -3323,15 +3515,15 @@ msgstr "Inserir o item de substituição da pesquisa"
 #~ "The requested operation required the renaming of the original file "
 #~ "<strong>%1</strong>, however it could not be renamed."
 #~ msgstr ""
-#~ "A operação pedida necessita de mudar o nome ao ficheiro original <strong>"
-#~ "%1</strong>, e tal não foi possível."
+#~ "A operação pedida necessita de mudar o nome ao ficheiro original "
+#~ "<strong>%1</strong>, e tal não foi possível."
 
 #~ msgid "Could Not Rename Temporary File"
 #~ msgstr "Não Foi Possível Mudar o Nome do Ficheiro Temporário"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "A operação pedida necessita de criar um ficheiro temporário <strong>%1</"
 #~ "strong>, e tal não foi possível."
@@ -3837,14 +4029,14 @@ msgstr "Inserir o item de substituição da pesquisa"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Esta é a localização associada com o item. Pode ser usado qualquer "
-#~ "URL válido. Por exemplo:<br/><br/>%1<br/>http://www.kde.org<br/>ftp://ftp."
-#~ "kde.org/pub/kde/stable<br/><br/>Se carregar no botão próximo ao campo de "
-#~ "edição de texto poderá escolher um URL apropriado.</qt>"
+#~ "URL válido. Por exemplo:<br/><br/>%1<br/>http://www.kde.org<br/>ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br/><br/>Se carregar no botão próximo ao campo "
+#~ "de edição de texto poderá escolher um URL apropriado.</qt>"
 
 #~ msgid "&Location:"
 #~ msgstr "&Localização:"
@@ -4006,8 +4198,8 @@ msgstr "Inserir o item de substituição da pesquisa"
 #~ "aplicação."
 
 #~ msgid ""
-#~ "One or more files on this device are opened in application <application>"
-#~ "\"%2\"</application>."
+#~ "One or more files on this device are opened in application "
+#~ "<application>\"%2\"</application>."
 #~ msgid_plural ""
 #~ "One or more files on this device are opened in following applications: "
 #~ "<application>%2</application>."
@@ -6843,9 +7035,9 @@ msgstr "Inserir o item de substituição da pesquisa"
 
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Deseja apagar de forma permanente este item?<nl/><nl/><filename>%1</"
 #~ "filename><nl/><nl/><emphasis strong='true'>Esta acção não pode ser "
@@ -7077,11 +7269,11 @@ msgstr "Inserir o item de substituição da pesquisa"
 #~ "<h1>Navegação Melhorada</h1> Neste módulo, poderá configurar algumas das "
 #~ "funcionalidades de navegação assistida pelo KDE.<h2>Palavras-Chave da "
 #~ "Pesquisa na Web</h2>Estas palavras-chave são uma forma rápida de usar os "
-#~ "motores de busca da Web. Por exemplo, escreva \"duckduckgo:xpto\" ou \"dd:"
-#~ "xpto\" para que o Konqueror faça uma pesquisa no DuckDuckGo por \"xpto\". "
-#~ "Ainda mais simples: basta carregar em Alt+F2 (se não tiver alterado a "
-#~ "combinação de teclas) e indique o atalho na janela para 'Executar um "
-#~ "Comando'."
+#~ "motores de busca da Web. Por exemplo, escreva \"duckduckgo:xpto\" ou "
+#~ "\"dd:xpto\" para que o Konqueror faça uma pesquisa no DuckDuckGo por "
+#~ "\"xpto\". Ainda mais simples: basta carregar em Alt+F2 (se não tiver "
+#~ "alterado a combinação de teclas) e indique o atalho na janela para "
+#~ "'Executar um Comando'."
 
 #~ msgctxt "@info:whatsthis"
 #~ msgid ""
@@ -7098,11 +7290,12 @@ msgstr "Inserir o item de substituição da pesquisa"
 #~ "de pesquisa na Web. As palavras-chave de pesquisa na Web permitem-lhe "
 #~ "procurar rapidamente ou pesquisar por palavras-chave na Internet. Por "
 #~ "exemplo, para procurar informações sobre o projecto KDE no motor de busca "
-#~ "Google, basta escrever <emphasis>gg:KDE</emphasis> ou <emphasis>google:"
-#~ "KDE</emphasis>.</para><para>Se seleccionar um motor de busca predefinido, "
-#~ "as palavras normais ou frases serão pesquisas no motor de busca indicado, "
-#~ "bastando para tal escrevê-las nas aplicações, como o Konqueror, que "
-#~ "tiverem suporte incorporado para essas funcionalidades.</para>"
+#~ "Google, basta escrever <emphasis>gg:KDE</emphasis> ou "
+#~ "<emphasis>google:KDE</emphasis>.</para><para>Se seleccionar um motor de "
+#~ "busca predefinido, as palavras normais ou frases serão pesquisas no motor "
+#~ "de busca indicado, bastando para tal escrevê-las nas aplicações, como o "
+#~ "Konqueror, que tiverem suporte incorporado para essas funcionalidades.</"
+#~ "para>"
 
 #~ msgid "Using sub-URLs with %1 is not supported."
 #~ msgstr "A utilização de sub-URLs em %1 não é suportada."
@@ -7156,8 +7349,8 @@ msgstr "Inserir o item de substituição da pesquisa"
 #~ "<qt>Unable to run the command specified. The file or folder <b>%1</b> "
 #~ "does not exist.</qt>"
 #~ msgstr ""
-#~ "<qt>Não foi possível executar o comando indicado. O ficheiro ou pasta <b>"
-#~ "%1</b> não existe.</qt>"
+#~ "<qt>Não foi possível executar o comando indicado. O ficheiro ou pasta "
+#~ "<b>%1</b> não existe.</qt>"
 
 #~ msgid "Could not find any application or handler for %1"
 #~ msgstr ""

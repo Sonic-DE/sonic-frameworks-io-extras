@@ -86,8 +86,8 @@ msgstr "Nodi ffeiliau a lwythwyd i fyny'n &rhannol"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Noda ffeiliau a lwythwyd i fyny'n rhannol.</p><p>Pan fo'r dewisiad yma'n "
@@ -1184,6 +1184,196 @@ msgstr "&Charset:"
 msgid "Insert query placeholder"
 msgstr "Mewnbynnwch safleddaliwr holiad"
 
+#: proxy/ui/main.qml:33
+#, fuzzy, kde-format
+#| msgid ""
+#| "You have to restart the running applications for these changes to take "
+#| "effect."
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Rhaid i chi ail-gychwyn y cymhwysiadau sy'n rhedeg er mwyn i'r newidiadau "
+"yma ddod i rym."
+
+#: proxy/ui/main.qml:49
+#, fuzzy, kde-format
+#| msgid "No Proxy"
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Dim Dirprwy"
+
+#: proxy/ui/main.qml:65
+#, fuzzy, kde-format
+#| msgid "Detect proxy configuration automatically"
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Synhwyro ffurfweddiad dirprwy yn ymysgogol"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+
+#: proxy/ui/main.qml:83
+#, fuzzy, kde-format
+#| msgid "Use proxy auto configuration URL:"
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Defnyddio'r URL ffurfweddiad ymysgogol dirprwy:"
+
+#: proxy/ui/main.qml:104
+#, fuzzy, kde-format
+#| msgid "Cannot open file"
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Methu agor ffeil"
+
+#: proxy/ui/main.qml:119
+#, fuzzy, kde-format
+#| msgid "Use system proxy configuration:"
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Defnyddio ffurfweddiad dirprwy cyfundrefn:"
+
+#: proxy/ui/main.qml:129
+#, fuzzy, kde-format
+#| msgid "Auto D&etect"
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "&Canfod Ymysgogol"
+
+#: proxy/ui/main.qml:137
+#, fuzzy, kde-format
+#| msgid "HTTP Proxy:"
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "Dirprwy HTTP:"
+
+#: proxy/ui/main.qml:143
+#, fuzzy, kde-format
+#| msgid "SSL Proxy:"
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "Dirprwy SSL:"
+
+#: proxy/ui/main.qml:149
+#, fuzzy, kde-format
+#| msgid "FTP Proxy:"
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "Dirprwy FTP:"
+
+#: proxy/ui/main.qml:155
+#, fuzzy, kde-format
+#| msgid "SOCKS Proxy:"
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "Dirprwy SOCKS:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, fuzzy, kde-format
+#| msgid "Exceptions:"
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Eithriadau:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr ""
+
+#: proxy/ui/main.qml:171
+#, fuzzy, kde-format
+#| msgid "Show the &value of the environment variables"
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Dangos gwerthoedd y &newidynnau amgylchedd"
+
+#: proxy/ui/main.qml:178
+#, fuzzy, kde-format
+#| msgid "Use manually specified proxy configuration:"
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Defnyddiwch ffurfweddiadaeth dirprwy penodwyd â llaw:"
+
+#: proxy/ui/main.qml:196
+#, fuzzy, kde-format
+#| msgid "HTTP Proxy:"
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "Dirprwy HTTP:"
+
+#: proxy/ui/main.qml:219
+#, fuzzy, kde-format
+#| msgid "Use this proxy server for a&ll protocols"
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Defnyddio'r gweinydd dirprwyo&l yma ar gyfer bob protocol"
+
+#: proxy/ui/main.qml:233
+#, fuzzy, kde-format
+#| msgid "SSL Proxy:"
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "Dirprwy SSL:"
+
+#: proxy/ui/main.qml:256
+#, fuzzy, kde-format
+#| msgid "FTP Proxy:"
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "Dirprwy FTP:"
+
+#: proxy/ui/main.qml:279
+#, fuzzy, kde-format
+#| msgid "SOCKS Proxy:"
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "Dirprwy SOCKS:"
+
+#: proxy/ui/main.qml:320
+#, fuzzy, kde-format
+#| msgid "Use proxy settings only for addresses in the Exceptions list"
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr ""
+"Defnyddio gosodiadau dirprwy dim ond ar gyfer cyfeiriadau yn y rhestr "
+"Eithriadau"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr ""
+
+#: proxy/ui/main.qml:387
+#, fuzzy, kde-format
+#| msgid "Port:"
+msgctxt "@label"
+msgid "Port:"
+msgstr "Porthladd:"
+
+#: proxy/ui/main.qml:410
+#, fuzzy, kde-format
+#| msgid "Manual Proxy Configuration"
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Ffurfweddu Dirprwy â Llaw"
+
+#: proxy/ui/main.qml:411
+#, fuzzy, kde-format
+#| msgid "Use proxy auto configuration URL:"
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Defnyddio'r URL ffurfweddiad ymysgogol dirprwy:"
+
 #, fuzzy
 #~| msgctxt "@info:tooltip"
 #~| msgid ""
@@ -1660,8 +1850,8 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -2542,8 +2732,8 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 #~ msgstr ""
 #~ "Cewch chwilio ar y Rhyngrwyd am raglen KDE (o'r enw kioslave neu  "
 #~ "ioslave) sy'n cynnal y protocol yma.  Mae llefydd i chwilio yn cynnwys <a "
-#~ "href=\"https://kde-apps.org/\">http://apps.kde.com/</a> a <a href="
-#~ "\"http://freshmeat.net/\">http://freshmeat.net/</a>."
+#~ "href=\"https://kde-apps.org/\">http://apps.kde.com/</a> a <a "
+#~ "href=\"http://freshmeat.net/\">http://freshmeat.net/</a>."
 
 #~ msgid "URL Does Not Refer to a Resource."
 #~ msgstr "Nid yw'r URL yn cyfeirio at adnodd."
@@ -2767,8 +2957,8 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "Mae amgylcheddau UNIX fel arfer yn gallu cysylltu ffeil neu plygell i enw "
 #~ "a/neu lleoliad sy'n wahân.  Yn ystod y gweithrediad copïo ceisiedig, mae "
@@ -3170,8 +3360,9 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 #~ "sy'n cyflawni'r protocol %1."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Cyflwynwch nam wrth <a href=\"http://bugs.kde.org/\">http://bugs.kde.org/"
 #~ "</a> i hysbysu'r tîm KDE am y dull dilysiant na chynhelir."
@@ -3186,8 +3377,8 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 #~ "The program on the server which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an internal error: %2."
 #~ msgstr ""
-#~ "Mae'r rhaglen ar y gweinydd sy'n darparu cyrchiad i'r protocol <strong>"
-#~ "%1</strong> wedi adrodd gwall mewnol: %2."
+#~ "Mae'r rhaglen ar y gweinydd sy'n darparu cyrchiad i'r protocol "
+#~ "<strong>%1</strong> wedi adrodd gwall mewnol: %2."
 
 #~ msgid ""
 #~ "This is most likely to be caused by a bug in the server program. Please "
@@ -3237,8 +3428,8 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an unknown error: %2."
 #~ msgstr ""
-#~ "Mae'r rhaglen ar y gweinydd sy'n darparu cyrchiad i'r protocol <strong>"
-#~ "%1</strong> wedi adrodd gwall mewnol: %2."
+#~ "Mae'r rhaglen ar y gweinydd sy'n darparu cyrchiad i'r protocol "
+#~ "<strong>%1</strong> wedi adrodd gwall mewnol: %2."
 
 #~ msgid "Unknown Interruption"
 #~ msgstr "Ymyriad Anhysbys"
@@ -3247,8 +3438,8 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an interruption of an unknown type: %2."
 #~ msgstr ""
-#~ "Mae'r rhaglen ar y gweinydd sy'n darparu cyrchiad i'r protocol <strong>"
-#~ "%1</strong> wedi adrodd ymyriad o fath anhysbys: %2."
+#~ "Mae'r rhaglen ar y gweinydd sy'n darparu cyrchiad i'r protocol "
+#~ "<strong>%1</strong> wedi adrodd ymyriad o fath anhysbys: %2."
 
 #~ msgid "Could Not Delete Original File"
 #~ msgstr "Methu Dileu Ffeil Gwreiddiol"
@@ -3288,8 +3479,8 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 #~ msgstr "Methu Ail-enwi Ffeil Dro Dro"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "Roedd gan y weithrediad ceisiedig angen greu ffeil dros dro <strong>%1</"
 #~ "strong>.  Ond ni ellid creu'r ffeil."
@@ -3402,8 +3593,8 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 
 #, fuzzy
 #~| msgid ""
-#~| "klauncher could not find or start the plugin which provides the protocol."
-#~| "This means you may have an outdated version of the plugin."
+#~| "klauncher could not find or start the plugin which provides the "
+#~| "protocol.This means you may have an outdated version of the plugin."
 #~ msgid ""
 #~ "klauncher could not find or start the plugin which provides the protocol. "
 #~ "This means you may have an outdated version of the plugin."
@@ -3809,9 +4000,9 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Y lleoliad sydd ar y cyd efo'r cofnod.  Gellir defnyddio unrhyw URL "
 #~ "dilys.  Er enghraifft: <br/><br/>%1<br/><br/>http://www.kde.org<br/>ftp://"
@@ -4249,13 +4440,13 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 #~ "Mae'r dewisiad yma yn alluogi rhai nodweddion hwylus am gadw ffeiliau "
 #~ "efo  estyniadau:<br/><ol><li>Bydd unrhyw estyniad wedi'i benodi yn y maes "
 #~ "testun <b>%1</b>  yn cael ei ddiweddaru os newidwch math y ffeil i'w gadw."
-#~ "<br/><br/></li><li>Os nid oes estyniad wedi ei benodi yn y maes testun <b>"
-#~ "%2</b> pan gliciwch <b>Cadw</b>, bydd %3 yn cael ei ychwanegu i ddiwedd "
-#~ "yr enw ffeil (os nid yw'r enw ffeil mewn bod yn barod).  Mae'r estyniad "
-#~ "ei seilio ar y math ffeil yr ydych wedi ei benodi.  <br/><br/>Os nad "
-#~ "ydych eisiau i KDE ddarparu estyniad i'r enw ffeil, gallwch un ai troi'r "
-#~ "dewisiad yma i ffwrdd, neu ei atal gan ychwanegu atalnod llawn (.) i "
-#~ "ddiwedd yr enw ffeil (bydd yr atalnod llawn yn cael ei waredu yn "
+#~ "<br/><br/></li><li>Os nid oes estyniad wedi ei benodi yn y maes testun "
+#~ "<b>%2</b> pan gliciwch <b>Cadw</b>, bydd %3 yn cael ei ychwanegu i "
+#~ "ddiwedd yr enw ffeil (os nid yw'r enw ffeil mewn bod yn barod).  Mae'r "
+#~ "estyniad ei seilio ar y math ffeil yr ydych wedi ei benodi.  <br/><br/>Os "
+#~ "nad ydych eisiau i KDE ddarparu estyniad i'r enw ffeil, gallwch un ai "
+#~ "troi'r dewisiad yma i ffwrdd, neu ei atal gan ychwanegu atalnod llawn (.) "
+#~ "i ddiwedd yr enw ffeil (bydd yr atalnod llawn yn cael ei waredu yn "
 #~ "awtomatig).</li></ol>Os nad ydych yn sicr, alluogwch y dewisiad yma, "
 #~ "oherwydd mae'n gwneud eich ffeiliau yn haws eu trefnu."
 
@@ -5392,9 +5583,9 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 #~ "filename><nl/><nl/><emphasis strong='true'>This action cannot be undone.</"
 #~ "emphasis>"
 #~ msgstr ""
-#~ "Ai ydych chi'n eisiau yn wirioneddol i ddileu yr eitem yma?<nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong=\"true\">Ni ellir y gweithrediad "
-#~ "yma yn cael ei ddadwneud.</emphasis>"
+#~ "Ai ydych chi'n eisiau yn wirioneddol i ddileu yr eitem yma?<nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong=\"true\">Ni ellir y "
+#~ "gweithrediad yma yn cael ei ddadwneud.</emphasis>"
 
 #~ msgid "Delete Permanently"
 #~ msgstr "Dileu yn barhaol"
@@ -6812,13 +7003,13 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 #~| "</emphasis>"
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
-#~ "Ai ydych chi'n eisiau yn wirioneddol i ddileu yr eitem yma?<nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong=\"true\">Ni ellir y gweithrediad "
-#~ "yma yn cael ei ddadwneud.</emphasis>"
+#~ "Ai ydych chi'n eisiau yn wirioneddol i ddileu yr eitem yma?<nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong=\"true\">Ni ellir y "
+#~ "gweithrediad yma yn cael ei ddadwneud.</emphasis>"
 
 #~ msgctxt "@info"
 #~ msgid ""
@@ -6848,9 +7039,9 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 #~ "it instead?<nl/><nl/><filename>%1</filename><nl/><nl/><emphasis "
 #~ "strong='true'>This action cannot be undone.</emphasis>"
 #~ msgstr ""
-#~ "Ai ydych chi'n eisiau yn wirioneddol i ddileu yr eitem yma?<nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong=\"true\">Ni ellir y gweithrediad "
-#~ "yma yn cael ei ddadwneud.</emphasis>"
+#~ "Ai ydych chi'n eisiau yn wirioneddol i ddileu yr eitem yma?<nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong=\"true\">Ni ellir y "
+#~ "gweithrediad yma yn cael ei ddadwneud.</emphasis>"
 
 #, fuzzy
 #~| msgctxt "@info"
@@ -7067,9 +7258,9 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 #~ "<h1>Pori Chwanegwyd</h1> Yn y modiwl yma fe allwch ffurfweddu rhyw "
 #~ "gweddnodiau chwanegwyd o KDE. <h2>Allweddeiriau Chwilio Gwe</h2> Mae "
 #~ "Allweddeiriau Chwilio Gwe yn fodd gyflym o ddefnyddio agerbeiriannau "
-#~ "chwilio Gwe. Er enghraifft, teipiwch \"duckduckgo:frobozz\" neu \"dd:"
-#~ "frobozz\" ac y fydd eich poriwr gwe yn gwneud chwiliad ar DuckDuckGo am "
-#~ "\"frobozz\". Hyd yn oed yn haws: dim ond pwyswch Alt+F2 (os nad ydych "
+#~ "chwilio Gwe. Er enghraifft, teipiwch \"duckduckgo:frobozz\" neu "
+#~ "\"dd:frobozz\" ac y fydd eich poriwr gwe yn gwneud chwiliad ar DuckDuckGo "
+#~ "am \"frobozz\". Hyd yn oed yn haws: dim ond pwyswch Alt+F2 (os nad ydych "
 #~ "wedi newid y byrlwybr bysellfwrdd yma) a mewnbynnwch y byrlwybr yn y "
 #~ "ymgomiad Gorchymyn Rhedeg."
 
@@ -7199,9 +7390,9 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 #~ "Do you really want to permanently delete this item?<nl/><filename>%1</"
 #~ "filename><emphasis strong='true'>This action cannot be undone.</emphasis>"
 #~ msgstr ""
-#~ "Ai ydych chi'n eisiau yn wirioneddol i ddileu yr eitem yma?<nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong=\"true\">Ni ellir y gweithrediad "
-#~ "yma yn cael ei ddadwneud.</emphasis>"
+#~ "Ai ydych chi'n eisiau yn wirioneddol i ddileu yr eitem yma?<nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong=\"true\">Ni ellir y "
+#~ "gweithrediad yma yn cael ei ddadwneud.</emphasis>"
 
 #~ msgid "Co&mmand:"
 #~ msgstr "Gorchy&myn:"
@@ -7590,10 +7781,10 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 #~ "ffug.<p>\n"
 #~ "<u>NODER:</u>Ni chaniateir cystrawen nôd-chwilio megis \"*,?\". Yn lle "
 #~ "hynny rhowch gyfeiriad lefel uchaf safwe i wneud cydweddiadau cyffredinol "
-#~ "oddi tano. Er enghraifft, os ydych am i bob safwe yn <code>http://www."
-#~ "acme.com</code> i dderbyn dynodiad porwr ffug, fe deipiech <code>.acme."
-#~ "com</code>.  Anfonir y dynodiad ffug wedyn i unrhyw safwe KDE sy'n "
-#~ "gorffen efo <code>.kde.org</code>.\n"
+#~ "oddi tano. Er enghraifft, os ydych am i bob safwe yn <code>http://"
+#~ "www.acme.com</code> i dderbyn dynodiad porwr ffug, fe deipiech "
+#~ "<code>.acme.com</code>.  Anfonir y dynodiad ffug wedyn i unrhyw safwe KDE "
+#~ "sy'n gorffen efo <code>.kde.org</code>.\n"
 #~ "</qt>"
 
 #~ msgid "&When browsing the following site:"
@@ -8345,8 +8536,8 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 #~ msgstr ""
 #~ "<qt>Sicrhewch nad yw'r cyfeiriadau neu URLau a roesoch yn cynnwys nodau "
 #~ "annilys neu nod-chwilio, megis gofodnodau, ser (*), neu gofynnodau."
-#~ "<p><u>Enghreifftiau o gofnodion DILYS:</u><br/><code>http://fynghwmni."
-#~ "com, 192.168.10.1, fynghwmni.com, localhost, http://localhost</"
+#~ "<p><u>Enghreifftiau o gofnodion DILYS:</u><br/><code>http://"
+#~ "fynghwmni.com, 192.168.10.1, fynghwmni.com, localhost, http://localhost</"
 #~ "code><p><u>Enghreifftiau o gofnodion ANNILYS:</u><br/><code>http://my "
 #~ "company.com, http:/mycompany,com file:/localhost</code>"
 
@@ -8365,18 +8556,20 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 #~| msgid ""
 #~| "<qt>Enter a valid address or url.<p><b><u>NOTE:</u></b> Wildcard "
 #~| "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~| "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~| "kde.org</code>, then simply enter <code>.kde.org</code></qt>"
+#~| "match any host in the <code>.kde.org</code> domain, e.g. "
+#~| "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code></"
+#~| "qt>"
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>Rhowch cyfeiriad neu url dilys.<p><b><u>NODER:</u></b> Ni chynhelir "
 #~ "cydweddu nodau-chwilio fel <code>*.kde.org</code>. Os hoffech gydweddu "
-#~ "unrhyw weinydd yn y parth <code>.kde.org</code>, e.e. <code>printing.kde."
-#~ "org</code>, rhowch <code>.kde.org</code></qt>"
+#~ "unrhyw weinydd yn y parth <code>.kde.org</code>, e.e. "
+#~ "<code>printing.kde.org</code>, rhowch <code>.kde.org</code></qt>"
 
 #, fuzzy
 #~ msgid ""
@@ -8576,16 +8769,16 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 #~ "are actually offered by the host. <i>Never</i> means that you will never "
 #~ "have the links to the services. In both cases you will not contact the "
 #~ "host, so nobody will ever regard you as an attacker.<br /><br />More "
-#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-home."
-#~ "sourceforge.net\">the LISa Homepage</a> or contact Alexander Neundorf &lt;"
-#~ "<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">the LISa Homepage</a> or contact Alexander "
+#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 #~ msgstr ""
-#~ "<h1>Pori Rhwydwaith Lleol</h1>Yma gallwch osod eich <b>\"Bro Rhwydwaith"
-#~ "\"</b>. Gallwch ddefnyddio naill ai'r ellyll LISa a'r caethwas-ma "
-#~ "(ioslave) lan:/, neu'r ellyll ResLISa a'r caethwas-ma rlan:/.<br><br>Am y "
-#~ "ffurfweddiad <b>caethwas-ma LAN</b>:<br> Os y'i dewiswch, bydd y caethwas-"
-#~ "ma, <i>os yw ar gael</i>, yn gwirio a yw'r gweinydd yn cynnal y "
-#~ "gwasanaeth yma pan agorwch y gwesteiwr yma. Noder y gallai pobl "
+#~ "<h1>Pori Rhwydwaith Lleol</h1>Yma gallwch osod eich <b>\"Bro "
+#~ "Rhwydwaith\"</b>. Gallwch ddefnyddio naill ai'r ellyll LISa a'r caethwas-"
+#~ "ma (ioslave) lan:/, neu'r ellyll ResLISa a'r caethwas-ma rlan:/."
+#~ "<br><br>Am y ffurfweddiad <b>caethwas-ma LAN</b>:<br> Os y'i dewiswch, "
+#~ "bydd y caethwas-ma, <i>os yw ar gael</i>, yn gwirio a yw'r gweinydd yn "
+#~ "cynnal y gwasanaeth yma pan agorwch y gwesteiwr yma. Noder y gallai pobl "
 #~ "paranoiaidd ystyried hyd yn oed hyn yn ymosodiad. <br>Golyga <i>Bob "
 #~ "amser</i> y byddwch yn gweld y cysylltiadau i'r gwasanaethau bob amser, "
 #~ "os ydynt ar gael ar y gwesteiwr ai peidio. Golyga <i>Byth</i> na fydd "
@@ -8593,8 +8786,8 @@ msgstr "Mewnbynnwch safleddaliwr holiad"
 #~ "yn cysylltu â'r gwesteiwr, ac ni fydd neb yn eich ystyried yn ymosodwr."
 #~ "<br><br>Mae mwy o wybodaeth ar <b>LISa</b> ar gael o <a href=\"http:// "
 #~ "lisa-home.sourceforge.net\">Tudalen Gartref LISa</a> neu cysylltwch âg "
-#~ "Alexander Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde."
-#~ "org</a>&gt;. "
+#~ "Alexander Neundorf &lt;<a "
+#~ "href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;. "
 
 #~ msgid "&Windows Shares"
 #~ msgstr "Rhaniadau &Windows"

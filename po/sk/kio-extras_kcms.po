@@ -86,8 +86,8 @@ msgstr "O&značiť čiastočne nahrané súbory"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Označí čiastočne nahrané súbory cez SMB, SFTP a iné protokoly.</p><p>Ak "
@@ -820,8 +820,8 @@ msgid ""
 "located online or on your hard drive. </p><p>KDE comes with many predefined "
 "keywords. One such keyword can be used to perform a the Google (TM) search; "
 "to use it, you simply type the keyword 'gg' followed by the keyword "
-"delimiter and the search term, e.g. <span style=\" font-weight:600;\">gg:"
-"KDE</span>.</p></body></html>"
+"delimiter and the search term, e.g. <span style=\" font-"
+"weight:600;\">gg:KDE</span>.</p></body></html>"
 msgstr ""
 "<html><head/><body><p>Povolenie alebo zakázanie kľúčových slov vyhľadávania "
 "na webe. </p><p>Kľúčové slová vyhľadávania na webe umožňujú rýchly prístup "
@@ -915,8 +915,8 @@ msgid ""
 "<html><head/><body><p>Select a default Web search keyword. </p><p>This "
 "allows applications to automatically convert the typed word or phrase to Web "
 "search keyword queries when they cannot be filtered into a proper URL. </"
-"p><p>To disable this functionality select <span style=\" font-weight:600;"
-"\">None</span> from the list. </p></body></html>"
+"p><p>To disable this functionality select <span style=\" font-"
+"weight:600;\">None</span> from the list. </p></body></html>"
 msgstr ""
 "<html><head/><body><p>Vyberte predvolené kľúčové slovo vyhľadávania na webe. "
 "</p><p>To umožňuje aplikáciám automaticky konvertovať napísané slovo alebo "
@@ -1137,6 +1137,255 @@ msgstr "Z&naková sada:"
 #, kde-format
 msgid "Insert query placeholder"
 msgstr "Vložiť zástupný znak dotazu"
+
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr "Aby sa zmeny prejavili, reštartujte spustené aplikácie."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Bez proxy"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Automaticky zistiť nastavenie proxy"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Automatická konfigurácia, známa aj ako Web Proxy Auto-Discovery (WPAD), "
+"takmer nikdy nie je správnou konfiguráciou. Jej zapnutie, keď nie je "
+"potrebné, môže spomaliť prístup k sieti a znížiť jej bezpečnosť. Váš správca "
+"siete bude vedieť, či je jej zapnutie potrebné."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Použiť URL automatickej konfigurácie proxy"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Vybrať súbor…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Použiť systémové nastavenie proxy"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Automatická detekcia"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP Proxy:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL Proxy:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP Proxy:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS Proxy:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Výnimky:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Zoznam IP adries oddelených čiarkami"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Zobraziť hodnotu premenných prostredia"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Použiť ručne zadanú konfiguráciu proxy"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP Proxy"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Použiť tento proxy server pre všetky protokoly"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL proxy"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP proxy"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS proxy"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Použiť nastavenie proxy iba pre adresy v zozname Výnimiek"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Port:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Otvoriť súbor automatickej konfigurácie proxy"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Súbory automatickej konfigurácie proxy (*.pac)"
+
+#: webshortcuts/ikwsopts.cpp:104
+#, kde-kuit-format
+msgctxt "@info:tooltip"
+msgid "Check to select this web search keyword as preferred."
+msgstr ""
+"Začiarknite na zvolenie tohto kľúčového slova vyhľadávania na webe ako "
+"preferovaného."
+
+#: webshortcuts/ikwsopts.cpp:299
+#, kde-kuit-format
+msgctxt "@info:whatsthis"
+msgid ""
+"<para>Web search keywords allow you to quickly search or look up words on "
+"the Internet. They work in Plasma's <application>KRunner</application> "
+"search, <application>Konqueror</application>'s address bar, and in any other "
+"applications that support them. For example, to search for information about "
+"the KDE project using the Google search engine, you can simply type "
+"<icode>gg:KDE</icode> or <icode>google:KDE</icode>.</para>"
+msgstr ""
+"<para>Kľúčové slová vyhľadávania na webe vám umožňujú rýchlo vyhľadávať "
+"alebo dohľadávať slová na internete. Fungujú vo vyhľadávaní "
+"<application>KRunner</application> v Plasme, v paneli adresy aplikácie "
+"<application>Konqueror</application> a v akýchkoľvek iných aplikáciách, "
+"ktoré ich podporujú. Napríklad na vyhľadanie informácií o projekte KDE "
+"pomocou vyhľadávača Google môžete jednoducho napísať <icode>gg:KDE</icode> "
+"alebo <icode>google:KDE</icode>.</para>"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, cbEnableShortcuts)
+#: webshortcuts/ikwsopts_ui.ui:17
+#, kde-format
+msgid ""
+"Check to recognise and use the web search keywords in applications that can "
+"use them"
+msgstr ""
+"Začiarknite na rozpoznávanie a používanie kľúčových slov vyhľadávania na "
+"webe v aplikáciách, ktoré ich vedia použiť"
+
+#. i18n: ectx: property (text), widget (QLabel, lbQuickHelp)
+#: webshortcuts/ikwsopts_ui.ui:36
+#, kde-format
+msgid "<a href=\"whatsthis\">How do these work?</a>"
+msgstr "<a href=\"whatsthis\">Ako to funguje?</a>"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, cbUseSelectedShortcutsOnly)
+#: webshortcuts/ikwsopts_ui.ui:52
+#, kde-format
+msgid ""
+"<p>Check to only use the preferred web search keywords, as selected in the "
+"list below, where necessary.</p><p>If this is checked, then applications "
+"that can only show a limited number of search keywords (for example, "
+"Konqueror when text on a page is selected) will only show the preferred "
+"keywords.</p>"
+msgstr ""
+"<p>Začiarknite, aby sa v prípade potreby používali iba preferované kľúčové "
+"slová vyhľadávania na webe, ako sú vybraté v zozname nižšie.</p><p>Ak je "
+"toto začiarknuté, aplikácie, ktoré dokážu zobraziť iba obmedzený počet "
+"kľúčových slov vyhľadávania (napríklad Konqueror, keď je vybratý text na "
+"stránke), zobrazia iba preferované kľúčové slová.</p>"
+
+#. i18n: ectx: property (toolTip), widget (QComboBox, cmbDefaultEngine)
+#: webshortcuts/ikwsopts_ui.ui:186
+#, kde-format
+msgid ""
+"<p>Select a default web search keyword.</p><p>This may be used by "
+"applications which automatically search if input cannot be recognised, for "
+"example in Konqueror's address bar.  This keyword will be used for the "
+"search. To disable this feature select <tt>(None)</tt> from the list.</p>"
+msgstr ""
+"<p>Vyberte predvolené kľúčové slovo vyhľadávania na webe.</p><p>Toto môžu "
+"používať aplikácie, ktoré automaticky vyhľadávajú, ak sa vstup nedá "
+"rozpoznať, napríklad v paneli adresy aplikácie Konqueror. Toto kľúčové slovo "
+"sa použije na vyhľadávanie. Na vypnutie tejto funkcie vyberte zo zoznamu "
+"<tt>(Žiadne)</tt>.</p>"
+
+#. i18n: ectx: property (toolTip), widget (QComboBox, cmbDelimiter)
+#: webshortcuts/ikwsopts_ui.ui:221
+#, kde-format
+msgid ""
+"Choose the delimiter to separate the keyword from the phrase or word to be "
+"searched."
+msgstr ""
+"Vyberte oddeľovač na oddelenie kľúčového slova od frázy alebo slova, ktoré "
+"sa má vyhľadať."
 
 #~ msgid " days"
 #~ msgstr " dní"
@@ -1513,8 +1762,8 @@ msgstr "Vložiť zástupný znak dotazu"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -2305,9 +2554,9 @@ msgstr "Vložiť zástupný znak dotazu"
 #~ "strong> protocol could not be found or started. This is usually due to "
 #~ "technical reasons."
 #~ msgstr ""
-#~ "Program na vašom počítači, ktorý poskytuje prístup k protokolu <strong>"
-#~ "%1</strong> sa nepodarilo spustiť. To je obvykle spôsobené technickými "
-#~ "problémami."
+#~ "Program na vašom počítači, ktorý poskytuje prístup k protokolu "
+#~ "<strong>%1</strong> sa nepodarilo spustiť. To je obvykle spôsobené "
+#~ "technickými problémami."
 
 #~ msgid ""
 #~ "The program which provides compatibility with this protocol may not have "
@@ -2325,8 +2574,8 @@ msgstr "Vložiť zástupný znak dotazu"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an internal error."
 #~ msgstr ""
-#~ "Program na vašom počítači, ktorý poskytuje prístup k protokolu <strong>"
-#~ "%1</strong> oznámil internú chybu."
+#~ "Program na vašom počítači, ktorý poskytuje prístup k protokolu "
+#~ "<strong>%1</strong> oznámil internú chybu."
 
 #~ msgid "Improperly Formatted URL"
 #~ msgstr "Nesprávne formátované URL"
@@ -2340,9 +2589,9 @@ msgstr "Vložiť zástupný znak dotazu"
 #~ msgstr ""
 #~ "<strong>U</strong>niversal <strong>R</strong>esource <strong>L</"
 #~ "strong>ocation (URL), ktoré ste zadali, nemá správny formát. Formát URL "
-#~ "je všeobecne takýto:<blockquote><strong>protokol://uzivatel:heslo@www."
-#~ "priklad.org:port/priecinok/nazov_suboru.pripona?dotaz=hodnota</strong></"
-#~ "blockquote>"
+#~ "je všeobecne takýto:<blockquote><strong>protokol://"
+#~ "uzivatel:heslo@www.priklad.org:port/priecinok/nazov_suboru.pripona?"
+#~ "dotaz=hodnota</strong></blockquote>"
 
 #~ msgid "Unsupported Protocol %1"
 #~ msgstr "Nepodporovaný protokol %1"
@@ -2371,8 +2620,8 @@ msgstr "Vložiť zástupný znak dotazu"
 #~ msgstr ""
 #~ "Na internete môžete vyhľadať softvérový zásuvný modul (nazývaný \"KIO "
 #~ "worker\"), ktorý podporuje tento protokol. Medzi miesta, kde môžete "
-#~ "vyhľadávať, patria <a href=\"https://store.kde.org/\">https://store.kde."
-#~ "org</a>."
+#~ "vyhľadávať, patria <a href=\"https://store.kde.org/\">https://"
+#~ "store.kde.org</a>."
 
 #~ msgid "URL Does Not Refer to a Resource."
 #~ msgstr "URL neodkazuje na zdroj."
@@ -2586,8 +2835,8 @@ msgstr "Vložiť zástupný znak dotazu"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "Prostredia systémov UNIX sú obvykle schopné vytvoriť odkaz na súbor alebo "
 #~ "priečinok. Počas vykonania operácie kopírovania KDE našlo odkaz alebo "
@@ -2928,8 +3177,8 @@ msgstr "Vložiť zástupný znak dotazu"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has unexpectedly terminated."
 #~ msgstr ""
-#~ "Program na vašom počítači, ktorý poskytuje prístup k protokolu <strong>"
-#~ "%1</strong> neočakávane skončil."
+#~ "Program na vašom počítači, ktorý poskytuje prístup k protokolu "
+#~ "<strong>%1</strong> neočakávane skončil."
 
 #~ msgid "Out of Memory"
 #~ msgstr "Nedostatok pamäti"
@@ -2938,8 +3187,8 @@ msgstr "Vložiť zástupný znak dotazu"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol could not obtain the memory required to continue."
 #~ msgstr ""
-#~ "Program na vašom počítači, ktorý poskytuje prístup k protokolu <strong>"
-#~ "%1</strong> nezískal dostatok pamäti pre pokračovanie v operácii."
+#~ "Program na vašom počítači, ktorý poskytuje prístup k protokolu "
+#~ "<strong>%1</strong> nezískal dostatok pamäti pre pokračovanie v operácii."
 
 #~ msgid "Unknown Proxy Host"
 #~ msgstr "Neznámy proxy hostiteľ"
@@ -2978,11 +3227,12 @@ msgstr "Vložiť zástupný znak dotazu"
 #~ "implementuje protokol %1."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
-#~ "Vyplňte hlásenie o chybe na <a href=\"http://bugs.kde.org/\">http://bugs."
-#~ "kde.org/</a>, aby ste informovali tím KDE o nepodporovanej metóde "
+#~ "Vyplňte hlásenie o chybe na <a href=\"http://bugs.kde.org/\">http://"
+#~ "bugs.kde.org/</a>, aby ste informovali tím KDE o nepodporovanej metóde "
 #~ "overenia."
 
 #~ msgid "Request Aborted"
@@ -3044,8 +3294,8 @@ msgstr "Vložiť zástupný znak dotazu"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an unknown error: %2."
 #~ msgstr ""
-#~ "Program na vašom počítači, ktorý poskytuje prístup k protokolu <strong>"
-#~ "%1</strong> oznámil neznámu chybu: %2."
+#~ "Program na vašom počítači, ktorý poskytuje prístup k protokolu "
+#~ "<strong>%1</strong> oznámil neznámu chybu: %2."
 
 #~ msgid "Unknown Interruption"
 #~ msgstr "Neznáme prerušenie"
@@ -3054,8 +3304,8 @@ msgstr "Vložiť zástupný znak dotazu"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an interruption of an unknown type: %2."
 #~ msgstr ""
-#~ "Program na vašom počítači, ktorý poskytuje prístup k protokolu <strong>"
-#~ "%1</strong> oznámil prerušenie neznámeho typu: %2."
+#~ "Program na vašom počítači, ktorý poskytuje prístup k protokolu "
+#~ "<strong>%1</strong> oznámil prerušenie neznámeho typu: %2."
 
 #~ msgid "Could Not Delete Original File"
 #~ msgstr "Nepodarilo sa odstrániť pôvodný súbor"
@@ -3095,8 +3345,8 @@ msgstr "Vložiť zástupný znak dotazu"
 #~ msgstr "Nepodarilo sa premenovať dočasný súbor"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "Požadovaná operácia vyžaduje vytvorenie dočasného súboru <strong>%1</"
 #~ "strong>, ale nepodarilo sa ho vytvoriť."
@@ -3596,14 +3846,14 @@ msgstr "Vložiť zástupný znak dotazu"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Toto je umiestnenie spojené s položkou. Môže byť použitá každá platná "
-#~ "URL. Napríklad:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp.kde."
-#~ "org/pub/kde/stable<br /><br />Kliknutím na tlačidlo vedľa editovateľného "
-#~ "pola môžete vybrať odpovedajúce URL.</qt>"
+#~ "URL. Napríklad:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />Kliknutím na tlačidlo vedľa "
+#~ "editovateľného pola môžete vybrať odpovedajúce URL.</qt>"
 
 #~ msgid "&Location:"
 #~ msgstr "U&miestnenie:"
@@ -3764,8 +4014,8 @@ msgstr "Vložiť zástupný znak dotazu"
 #~ "aplikácie."
 
 #~ msgid ""
-#~ "One or more files on this device are opened in application <application>"
-#~ "\"%2\"</application>."
+#~ "One or more files on this device are opened in application "
+#~ "<application>\"%2\"</application>."
 #~ msgid_plural ""
 #~ "One or more files on this device are opened in following applications: "
 #~ "<application>%2</application>."
@@ -4052,8 +4302,8 @@ msgstr "Vložiť zástupný znak dotazu"
 #~ "keep this option enabled as it makes your files more manageable."
 #~ msgstr ""
 #~ "Táto voľba zapína niektoré funkcie pre zjednodušenie práce pri ukladaní "
-#~ "súborov s príponami:<br /><ol><li>Každá prípona zadaná v textovom poli <b>"
-#~ "%1</b> bude aktualizovaná, ak zmeníte typ súboru, do ktorého sa má "
+#~ "súborov s príponami:<br /><ol><li>Každá prípona zadaná v textovom poli "
+#~ "<b>%1</b> bude aktualizovaná, ak zmeníte typ súboru, do ktorého sa má "
 #~ "ukladať.<br /><br /></li><li>Ak prípona v poli <b>%2</b> zadaná nie je, "
 #~ "po stlačení <b>Uložiť</b> sa pridá na koniec názvu súboru %3 (ak súbor s "
 #~ "týmto názvom ešte neexistuje). Táto prípona je založená na vybranom type "
@@ -5689,8 +5939,8 @@ msgstr "Vložiť zástupný znak dotazu"
 #~ "Examples: a dial up application (KPPP) would be \"Dial up tool\"."
 #~ msgstr ""
 #~ "Sem zadajte popis tejto aplikácie podľa jej použitia. Napríklad: pre "
-#~ "pripojenie na internet (KPPP) to bude \"Nástroj pre pripojenie na Internet"
-#~ "\"."
+#~ "pripojenie na internet (KPPP) to bude \"Nástroj pre pripojenie na "
+#~ "Internet\"."
 
 #~ msgid "&Description:"
 #~ msgstr "&Popis:"
@@ -6556,9 +6806,9 @@ msgstr "Vložiť zástupný znak dotazu"
 
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Naozaj chcete natrvalo odstrániť túto položku?<nl/><nl/><filename>%1</"
 #~ "filename><nl/><nl/><emphasis strong='true'>Táto akcia sa nedá vrátiť späť."
@@ -6813,11 +7063,11 @@ msgstr "Vložiť zástupný znak dotazu"
 #~ "<para>Tento modul umožňuje nastaviť funkciu webových skratiek. Webové "
 #~ "skratky umožňujú jednoduché hľadanie slov na Internete. Napríklad, ak "
 #~ "chcete nájsť informácie o projekte KDE pomocou vyhľadávača Google, "
-#~ "jednoducho zadajte <emphasis>gg:KDE</emphasis> alebo <emphasis>google:"
-#~ "KDE</emphasis>.</para><para>Ak vyberiete štandardný vyhľadávač, potom "
-#~ "môžete hľadať normálne slová a frázy jednoducho ich vpisovaním do "
-#~ "vstupného prvku aplikácií, ktoré majú túto funkciu zabudovanú, napr. "
-#~ "Konqueror.</para>"
+#~ "jednoducho zadajte <emphasis>gg:KDE</emphasis> alebo "
+#~ "<emphasis>google:KDE</emphasis>.</para><para>Ak vyberiete štandardný "
+#~ "vyhľadávač, potom môžete hľadať normálne slová a frázy jednoducho ich "
+#~ "vpisovaním do vstupného prvku aplikácií, ktoré majú túto funkciu "
+#~ "zabudovanú, napr. Konqueror.</para>"
 
 #~ msgid "Using sub-URLs with %1 is not supported."
 #~ msgstr "Použitie sub-URL s %1 nie je podporované."
@@ -7291,8 +7541,8 @@ msgstr "Vložiť zástupný znak dotazu"
 #~ "Namiesto nich zadajte adresu najvyššej úrovne a nastavenie sa použije pre "
 #~ "všetky nižšie úrovne. Napr. ak chcete, aby všetky servery KDE dostávali "
 #~ "inú identitu, jednoducho zadajte <code>kde.org</code>. Táto identita sa "
-#~ "potom bude posielať všetkým serverom KDE, ktorých meno končí na <code>."
-#~ "kde.org</code>.</p>\n"
+#~ "potom bude posielať všetkým serverom KDE, ktorých meno končí na "
+#~ "<code>.kde.org</code>.</p>\n"
 #~ "</qt>"
 
 #~ msgid "&When browsing the following site:"

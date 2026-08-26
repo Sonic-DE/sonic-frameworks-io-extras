@@ -93,8 +93,8 @@ msgstr "Merkitse &osittain ladatut tiedostot"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Merkitsee SMB:n, SFTP:n tai muun yhteyskäytännön välityksellä osittain "
@@ -781,11 +781,10 @@ msgid "Preferred"
 msgstr "Ensisijainen"
 
 #: webshortcuts/ikwsopts.cpp:104
-#, fuzzy, kde-kuit-format
-#| msgid "Choose a delimiter to mark the Web search keyword."
+#, kde-kuit-format
 msgctxt "@info:tooltip"
 msgid "Check to select this web search keyword as preferred."
-msgstr "Valitse erotin, joka osoittaa verkkohaun hakusanan."
+msgstr "Valitse asettaaksesi tämän verkkohakuavainsanan ensisijaiseksi."
 
 #: webshortcuts/ikwsopts.cpp:224
 #, kde-format
@@ -809,6 +808,12 @@ msgid ""
 "the KDE project using the Google search engine, you can simply type "
 "<icode>gg:KDE</icode> or <icode>google:KDE</icode>.</para>"
 msgstr ""
+"<para>Verkkohakusanoilla voi internetistä nopeasti etsiä sanoja. Ne toimivat "
+"Plasman <application>KRunner</application>-haussa, <application>Konqueror</"
+"application>in osoiterivillä ja muissa sitä tukevissa sovelluksissa. "
+"Etsiäksesi esimerkiksi tietoa KDE-projektista Google-hakumoottorilla, voi "
+"kirjoittaa yksinkertaisesti <icode>gg:KDE</icode> tai <icode>google:KDE</"
+"icode>.</para>"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbEnableShortcuts)
 #: webshortcuts/ikwsopts_ui.ui:17
@@ -817,6 +822,8 @@ msgid ""
 "Check to recognise and use the web search keywords in applications that can "
 "use them"
 msgstr ""
+"Valitse tämä verkkohakusanojen tunnistamiseksi ja käyttämiseksi niitä "
+"käyttävissä sovelluksissa."
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbEnableShortcuts)
 #: webshortcuts/ikwsopts_ui.ui:20
@@ -828,7 +835,7 @@ msgstr "&Käytä verkkohaun hakusanoja"
 #: webshortcuts/ikwsopts_ui.ui:36
 #, kde-format
 msgid "<a href=\"whatsthis\">How do these work?</a>"
-msgstr ""
+msgstr "<a href=\"whatsthis\">Kuinka nämä toimivat?</a>"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbUseSelectedShortcutsOnly)
 #: webshortcuts/ikwsopts_ui.ui:52
@@ -840,6 +847,10 @@ msgid ""
 "Konqueror when text on a page is selected) will only show the preferred "
 "keywords.</p>"
 msgstr ""
+"<p>Valitse tämä, niin haussa käytetään vain alla valittuja ensisijaisia "
+"verkkohakusanoja.</p><p>Jos tämä on valittu, sovellukset, jotka voivat "
+"näyttää vain rajallisen määrän hakusanoja (esim. Konqueror, kun sivulta on "
+"valittu tekstiä), näyttävät vain ensisijaiset hakusanat.</p>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbUseSelectedShortcutsOnly)
 #: webshortcuts/ikwsopts_ui.ui:55
@@ -904,6 +915,10 @@ msgid ""
 "example in Konqueror's address bar.  This keyword will be used for the "
 "search. To disable this feature select <tt>(None)</tt> from the list.</p>"
 msgstr ""
+"<p>Valitse verkkohaun oletushakusana.</p><p>Automaattisesti etsivät "
+"sovellukset, esim. Konquerorin osoiterivi, voivat käyttää tätä, ellei "
+"syötettä tunnisteta. Haussa käytetään tätä hakusanaa. Ominaisuuden voi "
+"poistaa käytöstä valitsemalla luettelosta <tt>(Ei mitään)</tt>.</p>"
 
 #. i18n: ectx: property (text), widget (QLabel, lbDelimiter)
 #: webshortcuts/ikwsopts_ui.ui:202
@@ -913,16 +928,12 @@ msgstr "Hakusanan &erotin:"
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, cmbDelimiter)
 #: webshortcuts/ikwsopts_ui.ui:221
-#, fuzzy, kde-format
-#| msgid ""
-#| "Choose the delimiter that separates the keyword from the phrase or word "
-#| "to be searched."
+#, kde-format
 msgid ""
 "Choose the delimiter to separate the keyword from the phrase or word to be "
 "searched."
 msgstr ""
-"Valitse erotin, joka erottaa hakukoneen lyhenteen haettavasta sanasta tai "
-"ilmaisusta."
+"Valitse erotin, joka erottaa hakusanan etsittävästä lausekkeesta tai sanasta."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cmbDelimiter)
 #: webshortcuts/ikwsopts_ui.ui:225
@@ -1118,6 +1129,173 @@ msgstr "&Merkistö:"
 msgid "Insert query placeholder"
 msgstr "Aseta kyselyn paikanvaraus"
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Käynnissä olevat sovellukset täytyy käynnistää uudelleen, jotta asetus tulee "
+"voimaan."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Ei välityspalvelinta"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Tunnista välitysasetukset automaattisesti"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Automaattinen määritys, joka tunnetaan myös nimellä WPAD (Web Proxy Auto-"
+"Discovery), ei juuri koskaan ole oikea. Sen käyttöönotto, milloin sitä ei "
+"vaadita, hidastaa verkkoa ja tekee siitä turvattomamman. Verkkoylläpidolta "
+"voi kysyä, vaaditaanko sen käyttöönottoa."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Käytä välityksen automaattiasetusosoitetta"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Valitse tiedosto…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Käytä järjestelmän välitysmääritystä"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Tunnista automaattisesti"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP-välityspalvelin:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL-välityspalvelin:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP-välityspalvelin:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS-välityspalvelin:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Poikkeukset:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Pilkuin erotettu luettelo IP-osoitteita"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Näytä ympäristömuuttujien arvot"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Määritä välitysasetukset itse"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP-välityspalvelin"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Käytä tätä välityspalvelinta kaikille yhteyskäytännöille"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL-välityspalvelin"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP-välityspalvelin"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS-välityspalvelin"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Käytä välitysasetuksia vain poikkeusluettelon osoitteisiin"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "Verkko-osoite:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Portti:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Avaa välityspalvelimen automaattiasetustiedosto"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Välityspalvelimen automaattiasetustiedostot (*.pac)"
+
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
 #~ "Check this box to select the highlighted Web search keyword as preferred."
@@ -1141,8 +1319,8 @@ msgstr "Aseta kyselyn paikanvaraus"
 #~ "p><p>Verkkohakusanoilla voi nopeasti etsiä tietoa verkosta tai "
 #~ "kiintolevyltä.</p><p>KDE:ssa on valmiina monia hakusanoja. Yhdellä niistä "
 #~ "tehdään Google™-haku. Sitä käytetään kirjoittamalla yksinkertaisesti "
-#~ "hakusana ”gg”, valittu erotinmerkki ja mitä haetaan, esim. <span style="
-#~ "\"font-weight:600;\">gg:KDE</span>.</p></body></html>"
+#~ "hakusana ”gg”, valittu erotinmerkki ja mitä haetaan, esim. <span "
+#~ "style=\"font-weight:600;\">gg:KDE</span>.</p></body></html>"
 
 #~ msgid "Search for Web search keywords"
 #~ msgstr "Etsi verkkohakusanoja"
@@ -1566,13 +1744,13 @@ msgstr "Aseta kyselyn paikanvaraus"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
-#~ "Syötä palvelimen tai verkkoalueen nimi, jota käytänne koskee, esim <i>www."
-#~ "kde.org</i> tai <i>.kde.org</i>.\n"
+#~ "Syötä palvelimen tai verkkoalueen nimi, jota käytänne koskee, esim "
+#~ "<i>www.kde.org</i> tai <i>.kde.org</i>.\n"
 #~ "</qt>"
 
 #~ msgid "Site name:"
@@ -1693,8 +1871,9 @@ msgstr "Aseta kyselyn paikanvaraus"
 #~ "The program '%1' was found at '%2' but it is missing executable "
 #~ "permissions."
 #~ msgstr ""
-#~ "Ohjelma ”%1” löytyi kansiosta ”%2”, mutta siltä puuttuu suoritusoikeudet."
-#~ "Ohjelma ”%1” löytyi kansiosta ”%2”, mutta siltä puuttuu suoritusoikeudet."
+#~ "Ohjelma ”%1” löytyi kansiosta ”%2”, mutta siltä puuttuu "
+#~ "suoritusoikeudet.Ohjelma ”%1” löytyi kansiosta ”%2”, mutta siltä puuttuu "
+#~ "suoritusoikeudet."
 
 #~ msgid "The program '%1' is missing executable permissions."
 #~ msgstr "Ohjelmalta ”%1” puuttuu suoritusoikeudet."
@@ -2395,9 +2574,9 @@ msgstr "Aseta kyselyn paikanvaraus"
 #~ msgstr ""
 #~ "Kirjoittamasi resurssin osoite eli <strong>U</strong>niform <strong>R</"
 #~ "strong>esource <strong>L</strong>ocator (URL) ei ollut oikeassa muodossa. "
-#~ "Muoto on yleensä:<blockquote><strong>yhteyskäytäntö://käyttäjä:"
-#~ "salasana@www.esimerkki.org:portti/hakemisto/tiedosto.pääte?kysely=arvo</"
-#~ "strong></blockquote>"
+#~ "Muoto on yleensä:<blockquote><strong>yhteyskäytäntö://"
+#~ "käyttäjä:salasana@www.esimerkki.org:portti/hakemisto/tiedosto.pääte?"
+#~ "kysely=arvo</strong></blockquote>"
 
 #~ msgid "Unsupported Protocol %1"
 #~ msgstr "Ei-tuettu yhteyskäytäntö %1"
@@ -2425,8 +2604,8 @@ msgstr "Aseta kyselyn paikanvaraus"
 #~ "href=\"https://store.kde.org/\">https://store.kde.org</a>."
 #~ msgstr ""
 #~ "Liitännäistä (”KIO-työskentelijää”), joka tukee tätä yhteyskäytäntöä, voi "
-#~ "etsiäinternetistä. Yksi mahdollinen hakupaikka on <a href=\"https://store."
-#~ "kde.org/\">https://store.kde.org/</a>."
+#~ "etsiäinternetistä. Yksi mahdollinen hakupaikka on <a href=\"https://"
+#~ "store.kde.org/\">https://store.kde.org/</a>."
 
 #~ msgid "URL Does Not Refer to a Resource."
 #~ msgstr "URL ei viittaa resurssiin."
@@ -2639,8 +2818,8 @@ msgstr "Aseta kyselyn paikanvaraus"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "UNIX-järjestelmissä voi linkittää toisaalla olevaan tiedostoon tai "
 #~ "kansioon. Kopioinnin aikana KDE tunnisti päättymättömään linkkiin "
@@ -3029,8 +3208,9 @@ msgstr "Aseta kyselyn paikanvaraus"
 #~ "yhteyskäytännön %1 tarjoavan KDE-ohjelman tukema."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Tee KDE-työryhmälle todennustavan tuen puutteesta vikailmoitus sivustolla "
 #~ "<a href=\"https://bugs.kde.org/\">https://bugs.kde.org/</a>."
@@ -3045,8 +3225,8 @@ msgstr "Aseta kyselyn paikanvaraus"
 #~ "The program on the server which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an internal error: %2."
 #~ msgstr ""
-#~ "Palvelimen ohjelma, joka tarjoaa yhteyskäytännön <strong>%1</strong>,"
-#~ "ilmoitti sisäisestä virheestä: %2."
+#~ "Palvelimen ohjelma, joka tarjoaa yhteyskäytännön <strong>%1</"
+#~ "strong>,ilmoitti sisäisestä virheestä: %2."
 
 #~ msgid ""
 #~ "This is most likely to be caused by a bug in the server program. Please "
@@ -3145,8 +3325,8 @@ msgstr "Aseta kyselyn paikanvaraus"
 #~ msgstr "Väliaikaisen tiedoston nimeä ei voitu muuttaa"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "Pyydetty operaatio vaati väliaikaistiedoston <strong>%1</strong> "
 #~ "luomista, mutta sitä ei pystytty luomaan."
@@ -3647,15 +3827,15 @@ msgstr "Aseta kyselyn paikanvaraus"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Tämä on tietueeseen kytketty sijainti. Mitä tahansa oikean muotoista "
-#~ "verkko-osoitetta voi käyttää. Esimerkiksi:<br /><br />%1<br />http://www."
-#~ "kde.org/<br />ftp://ftp.kde.org/pub/kde/stable/<br /><br />Voit selata "
-#~ "verkko-osoitetta napsauttamalla tekstikentän vieressä olevaa painiketta.</"
-#~ "qt>"
+#~ "verkko-osoitetta voi käyttää. Esimerkiksi:<br /><br />%1<br />http://"
+#~ "www.kde.org/<br />ftp://ftp.kde.org/pub/kde/stable/<br /><br />Voit "
+#~ "selata verkko-osoitetta napsauttamalla tekstikentän vieressä olevaa "
+#~ "painiketta.</qt>"
 
 #~ msgid "&Location:"
 #~ msgstr "&Sijainti:"
@@ -3816,8 +3996,8 @@ msgstr "Aseta kyselyn paikanvaraus"
 #~ msgstr "Yksi tai useampi tämän laitteen tiedosto on sovelluksessa auki."
 
 #~ msgid ""
-#~ "One or more files on this device are opened in application <application>"
-#~ "\"%2\"</application>."
+#~ "One or more files on this device are opened in application "
+#~ "<application>\"%2\"</application>."
 #~ msgid_plural ""
 #~ "One or more files on this device are opened in following applications: "
 #~ "<application>%2</application>."
@@ -3936,8 +4116,8 @@ msgstr "Aseta kyselyn paikanvaraus"
 #~ "folders, so it is not possible to decide which one to enter. Please "
 #~ "select only one folder to list it."
 #~ msgstr ""
-#~ "Useampi kuin yksi kansio on valittu, eikä tämä dialogi hyväksy kansioita."
-#~ "Valitse vain yksi kansio luetteloidaksesi sen."
+#~ "Useampi kuin yksi kansio on valittu, eikä tämä dialogi hyväksy "
+#~ "kansioita.Valitse vain yksi kansio luetteloidaksesi sen."
 
 #~ msgid "More than one folder provided"
 #~ msgstr "Useampi kuin yksi kansio tarjottiin"
@@ -4360,8 +4540,9 @@ msgstr "Aseta kyselyn paikanvaraus"
 #~ "The program \"%1\" needs to have executable permission before it can be "
 #~ "launched."
 #~ msgstr ""
-#~ "Ohjelma ”%1” tarvitsee suoritusoikeudet, ennen kuin sen voi käynnistää."
-#~ "Ohjelma ”%1” tarvitsee suoritusoikeudet, ennen kuin sen voi käynnistää."
+#~ "Ohjelma ”%1” tarvitsee suoritusoikeudet, ennen kuin sen voi "
+#~ "käynnistää.Ohjelma ”%1” tarvitsee suoritusoikeudet, ennen kuin sen voi "
+#~ "käynnistää."
 
 #~ msgid ""
 #~ "Unable to make file \"%1\" executable.\n"
@@ -6618,9 +6799,9 @@ msgstr "Aseta kyselyn paikanvaraus"
 
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Haluatko varmasti poistaa tämän kohteen pysyvästi?<nl/><nl/><filename>%1</"
 #~ "filename><nl/><nl/><emphasis strong='true'>Tätä toimintoa ei voi kumota.</"
@@ -6869,8 +7050,8 @@ msgstr "Aseta kyselyn paikanvaraus"
 #~ "ovat nopea tapa käyttää verkon hakukoneita. Kirjoittamalla esimerkiksi "
 #~ "”duckduckgo:frobozz” tai ”dd:frobozz” selain tekee DuckDuckGo-haun "
 #~ "hakusanalla ”frobozz”. Vieläkin helpommin voi painaa Alt+F2 (ellei "
-#~ "pikanäppäintä ole muutettu) ja kirjoittaa hakusanan komennon suoritus -"
-#~ "ikkunaan."
+#~ "pikanäppäintä ole muutettu) ja kirjoittaa hakusanan komennon suoritus "
+#~ "-ikkunaan."
 
 #~ msgctxt "@info:whatsthis"
 #~ msgid ""
@@ -7485,8 +7666,8 @@ msgstr "Aseta kyselyn paikanvaraus"
 #~ "SSL certificate is being rejected as requested. You can disable this in "
 #~ "the KDE System Settings."
 #~ msgstr ""
-#~ "SSL-varmenne hylätään, koska pyysit niin. Voit muuttaa asetusta KDE:"
-#~ "nOhjauskeskuksessa."
+#~ "SSL-varmenne hylätään, koska pyysit niin. Voit muuttaa asetusta "
+#~ "KDE:nOhjauskeskuksessa."
 
 #, fuzzy
 #~| msgid "A folder named %1 already exists."
@@ -8195,8 +8376,9 @@ msgstr "Aseta kyselyn paikanvaraus"
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>Anna kelvollinen verkko-osoite.<br /><br /><b><u>Huomautus:</u></"
 #~ "b>Jokerimerkkejä sisältävät osoitteet kuten <code>*.kde.org</code> eivät "
@@ -8385,24 +8567,24 @@ msgstr "Aseta kyselyn paikanvaraus"
 #~ "are actually offered by the host. <i>Never</i> means that you will never "
 #~ "have the links to the services. In both cases you will not contact the "
 #~ "host, so nobody will ever regard you as an attacker.<br /><br />More "
-#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-home."
-#~ "sourceforge.net\">the LISa Homepage</a> or contact Alexander Neundorf &lt;"
-#~ "<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">the LISa Homepage</a> or contact Alexander "
+#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 #~ msgstr ""
-#~ "<h1>Paikallisverkon selaus</h1>Tässä kohdassa voit määritellä <b>"
-#~ "\"Verkkoympäristöäsi\"</b>. Voit käyttää LISa-palvelinta ja lan:/ ioslave-"
-#~ "palvelua, tai ResLISa-palvelinta ja rlan:/ ioslave-palvelua. <br /> <br /"
-#~ "><b>Lan ioslave-palvelun</b> asetukset: <br> Jos valitset sen ja ioslave-"
-#~ "palvelu <i>on käytettävissä</i>, palvelu tarkistaa tukeeko palvelin "
-#~ "käytäntöä. Joissakin järjestelmissä tämä saatetaan tulkita hyökkäykseksi. "
-#~ "<br /><i>Aina</i> tarkoittaa sitä, että näet aina linkit palveluihin "
-#~ "riippumatta siitä tukeeko toinen kone palvelua. <i>Ei koskaan</i> "
-#~ "tarkoitta sitä, ettet näe linkkejä palveluihin. Kummassakaan tapauksessa "
-#~ "etäkoneeseen ei oteta yhteyttä, joten koneesi ei epäillä hyökkäävän. <br /"
-#~ "> <br />Jos haluat lisätietoja <b>LISa</b>-palvelimesta, katso sen <a "
-#~ "href=\"http://lisa-home.sourceforge.net\">kotisivua</a> tai ota yhteyttä "
-#~ "Alexander Neundorfiin, &lt;<a href=\"mailto:neundorf@kde.org"
-#~ "\">neundorf@kde.org</a>&gt;."
+#~ "<h1>Paikallisverkon selaus</h1>Tässä kohdassa voit määritellä "
+#~ "<b>\"Verkkoympäristöäsi\"</b>. Voit käyttää LISa-palvelinta ja lan:/ "
+#~ "ioslave-palvelua, tai ResLISa-palvelinta ja rlan:/ ioslave-palvelua. <br /"
+#~ "> <br /><b>Lan ioslave-palvelun</b> asetukset: <br> Jos valitset sen ja "
+#~ "ioslave-palvelu <i>on käytettävissä</i>, palvelu tarkistaa tukeeko "
+#~ "palvelin käytäntöä. Joissakin järjestelmissä tämä saatetaan tulkita "
+#~ "hyökkäykseksi. <br /><i>Aina</i> tarkoittaa sitä, että näet aina linkit "
+#~ "palveluihin riippumatta siitä tukeeko toinen kone palvelua. <i>Ei "
+#~ "koskaan</i> tarkoitta sitä, ettet näe linkkejä palveluihin. Kummassakaan "
+#~ "tapauksessa etäkoneeseen ei oteta yhteyttä, joten koneesi ei epäillä "
+#~ "hyökkäävän. <br /> <br />Jos haluat lisätietoja <b>LISa</b>-palvelimesta, "
+#~ "katso sen <a href=\"http://lisa-home.sourceforge.net\">kotisivua</a> tai "
+#~ "ota yhteyttä Alexander Neundorfiin, &lt;<a "
+#~ "href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 
 #~ msgid "&Windows Shares"
 #~ msgstr "&Windows-jaot"
@@ -8525,10 +8707,10 @@ msgstr "Aseta kyselyn paikanvaraus"
 #~ msgstr ""
 #~ "<h1>SOCKS</h1><p>Tässä moduulissa voit määritellä KDE:n tuen SOCKS-"
 #~ "palvelimelle tai -välityspalvelimelle.</p><p>SOCKS on protokolla "
-#~ "palomuurien läpäisemiseen, kuten on määritelty standardissa <a href="
-#~ "\"http://rfc.net/rfc1928.html\">RFC 1928</a>. </p><p> Jos et tiedä, mitä "
-#~ "asetukset tarkoittavat, eikä sinun ole pyydetty määrittelemään tällaisia "
-#~ "asetuksia, älä muuta mitään.</p>"
+#~ "palomuurien läpäisemiseen, kuten on määritelty standardissa <a "
+#~ "href=\"http://rfc.net/rfc1928.html\">RFC 1928</a>. </p><p> Jos et tiedä, "
+#~ "mitä asetukset tarkoittavat, eikä sinun ole pyydetty määrittelemään "
+#~ "tällaisia asetuksia, älä muuta mitään.</p>"
 
 #~ msgid "&Path:"
 #~ msgstr "&Polku:"
