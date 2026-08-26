@@ -81,8 +81,8 @@ msgstr "Marchează fișierele încărcate &parțial"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Marchează fișierele transferate parțial prin SMB, SFTP și alte protocoale."
@@ -619,8 +619,8 @@ msgid ""
 msgstr ""
 "<para>Golirea coșului de gunoi KDE va elimina doar elementele ce țin de KDE,"
 "<br>pe când golirea gunoiului din Finder va șterge tot.</"
-"para><para>Elementele KDE din gunoi vor apărea într-un dosar denumit KDE."
-"trash din coșul de gunoi.</para>"
+"para><para>Elementele KDE din gunoi vor apărea într-un dosar denumit "
+"KDE.trash din coșul de gunoi.</para>"
 
 #: trash/kcmtrash.cpp:249
 #, kde-format
@@ -1089,6 +1089,174 @@ msgstr "Set de &caractere:"
 msgid "Insert query placeholder"
 msgstr "Inserează substituent pentru interogare"
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Reporniți aplicațiile care rulează pentru ca aceste modificări să aibă efect "
+"asupra lor."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Fără proxy"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Detectează automat configurația proxy"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Configurarea automată, cunoscută și ca Web Proxy Auto-Discovery (WPAD), nu "
+"este aproape niciodată configurarea corectă. Activarea ei când nu este "
+"necesară poate încetini accesul la rețea și poate face rețeaua mai puțin "
+"sigură. Administratorul rețelei știe dacă este necesară activarea ei."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Folosește URL de configurare automată proxy"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Alege fișier…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Folosește configurația proxy din sistem"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Detectează automat"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "Proxy HTTP:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "Proxy SSL:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "Proxy FTP:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "Proxy SOCKS:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Excepții:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Listă de adrese IP separate prin virgulă"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Arată valorile variabilelor de mediu"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Folosește configurația proxy specificată manual"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "Proxy HTTP"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Folosește acest proxy pentru toate protocoalele"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "Proxy SSL"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "Proxy FTP"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "Proxy SOCKS"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr ""
+"Folosește configurările proxy numai pentru adresele din lista de excepții"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Port:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Deschide fișierul de configurare automată proxy"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Fișiere de configurare automată proxy (*.pac)"
+
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
 #~ "Check this box to select the highlighted Web search keyword as preferred."
@@ -1128,8 +1296,8 @@ msgstr "Inserează substituent pentru interogare"
 #~ "web. </p><p>Aceasta le permite aplicațiilor să convertească automat "
 #~ "cuvântul sau expresia tastată în interogări de cuvinte-cheie web când "
 #~ "acestea nu pot fi filtrate într-un URL corespunzător. </p><p>Pentru a "
-#~ "dezactiva această funcționalitate, alegeți <span style=\" font-weight:600;"
-#~ "\">Niciunul</span> din listă. </p></body></html>"
+#~ "dezactiva această funcționalitate, alegeți <span style=\" font-"
+#~ "weight:600;\">Niciunul</span> din listă. </p></body></html>"
 
 #~ msgid "The minimum file size for keeping aborted downloads"
 #~ msgstr ""

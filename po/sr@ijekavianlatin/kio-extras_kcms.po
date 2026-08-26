@@ -15,8 +15,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
-"%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : "
+"n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Accelerator-Marker: &\n"
 "X-Text-Markup: kde4\n"
 "X-Associated-UI-Catalogs: krunner kio.desktop systemsettings.desktop "
@@ -86,8 +86,8 @@ msgstr "Označi &djelimično otpremljene fajlove"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<qt><p>Označi djelimično otpremljene fajlove preko SMB‑a, FTP‑a i drugih "
@@ -165,8 +165,8 @@ msgid ""
 msgstr ""
 "<qt><p>Pokušaj automatskog otkrivanja promjenljivih okruženja koje zadaju "
 "postavke proksija važeće širom sistema.</p><p>Ova mogućnost radi tako što se "
-"potraže promjenljive obično korišćene u tu svrhu, kao što su <tt>"
-"$HTTP_PROXY</tt>, <tt>$FTP_PROXY</tt> i <tt>$NO_PROXY</tt>.</p></qt>"
+"potraže promjenljive obično korišćene u tu svrhu, kao što su "
+"<tt>$HTTP_PROXY</tt>, <tt>$FTP_PROXY</tt> i <tt>$NO_PROXY</tt>.</p></qt>"
 
 #. i18n: ectx: property (text), widget (QPushButton, autoDetectButton)
 #: proxy/kproxydlg.ui:45
@@ -532,11 +532,11 @@ msgid ""
 "</qt>"
 msgstr ""
 "<qt><p>Automatski otkrij i podesi postavke proksija.</p><p>Automatsko "
-"otkrivanje se obavlja „protokolom za automatsko otkrivanje veb "
-"proksija“ (WPAD).</p><p><i>Napomena</i>: Ova opcija možda neće raditi "
-"ispravno, ili uopšte neće raditi, na nekim distribucijama Linuxa i drugih "
-"sistema. Ako naiđete na problem prilikom korišćenja ove opcije, pogledajte "
-"odjeljak čestih pitanja na <a href=\"http://konqueror.kde.org.\">http://"
+"otkrivanje se obavlja „protokolom za automatsko otkrivanje veb proksija“ "
+"(WPAD).</p><p><i>Napomena</i>: Ova opcija možda neće raditi ispravno, ili "
+"uopšte neće raditi, na nekim distribucijama Linuxa i drugih sistema. Ako "
+"naiđete na problem prilikom korišćenja ove opcije, pogledajte odjeljak "
+"čestih pitanja na <a href=\"http://konqueror.kde.org.\">http://"
 "konqueror.kde.org.</a></p></qt>"
 
 #. i18n: ectx: property (text), widget (QRadioButton, autoDiscoverProxyRadioButton)
@@ -581,8 +581,8 @@ msgstr ""
 "platforme nude podatke o postavi proksija važeće širom sistema, i oni se "
 "mogu upotrebiti izborom ove opcije.</p><p>Na MacOS platformama</p><p>Na "
 "windows platformama</p><p>Na Unix i linux platformama, sistemske postavke "
-"proksija obično su date promenljivama okruženja: <tt>$HTTP_PROXY</tt>, <tt>"
-"$HTTPS_PROXY</tt>, <tt>$FTP_PROXY</tt>, <tt>$NO_PROXY</tt>.</p></qt>"
+"proksija obično su date promenljivama okruženja: <tt>$HTTP_PROXY</tt>, "
+"<tt>$HTTPS_PROXY</tt>, <tt>$FTP_PROXY</tt>, <tt>$NO_PROXY</tt>.</p></qt>"
 
 #. i18n: ectx: property (text), widget (QRadioButton, systemProxyRadioButton)
 #: proxy/kproxydlg.ui:688
@@ -595,7 +595,7 @@ msgstr "Sistemska postava proksija:"
 #, kde-format
 msgctxt "@title"
 msgid "Slow network performance detected"
-msgstr ""
+msgstr "Otkrivene slabe mrežne performanse"
 
 #: proxy/wpad-detector/module.cpp:77
 #, kde-format
@@ -605,19 +605,21 @@ msgid ""
 "network performance. Check your proxy settings to make sure that using this "
 "setting is really necessary."
 msgstr ""
+"Automatsko otkrivanje proksija je uključeno, ali smanjuje mrežne performanse "
+"sistema. Provjerite postavke proksija da biste se uvjerili da je ova "
+"postavka zaista neophodna."
 
 #: proxy/wpad-detector/module.cpp:84
 #, kde-format
 msgctxt "@action:button"
 msgid "Open Settings"
-msgstr ""
+msgstr "Otvori postavke"
 
 #: proxy/wpad-detector/module.cpp:89
-#, fuzzy, kde-format
-#| msgid "&Forever"
+#, kde-format
 msgctxt "@action:button ignore notification"
 msgid "Ignore Forever"
-msgstr "&Zauvijek"
+msgstr "Ignoriši zauvijek"
 
 # rewrite-msgid: /para>/p>/
 #: trash/kcmtrash.cpp:206
@@ -643,11 +645,10 @@ msgstr ""
 "pražnjenje smeća preko Nalazača obrisati sve.</p><p>KDE‑ove stavke smeća "
 "videće se u fascikli po imenu <tt>KDE.trash</tt>, u korpi za smeće.</p>"
 
-#: trash/kcmtrash.cpp:249
-#, fuzzy, kde-format
-#| msgid "Delete files older than:"
+#: trash/kcmtrash.cpp:250
+#, kde-format
 msgid "Delete files older than"
-msgstr "Briši fajlove starije od:"
+msgstr "Briši fajlove starije od"
 
 #: trash/kcmtrash.cpp:252
 #, kde-kuit-format
@@ -663,17 +664,15 @@ msgstr ""
 "ako <emphasis strong='true'>ne</emphasis> želite automatsko brisanje poslije "
 "određenog vremena.</para>"
 
-#: trash/kcmtrash.cpp:259
-#, fuzzy, kde-format
-#| msgid " day"
-#| msgid_plural " days"
+#: trash/kcmtrash.cpp:260
+#, kde-format
 msgctxt "@label:spinbox"
 msgid "%v day"
 msgid_plural "%v days"
-msgstr[0] " dana"
-msgstr[1] " dana"
-msgstr[2] " dana"
-msgstr[3] " dan"
+msgstr[0] "%v dana"
+msgstr[1] "%v dana"
+msgstr[2] "%v dana"
+msgstr[3] "%v dana"
 
 #: trash/kcmtrash.cpp:261
 #, kde-kuit-format
@@ -685,15 +684,15 @@ msgstr ""
 "<para>Broj dana koji fajlovi mogu da provedu u smeću. Fajlovi koji ga "
 "premaše automatski se brišu.</para>"
 
-#: trash/kcmtrash.cpp:265
+#: trash/kcmtrash.cpp:266
 #, kde-format
 msgid "Cleanup:"
-msgstr ""
+msgstr "Čišćenje:"
 
-#: trash/kcmtrash.cpp:268
+#: trash/kcmtrash.cpp:269
 #, kde-format
 msgid "Limit to"
-msgstr ""
+msgstr "Ograniči na"
 
 #: trash/kcmtrash.cpp:270
 #, kde-kuit-format
@@ -710,11 +709,11 @@ msgstr ""
 msgid "Size:"
 msgstr "Veličina:"
 
-#: trash/kcmtrash.cpp:279
+#: trash/kcmtrash.cpp:280
 #, kde-format
 msgctxt "@label:spinbox Percent value"
 msgid "%v%"
-msgstr ""
+msgstr "%v%"
 
 #: trash/kcmtrash.cpp:280
 #, kde-kuit-format
@@ -736,23 +735,19 @@ msgstr ""
 "<para>Proračunati najveći prostor na disku koji se može koristiti za smeće.</"
 "para>"
 
-#: trash/kcmtrash.cpp:289
-#, fuzzy, kde-format
-#| msgctxt "Warning about executing unknown .desktop file"
-#| msgid "Warning"
+#: trash/kcmtrash.cpp:290
+#, kde-format
 msgid "Show a warning"
-msgstr "Upozorenje"
+msgstr "prikaži upozorenje"
 
 # >> @item:inlistbox When limit reached
-#: trash/kcmtrash.cpp:290
-#, fuzzy, kde-format
-#| msgid "Delete Oldest Files From Trash"
+#: trash/kcmtrash.cpp:291
+#, kde-format
 msgid "Delete oldest files from trash"
 msgstr "obriši iz smeća najstarije"
 
-#: trash/kcmtrash.cpp:291
-#, fuzzy, kde-format
-#| msgid "Delete Biggest Files From Trash"
+#: trash/kcmtrash.cpp:292
+#, kde-format
 msgid "Delete biggest files from trash"
 msgstr "obriši iz smeća najveće"
 
@@ -768,25 +763,22 @@ msgstr ""
 "koji zadate. Ako je postavljeno upozoravanje, bićete upozoreni prije "
 "automatskog brisanja fajlova.</para>"
 
-#: trash/kcmtrash.cpp:295
-#, fuzzy, kde-format
-#| msgctxt "KFile System Bookmarks"
-#| msgid "Trash"
+#: trash/kcmtrash.cpp:296
+#, kde-format
 msgid "Full trash:"
-msgstr "Smeće"
+msgstr "Puno smeće:"
 
 #: webshortcuts/ikwsopts.cpp:42
-#, fuzzy, kde-format
-#| msgid "Name"
+#, kde-format
 msgctxt "@title:column Name label from web search keyword column"
 msgid "Name"
-msgstr "Ime"
+msgstr "ime"
 
 #: webshortcuts/ikwsopts.cpp:44
 #, kde-format
 msgctxt "@title:column"
 msgid "Keywords"
-msgstr ""
+msgstr "ključne riječi"
 
 #: webshortcuts/ikwsopts.cpp:46
 #, kde-format
@@ -794,17 +786,14 @@ msgctxt "@title:column"
 msgid "Preferred"
 msgstr "poželjno"
 
-# rewrite-msgid: /delimiter/separator/
 #: webshortcuts/ikwsopts.cpp:104
-#, fuzzy, kde-kuit-format
-#| msgid "Choose a delimiter to mark the Web shortcut keyword."
+#, kde-kuit-format
 msgctxt "@info:tooltip"
 msgid "Check to select this web search keyword as preferred."
-msgstr "Izaberite razdvajač za označavanje ključne reči veb prečice."
+msgstr "Popunite da izaberete ovu ključnu riječ veb pretrage kao poželjnu."
 
 #: webshortcuts/ikwsopts.cpp:224
-#, fuzzy, kde-format
-#| msgid "None"
+#, kde-format
 msgctxt "@item:inlistbox No default web search keyword"
 msgid "None"
 msgstr "nikakva"
@@ -825,6 +814,12 @@ msgid ""
 "the KDE project using the Google search engine, you can simply type "
 "<icode>gg:KDE</icode> or <icode>google:KDE</icode>.</para>"
 msgstr ""
+"<para>Ključne riječi veb pretrage omogućavaju da brzo pretražujete Internet "
+"ili na njemu potražite riječi. Rade u pretrazi <application>K‑izvođača</"
+"application> u Plasmi, u traci adrese <application>K‑osvajača</application> "
+"i u svim drugim programima koji ih podržavaju. Na primjer, da biste "
+"potražili podatke o projektu KDE pomoću pretraživača Googlea, možete prosto "
+"da ukucate <icode>gg:KDE</icode> ili <icode>google:KDE</icode>.</para>"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbEnableShortcuts)
 #: webshortcuts/ikwsopts_ui.ui:17
@@ -833,20 +828,20 @@ msgid ""
 "Check to recognise and use the web search keywords in applications that can "
 "use them"
 msgstr ""
+"Popunite da bi se ključne riječi veb pretrage prepoznavale i koristile u "
+"programima koji to podržavaju"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbEnableShortcuts)
 #: webshortcuts/ikwsopts_ui.ui:20
-#, fuzzy, kde-format
-#| msgctxt "@item"
-#| msgid "Search For"
+#, kde-format
 msgid "&Enable Web search keywords"
-msgstr "Pretraga"
+msgstr "U&ključi ključne riječi veb pretrage"
 
 #. i18n: ectx: property (text), widget (QLabel, lbQuickHelp)
 #: webshortcuts/ikwsopts_ui.ui:36
 #, kde-format
 msgid "<a href=\"whatsthis\">How do these work?</a>"
-msgstr ""
+msgstr "<a href=\"whatsthis\">Kako ovo radi?</a>"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbUseSelectedShortcutsOnly)
 #: webshortcuts/ikwsopts_ui.ui:52
@@ -858,53 +853,53 @@ msgid ""
 "Konqueror when text on a page is selected) will only show the preferred "
 "keywords.</p>"
 msgstr ""
+"<p>Popunite da se po potrebi koriste samo poželjne ključne riječi veb "
+"pretrage, izabrane na spisku ispod.</p><p>Ako je ovo popunjeno, programi "
+"koji mogu da prikažu samo ograničen broj ključnih riječi pretrage (na "
+"primjer, K‑osvajač kada je izabran tekst na stranici) prikazaće samo "
+"poželjne ključne riječi.</p>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbUseSelectedShortcutsOnly)
 #: webshortcuts/ikwsopts_ui.ui:55
-#, fuzzy, kde-format
-#| msgid "&Use preferred shortcuts only"
+#, kde-format
 msgid "&Use preferred keywords only"
-msgstr "&Samo poželjne prečice"
+msgstr "&Samo poželjne ključne riječi"
 
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, searchLineEdit)
 #: webshortcuts/ikwsopts_ui.ui:62
-#, fuzzy, kde-format
-#| msgid "Search"
+#, kde-format
 msgid "Search..."
-msgstr "Traži"
+msgstr "Traži..."
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, pbNew)
 #: webshortcuts/ikwsopts_ui.ui:96
-#, fuzzy, kde-format
-#| msgid "Add a new Web shortcut"
+#, kde-format
 msgid "Add a new Web search keyword"
-msgstr "Dodaj novu veb prečicu"
+msgstr "Dodaj novu ključnu riječ veb pretrage"
 
 #. i18n: ectx: property (text), widget (QPushButton, pbNew)
 #: webshortcuts/ikwsopts_ui.ui:99
 #, kde-format
 msgid "&New…"
-msgstr ""
+msgstr "&Nova…"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, pbChange)
 #: webshortcuts/ikwsopts_ui.ui:109
-#, fuzzy, kde-format
-#| msgid "Modify the highlighted Web shortcut"
+#, kde-format
 msgid "Modify the highlighted Web search keyword"
-msgstr "Izmijenite istaknutu veb prečicu."
+msgstr "Izmijeni istaknutu ključnu riječ veb pretrage"
 
 #. i18n: ectx: property (text), widget (QPushButton, pbChange)
 #: webshortcuts/ikwsopts_ui.ui:112
 #, kde-format
 msgid "Ed&it…"
-msgstr ""
+msgstr "&Uredi…"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, pbDelete)
 #: webshortcuts/ikwsopts_ui.ui:122
-#, fuzzy, kde-format
-#| msgid "Delete the highlighted Web shortcut"
+#, kde-format
 msgid "Delete the highlighted Web search keyword"
-msgstr "Obrišite istaknutu veb prečicu."
+msgstr "Obriši istaknutu ključnu riječ veb pretrage"
 
 #. i18n: ectx: property (text), widget (QPushButton, pbDelete)
 #: webshortcuts/ikwsopts_ui.ui:125
@@ -914,10 +909,9 @@ msgstr "&Obriši"
 
 #. i18n: ectx: property (text), widget (QLabel, lbDefaultEngine)
 #: webshortcuts/ikwsopts_ui.ui:161
-#, fuzzy, kde-format
-#| msgid "Default Web &shortcut:"
+#, kde-format
 msgid "Default Web &search keyword:"
-msgstr "&Podrazumevana veb prečica:"
+msgstr "&Podrazumijevana ključna riječ veb pretrage:"
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, cmbDefaultEngine)
 #: webshortcuts/ikwsopts_ui.ui:186
@@ -928,6 +922,11 @@ msgid ""
 "example in Konqueror's address bar.  This keyword will be used for the "
 "search. To disable this feature select <tt>(None)</tt> from the list.</p>"
 msgstr ""
+"<p>Izaberite podrazumijevanu ključnu riječ veb pretrage.</p><p>Nju mogu da "
+"koriste programi koji sami pokreću pretragu ako unos ne može da se prepozna, "
+"na primjer u traci adrese K‑osvajača. Ova ključna riječ će se koristiti za "
+"pretragu. Da biste isključili ovu mogućnost, izaberite <tt>(nikakva)</tt> sa "
+"spiska.</p>"
 
 # rewrite-msgid: /delimiter/separator/
 #. i18n: ectx: property (text), widget (QLabel, lbDelimiter)
@@ -939,10 +938,7 @@ msgstr "&Razdvajač ključne riječi:"
 # rewrite-msgid: /delimiter/separator/
 #. i18n: ectx: property (toolTip), widget (QComboBox, cmbDelimiter)
 #: webshortcuts/ikwsopts_ui.ui:221
-#, fuzzy, kde-format
-#| msgid ""
-#| "Choose the delimiter that separates the keyword from the phrase or word "
-#| "to be searched."
+#, kde-format
 msgid ""
 "Choose the delimiter to separate the keyword from the phrase or word to be "
 "searched."
@@ -972,28 +968,22 @@ msgid "Default"
 msgstr "podrazumijevani"
 
 #: webshortcuts/searchproviderdlg.cpp:51
-#, fuzzy, kde-format
-#| msgctxt "@item"
-#| msgid "Search For"
+#, kde-format
 msgid "Edit Web Search Keyword"
-msgstr "Pretraga"
+msgstr "Uređivanje ključne riječi veb pretrage"
 
+# >> @title:window
 #: webshortcuts/searchproviderdlg.cpp:59
-#, fuzzy, kde-format
-#| msgctxt "@item"
-#| msgid "Search For"
+#, kde-format
 msgid "New Web Search Keyword"
-msgstr "Pretraga"
+msgstr "Nova ključna riječ veb pretrage"
 
 #: webshortcuts/searchproviderdlg.cpp:120
-#, fuzzy, kde-format
-#| msgid ""
-#| "The shortcut \"%1\" is already assigned to \"%2\". Please choose a "
-#| "different one."
+#, kde-format
 msgid ""
 "The keyword \"%1\" is already assigned to \"%2\". Please choose a different "
 "one."
-msgstr "Prečica „%1“ već se koristi za „%2“. Izaberite neku drugu."
+msgstr "Ključna riječ „%1“ već se koristi za „%2“. Izaberite neku drugu."
 
 #: webshortcuts/searchproviderdlg.cpp:125
 #, kde-format
@@ -1002,33 +992,24 @@ msgid "- %1: \"%2\""
 msgstr "— %1: \"%2\""
 
 #: webshortcuts/searchproviderdlg.cpp:129
-#, fuzzy, kde-format
-#| msgid ""
-#| "The following shortcuts are already assigned. Please choose different "
-#| "ones.\n"
-#| "%1"
+#, kde-format
 msgid ""
 "The following keywords are already assigned. Please choose different ones.\n"
 "%1"
 msgstr ""
-"Sledeće prečice su već dodijeljene. Izaberite neke druge.\n"
+"Sljedeće ključne riječi su već dodijeljene. Izaberite neke druge.\n"
 "%1"
 
 #: webshortcuts/searchproviderdlg.cpp:142
-#, fuzzy, kde-format
-#| msgid ""
-#| "The Shortcut URL does not contain a \\{...} placeholder for the user "
-#| "query.\n"
-#| "This means that the same page is always going to be visited, regardless "
-#| "of the text typed in with the shortcut."
+#, kde-format
 msgid ""
 "The URL does not contain a %1 placeholder for the user query.\n"
 "This means that the same page is always going to be visited, regardless of "
 "the text typed in with the keyword."
 msgstr ""
-"<html>URL prečice ne sadrži mjestodržač <tt>\\{...}</tt> za korisnički upit. "
-"Ovo znači da se uvijek posjećuje ista stranica, bez obzira na tekst unet uz "
-"prečicu.</html>"
+"URL ne sadrži mjestodržač %1 za korisnički upit.\n"
+"Ovo znači da će se uvijek posjećivati ista stranica, bez obzira na tekst "
+"unijet uz ključnu riječ."
 
 #: webshortcuts/searchproviderdlg.cpp:147
 #, kde-format
@@ -1073,20 +1054,19 @@ msgstr ""
 "traženje zadaje se kao <tt>\\{@}</tt> ili <tt>\\{0}</tt>; preporučljivo je "
 "<tt>\\{@}</tt>, jer uklanja sve promjenljive upita (<tt>ime=vrednost</tt>), "
 "dok će <tt>\\{0}</tt> biti umetnuto bez izmijena u nisku upita.</p><p>Za "
-"navođenje pojedinih riječi iz upita koristite <tt>\\{1}...\\{n}</tt>, a <tt>"
-"\\{ime}</tt> za vrijednost datu parom <tt>ime=vrednost</tt> u upitu.</"
-"p><p>Moguće je i višestruko upućivati (imena, brojevi i niske) kao <tt>"
-"\\{ime1,ime2,...,\"niska\"}</tt>. Pritom se za smjenu u rezultujućem URI‑ju "
+"navođenje pojedinih riječi iz upita koristite <tt>\\{1}...\\{n}</tt>, a "
+"<tt>\\{ime}</tt> za vrijednost datu parom <tt>ime=vrednost</tt> u upitu.</"
+"p><p>Moguće je i višestruko upućivati (imena, brojevi i niske) kao <tt>\\"
+"{ime1,ime2,...,\"niska\"}</tt>. Pritom se za smjenu u rezultujućem URI‑ju "
 "koristi prva poklopljena vrijednost (gledano s lijeva). Niska pod "
 "navodnicima se uzima za podrazumijevanu vrijednost ako se ništa lijevo od "
 "nje ne uklopi.</p></qt>"
 
 #. i18n: ectx: property (text), widget (QLabel, lbQuery)
 #: webshortcuts/searchproviderdlg_ui.ui:48
-#, fuzzy, kde-format
-#| msgid "URL:"
+#, kde-format
 msgid "&URL:"
-msgstr "URL:"
+msgstr "&URL:"
 
 #. i18n: ectx: property (whatsThis), widget (QComboBox, cbCharset)
 #: webshortcuts/searchproviderdlg_ui.ui:83
@@ -1100,53 +1080,45 @@ msgstr "Kodiranje kojim se šalje upit za pretragu."
 #: webshortcuts/searchproviderdlg_ui.ui:92
 #: webshortcuts/searchproviderdlg_ui.ui:97
 #: webshortcuts/searchproviderdlg_ui.ui:116
-#, fuzzy, kde-format
-#| msgid ""
-#| "<qt>\n"
-#| "The shortcuts entered here can be used as a pseudo-URI scheme in KDE. For "
-#| "example, the shortcut <b>av</b> can be used as in <b>av</b>:<b>my search</"
-#| "b>\n"
-#| "</qt>"
+#, kde-format
 msgid ""
 "<qt>\n"
 "The keywords entered here can be used as a pseudo-URI scheme in KDE. For "
 "example, the keyword <b>av</b> can be used as in <b>av</b>:<b>my search</b>\n"
 "</qt>"
 msgstr ""
-"<qt>Ovdje zadate prečice koriste se kao pseudo-URI šeme u KDE‑u. Na primjer, "
-"prečica <tt>av</tt> može se upotrijebiti kao <tt>av: moja pretraga</tt>.</qt>"
+"<qt>\n"
+"Ovdje zadate ključne riječi mogu se koristiti kao pseudo-URI šeme u KDE‑u. "
+"Na primjer, ključna riječ <b>av</b> može se upotrijebiti kao <b>av</b>:"
+"<b>moja pretraga</b>\n"
+"</qt>"
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, leName)
 #: webshortcuts/searchproviderdlg_ui.ui:104
-#, fuzzy, kde-format
-#| msgid ""
-#| "<html><head/><body><p>Enter the human-readable name of the web shortcut "
-#| "here.</p></body></html>"
+#, kde-format
 msgid ""
 "<html><head/><body><p>Enter the human-readable name of the Web search "
 "keyword here.</p></body></html>"
 msgstr ""
-"<html><head/><body><p>Lako prepoznatljiv naziv veb prečice.</p></body></html>"
+"<html><head/><body><p>Unesite lako prepoznatljiv naziv ključne riječi veb "
+"pretrage.</p></body></html>"
 
 #. i18n: ectx: property (whatsThis), widget (QLineEdit, leName)
 #: webshortcuts/searchproviderdlg_ui.ui:107
-#, fuzzy, kde-format
-#| msgid ""
-#| "<html><head/><body><p>Enter the human-readable name of the web shortcut "
-#| "here.</p></body></html>"
+#, kde-format
 msgid ""
 "<html><head/><body><p>Enter the human-readable name of the Web search "
 "keyword shortcut here.</p></body></html>"
 msgstr ""
-"<html><head/><body><p>Lako prepoznatljiv naziv veb prečice.</p></body></html>"
+"<html><head/><body><p>Unesite lako prepoznatljiv naziv prečice ključne "
+"riječi veb pretrage.</p></body></html>"
 
 # rewrite-msgid: /delimiter/separator/
 #. i18n: ectx: property (text), widget (QLabel, lbShortcut)
 #: webshortcuts/searchproviderdlg_ui.ui:119
-#, fuzzy, kde-format
-#| msgid "&Keyword delimiter:"
+#, kde-format
 msgid "&Keywords:"
-msgstr "&Razdvajač ključne riječi:"
+msgstr "K&ljučne riječi:"
 
 #. i18n: ectx: property (whatsThis), widget (QLabel, lbCharset)
 #: webshortcuts/searchproviderdlg_ui.ui:132
@@ -1156,8 +1128,7 @@ msgstr "Kodiranje kojim se šalje upit za pretragu."
 
 #. i18n: ectx: property (text), widget (QLabel, lbCharset)
 #: webshortcuts/searchproviderdlg_ui.ui:135
-#, fuzzy, kde-format
-#| msgid "&Charset:"
+#, kde-format
 msgid "&Character set:"
 msgstr "&Kodiranje:"
 
@@ -1166,6 +1137,173 @@ msgstr "&Kodiranje:"
 #, kde-format
 msgid "Insert query placeholder"
 msgstr "Umetni mjestodržač upita"
+
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Ponovo pokrenite programe u pogonu da bi ove izmjene u njima stupile na "
+"snagu."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Bez proksija"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Automatski otkrij postavu proksija"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Automatska postava, poznata i kao automatsko otkrivanje veb proksija (WPAD), "
+"skoro nikad nije ispravna postava. Ako je uključite kada nije potrebna, može "
+"da uspori pristup mreži i učini mrežu manje bezbjednom. Vaš mrežni "
+"administrator zna da li je njeno uključivanje potrebno."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Koristi URL za automatsko podešavanje proksija"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Izaberi fajl…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Koristi sistemsku postavu proksija"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Otkrij automatski"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP proksi:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL proksi:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP proksi:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS proksi:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Izuzeci:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Zapetama razdvojen spisak IP adresa"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Prikaži vrijednosti promjenljivih okruženja"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Koristi ručno zadatu postavu proksija"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP proksi"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Ovaj proksi server važi za sve protokole"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL proksi"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP proksi"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS proksi"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Postavke proksija važe samo za adrese na spisku izuzetaka"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Port:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Otvaranje postavnog fajla za automatsko podešavanje proksija"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Postavni fajlovi za automatsko podešavanje proksija (*.pac)"
 
 #, fuzzy
 #~| msgctxt "@info:tooltip"
@@ -1190,8 +1328,8 @@ msgstr "Umetni mjestodržač upita"
 #~| "online or on your hard drive. </p><p>KDE comes with many predefined Web "
 #~| "shortcuts. One such Web shortcut is the Google (TM) search shortcut. To "
 #~| "use it, you simply type the keyword 'gg' followed by the keyword "
-#~| "delimiter and the search term, e.g. <span style=\" font-weight:600;\">gg:"
-#~| "KDE</span>.</p></body></html>"
+#~| "delimiter and the search term, e.g. <span style=\" font-"
+#~| "weight:600;\">gg:KDE</span>.</p></body></html>"
 #~ msgid ""
 #~ "<html><head/><body><p>Enable or disable Web search keywords. </p><p>Web "
 #~ "search keywords allow you to quickly access or search for information "
@@ -1231,8 +1369,8 @@ msgstr "Umetni mjestodržač upita"
 #~| "<html><head/><body><p>Select a default web shortcut. </p><p>This allows "
 #~| "applications to automatically convert the typed word or phrase to web "
 #~| "shortcut queries when they cannot be filtered into a proper URL. </"
-#~| "p><p>To disable this functionality select <span style=\" font-weight:600;"
-#~| "\">None</span> from the list. </p></body></html>"
+#~| "p><p>To disable this functionality select <span style=\" font-"
+#~| "weight:600;\">None</span> from the list. </p></body></html>"
 #~ msgid ""
 #~ "<html><head/><body><p>Select a default Web search keyword. </p><p>This "
 #~ "allows applications to automatically convert the typed word or phrase to "
@@ -1592,8 +1730,8 @@ msgstr "Umetni mjestodržač upita"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>Unesite ime domaćina ili domena na koji se ova smjernica odnosi, npr. "
@@ -2222,10 +2360,10 @@ msgstr "Umetni mjestodržač upita"
 #~| "party maintainer of this software by submitting a high quality bug "
 #~| "report. If the software is provided by a third party, please contact "
 #~| "them directly. Otherwise, first look to see if the same bug has been "
-#~| "submitted by someone else by searching at the <a href=\"http://bugs.kde."
-#~| "org/\">KDE bug reporting website</a>. If not, take note of the details "
-#~| "given above, and include them in your bug report, along with as many "
-#~| "other details as you think might help."
+#~| "submitted by someone else by searching at the <a href=\"http://"
+#~| "bugs.kde.org/\">KDE bug reporting website</a>. If not, take note of the "
+#~| "details given above, and include them in your bug report, along with as "
+#~| "many other details as you think might help."
 #~ msgid ""
 #~ "When all else fails, please consider helping the KDE team or the third "
 #~ "party maintainer of this software by submitting a high quality bug "
@@ -2239,10 +2377,10 @@ msgstr "Umetni mjestodržač upita"
 #~ "Ako ništa drugo ne pomogne, razmislite o pomoći timu KDE‑a ili programeru "
 #~ "ovog programa slanjem temeljitog izvještaja o grešci. Ako program "
 #~ "obezbjeđuje neko sa strane, obratite se njima direktno. U suprotnom, prvo "
-#~ "provjerite da li je neko već prijavio istu grešku traženjem na <a href="
-#~ "\"http://bugs.kde.org/\">KDE‑ovom sajtu za prijavu grešaka</a>; ako nije, "
-#~ "zabilježite sve podatke date iznad i dodajte ih u svoj izvještaj, zajedno "
-#~ "sa svim ostalim detaljima za koje mislite da mogu biti od pomoći."
+#~ "provjerite da li je neko već prijavio istu grešku traženjem na <a "
+#~ "href=\"http://bugs.kde.org/\">KDE‑ovom sajtu za prijavu grešaka</a>; ako "
+#~ "nije, zabilježite sve podatke date iznad i dodajte ih u svoj izvještaj, "
+#~ "zajedno sa svim ostalim detaljima za koje mislite da mogu biti od pomoći."
 
 #~ msgid "There may have been a problem with your network connection."
 #~ msgstr "Možda postoji problem sa vašom vezom ka mreži."
@@ -2355,9 +2493,9 @@ msgstr "Umetni mjestodržač upita"
 #~ msgstr ""
 #~ "<qt><strong>U</strong>niformni <strong>r</strong>esursni <strong>l</"
 #~ "strong>okator (URL) koji ste unijeli nije ispravno formatiran. Format "
-#~ "URL‑a je u opštem slučaju ovakav: <blockquote><tt>protokol://korisnik:"
-#~ "lozinka@www.primjer.org:port/fascikla/ime.nastavak?upit=vrijednost</tt></"
-#~ "blockquote></qt>"
+#~ "URL‑a je u opštem slučaju ovakav: <blockquote><tt>protokol://"
+#~ "korisnik:lozinka@www.primjer.org:port/fascikla/ime.nastavak?"
+#~ "upit=vrijednost</tt></blockquote></qt>"
 
 #~ msgid "Unsupported Protocol %1"
 #~ msgstr "Protokol %1 nije podržan"
@@ -2450,8 +2588,8 @@ msgstr "Umetni mjestodržač upita"
 #~ "The request expected a file, however the folder <strong>%1</strong> was "
 #~ "found instead."
 #~ msgstr ""
-#~ "<qt>Zahtjev je očekivao fajl, ali umjesto toga je pronađena fascikla <tt>"
-#~ "%1</tt>.</qt>"
+#~ "<qt>Zahtjev je očekivao fajl, ali umjesto toga je pronađena fascikla "
+#~ "<tt>%1</tt>.</qt>"
 
 #~ msgid "This may be an error on the server side."
 #~ msgstr "Ovo je možda greška na strani servera."
@@ -2463,8 +2601,8 @@ msgstr "Umetni mjestodržač upita"
 #~ "The request expected a folder, however the file <strong>%1</strong> was "
 #~ "found instead."
 #~ msgstr ""
-#~ "<qt>Zahtjev je očekivao fasciklu, ali umjesto toga je pronađen fajl <tt>"
-#~ "%1</tt>.</qt>"
+#~ "<qt>Zahtjev je očekivao fasciklu, ali umjesto toga je pronađen fajl "
+#~ "<tt>%1</tt>.</qt>"
 
 #~ msgid "File or Folder Does Not Exist"
 #~ msgstr "Fajl ili fascikla ne postoji"
@@ -2612,8 +2750,8 @@ msgstr "Umetni mjestodržač upita"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "Unix okruženja obično mogu da povežu fajl ili fasciklu sa drugim imenom i/"
 #~ "ili lokacijom. U toku zahtijevanog kopiranja, KDE je otkrio vezu ili niz "
@@ -3011,11 +3149,13 @@ msgstr "Umetni mjestodržač upita"
 
 #, fuzzy
 #~| msgid ""
-#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://bugs.kde."
-#~| "org/</a> to inform the KDE team of the unsupported authentication method."
+#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://"
+#~| "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~| "authentication method."
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "<qt>Pošaljite izvještaj o grešci na <a href=\"http://bugs.kde.org/"
 #~ "\">http://bugs.kde.org/</a> da obavijestite programere KDE‑a o "
@@ -3133,8 +3273,8 @@ msgstr "Umetni mjestodržač upita"
 #~ msgstr "Ne mogu da preimenujem privremeni fajl"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "<qt>Postupak je zahtijevao stvaranje privremenog fajla <tt>%1</tt>, ali "
 #~ "se to nije moglo izvesti.</qt>"
@@ -3250,8 +3390,8 @@ msgstr "Umetni mjestodržač upita"
 
 #, fuzzy
 #~| msgid ""
-#~| "klauncher could not find or start the plugin which provides the protocol."
-#~| "This means you may have an outdated version of the plugin."
+#~| "klauncher could not find or start the plugin which provides the "
+#~| "protocol.This means you may have an outdated version of the plugin."
 #~ msgid ""
 #~ "klauncher could not find or start the plugin which provides the protocol. "
 #~ "This means you may have an outdated version of the plugin."
@@ -3316,8 +3456,8 @@ msgstr "Umetni mjestodržač upita"
 
 #~ msgid "Copying files within %1 is not supported."
 #~ msgstr ""
-#~ "Kopiranje fajlova unutar %1 nije podržano.|/|Kopiranje fajlova unutar "
-#~ "$[gen %1] nije podržano."
+#~ "Kopiranje fajlova unutar %1 nije podržano.|/|Kopiranje fajlova unutar $"
+#~ "[gen %1] nije podržano."
 
 #~ msgid "Deleting files from %1 is not supported."
 #~ msgstr ""
@@ -3672,9 +3812,9 @@ msgstr "Umetni mjestodržač upita"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Ovo je lokacija pridružena stavki. Može biti zadat bilo koji ispravan "
 #~ "URL, na primjer:<br />%1<br />http://www.kde.org<br />ftp://ftp.kde.org/"
@@ -6758,9 +6898,9 @@ msgstr "Umetni mjestodržač upita"
 #~| "cannot be undone."
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Želite li da trajno obrišete sve stavke u smeću? Ova radnja se ne može "
 #~ "opozvati."

@@ -1,0 +1,178 @@
+# SPDX-FileCopyrightText: 2026 Joseph Crowell <joseph.w.crowell@gmail.com>
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: kio-extras_kcms\n"
+"Report-Msgid-Bugs-To: https://github.com/Sonic-DE/\n"
+"POT-Creation-Date: 2026-12-26 00:00+0000\n"
+"PO-Revision-Date: 2026-12-26 00:00+0000\n"
+"Last-Translator: Joseph Crowell <joseph.w.crowell@gmail.com>\n"
+"Language-Team: si\n"
+"Language: si\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr "ධාවනය වන යෙදුම් සඳහා මෙම වෙනස්කම් බලපැවැත්වීමට ඒවා නැවත අරඹන්න."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "ප්‍රොක්සි නැත"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "ප්‍රොක්සි වින්‍යාසය ස්වයංක්‍රීයව හඳුනාගන්න"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Web Proxy Auto-Discovery (WPAD) ලෙසද හඳුන්වන ස්වයංක්‍රීය වින්‍යාසය බොහෝ විට කිසිදා නිවැරදි "
+"වින්‍යාසය නොවේ. අවශ්‍ය නොවන විට එය සක්‍රිය කිරීමෙන් ජාල ප්‍රවේශය මන්දගාමී විය හැකි අතර ඔබේ "
+"ජාලයේ ආරක්ෂාව අඩු විය හැක. එය සක්‍රිය කිරීම අවශ්‍යදැයි ඔබේ ජාල පරිපාලක දනී."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "ප්‍රොක්සි ස්වයං-වින්‍යාස URL භාවිතා කරන්න"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "ගොනුව තෝරන්න…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "පද්ධතියේ ප්‍රොක්සි වින්‍යාසය භාවිතා කරන්න"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "ස්වයංක්‍රීයව හඳුනාගන්න"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP ප්‍රොක්සි:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL ප්‍රොක්සි:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP ප්‍රොක්සි:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS ප්‍රොක්සි:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "ව්‍යතිරේක:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "කොමාවලින් වෙන් කළ IP ලිපින ලැයිස්තුව"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "පරිසර විචල්‍යයන්ගේ අගය පෙන්වන්න"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "අතින් දක්වන ලද ප්‍රොක්සි වින්‍යාසය භාවිතා කරන්න"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP ප්‍රොක්සි"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "සියලු ප්‍රොටොකෝල සඳහා මෙම ප්‍රොක්සි සේවාදායකය භාවිතා කරන්න"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL ප්‍රොක්සි"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP ප්‍රොක්සි"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS ප්‍රොක්සි"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "ව්‍යතිරේක ලැයිස්තුවේ ලිපින සඳහා පමණක් ප්‍රොක්සි සැකසුම් භාවිතා කරන්න"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "පොර්ට්:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "ප්‍රොක්සි ස්වයං-වින්‍යාස ගොනුව විවෘත කරන්න"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "ප්‍රොක්සි ස්වයං-වින්‍යාස ගොනු (*.pac)"

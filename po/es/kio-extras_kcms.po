@@ -90,8 +90,8 @@ msgstr "Marcar los archivos &parcialmente cargados"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Marca los archivos parcialmente enviados por SMB, SFTP y otros protocolos."
@@ -126,8 +126,8 @@ msgid ""
 "will be removed once the transfer is complete.</p>"
 msgstr ""
 "<p>Marca los archivos parcialmente cargados por FTP.</p><p>Cuando se activa "
-"esta opción, los archivos parcialmente cargados tendrán una extensión «."
-"part». Esta extensión será eliminada una vez que la transferencia se "
+"esta opción, los archivos parcialmente cargados tendrán una extensión "
+"«.part». Esta extensión será eliminada una vez que la transferencia se "
 "complete.</p>"
 
 #. i18n: ectx: property (whatsThis), widget (QWidget, ProxyDialogUI)
@@ -1063,12 +1063,11 @@ msgstr ""
 "por la cadena de consulta sin modificaciones.<br/> Puede usar \\{1} … \\{n} "
 "para indicar ciertas palabras de la consulta y \\{nombre} para indicar un "
 "valor dado por «nombre=valor» en la consulta del usuario.<br/>Además, es "
-"posible indicar varias referencias (nombres, números y cadenas) a la vez "
-"(\\{nombre1,nombre2,…,\"cadena\"}).<br/>Se usará el primer valor que "
-"coincida (empezando por la izquierda) como valor de sustitución en el URI "
-"resultante.<br/>Se puede usar una cadena entrecomillada como valor "
-"predeterminado si no hay nada que coincida por la izquierda en la lista de "
-"referencias.\n"
+"posible indicar varias referencias (nombres, números y cadenas) a la vez (\\"
+"{nombre1,nombre2,…,\"cadena\"}).<br/>Se usará el primer valor que coincida "
+"(empezando por la izquierda) como valor de sustitución en el URI resultante."
+"<br/>Se puede usar una cadena entrecomillada como valor predeterminado si no "
+"hay nada que coincida por la izquierda en la lista de referencias.\n"
 "</qt>"
 
 #. i18n: ectx: property (text), widget (QLabel, lbQuery)
@@ -1147,3 +1146,172 @@ msgstr "&Juego de caracteres:"
 #, kde-format
 msgid "Insert query placeholder"
 msgstr "Inserte el parámetro de sustitución de la consulta"
+
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Reinicie las aplicaciones en ejecución para que estos cambios tengan efecto."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Sin proxy"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Detectar la configuración del proxy automáticamente"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"La configuración automática, también conocida como «Protocolo de "
+"autodescubrimiento de Proxy Web» (WPAD), casi nunca es la configuración "
+"correcta. Si se activa cuando no es necesaria, se puede ralentizar el acceso "
+"a la red y hacer que la red sea menos segura. El administrador de la red "
+"sabrá si es necesario activarla."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Usar URL de configuración del proxy"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Escoger archivo…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Usar configuración de proxy del sistema"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Detectar automáticamente"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "Proxy HTTP:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "Proxy SSL:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "Proxy FTP:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "Proxy SOCKS:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Excepciones:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Lista de direcciones IP separadas por comas"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Mostrar el valor de las variables de entorno"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Usar configuración de proxy manual"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "Proxy HTTP"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Usar este servidor proxy para todos los protocolos"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "Proxy SSL"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "Proxy FTP"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "Proxy SOCKS"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr ""
+"Usar la configuración del proxy solo con las direcciones de la lista de "
+"excepciones"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Puerto:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Abrir archivo de configuración automática del proxy"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Archivos de configuración automática del proxy (*.pac)"

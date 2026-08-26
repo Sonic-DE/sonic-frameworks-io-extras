@@ -91,8 +91,8 @@ msgstr "Merk av &delvis overførte filer"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 
@@ -1012,8 +1012,8 @@ msgstr ""
 "Hele teksten det skal søkes etter kan oppgis som \\{@} eller \\{0}.<br/>\n"
 "\\{@} er anbefalt, siden da fjernes alle spørrevariabler (navn=verdi) fra "
 "resultatstrengen, mens \\{0} blir erstattet med den uforandrede søkestrengen."
-"<br/>Du kan bruke \\{1} … \\{n} til å oppgi bestemte ord fra spørringen og "
-"\\{navn} til å oppgi en verdi gitt ved «navn=verdi» i brukerspørringen.<br/"
+"<br/>Du kan bruke \\{1} … \\{n} til å oppgi bestemte ord fra spørringen og \\"
+"{navn} til å oppgi en verdi gitt ved «navn=verdi» i brukerspørringen.<br/"
 ">Dessuten er det mulig å oppgi flere referanser (navn, tall og strenger) "
 "samtidig (\\{navn1,navn2,..\"streng\"}).<br/>Den første verdien (fra "
 "venstre) som passer vil bli brukt som erstatningsverdi i den URI-en som blir "
@@ -1094,3 +1094,170 @@ msgstr "&Tegnsett:"
 #, kde-format
 msgid "Insert query placeholder"
 msgstr "Sett inn spørringsplassholder"
+
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Start kjørende programmer på nytt for at disse endringene skal få virkning "
+"for dem."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Ingen mellomtjener"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Finn mellomtjeneroppsett automatisk"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Automatisk oppsett, også kjent som Web Proxy Auto-Discovery (WPAD), er "
+"nesten aldri det riktige oppsettet. Hvis det slås på når det ikke trengs, "
+"kan det gjøre nettverket tregere og mindre sikkert. Nettverksadministratoren "
+"din vet om det må slås på."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Bruk adresse for automatisk mellomtjeneroppsett"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Velg fil…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Bruk systemets mellomtjeneroppsett"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Finn automatisk"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP-mellomtjener:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL-mellomtjener:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP-mellomtjener:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS-mellomtjener:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Unntak:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Kommadelt liste over IP-adresser"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Vis verdiene til miljøvariablene"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Bruk manuelt mellomtjeneroppsett"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP-mellomtjener"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Bruk denne mellomtjeneren for alle protokoller"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL-mellomtjener"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP-mellomtjener"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS-mellomtjener"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Bruk mellomtjenerinnstillinger bare for adresser i unntakslista"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Port:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Åpne fil for automatisk mellomtjeneroppsett"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Filer for automatisk mellomtjeneroppsett (*.pac)"

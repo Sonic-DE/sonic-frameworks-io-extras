@@ -80,8 +80,8 @@ msgstr "Marca files &partialmente cargate"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Marca files partialmente cargate per medio de SMB,SFTP e altere "
@@ -780,11 +780,10 @@ msgid "Preferred"
 msgstr "Preferite"
 
 #: webshortcuts/ikwsopts.cpp:104
-#, fuzzy, kde-kuit-format
-#| msgid "Choose a delimiter to mark the Web search keyword."
+#, kde-kuit-format
 msgctxt "@info:tooltip"
 msgid "Check to select this web search keyword as preferred."
-msgstr "Selige un delimitator pro marcar le parola clave de cerca de web."
+msgstr "Marca pro selectionar iste parola-clave de recerca web como preferite."
 
 #: webshortcuts/ikwsopts.cpp:224
 #, kde-format
@@ -808,6 +807,13 @@ msgid ""
 "the KDE project using the Google search engine, you can simply type "
 "<icode>gg:KDE</icode> or <icode>google:KDE</icode>.</para>"
 msgstr ""
+"<para>Le parolas-clave de recerca web permitte te cercar o consultar "
+"rapidemente  parolas sur le Internet. Illos functiona in le recerca "
+"<application>KRunner</application> de Plasma,  in le barra de adresse de "
+"<application>Konqueror</application>, e in omne altere applicationes  que "
+"supporta los. Per exemplo, pro cercar information super le projecto KDE "
+"usante  le motor de recerca Google, tu pote simplemente typar <icode>gg:KDE</"
+"icode> o <icode>google:KDE</icode>.</para>"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbEnableShortcuts)
 #: webshortcuts/ikwsopts_ui.ui:17
@@ -816,6 +822,8 @@ msgid ""
 "Check to recognise and use the web search keywords in applications that can "
 "use them"
 msgstr ""
+"Marca per  recognoscer e usar le parolas clave de web in applicationes que "
+"pote usar los"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbEnableShortcuts)
 #: webshortcuts/ikwsopts_ui.ui:20
@@ -827,7 +835,7 @@ msgstr "&Habilita parolas clave de cerca de Web"
 #: webshortcuts/ikwsopts_ui.ui:36
 #, kde-format
 msgid "<a href=\"whatsthis\">How do these work?</a>"
-msgstr ""
+msgstr "<a href=\"whatsthis\">Como illos functiona?</a>"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbUseSelectedShortcutsOnly)
 #: webshortcuts/ikwsopts_ui.ui:52
@@ -839,6 +847,11 @@ msgid ""
 "Konqueror when text on a page is selected) will only show the preferred "
 "keywords.</p>"
 msgstr ""
+"<p>Marca pro usar solmente le parolas-clave de recerca web preferite, como "
+"seligite in le lista infra, ubi necessari.</p><p>Si isto es marcate, tunc le "
+"applicationes que pote monstrar solmente un numero limitate  de parolas-"
+"clave de recerca (per exemplo, Konqueror quando texto  sur un pagina es "
+"seligite) monstrara solmente le parolas-clave preferite.</p>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbUseSelectedShortcutsOnly)
 #: webshortcuts/ikwsopts_ui.ui:55
@@ -903,6 +916,11 @@ msgid ""
 "example in Konqueror's address bar.  This keyword will be used for the "
 "search. To disable this feature select <tt>(None)</tt> from the list.</p>"
 msgstr ""
+"<p>Selige un parola-clave predefinite pro recerca web.</p><p>Isto pote  "
+"esser usate per applicationes que recerca automaticamente si le entrata  non "
+"pote esser recognoscite, per exemplo in le barra de adresses de Konqueror.  "
+"Iste parola-clave essera usate pro le recerca. Pro dishabilitar  iste "
+"function, selige <tt>(Nulle)</tt> ex le lista.</p>"
 
 #. i18n: ectx: property (text), widget (QLabel, lbDelimiter)
 #: webshortcuts/ikwsopts_ui.ui:202
@@ -912,10 +930,7 @@ msgstr "&Delimitator de parola clave:"
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, cmbDelimiter)
 #: webshortcuts/ikwsopts_ui.ui:221
-#, fuzzy, kde-format
-#| msgid ""
-#| "Choose the delimiter that separates the keyword from the phrase or word "
-#| "to be searched."
+#, kde-format
 msgid ""
 "Choose the delimiter to separate the keyword from the phrase or word to be "
 "searched."
@@ -1030,8 +1045,8 @@ msgid ""
 msgstr ""
 "<qt>\n"
 "Inserta ci le URI que il es usate pro executar un cerca sur le motor de "
-"cerca.<br/>Le integre texto que on debe cercar pote esser specificate como "
-"\\{@} o \\{0}.<br/>\n"
+"cerca.<br/>Le integre texto que on debe cercar pote esser specificate como \\"
+"{@} o \\{0}.<br/>\n"
 "Recommendate es \\{@}, proque il remove omne variabiles de consulta "
 "(name=value) ex le catena resultante, viste que \\{0} essera substitute con "
 "le catena de consulta sin modifica.<br/>Tu pote usar \\{1} ... \\{n} pro "
@@ -1122,6 +1137,174 @@ msgstr "Insimul de %Character:"
 #, kde-format
 msgid "Insert query placeholder"
 msgstr "Inserta substituto de demanda (query)"
+
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Reinitia le applicationes in execution pro que iste cambios prende effecto "
+"pro illos."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Necun proxy"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Releva configuration de proxy automaticamente"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Configuiration Automatic, anque cogniìoscite como Web Proxy Auto-Discovery "
+"(WPAD), es quasi jammais le correcte configuration. Habilitar lo quanjdo "
+"ilnon es requirite pote relentaraccesso de rete e facer tu rete minus "
+"secur.  Tu8 administrator de rete sapera si habilitar lo es requirite."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Usa URL de configuration automatic de proxy."
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Selige file..."
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Usa configuration de proxy de systema"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Auto-releva"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "Proxy HTTP:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "Proxy SSL:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "Proxy FTP:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "Proxy SOCKS:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Exceptiones"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Lista separate per virgulas de adresses IP"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Monstra le valor del variabiles de ambiente"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Usa configuration de proxy specificate manualmente"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "Proxy HTTP"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Usa iste servitor de proxy pro omne protocollos"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "Proxy SSL"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "Proxy FTP"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "Proxy SOCKS"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr ""
+"Usa preferentias de proxy solmente pro adresses in le lista de exceptiones"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "Url:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Porto:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Aperi File de auto-configuration de proxy"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Files de auto-configuration de proxy (*.pac)"
 
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
@@ -1569,8 +1752,8 @@ msgstr "Inserta substituto de demanda (query)"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -2409,9 +2592,9 @@ msgstr "Inserta substituto de demanda (query)"
 #~ "Le  <strong>U</strong>niform <strong>R</strong>esource <strong>L</"
 #~ "strong>ocator (URL: locator uniforme de ressource) que tu insertava, non "
 #~ "habeva un formato correcte. Le forma de un URL es generalmente como "
-#~ "seque: <blockquote><strong>protocollo://usator:contrassigno@www.exemplo."
-#~ "org:porto/dossier/nominedefile.extensiones?requesta=valor</strong></"
-#~ "blockquote>"
+#~ "seque: <blockquote><strong>protocollo://"
+#~ "usator:contrassigno@www.exemplo.org:porto/dossier/"
+#~ "nominedefile.extensiones?requesta=valor</strong></blockquote>"
 
 #~ msgid "Unsupported Protocol %1"
 #~ msgstr "Protocollo %1 non supportate"
@@ -2668,8 +2851,8 @@ msgstr "Inserta substituto de demanda (query)"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "Ambientes de UNIX es solitemente capace de ligar un file o un dossier a "
 #~ "un nomine e/o location separate. During the requested copy operation, KDE "
@@ -2821,8 +3004,8 @@ msgstr "Inserta substituto de demanda (query)"
 #~ "The requested device could not be uninitialized (\"unmounted\"). The "
 #~ "reported error was: <strong>%1</strong>"
 #~ msgstr ""
-#~ "Le requirite dispositivo non poteva esser de-initialisate (\"dismontate"
-#~ "\") Le error reportate esseva: <strong>%1</strong>"
+#~ "Le requirite dispositivo non poteva esser de-initialisate "
+#~ "(\"dismontate\") Le error reportate esseva: <strong>%1</strong>"
 
 #~ msgid ""
 #~ "The device may be busy, that is, still in use by another application or "
@@ -2927,9 +3110,9 @@ msgstr "Inserta substituto de demanda (query)"
 #~ "<strong>%1</strong>, such as the resource name, type, size, etc., was "
 #~ "unsuccessful."
 #~ msgstr ""
-#~ "Un tentativa de determinar information re le stato de ressource <strong>"
-#~ "%1</strong>, assi como le nomine de ressource, grandor etc. non habeva "
-#~ "successo."
+#~ "Un tentativa de determinar information re le stato de ressource "
+#~ "<strong>%1</strong>, assi como le nomine de ressource, grandor etc. non "
+#~ "habeva successo."
 
 #~ msgid ""
 #~ "The specified resource may not have existed or may not be accessible."
@@ -2979,9 +3162,9 @@ msgstr "Inserta substituto de demanda (query)"
 #~ "The specified request asked that the transfer of file <strong>%1</strong> "
 #~ "be resumed at a certain point of the transfer. This was not possible."
 #~ msgstr ""
-#~ "Le specificate requesta demandava que le transferimento de file <strong>"
-#~ "%1</strong> essera recuperate a un certe puncto del transferimento. Isto "
-#~ "non es possibile."
+#~ "Le specificate requesta demandava que le transferimento de file "
+#~ "<strong>%1</strong> essera recuperate a un certe puncto del "
+#~ "transferimento. Isto non es possibile."
 
 #~ msgid "The protocol, or the server, may not support file resuming."
 #~ msgstr ""
@@ -3035,8 +3218,8 @@ msgstr "Inserta substituto de demanda (query)"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has unexpectedly terminated."
 #~ msgstr ""
-#~ "Le programma sur tu computator que provide accesso al protocollo <strong>"
-#~ "%1</strong> ha terminate inexpectatemente."
+#~ "Le programma sur tu computator que provide accesso al protocollo "
+#~ "<strong>%1</strong> ha terminate inexpectatemente."
 
 #~ msgid "Out of Memory"
 #~ msgstr "Foras de Memoria"
@@ -3045,8 +3228,9 @@ msgstr "Inserta substituto de demanda (query)"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol could not obtain the memory required to continue."
 #~ msgstr ""
-#~ "Le programma sur tu computator que provide accesso al protocollo <strong>"
-#~ "%1</strong> non poterea obtener le memoria requirite pro continuar."
+#~ "Le programma sur tu computator que provide accesso al protocollo "
+#~ "<strong>%1</strong> non poterea obtener le memoria requirite pro "
+#~ "continuar."
 
 #~ msgid "Unknown Proxy Host"
 #~ msgstr "Hospite de Proxy Incognite"
@@ -3086,12 +3270,13 @@ msgstr "Inserta substituto de demanda (query)"
 #~ "supportate per le programma de KDE actuante le protocollo %1."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
-#~ "Pro favor, tu invia un bug a <a href=\"http://bugs.kde.org/\">http://bugs."
-#~ "kde.org/</a> pro informar le equipa de KDE del methodo de authentication "
-#~ "non supportate."
+#~ "Pro favor, tu invia un bug a <a href=\"http://bugs.kde.org/\">http://"
+#~ "bugs.kde.org/</a> pro informar le equipa de KDE del methodo de "
+#~ "authentication non supportate."
 
 #~ msgid "Request Aborted"
 #~ msgstr "Requesta abortate"
@@ -3103,8 +3288,8 @@ msgstr "Inserta substituto de demanda (query)"
 #~ "The program on the server which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an internal error: %2."
 #~ msgstr ""
-#~ "Le programma sur le servitor que provide accesso al protocollo <strong>"
-#~ "%1</strong> ha reportate un error interne: %2."
+#~ "Le programma sur le servitor que provide accesso al protocollo "
+#~ "<strong>%1</strong> ha reportate un error interne: %2."
 
 #~ msgid ""
 #~ "This is most likely to be caused by a bug in the server program. Please "
@@ -3158,8 +3343,8 @@ msgstr "Inserta substituto de demanda (query)"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an unknown error: %2."
 #~ msgstr ""
-#~ "Le programma sur tu computator que forni accesso al protocollo <strong>"
-#~ "%1</strong> ha reportate un error incognite: %2"
+#~ "Le programma sur tu computator que forni accesso al protocollo "
+#~ "<strong>%1</strong> ha reportate un error incognite: %2"
 
 #~ msgid "Unknown Interruption"
 #~ msgstr "Interruption incognite"
@@ -3168,8 +3353,8 @@ msgstr "Inserta substituto de demanda (query)"
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an interruption of an unknown type: %2."
 #~ msgstr ""
-#~ "Le programma sur tu computator que forni accesso al protocollo <strong>"
-#~ "%1</strong> ha reportate un interruption de typo incognite: %2."
+#~ "Le programma sur tu computator que forni accesso al protocollo "
+#~ "<strong>%1</strong> ha reportate un interruption de typo incognite: %2."
 
 #~ msgid "Could Not Delete Original File"
 #~ msgstr "Il non pote deler le file original"
@@ -3209,11 +3394,11 @@ msgstr "Inserta substituto de demanda (query)"
 #~ msgstr "Il non pote renominar file temporari"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
-#~ "Le requirite operation exigeva le creation de un  file temporari <strong>"
-#~ "%1</strong>, totevia il non poterea esser create."
+#~ "Le requirite operation exigeva le creation de un  file temporari "
+#~ "<strong>%1</strong>, totevia il non poterea esser create."
 
 #~ msgid "Could Not Create Link"
 #~ msgstr "Il non pote crear ligamine"
@@ -3712,9 +3897,9 @@ msgstr "Inserta substituto de demanda (query)"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Isto es le location associate con le entrata. Ulle valide URL pote "
 #~ "esser usate. Pro exemplo:<br /><br />%1<br />http://www.kde.org<br /"
@@ -3882,8 +4067,8 @@ msgstr "Inserta substituto de demanda (query)"
 #~ "Un o plus files sur iste dispositivo es aperite intra un application."
 
 #~ msgid ""
-#~ "One or more files on this device are opened in application <application>"
-#~ "\"%2\"</application>."
+#~ "One or more files on this device are opened in application "
+#~ "<application>\"%2\"</application>."
 #~ msgid_plural ""
 #~ "One or more files on this device are opened in following applications: "
 #~ "<application>%2</application>."
@@ -6681,9 +6866,9 @@ msgstr "Inserta substituto de demanda (query)"
 
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Tu vole deler permanentemente iste elemento? <nl/><filename>%1</"
 #~ "filename><nl/><nl/><emphasis strong='true'> Iste action non pote esser "
@@ -6996,8 +7181,8 @@ msgstr "Inserta substituto de demanda (query)"
 #~ "<qt>Unable to run the command specified. The file or folder <b>%1</b> "
 #~ "does not exist.</qt>"
 #~ msgstr ""
-#~ "<qt>Il non pote exequer le commando specificate. Le file o le dossier <b>"
-#~ "%1</b> non existe.</qt>"
+#~ "<qt>Il non pote exequer le commando specificate. Le file o le dossier "
+#~ "<b>%1</b> non existe.</qt>"
 
 #~ msgid "Could not find any application or handler for %1"
 #~ msgstr "Il non pote cambiar alcun application o maneator per %1"
@@ -7323,8 +7508,8 @@ msgstr "Inserta substituto de demanda (query)"
 #~ msgstr ""
 #~ "<qt>\n"
 #~ "Ci tu pote modificar le texto predefinite de identification de navigator "
-#~ "o fixar un texto de identification specific de un sito <code>(p.ex. www."
-#~ "kde.org)</code> o un dominio <code>(p.ex. kde.org)</code>.\n"
+#~ "o fixar un texto de identification specific de un sito <code>(p.ex. "
+#~ "www.kde.org)</code> o un dominio <code>(p.ex. kde.org)</code>.\n"
 #~ "Pro adder un nove texto de identification specific de sito, tu pulsa le "
 #~ "button <code> Nove</code> e forni le information necessari. Pro cambiar "
 #~ "un entrata existente specific de sito, tu pulsa sur le button "
@@ -7972,8 +8157,8 @@ msgstr "Inserta substituto de demanda (query)"
 #~ "tu compila le campo  <em>Servitor de Navigator</em>. Isto es obligatori "
 #~ "si tu non es executante Samba localmente. Le campos <em>Adresse de "
 #~ "Transmission</em> e <em>Adresse de WINS</em> anque illos debe esser "
-#~ "disponibile, si tu usa le codice native, o le location del file 'smb."
-#~ "conf' ab le qual le optiones es legite, quando on usa Samba. In omne "
+#~ "disponibile, si tu usa le codice native, o le location del file "
+#~ "'smb.conf' ab le qual le optiones es legite, quando on usa Samba. In omne "
 #~ "caso, le adresse de transmission (interfacies in smb.conf) debe esser "
 #~ "configurate illo divina incorrectemente o tu ha multiple cartas. Un "
 #~ "servitor de WINS solitemente meliora prestation e il reduce de multe le "
@@ -8173,9 +8358,9 @@ msgstr "Inserta substituto de demanda (query)"
 #~ "platforms, such system proxy settings are usually defined through "
 #~ "environment variables. The following environment variables are detected "
 #~ "and used when present: <span style=\" font-weight:600;\">HTTP_PROXY</"
-#~ "span>,  <span style=\" font-weight:600;\">HTTPS_PROXY</span>, <span style="
-#~ "\" font-weight:600;\">FTP_PROXY</span>, <span style=\" font-weight:600;"
-#~ "\">NO_PROXY.</span></p>\n"
+#~ "span>,  <span style=\" font-weight:600;\">HTTPS_PROXY</span>, <span "
+#~ "style=\" font-weight:600;\">FTP_PROXY</span>, <span style=\" font-"
+#~ "weight:600;\">NO_PROXY.</span></p>\n"
 #~ "<p style=\"-qt-paragraph-type:empty; margin-top:12px; margin-bottom:12px; "
 #~ "margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"
 #~ "\"></p></body></html>"
@@ -8205,9 +8390,9 @@ msgstr "Inserta substituto de demanda (query)"
 #~ "Linux, tal preferentias de proxy de systema es usualmente definite per "
 #~ "variabiles de ambiente. Le sequente variabile de ambioente es relevate e "
 #~ "usate quando iles presente: <span style=\" font-weight:600;\">HTTP_PROXY</"
-#~ "span>,  <span style=\" font-weight:600;\">HTTPS_PROXY</span>, <span style="
-#~ "\" font-weight:600;\">FTP_PROXY</span>, <span style=\" font-weight:600;"
-#~ "\">NO_PROXY.</span></p>\n"
+#~ "span>,  <span style=\" font-weight:600;\">HTTPS_PROXY</span>, <span "
+#~ "style=\" font-weight:600;\">FTP_PROXY</span>, <span style=\" font-"
+#~ "weight:600;\">NO_PROXY.</span></p>\n"
 #~ "<p style=\"-qt-paragraph-type:empty; margin-top:12px; margin-bottom:12px; "
 #~ "margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"
 #~ "\"></p></body></html>"
@@ -8239,9 +8424,9 @@ msgstr "Inserta substituto de demanda (query)"
 #~ "font-weight:400; font-style:normal;\">\n"
 #~ "<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-"
 #~ "right:0px; -qt-block-indent:0; text-indent:0px;\">Inserta le nomine del "
-#~ "variabile de ambiente, p.ex. <span style=\" font-weight:600;"
-#~ "\">SOCKS_PROXY</span>, usate pro imagazinar le adresse del servitor de "
-#~ "proxy FTP.</p>\n"
+#~ "variabile de ambiente, p.ex. <span style=\" font-"
+#~ "weight:600;\">SOCKS_PROXY</span>, usate pro imagazinar le adresse del "
+#~ "servitor de proxy FTP.</p>\n"
 #~ "<p style=\" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-"
 #~ "right:0px; -qt-block-indent:0; text-indent:0px;\">Alternativemente, tu "
 #~ "pote pulsar sur le button de <span style=\" font-weight:600;\">\"Auto "
@@ -8316,9 +8501,9 @@ msgstr "Inserta substituto de demanda (query)"
 #~ "font-family:'Sans Serif';\"></p>\n"
 #~ "<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-"
 #~ "right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-"
-#~ "family:'Sans Serif';\">Additionally, you can also enter IP addresses, e."
-#~ "g. 127.0.0.1 and IP addresses with a subnet, e.g. 192.168.0.1/24.</span></"
-#~ "p>\n"
+#~ "family:'Sans Serif';\">Additionally, you can also enter IP addresses, "
+#~ "e.g. 127.0.0.1 and IP addresses with a subnet, e.g. 192.168.0.1/24.</"
+#~ "span></p>\n"
 #~ "<p style=\"-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; "
 #~ "margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; "
 #~ "font-family:'Sans Serif';\"></p></body></html>"
@@ -8523,8 +8708,9 @@ msgstr "Inserta substituto de demanda (query)"
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>Inserta un adresse  o URL valide.<br /><br /><b><u>NOTA:</u></b> "
 #~ "Wildcard coincidente tal como <code>*.kde.org</code> il non es "

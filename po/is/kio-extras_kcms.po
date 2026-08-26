@@ -81,8 +81,8 @@ msgstr "Merkja skrár hlaðnar u&pp að hluta"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Merkir skrár hlaðnar upp að hluta í gegnum SMB, SFTP og aðrar "
@@ -318,9 +318,9 @@ msgstr ""
 "<p>Sláðu inn lista með vélarheitum eða ip-tölum, með kommum á milli, þar sem "
 "ekki á að nota ofangreindar milliþjónsstillingar.</p>\n"
 "<p>Ef þú vilt útiloka allar vélar á tilteknu léni skaltu slá inn lénsheitið "
-"og setja punkt á undan. Dæmi: Til að útiloka öll vélarheiti fyrir <i>kde."
-"org</i> slærðu inn <i>.kde.org</i>. Algildisstafir eins og '*' eða '?' eru "
-"ekki studdir og hafa engin áhrif.</p>\n"
+"og setja punkt á undan. Dæmi: Til að útiloka öll vélarheiti fyrir "
+"<i>kde.org</i> slærðu inn <i>.kde.org</i>. Algildisstafir eins og '*' eða "
+"'?' eru ekki studdir og hafa engin áhrif.</p>\n"
 "<p>Þú getur líka slegið inn IP-tölur, t.d. 127.0.0.1, og IP-tölur með "
 "undirneti (subnet), t.d. 192.168.0.1/24.</p>\n"
 "</qt>"
@@ -1029,9 +1029,9 @@ msgstr ""
 "óbreyttan fyrirspurnarstreng.<br/>Þú getur notað \\{1} ... \\{n} til að "
 "tilgreina sérstök orð úr fyrirspurninni og \\{name} til að tilgreina ákveðin "
 "gildi sem 'name=value' í notendafyrirspurninni gefur.<br/>Að auki er hægt að "
-"tilgreina margar tilvísanir (nöfn, tölur og strengi) í einu (\\{nafn1,"
-"nafn2,...,\"strengur\"}).<br/>Fyrsta samsvarandi gildið (frá vinstri) sem "
-"finnst verður notað til í staðinn í endanlegri slóð.<br/>Hægt er að nota "
+"tilgreina margar tilvísanir (nöfn, tölur og strengi) í einu (\\"
+"{nafn1,nafn2,...,\"strengur\"}).<br/>Fyrsta samsvarandi gildið (frá vinstri) "
+"sem finnst verður notað til í staðinn í endanlegri slóð.<br/>Hægt er að nota "
 "streng í gæsalöppum sem sjálfgefið gildi ef engin samsvörun er til vinstri í "
 "tilvísanalistanum.\n"
 "</qt>"
@@ -1110,6 +1110,174 @@ msgstr "&Stafatafla:"
 msgid "Insert query placeholder"
 msgstr "Setja inn staðgengilstexta fyrirspurnar"
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Endurræstu forrit í keyrslu til að þessar breytingar taki gildi í þeim."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Enginn milliþjónn"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Greina uppsetningu milliþjóns sjálfvirkt"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Sjálfvirk grunnstilling (Automatic Configuration), einnig kallað Web Proxy "
+"Auto-Discovery (WPAD), er nánast aldrei rétta grunnstillinging. Ef hún er "
+"virkjuð þegar hennar er ekki þörf getur það hægt á netaðgengi og dregið úr "
+"öryggi netsins. Kerfisstjórinn þinn veit hvort nauðsynlegt er að virkja "
+"þetta eða ekki."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Nota slóð fyrir sjálfvirka uppsetningu milliþjóns"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Veldu skrá…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Nota grunnstillingar kerfis fyrir milliþjón"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Finna sjálfvirkt"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP-milliþjónn:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL-milliþjónn:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP-milliþjónn:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS-milliþjónn:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Undantekningar:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Listi yfir IP-vistföng aðskilin með kommum"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Sýna gildi fyrir umhverfisbreytur"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Nota handvirkt skilgreinda uppsetningu milliþjóns"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP-milliþjónn"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Nota þennan milliþjón fyrir allar samskiptareglur"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL-milliþjónn"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP-milliþjónn"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS-milliþjónn"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr ""
+"Nota milliþjónsstillingar eingöngu fyrir vistföng í undantekningarlista"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "Slóð:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Tengi:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Opna skrá fyrir sjálfvirka uppsetningu milliþjóns"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Skrár fyrir sjálfvirka uppsetningu milliþjóns (*.pac)"
+
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
 #~ "Check this box to select the highlighted Web search keyword as preferred."
@@ -1163,9 +1331,9 @@ msgstr "Setja inn staðgengilstexta fyrirspurnar"
 #~ "<html><head/><body><p>Veldu sjálfgefið stikkorð fyrir vefleit. </"
 #~ "p><p>Þetta gerir forritum kleift að umbreyta sjálfkrafa innslegnum orðum "
 #~ "eða orðasamböndum í stikkorðaleit á vefnum ef ekki er hægt að mynda úr "
-#~ "þeim almennilega vefslóð. </p><p>Veldu <span style=\" font-weight:600;"
-#~ "\">Ekkert</span> af listanum ef þú vilt gera þennan eiginleika óvirkan. </"
-#~ "p></body></html>"
+#~ "þeim almennilega vefslóð. </p><p>Veldu <span style=\" font-"
+#~ "weight:600;\">Ekkert</span> af listanum ef þú vilt gera þennan eiginleika "
+#~ "óvirkan. </p></body></html>"
 
 #~ msgid "The minimum file size for keeping aborted downloads"
 #~ msgstr "Lágmarksstærð skráa til að halda í úr niðurhali sem hætt er við"

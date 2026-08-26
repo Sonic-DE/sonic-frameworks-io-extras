@@ -90,13 +90,13 @@ msgstr "Marker &delvis opplasta filer"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Markerer filer delvis opplasta via SMB, SFTP og andre protokollar.</p> "
-"<p>Når denne funksjonen er på, får delvis opplasta filer etternamnet «."
-"part». Etternamnet vert fjerna så snart overføringa er ferdig.</p>"
+"<p>Når denne funksjonen er på, får delvis opplasta filer etternamnet "
+"«.part». Etternamnet vert fjerna så snart overføringa er ferdig.</p>"
 
 #: netpref/netpref.cpp:52
 #, kde-format
@@ -816,8 +816,8 @@ msgid ""
 "located online or on your hard drive. </p><p>KDE comes with many predefined "
 "keywords. One such keyword can be used to perform a the Google (TM) search; "
 "to use it, you simply type the keyword 'gg' followed by the keyword "
-"delimiter and the search term, e.g. <span style=\" font-weight:600;\">gg:"
-"KDE</span>.</p></body></html>"
+"delimiter and the search term, e.g. <span style=\" font-"
+"weight:600;\">gg:KDE</span>.</p></body></html>"
 msgstr ""
 "<html><head/><body><p>Slå av eller på vevsøk-nøkkelord.</p><p>Med vevsøk-"
 "nøkkelord kan du raskt få tilgang til eller søkja etter informasjon på "
@@ -910,8 +910,8 @@ msgid ""
 "<html><head/><body><p>Select a default Web search keyword. </p><p>This "
 "allows applications to automatically convert the typed word or phrase to Web "
 "search keyword queries when they cannot be filtered into a proper URL. </"
-"p><p>To disable this functionality select <span style=\" font-weight:600;"
-"\">None</span> from the list. </p></body></html>"
+"p><p>To disable this functionality select <span style=\" font-"
+"weight:600;\">None</span> from the list. </p></body></html>"
 msgstr ""
 "<html><head/><body><p>Vel ein standard nøkkelord for vevsøk.</p><p>Dette lèt "
 "program tolka ord eller uttrykk som nøkkelord for vevsøk dersom dei ikkje "
@@ -1048,8 +1048,8 @@ msgstr ""
 "teksten du vil søkja etter kan skrivast som \\{@} eller \\{0}.<br/>Det er "
 "best å bruka \\{@}, for då vert alle spørjevariablar (namn=verdi) fjerna frå "
 "spørjestrengen. \\{0} vert bytt ut med spørjestrengen utan endring.<br/>Du "
-"kan bruka \\{1} … \\{n} for å spesifisera enkeltord frå spørjinga og "
-"\\{namn} for å spesifisera ein verdi gjeve med «namn=verdi» i spørjestrengen."
+"kan bruka \\{1} … \\{n} for å spesifisera enkeltord frå spørjinga og \\"
+"{namn} for å spesifisera ein verdi gjeve med «namn=verdi» i spørjestrengen."
 "<br/>I tillegg kan du spesifisera fleire referansar (namn, tal og strengar) "
 "på ein gong. (\\{namn1,namn2,…,\"streng\"})<br/>Den første verdien som "
 "passar (frå venstre) vert bytt ut i resultat-URI-en.<br/>Ein streng i "
@@ -1130,3 +1130,257 @@ msgstr "&Teiknkoding:"
 #, kde-format
 msgid "Insert query placeholder"
 msgstr "Set inn søkjeplasshaldar"
+
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Start program som køyrer, på nytt for at endringane skal tre i krafta for "
+"dei."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Ingen mellomtenar"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Finn automatisk mellomtenaroppsett"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Automatisk oppsett, òg kalla «Web Proxy Auto-Discovery» (WPAD), er nesten "
+"aldri rett innstiling. Viss du har dette slått på, kan det gjera tilgangen "
+"til nettverket tregare og mindre trygg. Nettverk­ansvarleg veit om det er "
+"nødvendig å bruka denne innstillinga."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Bruk mellomtenaroppsettet på denne adressa"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Vel fil …"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Bruk systemoppsett for mellomtenar"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Oppdag automatisk"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP-mellomtenar:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL-mellomtenar:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP-mellomtenar:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS-mellomtenar:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Unntak:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Kommaskild liste med IP-adresser"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Vis verdiane til tilhøyrande miljøvariablar"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Bruk sjølvvalt mellomtenaroppsett"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP-mellomtenar"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Bruk denne mellomtenaren for alle protokollar"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL-mellomtenar"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP-mellomtenar"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS-mellomtenar"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Bruk berre mellomtenar for adresser i unntakslista"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "Adresse:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Port:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Autooppsettfil for Open Proxy"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Autooppsettfil for mellomtenar (*.pac)"
+
+#: webshortcuts/ikwsopts.cpp:104
+#, kde-kuit-format
+msgctxt "@info:tooltip"
+msgid "Check to select this web search keyword as preferred."
+msgstr "Kryss av for å markera vevsøk-nøkkelordet som føretrekt."
+
+#: webshortcuts/ikwsopts.cpp:299
+#, kde-kuit-format
+msgctxt "@info:whatsthis"
+msgid ""
+"<para>Web search keywords allow you to quickly search or look up words on "
+"the Internet. They work in Plasma's <application>KRunner</application> "
+"search, <application>Konqueror</application>'s address bar, and in any other "
+"applications that support them. For example, to search for information about "
+"the KDE project using the Google search engine, you can simply type "
+"<icode>gg:KDE</icode> or <icode>google:KDE</icode>.</para>"
+msgstr ""
+"<para>Vevsøk-nøkkelord lèt deg kjapt søkja eller slå opp orda på Internett. "
+"Dei fungerer med <application>KRunner</application>-søk i Plasma, "
+"adressalinja i <application>Konqueror</application> og i mange andre "
+"program. Eit eksempel på bruk er å søkja etter KDE-prosjektet i med "
+"søkjemotoren Google ved å skriva <icode>gg:KDE</icode> eller "
+"<icode>google:KDE</icode>.</para>"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, cbEnableShortcuts)
+#: webshortcuts/ikwsopts_ui.ui:17
+#, kde-format
+msgid ""
+"Check to recognise and use the web search keywords in applications that can "
+"use them"
+msgstr ""
+"Kryss av her for at vevsøk-nøkkelord skal kjennast att og brukast i program "
+"som støttar dette."
+
+#. i18n: ectx: property (text), widget (QLabel, lbQuickHelp)
+#: webshortcuts/ikwsopts_ui.ui:36
+#, kde-format
+msgid "<a href=\"whatsthis\">How do these work?</a>"
+msgstr "<a href=\"whatsthis\">Korleis fungerer dette?</a>"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, cbUseSelectedShortcutsOnly)
+#: webshortcuts/ikwsopts_ui.ui:52
+#, kde-format
+msgid ""
+"<p>Check to only use the preferred web search keywords, as selected in the "
+"list below, where necessary.</p><p>If this is checked, then applications "
+"that can only show a limited number of search keywords (for example, "
+"Konqueror when text on a page is selected) will only show the preferred "
+"keywords.</p>"
+msgstr ""
+"<p>Kryss av her for berre å bruka dei føretrekte vevsøk-nøkkelorda, valde i "
+"lista nedanfor, om nødvendig.</p><p>Viss det er kryssa av her, vil program "
+"som berre kan visa eit avgrensa tal søkjenøkkelord (for eksempel Konqueror "
+"når tekst på ei side er merkt), berre visa dei føretrekte nøkkelorda.</p>"
+
+#. i18n: ectx: property (placeholderText), widget (QLineEdit, searchLineEdit)
+#: webshortcuts/ikwsopts_ui.ui:62
+#, kde-format
+msgid "Search..."
+msgstr "Søk …"
+
+#. i18n: ectx: property (toolTip), widget (QComboBox, cmbDefaultEngine)
+#: webshortcuts/ikwsopts_ui.ui:186
+#, kde-format
+msgid ""
+"<p>Select a default web search keyword.</p><p>This may be used by "
+"applications which automatically search if input cannot be recognised, for "
+"example in Konqueror's address bar.  This keyword will be used for the "
+"search. To disable this feature select <tt>(None)</tt> from the list.</p>"
+msgstr ""
+"<p>Vel standard vevsøk-nøkkelord.</p><p>Dette kan brukast av program som "
+"automatisk søkjer viss innskriven tekst ikkje vert attkjend til å vera på "
+"eit gjeve format. Det gjeld for eksempel i adresselinja i Konqueror når det "
+"ein skriv inn, ikkje er ei nettadresse. Då vert nøkkelordet brukt for å "
+"søkja. Du kan slå av denne funksjonen ved å velja <tt>(Ingen)</tt> i lista.</"
+"p>"
+
+#. i18n: ectx: property (toolTip), widget (QComboBox, cmbDelimiter)
+#: webshortcuts/ikwsopts_ui.ui:221
+#, kde-format
+msgid ""
+"Choose the delimiter to separate the keyword from the phrase or word to be "
+"searched."
+msgstr ""
+"Vel kva for skiljeteikn som skal brukast mellom nøkkelordet og teksten det "
+"skal søkjast etter."

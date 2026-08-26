@@ -84,8 +84,8 @@ msgstr "आधे-अधूरे अपलोडेड फ़ाइलों �
 #| "will be removed once the transfer is complete.</p>"
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>आधे-अधूरे अपलोडेड एफटीपी फ़ाइलों को चिह्नित करें.</p><p>जब यह विकल्प सक्षम किया गया "
@@ -1097,6 +1097,171 @@ msgstr ""
 msgid "Insert query placeholder"
 msgstr ""
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr "चल रहे अनुप्रयोगों में ये बदलाव लागू करने के लिए उन्हें फिर से प्रारंभ करें।"
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "कोई प्रॉक्सी नहीं"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "प्रॉक्सी विन्यास स्वचालित रूप से पता करें"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"स्वचालित विन्यास, जिसे Web Proxy Auto-Discovery (WPAD) भी कहा जाता है, लगभग कभी "
+"भी सही विन्यास नहीं होता। आवश्यकता न होने पर इसे सक्षम करने से नेटवर्क धीमा हो सकता है "
+"और आपका नेटवर्क कम सुरक्षित हो सकता है। इसे सक्षम करना आवश्यक है या नहीं, यह आपके नेटवर्क "
+"प्रशासक को पता होगा।"
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "प्रॉक्सी स्वतः-विन्यास URL का प्रयोग करें"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "फ़ाइल चुनें…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "तंत्र के प्रॉक्सी विन्यास का प्रयोग करें"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "अपने आप पता लगाएँ"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP प्रॉक्सी:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL प्रॉक्सी:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP प्रॉक्सी:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS प्रॉक्सी:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "अपवाद:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "अल्पविराम से अलग किए गए IP पतों की सूची"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "एनवायरनमेंट वेरिएबल्स का मान दिखाएँ"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "स्वयं निर्दिष्ट प्रॉक्सी विन्यास का प्रयोग करें"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP प्रॉक्सी"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "सभी प्रोटोकॉल के लिए इस प्रॉक्सी सर्वर का प्रयोग करें"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL प्रॉक्सी"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP प्रॉक्सी"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS प्रॉक्सी"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "प्रॉक्सी सेटिंग केवल अपवाद सूची के पतों के लिए प्रयोग करें"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "यूआरएल:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "पोर्ट:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "प्रॉक्सी स्वतः-विन्यास फ़ाइल खोलें"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "प्रॉक्सी स्वतः-विन्यास फ़ाइलें (*.pac)"
+
 #, fuzzy
 #~| msgid "Default password:"
 #~ msgid "Search for Web search keywords"
@@ -1353,8 +1518,8 @@ msgstr ""
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -2508,14 +2673,16 @@ msgstr ""
 
 #, fuzzy
 #~| msgid ""
-#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://bugs.kde."
-#~| "org/</a> to inform the KDE team of the unsupported authentication method."
+#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://"
+#~| "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~| "authentication method."
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
-#~ "असमर्थित प्रमाणीकरण विधि के बारे में केडीई टोली को बताने के लिए कृपया <a href="
-#~ "\"http://bugs.kde.org/\">http://bugs.kde.org/</a> पर बग रपट दर्ज करें."
+#~ "असमर्थित प्रमाणीकरण विधि के बारे में केडीई टोली को बताने के लिए कृपया <a "
+#~ "href=\"http://bugs.kde.org/\">http://bugs.kde.org/</a> पर बग रपट दर्ज करें."
 
 #~ msgid "Request Aborted"
 #~ msgstr "निवेदन रोका गया"
@@ -2601,8 +2768,8 @@ msgstr ""
 #~ msgstr "अस्थायी फ़ाइल तैयार नहीं कर सकते."
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "निवेदित ऑपरेशन में अस्थायी फ़ाइल <strong>%1</strong> बनाना आवश्यक है, हालांकि यह "
 #~ "बनाया नहीं जा सका."

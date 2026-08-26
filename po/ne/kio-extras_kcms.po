@@ -85,8 +85,8 @@ msgstr "आंशिक रुपमा अपलोड गरिएका फ�
 #| "will be removed once the transfer is complete.</p>"
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>आंशिक रुपमा अपलोड गरिएका FTP फाइल चिन्ह लगाउँछ ।</p><p>यो विकल्प सक्षम पारिएको "
@@ -1125,6 +1125,171 @@ msgstr ""
 msgid "Insert query placeholder"
 msgstr ""
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr "चलिरहेका अनुप्रयोगमा यी परिवर्तन लागू गर्न तिनीहरूलाई पुन: सुरु गर्नुहोस्।"
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "प्रोक्सी छैन"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "प्रोक्सी कन्फिगरेसन स्वत: पत्ता लगाउनुहोस्"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"स्वचालित कन्फिगरेसन, जसलाई Web Proxy Auto-Discovery (WPAD) पनि भनिन्छ, लगभग "
+"कहिल्यै सही कन्फिगरेसन हुँदैन। आवश्यक नभएको बेला यसलाई सक्षम पार्दा सञ्जाल ढिलो हुन सक्छ र "
+"तपाईँको सञ्जाल कम सुरक्षित हुन सक्छ। यसलाई सक्षम पार्न आवश्यक छ कि छैन भन्ने कुरा तपाईँको "
+"सञ्जाल प्रशासकलाई थाहा हुनेछ।"
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "प्रोक्सी स्वत:-कन्फिगरेसन URL प्रयोग गर्नुहोस्"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "फाइल रोज्नुहोस्…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "प्रणालीको प्रोक्सी कन्फिगरेसन प्रयोग गर्नुहोस्"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "स्वत: पत्ता लगाउने"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP प्रोक्सी:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL प्रोक्सी:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP प्रोक्सी:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS प्रोक्सी:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "अपवाद:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "अल्पविरामले छुट्याइएको IP ठेगानाको सूची"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "परिवेश चलको मान देखाउनुहोस्"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "म्यानुअल रूपमा निर्दिष्ट प्रोक्सी कन्फिगरेसन प्रयोग गर्नुहोस्"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP प्रोक्सी"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "सबै प्रोटोकलका लागि यो प्रोक्सी सर्भर प्रयोग गर्नुहोस्"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL प्रोक्सी"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP प्रोक्सी"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS प्रोक्सी"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "अपवाद सूचीका ठेगानाका लागि मात्र प्रोक्सी सेटिङ प्रयोग गर्नुहोस्"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "यूआरएल:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "पोर्ट:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "प्रोक्सी स्वत:-कन्फिगरेसन फाइल खोल्नुहोस्"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "प्रोक्सी स्वत:-कन्फिगरेसन फाइलहरू (*.pac)"
+
 #, fuzzy
 #~| msgid "Default password:"
 #~ msgid "Search for Web search keywords"
@@ -1519,8 +1684,8 @@ msgstr ""
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -2190,10 +2355,10 @@ msgstr ""
 #~| "party maintainer of this software by submitting a high quality bug "
 #~| "report. If the software is provided by a third party, please contact "
 #~| "them directly. Otherwise, first look to see if the same bug has been "
-#~| "submitted by someone else by searching at the <a href=\"http://bugs.kde."
-#~| "org/\">KDE bug reporting website</a>. If not, take note of the details "
-#~| "given above, and include them in your bug report, along with as many "
-#~| "other details as you think might help."
+#~| "submitted by someone else by searching at the <a href=\"http://"
+#~| "bugs.kde.org/\">KDE bug reporting website</a>. If not, take note of the "
+#~| "details given above, and include them in your bug report, along with as "
+#~| "many other details as you think might help."
 #~ msgid ""
 #~ "When all else fails, please consider helping the KDE team or the third "
 #~ "party maintainer of this software by submitting a high quality bug "
@@ -2324,9 +2489,9 @@ msgstr ""
 #~ msgstr ""
 #~ "तपाईँले प्रविष्टि गरेको <strong>स</strong>मान <strong>सं</strong>साधन "
 #~ "<strong>रा</strong>ख्ने (URL) उचित तरिकाले ढाँचा गरिएको थिएन । साधारणतया URL "
-#~ "को ढाँचा तलको जस्तै छ :<blockquote><strong>protocol://user:password@www."
-#~ "example.org:port/folder/filename.extension?query=value</strong></"
-#~ "blockquote>"
+#~ "को ढाँचा तलको जस्तै छ :<blockquote><strong>protocol://"
+#~ "user:password@www.example.org:port/folder/filename.extension?query=value</"
+#~ "strong></blockquote>"
 
 #~ msgid "Unsupported Protocol %1"
 #~ msgstr "असमर्थित प्रोटोकल %1"
@@ -2573,8 +2738,8 @@ msgstr ""
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "युनिक्स वातावरण सामान्यत विभाजित नाम र/वा स्थानमा फाइल वा फोल्डर लिङ्क गर्न सक्षम "
 #~ "छन् । अनुरोध गरिएको प्रतिलिपि सञ्चालन गर्दा, KDE ले लिङ्क वा लिङ्कहरूको श्रृङ्खला "
@@ -2656,8 +2821,8 @@ msgstr ""
 #~ "of accessing the specific resource, <strong>%1%2</strong>."
 #~ msgstr ""
 #~ "<strong>स</strong>मान<strong>सं</strong>साधन<strong>रा</strong>ख्ने (URL) "
-#~ "तपाईँले प्रविष्ट गर्नु भएको निर्दिष्ट संसाधनले पहुँचको वैद्य सम्यन्त्र सम्बोधन गरेन <strong>"
-#~ "%1%2</strong>"
+#~ "तपाईँले प्रविष्ट गर्नु भएको निर्दिष्ट संसाधनले पहुँचको वैद्य सम्यन्त्र सम्बोधन गरेन "
+#~ "<strong>%1%2</strong>"
 
 #~ msgid ""
 #~ "KDE is able to communicate through a protocol within a protocol. This "
@@ -2717,8 +2882,8 @@ msgstr ""
 #~ "The requested device could not be uninitialized (\"unmounted\"). The "
 #~ "reported error was: <strong>%1</strong>"
 #~ msgstr ""
-#~ "अनुरोध गरिएको यन्त्र थालनी बन्द गर्न सकेन (\"अनमाउन्ट\"). प्रतिवेदित त्रुटि: <strong>"
-#~ "%1</strong> थियो"
+#~ "अनुरोध गरिएको यन्त्र थालनी बन्द गर्न सकेन (\"अनमाउन्ट\"). प्रतिवेदित त्रुटि: "
+#~ "<strong>%1</strong> थियो"
 
 #~ msgid ""
 #~ "The device may be busy, that is, still in use by another application or "
@@ -2896,8 +3061,8 @@ msgstr ""
 
 #, fuzzy
 #~| msgid ""
-#~| "An attempt to alter the permissions on the specified resource <strong>"
-#~| "%1</strong> failed."
+#~| "An attempt to alter the permissions on the specified resource "
+#~| "<strong>%1</strong> failed."
 #~ msgid ""
 #~ "An attempt to change the ownership of the specified resource <strong>%1</"
 #~ "strong> failed."
@@ -2970,14 +3135,16 @@ msgstr ""
 
 #, fuzzy
 #~| msgid ""
-#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://bugs.kde."
-#~| "org/</a> to inform the KDE team of the unsupported authentication method."
+#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://"
+#~| "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~| "authentication method."
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
-#~ "कृपया समर्थन नगरिएको प्रमाणीकरण विधि KDE टोलीलाई जानकारी गराउन <a href="
-#~ "\"http://bugs.kde.org/\">http://bugs.kde.org/</a> मा फाइल बग गर्नुहोस् ।"
+#~ "कृपया समर्थन नगरिएको प्रमाणीकरण विधि KDE टोलीलाई जानकारी गराउन <a "
+#~ "href=\"http://bugs.kde.org/\">http://bugs.kde.org/</a> मा फाइल बग गर्नुहोस् ।"
 
 #~ msgid "Request Aborted"
 #~ msgstr "अनुरोध परित्याग गरियो"
@@ -3097,8 +3264,8 @@ msgstr ""
 #~ msgstr "अस्थायी फाइल नाम फेर्न सकेन"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "अनुरोध गरिएको सञ्चालनका लागि अस्थायी फाइलको सिर्जना गर्न आवश्यक हुन्छ<strong>%1</"
 #~ "strong>, यद्यपि यसलाई सिर्जना गर्न सकिने छैन ।"
@@ -3624,9 +3791,9 @@ msgstr ""
 #~| "browse to an appropriate URL.</qt>"
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>यो प्रविष्टिसँग सम्बन्धित स्थान हो । कुनै पनि वैद्य यूआरएल प्रयोग हुन सक्छ । "
 #~ "उदाहरणका लागि: तपाईँले यो<p>%1<br>http://www.kde.org<br>ftp://ftp.kde.org/"
@@ -7089,8 +7256,8 @@ msgstr ""
 #~| "instead, use the top level address of a site to make generic matches; "
 #~| "for example, if you want all KDE sites to receive a fake browser "
 #~| "identification, you would enter <code>.kde.org</code> - the fake "
-#~| "identity would then be sent to any KDE site that ends with <code>.kde."
-#~| "org</code>.\n"
+#~| "identity would then be sent to any KDE site that ends with "
+#~| "<code>.kde.org</code>.\n"
 #~| "</qt>"
 #~ msgid ""
 #~ "<qt>\n"
@@ -7109,8 +7276,8 @@ msgstr ""
 #~ "<u>द्रष्टव्य:</u> वाइल्डकार्ड वाक्य संरचना जस्तै:\\\"*,?\\\" अनुमति छैन: साटोमा, "
 #~ "जेनेरिक मिल्दो बनाउन साइटको माथिल्लो तहको ठेगाना प्रयोग गर्नुहोस्; उदाहरणका लागि, "
 #~ "यदि तपाईँ सबै केडीई साइटको नक्लल ब्राउजर पहिचान प्राप्त गर्न चाहनुहुन्छ भने, तपाईँले "
-#~ "<code>.kde.org</code> प्रविष्ट गर्न सक्नुहुन्छ - त्यसपछि नक्कल पहिचान <code>.kde."
-#~ "org</code> मा अन्त्य हुने कुनै केडीई साइटमा पठाइने छ ।\n"
+#~ "<code>.kde.org</code> प्रविष्ट गर्न सक्नुहुन्छ - त्यसपछि नक्कल पहिचान "
+#~ "<code>.kde.org</code> मा अन्त्य हुने कुनै केडीई साइटमा पठाइने छ ।\n"
 #~ "</qt>"
 
 #~ msgid "&When browsing the following site:"
@@ -7802,8 +7969,8 @@ msgstr ""
 #~ "भएको निश्चिन्त हुनुहोस् जस्तै: स्पेस, यास्ट्रिक (*), वा प्रश्न चिन्ह (?) ।<br /><br /"
 #~ "><u>वैद्य प्रविष्टिको उदाहरण:</u><br/><code>http://mycompany.com, "
 #~ "192.168.10.1, mycompany.com, localhost, http://localhost</code><p><u>अवैध "
-#~ "प्रविष्टिको उदाहरण:</u><br/><code>http://my company.com, http:/mycompany,"
-#~ "com file:/localhost</code></qt>"
+#~ "प्रविष्टिको उदाहरण:</u><br/><code>http://my company.com, http:/"
+#~ "mycompany,com file:/localhost</code></qt>"
 
 #~ msgid "Enter the URL or address that should use the above proxy settings:"
 #~ msgstr "माथिको प्रोक्सी सेटिङ प्रयोग गर्ने यूआरएल वा ठेगाना प्रविष्ट गर्नुहोस्:"
@@ -7825,13 +7992,15 @@ msgstr ""
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>वैद्य ठेगाना वा url प्रविष्ट गर्नुहोस् ।<br /><br /><b><u>द्रष्टव्य:</u></b> "
 #~ "वाइल्डकार्ड सँग मिल्ने जस्तै:<code>*.kde.org</code> समर्थित छैन । यदि तपाईँ कुनै पनि "
-#~ "होस्ट <code>.kde.org</code> डोमेनमा मिलाउन चाहनुहुन्छ भने, जस्तै: <code>printing."
-#~ "kde.org</code>, केवल <code>.kde.org</code></qt> प्रविष्ट गर्नुहोस् ।"
+#~ "होस्ट <code>.kde.org</code> डोमेनमा मिलाउन चाहनुहुन्छ भने, जस्तै: "
+#~ "<code>printing.kde.org</code>, केवल <code>.kde.org</code></qt> प्रविष्ट "
+#~ "गर्नुहोस् ।"
 
 #~ msgid ""
 #~ "The address of the automatic proxy configuration script is invalid. "
@@ -8018,9 +8187,9 @@ msgstr ""
 #~ "are actually offered by the host. <i>Never</i> means that you will never "
 #~ "have the links to the services. In both cases you will not contact the "
 #~ "host, so nobody will ever regard you as an attacker.<br /><br />More "
-#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-home."
-#~ "sourceforge.net\">the LISa Homepage</a> or contact Alexander Neundorf &lt;"
-#~ "<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">the LISa Homepage</a> or contact Alexander "
+#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 #~ msgstr ""
 #~ "<h1>स्थानीय सञ्जाल ब्राउजिङ</h1>यहाँ तपाईँले <b>\"सञ्जाल छिमेकी\"</b> सेटअप गर्नुहोस् "
 #~ "। तपाईँले यात LISa डेइमन र Ian:/ ioslave, वा ResLISa डेइमन र rlan:/ ioslave "
@@ -8154,10 +8323,10 @@ msgstr ""
 #~ "not tell you to use it, leave it disabled.</p>"
 #~ msgstr ""
 #~ "<h1>SOCKS</h1><p>यो मोड्युलले तपाईँलाई SOCKS सर्भर प्रोक्सीका लागि केडीई समर्थन "
-#~ "कन्फिगर गर्न अनुमति दिन्छ ।</p><p>SOCKS <a href=\"http://rfc.net/rfc1928.html"
-#~ "\">RFC 1928</a> मा वर्णन गरिए अनुरुपको वारपार गर्ने प्रोटोकल हो । <p>यदि "
-#~ "तपाईँलाई यो के हो र थाहा नभाएमा र तपाईँको प्रणाली प्रशासकले यसलाई प्रयोग गर्न "
-#~ "भनेको छैन भने, यसलाई अक्षम पारिएको रुपमा छोड्नुहोस् ।</p>"
+#~ "कन्फिगर गर्न अनुमति दिन्छ ।</p><p>SOCKS <a href=\"http://rfc.net/"
+#~ "rfc1928.html\">RFC 1928</a> मा वर्णन गरिए अनुरुपको वारपार गर्ने प्रोटोकल हो । "
+#~ "<p>यदि तपाईँलाई यो के हो र थाहा नभाएमा र तपाईँको प्रणाली प्रशासकले यसलाई प्रयोग "
+#~ "गर्न भनेको छैन भने, यसलाई अक्षम पारिएको रुपमा छोड्नुहोस् ।</p>"
 
 #~ msgid "&Path:"
 #~ msgstr "मार्ग:"

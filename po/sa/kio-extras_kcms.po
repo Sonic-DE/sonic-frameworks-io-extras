@@ -80,14 +80,14 @@ msgstr "&आंशिकरूपेण अपलोड् कृतानि �
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>SMB, SFTP इत्यादिप्रोटोकॉलद्वारा आंशिकरूपेण अपलोड् कृतानि सञ्चिकानि चिह्नयति ।</"
-"p><p> यदा एषः विकल्पः सक्षमः भवति तदा आंशिकरूपेण अपलोड् कृतानां सञ्चिकानां &quot;."
-"part&quot; विस्तारः भविष्यति । स्थानान्तरणं सम्पन्नं जातं चेत् एतत् विस्तारं निष्कासितम् "
-"भविष्यति ।</p>"
+"p><p> यदा एषः विकल्पः सक्षमः भवति तदा आंशिकरूपेण अपलोड् कृतानां सञ्चिकानां "
+"&quot;.part&quot; विस्तारः भविष्यति । स्थानान्तरणं सम्पन्नं जातं चेत् एतत् विस्तारं "
+"निष्कासितम् भविष्यति ।</p>"
 
 #: netpref/netpref.cpp:51
 #, kde-format
@@ -410,8 +410,8 @@ msgid ""
 "</qt>"
 msgstr ""
 "<qt>वातावरणचरस्य नाम प्रविशन्तु, यथा <b>FTP_PROXY</b> , FTP प्रॉक्सी सर्वरस्य पतां "
-"संग्रहीतुं प्रयुक्तम् ।<p> वैकल्पिकरूपेण, अस्य चरस्य स्वचालितं आविष्कारस्य प्रयासाय <b>&quot;"
-"Auto Detect&quot;</b> इति बटन् नुदितुं शक्नुवन्ति ।</p></qt>"
+"संग्रहीतुं प्रयुक्तम् ।<p> वैकल्पिकरूपेण, अस्य चरस्य स्वचालितं आविष्कारस्य प्रयासाय "
+"<b>&quot;Auto Detect&quot;</b> इति बटन् नुदितुं शक्नुवन्ति ।</p></qt>"
 
 #. i18n: ectx: property (whatsThis), widget (QLabel, systemProxySocksLabel)
 #: proxy/kproxydlg.ui:522
@@ -981,8 +981,8 @@ msgstr ""
 "स्ट्रिंग् तः सर्वान् क्वेरी चर (name=value) अपसारयति, यदा तु \\{0} अपरिवर्तित क्वेरी "
 "स्ट्रिंग् इत्यनेन प्रतिस्थापितं भविष्यति ।<br/> भवान् \\{1} ... \\{n} इत्यस्य उपयोगं "
 "प्रश्नात् कतिपयान् शब्दान् निर्दिष्टुं शक्नोति तथा च \\{name} इत्यस्य उपयोगं उपयोक्तृप्रश्ने "
-"&#39;name=value&#39; इत्यनेन दत्तं मूल्यं निर्दिष्टुं शक्नोति ।<br/> तदतिरिक्तं एकदा एव "
-"(\\{name1,name2,...,&quot;string&quot;}) बहुविधसन्दर्भान् (नाम, सङ्ख्याः, स्ट्रिंग् च) "
+"&#39;name=value&#39; इत्यनेन दत्तं मूल्यं निर्दिष्टुं शक्नोति ।<br/> तदतिरिक्तं एकदा एव (\\"
+"{name1,name2,...,&quot;string&quot;}) बहुविधसन्दर्भान् (नाम, सङ्ख्याः, स्ट्रिंग् च) "
 "निर्दिष्टुं शक्यते ।<br/> प्रथमं मेलमूल्यं (वामतः) परिणामी URI कृते प्रतिस्थापनमूल्यरूपेण उपयुज्यते "
 "।<br/> यदि सन्दर्भसूचिकायाः वामतः किमपि न मेलति तर्हि उद्धृतं स्ट्रिंग् "
 "पूर्वनिर्धारितमूल्यरूपेण उपयोक्तुं शक्यते ।</qt>"
@@ -1058,6 +1058,171 @@ msgstr "&वर्णसमूहः :"
 #, kde-format
 msgid "Insert query placeholder"
 msgstr "प्रश्नस्थानधारकं सम्मिलितं कुर्वन्तु"
+
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr "एतेषां परिवर्तनानां प्रभावाय प्रचलिताः अनुप्रयोगाः पुनः आरभ्यन्ताम्।"
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "प्रॉक्सी नास्ति"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "प्रॉक्सी विन्यासं स्वतः अन्विष्यतु"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"स्वचालितविन्यासः, यत् Web Proxy Auto-Discovery (WPAD) इति अपि ज्ञायते, प्रायः "
+"कदापि सम्यक् विन्यासः न भवति । यदा तस्य आवश्यकता नास्ति तदा तस्य सक्षमीकरणेन जालप्रवेशः "
+"मन्दः भवति तथा च भवतः जालं न्यूनसुरक्षितं भवति । भवतः जालप्रशासकः ज्ञास्यति यत् तस्य "
+"सक्षमीकरणम् आवश्यकम् अस्ति वा।"
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "प्रॉक्सी स्वतः-विन्यास-URL उपयुज्यताम्"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "सञ्चिकां चिनोतु…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "तन्त्रस्य प्रॉक्सी विन्यासः उपयुज्यताम्"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "स्वतः अन्वेषणम्"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP प्रॉक्सी:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL प्रॉक्सी:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP प्रॉक्सी:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS प्रॉक्सी:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "अपवादाः:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "अल्पविरामेण पृथक्कृता IP-सङ्केतानां सूची"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "वातावरणचरानाम् मूल्यं दर्शयतु"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "हस्तेन निर्दिष्टः प्रॉक्सी विन्यासः उपयुज्यताम्"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP प्रॉक्सी"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "सर्वेषां प्रोटोकॉलानां कृते एतत् प्रॉक्सी सर्वरं उपयुज्यताम्"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL प्रॉक्सी"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP प्रॉक्सी"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS प्रॉक्सी"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "अपवादसूचौ केवलं पतानां कृते प्रॉक्सीसेटिंग्स् उपयुज्यताम्"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "पोर्ट्:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "प्रॉक्सी स्वतः-विन्यास-सञ्चिकाम् उद्घाटयतु"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "प्रॉक्सी स्वतः-विन्यास-सञ्चिकाः (*.pac)"
 
 #~ msgctxt "@info:tooltip"
 #~ msgid ""

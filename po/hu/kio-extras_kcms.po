@@ -82,13 +82,13 @@ msgstr "A részben &feltöltött fájlok megjelölése"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Az SMB, SFTP vagy egyéb protokollokkal részben feltöltött fájlok "
-"megjelölése.</p><p>Ha ez be van jelölve, akkor a feltöltés végéig a fájlok „."
-"part” kiterjesztést kapnak. A kiterjesztés csak a feltöltés befejeződése "
+"megjelölése.</p><p>Ha ez be van jelölve, akkor a feltöltés végéig a fájlok "
+"„.part” kiterjesztést kapnak. A kiterjesztés csak a feltöltés befejeződése "
 "után fog eltűnni.</p>"
 
 #: netpref/netpref.cpp:51
@@ -470,9 +470,9 @@ msgid ""
 "automatic discovery of this variable.</p></qt>"
 msgstr ""
 "<qt>Adja meg annak a környezeti változónak a nevét (pl. <b>SOCK_PROXY</b>), "
-"amely a SOCKS proxykiszolgáló címét tartalmazza.<p>Ha az <b>&quot;"
-"Automatikus detektálás&quot;</b> gombra kattint, akkor a program megpróbálja "
-"detektálni, melyik ez a változó.</p></qt>"
+"amely a SOCKS proxykiszolgáló címét tartalmazza.<p>Ha az "
+"<b>&quot;Automatikus detektálás&quot;</b> gombra kattint, akkor a program "
+"megpróbálja detektálni, melyik ez a változó.</p></qt>"
 
 #. i18n: ectx: property (text), widget (QLabel, sysNoProxyLabel)
 #: proxy/kproxydlg.ui:557
@@ -1016,14 +1016,14 @@ msgid ""
 "</qt>"
 msgstr ""
 "<qt>\n"
-"Ezzel a címmel (URI-val) történik a keresés.<br/>A keresési kifejezésre a "
-"\\{@} és \\{0} szimbólummal lehet hivatkozni.<br/>\n"
+"Ezzel a címmel (URI-val) történik a keresés.<br/>A keresési kifejezésre a \\"
+"{@} és \\{0} szimbólummal lehet hivatkozni.<br/>\n"
 "A kettő közül \\{@} az ajánlott, mert ez eltávolítja a keresési változókat "
 "(név=érték párok) a végeredményből, míg \\{0} helyére a teljes beírt sztring "
 "kerül.<br/>A \\{1} ... \\{n} szimbólumokkal lehet hivatkozni a keresési "
 "kifejezés szavaira, a \\{név} szimbólummal 'név=érték' változók értékére.<br/"
-">Egyszerre több több hivatkozás is beírható (nevek, számok és sztringek): "
-"(\\{név1,név2,...,\"sztring\"}).<br/>Az első illeszkedő érték (balról) lesz "
+">Egyszerre több több hivatkozás is beírható (nevek, számok és sztringek): (\\"
+"{név1,név2,...,\"sztring\"}).<br/>Az első illeszkedő érték (balról) lesz "
 "behelyettesítve a végeredményként kapott URI-ba.<br/>Megadható egy "
 "idézőjelbe tett sztring alapértelmezésnek, ha nincs illeszkedés a lista bal "
 "oldalához.\n"
@@ -1102,6 +1102,174 @@ msgstr "K&arakterkészlet:"
 #, kde-format
 msgid "Insert query placeholder"
 msgstr "Lekérdezés helykitöltő beszúrása"
+
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Indítsa újra a futó alkalmazásokat, hogy a változtatások érvénybe lépjenek "
+"azokban."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Nincs proxy"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Proxybeállítások automatikus felismerése"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Az automatikus beállítás, más néven webproxy automatikus felismerése (WPAD) "
+"szinte soha nem a helyes beállítást eredményezi. Ha szükségtelenül "
+"bekapcsolja, lassíthatja a hálózati hozzáférést és kevésbé biztonságossá "
+"teheti a hálózatát. A hálózata rendszergazdája tudni fogja, hogy szükség van-"
+"e a bekapcsolására."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Automatikus proxybeállító URL használata"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Fájl kiválasztása…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "A rendszer proxybeállításainak használata"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Automatikus felismerés"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP proxy:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL proxy:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP proxy:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS proxy:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Kivételek:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "IP-címek vesszőkkel elválasztott listája"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "A környezeti változók értékének megjelenítése"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Kézzel megadott proxybeállítások használata"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP proxy"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Ezen proxykiszolgáló használata az összes protokollhoz"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL proxy"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP proxy"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS proxy"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Proxybeállítások alkalmazása csak a kivételek listán lévő címekre"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Port:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Automatikus proxybeállító fájl megnyitása"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Automatikus proxybeállító fájlok (*.pac)"
 
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
@@ -1543,8 +1711,8 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -2270,9 +2438,9 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 #~ "Ha nem sikerül elhárítani a hibát, kérjük küldjön részletes hibajelentést "
 #~ "a KDE fejlesztőknek ill. a program karbantartóinak. Ha a szoftver nem "
 #~ "része a KDE alapcsomagnak, próbálja közvetlenül annak karbantartóival "
-#~ "felvenni a kapcsolatot. Máskülönben érdemes ellenőrizni a <a href="
-#~ "\"https://bugs.kde.org/\">KDE hibabejelentési website-on</a>, hogy nem "
-#~ "jelentette-e már be valaki más a hibát. Ha nem, akkor jegyezze fel a "
+#~ "felvenni a kapcsolatot. Máskülönben érdemes ellenőrizni a <a "
+#~ "href=\"https://bugs.kde.org/\">KDE hibabejelentési website-on</a>, hogy "
+#~ "nem jelentette-e már be valaki más a hibát. Ha nem, akkor jegyezze fel a "
 #~ "fenti adatokat és mellékelje azokat a hibajelentéshez, a többi kiegészítő "
 #~ "információval együtt."
 
@@ -2389,9 +2557,9 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 #~ msgstr ""
 #~ "A megadott URL (<strong>U</strong>niversal <strong>R</strong>esource "
 #~ "<strong>L</strong>ocator) formátuma nem megfelelő. Az URL-ek általános "
-#~ "formája a következő:<blockquote><strong>protokoll://felhasználónév:"
-#~ "jelszó@www.minta.hu:port/mappa/fájlnév.kiterjesztés?lekérdezés=érték</"
-#~ "strong></blockquote>"
+#~ "formája a következő:<blockquote><strong>protokoll://"
+#~ "felhasználónév:jelszó@www.minta.hu:port/mappa/fájlnév.kiterjesztés?"
+#~ "lekérdezés=érték</strong></blockquote>"
 
 #~ msgid "Unsupported Protocol %1"
 #~ msgstr "Nem támogatott protokoll: %1"
@@ -2546,8 +2714,8 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 #~ "An unknown host error indicates that the server with the requested name, "
 #~ "<strong>%1</strong>, could not be located on the Internet."
 #~ msgstr ""
-#~ "A kiszolgáló ismeretlen, ami azt jelenti, hogy a megadott nevű (<strong>"
-#~ "%1</strong>) kiszolgáló nem érhető el az interneten."
+#~ "A kiszolgáló ismeretlen, ami azt jelenti, hogy a megadott nevű "
+#~ "(<strong>%1</strong>) kiszolgáló nem érhető el az interneten."
 
 #~ msgid ""
 #~ "The name that you typed, %1, may not exist: it may be incorrectly typed."
@@ -2649,8 +2817,8 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "UNIX rendszerekben lehetőség van mappára és fájlra mutató linkek "
 #~ "létrehozására. A kért másolási művelet közben a KDE olyan linket vagy "
@@ -3056,8 +3224,9 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 #~ "%1 protokollt kezelő KDE program nem tud kezelni."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Kérjük küldjön hibajelentést a <a href=\"https://bugs.kde.org/\">https://"
 #~ "bugs.kde.org/</a> oldalról, hogy a KDE karbantartói meg tudják vizsgálni "
@@ -3174,8 +3343,8 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 #~ msgstr "Nem sikerült átnevezni egy ideiglenes fájlt"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "A kért művelet egy ideiglenes fájl létrehozását igényli (<strong>%1</"
 #~ "strong>), de a létrehozás nem sikerült."
@@ -3286,8 +3455,8 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 
 #, fuzzy
 #~| msgid ""
-#~| "klauncher could not find or start the plugin which provides the protocol."
-#~| "This means you may have an outdated version of the plugin."
+#~| "klauncher could not find or start the plugin which provides the "
+#~| "protocol.This means you may have an outdated version of the plugin."
 #~ msgid ""
 #~ "klauncher could not find or start the plugin which provides the protocol. "
 #~ "This means you may have an outdated version of the plugin."
@@ -3698,9 +3867,9 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Ez a hely tartozik a bejegyzéshez. Tetszőleges URL megadható. Például:"
 #~ "<br /><br />%1<br />http://www.kde.org<br />ftp://ftp.kde.org/pub/kde/"
@@ -5576,8 +5745,8 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 #~ "<qt>Select the program that should be used to open <b>%1</b>. If the "
 #~ "program is not listed, enter the name or click the browse button.</qt>"
 #~ msgstr ""
-#~ "<qt>Válassza ki azt az alkalmazást, amellyel meg szeretné nyitni a(z) <b>"
-#~ "%1</b> programot. Ha nem szerepel a listában, írja be a nevét, vagy "
+#~ "<qt>Válassza ki azt az alkalmazást, amellyel meg szeretné nyitni a(z) "
+#~ "<b>%1</b> programot. Ha nem szerepel a listában, írja be a nevét, vagy "
 #~ "nyomja meg a fájlválasztó gombot.</qt>"
 
 #~ msgid ""
@@ -6689,9 +6858,9 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 #~| "</emphasis>"
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Véglegesen törli ezt az elemet?<nl/><filename>%1</filename><nl/><nl/"
 #~ "><emphasis strong='true'>A művelet nem vonható vissza.</emphasis>"
@@ -6954,10 +7123,10 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 #~ "<h1>Speciális böngészési lehetőségek</h1> Ebben a modulban a KDE néhány, "
 #~ "a böngészést segítő speciális lehetőségét lehet beállítani.<h2>Webes "
 #~ "keresési kulcsszavak</h2>A keresőazonosítók az internetes "
-#~ "keresőszolgáltatások könnyű elérhetőségét szolgálják. Például „duckduckgo:"
-#~ "alma” vagy „dd:alma” beírása esetén a webböngészője elindítja a keresést "
-#~ "az DuckDuckGon, felsorolva az összes találatot, mely az „alma” szót "
-#~ "tartalmazza. További egyszerűsítés: az Alt+F2 lenyomása után (ha nem "
+#~ "keresőszolgáltatások könnyű elérhetőségét szolgálják. Például "
+#~ "„duckduckgo:alma” vagy „dd:alma” beírása esetén a webböngészője elindítja "
+#~ "a keresést az DuckDuckGon, felsorolva az összes találatot, mely az „alma” "
+#~ "szót tartalmazza. További egyszerűsítés: az Alt+F2 lenyomása után (ha nem "
 #~ "módosította a billentyűparancsot) be lehet írni a keresési kifejezést a "
 #~ "megjelenő parancsablakban."
 
@@ -6975,9 +7144,9 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 #~ "<para>Ebben a modulban állíthatja be a webes keresési kulcsszó funkciót. "
 #~ "A kulcssszavak lehetővé teszik a gyors keresést az interneten. Például ha "
 #~ "a KDE projektről szeretne információt szerezni a Google keresővel, "
-#~ "egyszerűen gépelje be a <emphasis>gg:KDE</emphasis> vagy <emphasis>google:"
-#~ "KDE</emphasis> kifejezéseket.</para><para>Ha kiválaszt egy "
-#~ "alapértelmezett keresőmotort, a funkciót támogató alkalmazásokban "
+#~ "egyszerűen gépelje be a <emphasis>gg:KDE</emphasis> vagy "
+#~ "<emphasis>google:KDE</emphasis> kifejezéseket.</para><para>Ha kiválaszt "
+#~ "egy alapértelmezett keresőmotort, a funkciót támogató alkalmazásokban "
 #~ "(például Konqueror) egyszerű szavak vagy kifejezések gépelésével is "
 #~ "kereshet.</para>"
 
@@ -8226,9 +8395,9 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 #~ "platforms, such system proxy settings are usually defined through "
 #~ "environment variables. The following environment variables are detected "
 #~ "and used when present: <span style=\" font-weight:600;\">HTTP_PROXY</"
-#~ "span>,  <span style=\" font-weight:600;\">HTTPS_PROXY</span>, <span style="
-#~ "\" font-weight:600;\">FTP_PROXY</span>, <span style=\" font-weight:600;"
-#~ "\">NO_PROXY.</span></p>\n"
+#~ "span>,  <span style=\" font-weight:600;\">HTTPS_PROXY</span>, <span "
+#~ "style=\" font-weight:600;\">FTP_PROXY</span>, <span style=\" font-"
+#~ "weight:600;\">NO_PROXY.</span></p>\n"
 #~ "<p style=\"-qt-paragraph-type:empty; margin-top:12px; margin-bottom:12px; "
 #~ "margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"
 #~ "\"></p></body></html>"
@@ -8256,9 +8425,9 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 #~ "platformokon a rendszer proxybeállításai általában környezeti változókban "
 #~ "vannak megadva. A következő környezet változók lettek felismerve és "
 #~ "vannak használatban: <span style=\" font-weight:600;\">HTTP_PROXY</"
-#~ "span>,  <span style=\" font-weight:600;\">HTTPS_PROXY</span>, <span style="
-#~ "\" font-weight:600;\">FTP_PROXY</span>, <span style=\" font-weight:600;"
-#~ "\">NO_PROXY.</span></p>\n"
+#~ "span>,  <span style=\" font-weight:600;\">HTTPS_PROXY</span>, <span "
+#~ "style=\" font-weight:600;\">FTP_PROXY</span>, <span style=\" font-"
+#~ "weight:600;\">NO_PROXY.</span></p>\n"
 #~ "<p style=\"-qt-paragraph-type:empty; margin-top:12px; margin-bottom:12px; "
 #~ "margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"
 #~ "\"></p></body></html>"
@@ -8326,9 +8495,9 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 #~ "size:9pt; font-weight:400; font-style:normal;\">\n"
 #~ "<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-"
 #~ "right:0px; -qt-block-indent:0; text-indent:0px;\">Adja meg annak a "
-#~ "környezeti változónak a nevét (pl. <span style=\" font-weight:600;"
-#~ "\">NO_PROXY</span>), amely a proxy használata nélkül elérni kívánt címek "
-#~ "listáját tartalmazza.<p>\n"
+#~ "környezeti változónak a nevét (pl. <span style=\" font-"
+#~ "weight:600;\">NO_PROXY</span>), amely a proxy használata nélkül elérni "
+#~ "kívánt címek listáját tartalmazza.<p>\n"
 #~ "<p style=\" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-"
 #~ "right:0px; -qt-block-indent:0; text-indent:0px;\">Alternatívaként az "
 #~ "<span style=\" font-weight:600;\">„Automatikus felismerés”</span> gombra "
@@ -8366,9 +8535,9 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 #~ "font-family:'Sans Serif';\"></p>\n"
 #~ "<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-"
 #~ "right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-"
-#~ "family:'Sans Serif';\">Additionally, you can also enter IP addresses, e."
-#~ "g. 127.0.0.1 and IP addresses with a subnet, e.g. 192.168.0.1/24.</span></"
-#~ "p>\n"
+#~ "family:'Sans Serif';\">Additionally, you can also enter IP addresses, "
+#~ "e.g. 127.0.0.1 and IP addresses with a subnet, e.g. 192.168.0.1/24.</"
+#~ "span></p>\n"
 #~ "<p style=\"-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; "
 #~ "margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; "
 #~ "font-family:'Sans Serif';\"></p></body></html>"
@@ -8392,9 +8561,9 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 #~ "right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-"
 #~ "family:'Sans Serif';\">Ha egy tartomány összes gépét szeretné kizárni, "
 #~ "egyszerűen adja meg a tartománynevet egy ponttal kezdve. Például a  </"
-#~ "span><span style=\" font-family:'Sans Serif'; font-style:italic;\">kde."
-#~ "org</span><span style=\" font-family:'Sans Serif';\"> összes gépének "
-#~ "kizárásához gépelje be a következőt: </ span><span style=\" font-"
+#~ "span><span style=\" font-family:'Sans Serif'; font-style:italic;"
+#~ "\">kde.org</span><span style=\" font-family:'Sans Serif';\"> összes "
+#~ "gépének kizárásához gépelje be a következőt: </ span><span style=\" font-"
 #~ "family:'Sans Serif'; font-style:italic;\">.kde.org</span><span style=\" "
 #~ "font-family:'Sans Serif';\">. A „*” vagy „?” helyettesítő karakterek nem "
 #~ "támogatottak és nincs hatásuk. </span></p>\n"
@@ -8566,8 +8735,9 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>Adjon meg egy érvényes címet vagy URL-t.<br /><br /><b><u>MEGJEGYZÉS:"
 #~ "</u></b> Nem lehet helyettesítő karaktereket (pl.: <code>*.kde.org</"
@@ -8764,12 +8934,12 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 #~ "are actually offered by the host. <i>Never</i> means that you will never "
 #~ "have the links to the services. In both cases you will not contact the "
 #~ "host, so nobody will ever regard you as an attacker.<br /><br />More "
-#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-home."
-#~ "sourceforge.net\">the LISa Homepage</a> or contact Alexander Neundorf &lt;"
-#~ "<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">the LISa Homepage</a> or contact Alexander "
+#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 #~ msgstr ""
-#~ "<h1>A helyi hálózat böngészése</h1>Itt lehet beállítani az ún. <b>"
-#~ "\"Hálózati környezetet\"</b>. A környezet lekérdezéséhez a LISa (lan:/ "
+#~ "<h1>A helyi hálózat böngészése</h1>Itt lehet beállítani az ún. "
+#~ "<b>\"Hálózati környezetet\"</b>. A környezet lekérdezéséhez a LISa (lan:/ "
 #~ "KDE-protokoll) vagy a ResLISa (rlan:/ KDE-protokoll) használható.<br /"
 #~ "><br />A protokollok beállításai:<br /> Ha <i>A port ellenőrzése</i> "
 #~ "lehetőséget választja, akkor a program távoli gép elérésekor mindig "
@@ -8920,7 +9090,7 @@ msgstr "Lekérdezés helykitöltő beszúrása"
 #~ msgstr ""
 #~ "<h1>SOCKS</h1><p>Itt lehet beállítani, hogy a KDE mely SOCKS-"
 #~ "kiszolgálókat és -proxykat kezelje.</p><p>A SOCKS protokollal tűzfalakon "
-#~ "keresztüli szabályozott kommunikációt lehet megvalósítani: <a href="
-#~ "\"http://rfc.net/rfc1928.html\">RFC 1928</a>.</p> <p>Csak akkor jelölje "
-#~ "be, ha valóban szükség van SOCKS-kiszolgáló elérésére, legtöbbször nem "
-#~ "kell bekapcsolni.</p>"
+#~ "keresztüli szabályozott kommunikációt lehet megvalósítani: <a "
+#~ "href=\"http://rfc.net/rfc1928.html\">RFC 1928</a>.</p> <p>Csak akkor "
+#~ "jelölje be, ha valóban szükség van SOCKS-kiszolgáló elérésére, "
+#~ "legtöbbször nem kell bekapcsolni.</p>"

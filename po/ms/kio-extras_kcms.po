@@ -80,8 +80,8 @@ msgstr "Tandakan fail muat naik &separa"
 #, fuzzy, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Tandakan fail FTP muat naik separa.</p><p>Apabila opsyen ini diaktifkan, "
@@ -1031,6 +1031,174 @@ msgstr ""
 msgid "Insert query placeholder"
 msgstr ""
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Mulakan semula aplikasi yang sedang berjalan supaya perubahan ini berkuat "
+"kuasa padanya."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Tiada proksi"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Kesan konfigurasi proksi secara automatik"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Konfigurasi Automatik, juga dikenali sebagai Web Proxy Auto-Discovery "
+"(WPAD), hampir tidak pernah menjadi konfigurasi yang betul. Mendayakannya "
+"apabila tidak diperlukan mungkin memperlahankan capaian rangkaian dan "
+"menjadikan rangkaian anda kurang selamat. Pentadbir rangkaian anda akan tahu "
+"sama ada ia perlu didayakan."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Guna URL autokonfigurasi proksi"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Pilih fail…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Guna konfigurasi proksi sistem"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Autokesan"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "Proksi HTTP:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "Proksi SSL:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "Proksi FTP:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "Proksi SOCKS:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Pengecualian:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Senarai alamat IP dipisahkan dengan koma"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Papar nilai pemboleh ubah persekitaran"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Guna konfigurasi proksi yang ditentukan secara manual"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "Proksi HTTP"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Guna pelayan proksi ini untuk semua protokol"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "Proksi SSL"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "Proksi FTP"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "Proksi SOCKS"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Guna tetapan proksi hanya untuk alamat dalam senarai pengecualian"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Port:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Buka fail autokonfigurasi proksi"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Fail autokonfigurasi proksi (*.pac)"
+
 #, fuzzy
 #~ msgid "Search for Web search keywords"
 #~ msgstr "Kata laluan piawai:"
@@ -1385,8 +1553,8 @@ msgstr ""
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -1435,9 +1603,7 @@ msgstr ""
 
 #~ msgctxt "EMAIL OF TRANSLATORS"
 #~ msgid "Your emails"
-#~ msgstr ""
-#~ "jackfudson@gmail.com,md_najmi@yahoo.com,sharuzzaman@myrealbox.com,"
-#~ "opensource@mimos.my"
+#~ msgstr "jackfudson@gmail.com,md_najmi@yahoo.com,sharuzzaman@myrealbox.com,opensource@mimos.my"
 
 #~ msgid "Could not modify the ownership of file %1"
 #~ msgstr "Gagal mengubah keizinan untuk %1"
@@ -2240,8 +2406,9 @@ msgstr ""
 #~ msgstr ""
 #~ "Anda boleh melaksanakan carian dalam Internet untuk program KDE "
 #~ "(dipanggil kioslave atau ioslave) yang meyokong protokol ini. Tempat yang "
-#~ "perlu dicari termasuk <a href=\"http://kde-apps.org/\">http://kde-apps."
-#~ "org/</a> dan <a href=\"http://freshmeat.net/\">http://freshmeat.net/</a>."
+#~ "perlu dicari termasuk <a href=\"http://kde-apps.org/\">http://kde-"
+#~ "apps.org/</a> dan <a href=\"http://freshmeat.net/\">http://freshmeat.net/"
+#~ "</a>."
 
 #~ msgid "URL Does Not Refer to a Resource."
 #~ msgstr "URL Tidak Merujuk kepada Sumber"
@@ -2462,8 +2629,8 @@ msgstr ""
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "Persekitaran UNIX biasanya dapat memautkan fail atau folder untuk "
 #~ "memisahkan nama dan/atau lokasi. Semasa operasi salin yang diminta, KDE "
@@ -2819,8 +2986,8 @@ msgstr ""
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has unexpectedly terminated."
 #~ msgstr ""
-#~ "Program dalam komputer anda yang menyediakan akses ke protokol <strong>"
-#~ "%1</strong> tidak dijangka ditamatkan."
+#~ "Program dalam komputer anda yang menyediakan akses ke protokol "
+#~ "<strong>%1</strong> tidak dijangka ditamatkan."
 
 #~ msgid "Out of Memory"
 #~ msgstr "Kehabisan Ingatan"
@@ -2829,9 +2996,9 @@ msgstr ""
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol could not obtain the memory required to continue."
 #~ msgstr ""
-#~ "Program dalam komputer anda yang menyediakan akses ke protokol <strong>"
-#~ "%1</strong>tidak dapat memperoleh ingatan yang diperlukan untuk ke "
-#~ "langkah seterusnya."
+#~ "Program dalam komputer anda yang menyediakan akses ke protokol "
+#~ "<strong>%1</strong>tidak dapat memperoleh ingatan yang diperlukan untuk "
+#~ "ke langkah seterusnya."
 
 #~ msgid "Unknown Proxy Host"
 #~ msgstr "Hos Proksi Tidak Diketahui"
@@ -2872,8 +3039,9 @@ msgstr ""
 
 #, fuzzy
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Failkan pepijat di <a href=\"http://bugs.kde.org/\">http://bugs.kde.org/</"
 #~ "a> untuk memaklumkan pasukan KDE tentang kaedah pengesahan yang tidak "
@@ -2994,8 +3162,8 @@ msgstr ""
 #~ msgstr "Tidak Dapat Namakan Semula Fail Sementara"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "Operasi yang diminta memerlukan penciptaan fail sementara <strong>%1</"
 #~ "strong>, bagaimanapun ia tidak dapat dicipta."
@@ -3455,9 +3623,9 @@ msgstr ""
 #, fuzzy
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Ini ialah lokasi yang dikaitkan dengan entri. Sebarang URL sah boleh "
 #~ "digunakan. Contohnya:<p>%1<br>http://www.kde.org<br>ftp://ftp.kde.org/pub/"
@@ -3753,9 +3921,9 @@ msgstr ""
 #~ "button and selecting a preferred mode from the <b>Text Completion</b> "
 #~ "menu.</qt>"
 #~ msgstr ""
-#~ "<p>Semasa menaip di kawasan teks,anda akan diberikan padanan terbaik."
-#~ "Fungsi ini dikawal dengan klik butang kanan tetikus dan pilih mod disukai "
-#~ "dari menu<b>Penyudahan Teks</b>."
+#~ "<p>Semasa menaip di kawasan teks,anda akan diberikan padanan "
+#~ "terbaik.Fungsi ini dikawal dengan klik butang kanan tetikus dan pilih mod "
+#~ "disukai dari menu<b>Penyudahan Teks</b>."
 
 #~ msgid "This is the name to save the file as."
 #~ msgstr "Ini ialah nama untuk menyimpan fail sebagai."
@@ -3857,8 +4025,8 @@ msgstr ""
 #, fuzzy
 #~ msgid "<qt>The template file <b>%1</b> does not exist.</qt>"
 #~ msgstr ""
-#~ "<qt>Tidak dapat menjalankan arahan yang dinyatakan. Fail atau folder <b>"
-#~ "%1</b> tidak wujud.</qt>"
+#~ "<qt>Tidak dapat menjalankan arahan yang dinyatakan. Fail atau folder "
+#~ "<b>%1</b> tidak wujud.</qt>"
 
 #, fuzzy
 #~ msgid "Create link to URL"
@@ -4004,8 +4172,8 @@ msgstr ""
 #~ "Unable to make file \"%1\" executable.\n"
 #~ "%2."
 #~ msgstr ""
-#~ "<qt>Tidak dapat menjalankan arahan yang dinyatakan. Fail atau folder <b>"
-#~ "%1</b> tidak wujud.</qt>"
+#~ "<qt>Tidak dapat menjalankan arahan yang dinyatakan. Fail atau folder "
+#~ "<b>%1</b> tidak wujud.</qt>"
 
 #~ msgid "The desktop entry file %1 has no Type=... entry."
 #~ msgstr "Fail input ruang kerja %1 tiada Jenis=... entry"
@@ -4590,8 +4758,8 @@ msgstr ""
 #, fuzzy
 #~ msgid "<qt><b>%1</b> does not have a home folder.</qt>"
 #~ msgstr ""
-#~ "<qt>Tidak dapat menjalankan arahan yang dinyatakan. Fail atau folder <b>"
-#~ "%1</b> tidak wujud.</qt>"
+#~ "<qt>Tidak dapat menjalankan arahan yang dinyatakan. Fail atau folder "
+#~ "<b>%1</b> tidak wujud.</qt>"
 
 #, fuzzy
 #~ msgid "<qt>There is no user called <b>%1</b>.</qt>"
@@ -6130,8 +6298,8 @@ msgstr ""
 #~ "<qt>Unable to run the command specified. The file or folder <b>%1</b> "
 #~ "does not exist.</qt>"
 #~ msgstr ""
-#~ "<qt>Tidak dapat menjalankan arahan yang dinyatakan. Fail atau folder <b>"
-#~ "%1</b> tidak wujud.</qt>"
+#~ "<qt>Tidak dapat menjalankan arahan yang dinyatakan. Fail atau folder "
+#~ "<b>%1</b> tidak wujud.</qt>"
 
 #, fuzzy
 #~ msgid "Could not find any application or handler for %1"
@@ -6906,8 +7074,8 @@ msgstr ""
 #~| "does not exist.</qt>"
 #~ msgid "<qt>The file or folder <b>%1</b> does not exist.</qt>"
 #~ msgstr ""
-#~ "<qt>Tidak dapat menjalankan arahan yang dinyatakan. Fail atau folder <b>"
-#~ "%1</b> tidak wujud.</qt>"
+#~ "<qt>Tidak dapat menjalankan arahan yang dinyatakan. Fail atau folder "
+#~ "<b>%1</b> tidak wujud.</qt>"
 
 #, fuzzy
 #~| msgid "Ad&vanced Options"
@@ -7218,8 +7386,9 @@ msgstr ""
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>Masukkan alamat sah atau URL.<br /><br /><b><u>PERHATIAN:</u></b> "
 #~ "Pemadanan wildcard seperti <code>*.kde.org</code> tidak disokong. Jika "

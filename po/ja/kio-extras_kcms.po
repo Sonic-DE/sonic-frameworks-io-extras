@@ -96,8 +96,8 @@ msgstr "部分的にアップロードされたファイルをマーク(&P)"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>SMB, SFTP や他のプロトコルを通して部分的にアップロードされたファイルをマー"
@@ -871,8 +871,8 @@ msgid ""
 "located online or on your hard drive. </p><p>KDE comes with many predefined "
 "keywords. One such keyword can be used to perform a the Google (TM) search; "
 "to use it, you simply type the keyword 'gg' followed by the keyword "
-"delimiter and the search term, e.g. <span style=\" font-weight:600;\">gg:"
-"KDE</span>.</p></body></html>"
+"delimiter and the search term, e.g. <span style=\" font-"
+"weight:600;\">gg:KDE</span>.</p></body></html>"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbEnableShortcuts)
@@ -895,11 +895,10 @@ msgid "Search for Web search keywords"
 msgstr "ショートカットを検索"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, pbNew)
-#: webshortcuts/ikwsopts_ui.ui:71
-#, fuzzy, kde-format
-#| msgid "Add a new Web shortcut"
+#: webshortcuts/ikwsopts_ui.ui:96
+#, kde-format
 msgid "Add a new Web search keyword"
-msgstr "新しいウェブショートカットを追加する"
+msgstr "新しいウェブ検索キーワードを追加"
 
 #. i18n: ectx: property (text), widget (QPushButton, pbNew)
 #: webshortcuts/ikwsopts_ui.ui:74
@@ -908,11 +907,10 @@ msgid "&New…"
 msgstr "追加(&N)…"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, pbChange)
-#: webshortcuts/ikwsopts_ui.ui:84
-#, fuzzy, kde-format
-#| msgid "Add a new Web shortcut"
+#: webshortcuts/ikwsopts_ui.ui:109
+#, kde-format
 msgid "Modify the highlighted Web search keyword"
-msgstr "新しいウェブショートカットを追加する"
+msgstr "選択中のウェブ検索キーワードを編集"
 
 #. i18n: ectx: property (text), widget (QPushButton, pbChange)
 #: webshortcuts/ikwsopts_ui.ui:87
@@ -921,11 +919,10 @@ msgid "Ed&it…"
 msgstr "編集(&I)…"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, pbDelete)
-#: webshortcuts/ikwsopts_ui.ui:97
-#, fuzzy, kde-format
-#| msgid "Default Web &search keyword:"
+#: webshortcuts/ikwsopts_ui.ui:122
+#, kde-format
 msgid "Delete the highlighted Web search keyword"
-msgstr "デフォルトのウェブ検索キーワード(&S):"
+msgstr "選択中のウェブ検索キーワードを削除"
 
 #. i18n: ectx: property (text), widget (QPushButton, pbDelete)
 #: webshortcuts/ikwsopts_ui.ui:100
@@ -960,8 +957,8 @@ msgid ""
 "<html><head/><body><p>Select a default Web search keyword. </p><p>This "
 "allows applications to automatically convert the typed word or phrase to Web "
 "search keyword queries when they cannot be filtered into a proper URL. </"
-"p><p>To disable this functionality select <span style=\" font-weight:600;"
-"\">None</span> from the list. </p></body></html>"
+"p><p>To disable this functionality select <span style=\" font-"
+"weight:600;\">None</span> from the list. </p></body></html>"
 msgstr ""
 
 #. i18n: ectx: property (whatsThis), widget (QLabel, lbDelimiter)
@@ -1006,28 +1003,23 @@ msgid "Default"
 msgstr "デフォルト"
 
 #: webshortcuts/searchproviderdlg.cpp:51
-#, fuzzy, kde-format
-#| msgid "&Enable Web search keywords"
+#, kde-format
 msgid "Edit Web Search Keyword"
-msgstr "ウェブ検索キーワードを有効にする(&E)"
+msgstr "ウェブ検索キーワードの編集"
 
 #: webshortcuts/searchproviderdlg.cpp:59
-#, fuzzy, kde-format
-#| msgid "Add a new Web shortcut"
+#, kde-format
 msgid "New Web Search Keyword"
-msgstr "新しいウェブショートカットを追加する"
+msgstr "新しいウェブ検索キーワード"
 
 #: webshortcuts/searchproviderdlg.cpp:120
-#, fuzzy, kde-format
-#| msgid ""
-#| "The shortcut \"%1\" is already assigned to \"%2\". Please choose a "
-#| "different one."
+#, kde-format
 msgid ""
 "The keyword \"%1\" is already assigned to \"%2\". Please choose a different "
 "one."
 msgstr ""
-"ショートカット「%1」は既に「%2」に割り当てられています。別のものを選んでくだ"
-"さい。"
+"キーワード \"%1\" は既に \"%2\" に割り当てられています。別のキーワードを指定"
+"してください。"
 
 #: webshortcuts/searchproviderdlg.cpp:125
 #, kde-format
@@ -1036,33 +1028,26 @@ msgid "- %1: \"%2\""
 msgstr "- %1: 「%2」"
 
 #: webshortcuts/searchproviderdlg.cpp:129
-#, fuzzy, kde-format
-#| msgid ""
-#| "The following shortcuts are already assigned. Please choose different "
-#| "ones.\n"
-#| "%1"
+#, kde-format
 msgid ""
 "The following keywords are already assigned. Please choose different ones.\n"
 "%1"
 msgstr ""
-"以下のショートカットは既に割り当てられています。別のものを選んでください。\n"
+"以下のキーワードは既に割り当てられています。別のキーワードを指定してくださ"
+"い。\n"
 "%1"
 
 # warningContinueCancel
 #: webshortcuts/searchproviderdlg.cpp:142
-#, fuzzy, kde-format
-#| msgid ""
-#| "The Shortcut URL does not contain a \\{...} placeholder for the user "
-#| "query.\n"
-#| "This means that the same page is always going to be visited, regardless "
-#| "of the text typed in with the shortcut."
+#, kde-format
 msgid ""
 "The URL does not contain a %1 placeholder for the user query.\n"
 "This means that the same page is always going to be visited, regardless of "
 "the text typed in with the keyword."
 msgstr ""
-"ショートカット URL は検索のための \\{...} プレースホルダを含んでいません。\n"
-"したがって、常に同じページに行きます。"
+"URL に検索クエリ用のプレースホルダー %1 が含まれていません。\n"
+"そのため、キーワードと一緒に入力したテキストにかかわらず、常に同じページを開"
+"くことになります。"
 
 #: webshortcuts/searchproviderdlg.cpp:147
 #, kde-format
@@ -1120,7 +1105,7 @@ msgstr ""
 #: webshortcuts/searchproviderdlg_ui.ui:48
 #, kde-format
 msgid "&URL:"
-msgstr ""
+msgstr "&URL:"
 
 #. i18n: ectx: property (whatsThis), widget (QComboBox, cbCharset)
 #: webshortcuts/searchproviderdlg_ui.ui:83
@@ -1134,13 +1119,7 @@ msgstr "検索語のエンコードに使用する文字セットを選択して
 #: webshortcuts/searchproviderdlg_ui.ui:92
 #: webshortcuts/searchproviderdlg_ui.ui:97
 #: webshortcuts/searchproviderdlg_ui.ui:116
-#, fuzzy, kde-format
-#| msgid ""
-#| "<qt>\n"
-#| "The shortcuts entered here can be used as a pseudo-URI scheme in KDE. For "
-#| "example, the shortcut <b>av</b> can be used as in <b>av</b>:<b>my search</"
-#| "b>\n"
-#| "</qt>"
+#, kde-format
 msgid ""
 "<qt>\n"
 "The keywords entered here can be used as a pseudo-URI scheme in KDE. For "
@@ -1148,43 +1127,35 @@ msgid ""
 "</qt>"
 msgstr ""
 "<qt>\n"
-"ここで指定したショートカットは KDE で疑似 URI スキームとして使用できます。例"
-"えば、ショートカット “av” は “av:検索語” のように使用します。\n"
+"ここで入力したキーワードは KDE で疑似 URI スキームとして使用できます。例え"
+"ば、キーワード <b>av</b> は <b>av</b>:<b>検索語</b> のように使用できます。\n"
 "</qt>"
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, leName)
 #: webshortcuts/searchproviderdlg_ui.ui:104
-#, fuzzy, kde-format
-#| msgid ""
-#| "<html><head/><body><p>Enter the human-readable name of the web shortcut "
-#| "here.</p></body></html>"
+#, kde-format
 msgid ""
 "<html><head/><body><p>Enter the human-readable name of the Web search "
 "keyword here.</p></body></html>"
 msgstr ""
-"<html><head/><body><p>ウェブショートカットの名前を入力します。</p></body></"
-"html>"
+"<html><head/><body><p>ウェブ検索キーワードの名前を入力してください。</p></"
+"body></html>"
 
 #. i18n: ectx: property (whatsThis), widget (QLineEdit, leName)
 #: webshortcuts/searchproviderdlg_ui.ui:107
-#, fuzzy, kde-format
-#| msgid ""
-#| "<html><head/><body><p>Enter the human-readable name of the web shortcut "
-#| "here.</p></body></html>"
+#, kde-format
 msgid ""
 "<html><head/><body><p>Enter the human-readable name of the Web search "
 "keyword shortcut here.</p></body></html>"
 msgstr ""
-"<html><head/><body><p>ウェブショートカットの名前を入力します。</p></body></"
-"html>"
+"<html><head/><body><p>ウェブ検索キーワードショートカットの名前を入力してくだ"
+"さい。</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, lbShortcut)
 #: webshortcuts/searchproviderdlg_ui.ui:119
-#, fuzzy, kde-format
-#| msgctxt "@title:column"
-#| msgid "Keywords"
+#, kde-format
 msgid "&Keywords:"
-msgstr "キーワード"
+msgstr "キーワード(&K):"
 
 #. i18n: ectx: property (whatsThis), widget (QLabel, lbCharset)
 #: webshortcuts/searchproviderdlg_ui.ui:132
@@ -1195,15 +1166,262 @@ msgstr "検索語のエンコードに使用する文字セットを選択しま
 # ACCELERATOR changed by translator
 #. i18n: ectx: property (text), widget (QLabel, lbCharset)
 #: webshortcuts/searchproviderdlg_ui.ui:135
-#, fuzzy, kde-format
-#| msgid "&Charset:"
+#, kde-format
 msgid "&Character set:"
 msgstr "文字セット(&T):"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, pbPaste)
 #: webshortcuts/searchproviderdlg_ui.ui:158
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Interlace Mode"
+#, kde-format
 msgid "Insert query placeholder"
-msgstr "インターレースモード"
+msgstr "クエリのプレースホルダーを挿入"
+
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"これらの変更を反映させるには、実行中のアプリケーションを再起動してください。"
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "プロキシなし"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "プロキシの設定を自動的に検出する"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"自動設定 (Web プロキシ自動検出 (WPAD) ) は、ほとんどの場合不適切な設定を行い"
+"ます。理由なく有効にすると、ネットワーク接続が遅くなり、セキュリティが低下す"
+"る可能性があります。有効化が必要かどうかはネットワーク管理者にお問い合わせく"
+"ださい。"
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "プロキシ自動設定 URL を使う"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "ファイルを選択…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "システムのプロキシ設定を使う"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "自動検出"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP プロキシ:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL プロキシ:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP プロキシ:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS プロキシ:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "例外:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "IP アドレスのコンマ区切りリスト"
+
+# ACCELERATOR changed by translator
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "環境変数の値を表示する"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "手動で指定したプロキシ設定を使う"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP プロキシ"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "すべてのプロトコルでこのプロキシサーバを使う"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL プロキシ"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP プロキシ"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS プロキシ"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "例外リストにあるアドレスに接続する場合のみプロキシ設定を使う"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "ポート:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "プロキシ自動設定ファイルを開く"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "プロキシ自動設定ファイル (*.pac)"
+
+#: webshortcuts/ikwsopts.cpp:104
+#, kde-kuit-format
+msgctxt "@info:tooltip"
+msgid "Check to select this web search keyword as preferred."
+msgstr "チェックを入れるとこのウェブ検索キーワードを優先します。"
+
+#: webshortcuts/ikwsopts.cpp:299
+#, kde-kuit-format
+msgctxt "@info:whatsthis"
+msgid ""
+"<para>Web search keywords allow you to quickly search or look up words on "
+"the Internet. They work in Plasma's <application>KRunner</application> "
+"search, <application>Konqueror</application>'s address bar, and in any other "
+"applications that support them. For example, to search for information about "
+"the KDE project using the Google search engine, you can simply type "
+"<icode>gg:KDE</icode> or <icode>google:KDE</icode>.</para>"
+msgstr ""
+"<para>ウェブ検索キーワードを使うと、インターネット上ですばやく情報を検索した"
+"り単語を調べたりできます。Plasma の <application>KRunner</application> 検索"
+"や <application>Konqueror</application> のアドレスバーのほか、この機能に対応"
+"するすべてのアプリケーションで利用できます。例えば、Google 検索エンジンを使っ"
+"て KDE プロジェクトに関する情報を検索するときは、<icode>gg:KDE</icode> や "
+"<icode>google:KDE</icode> と入力するだけで検索できます。</para>"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, cbEnableShortcuts)
+#: webshortcuts/ikwsopts_ui.ui:17
+#, kde-format
+msgid ""
+"Check to recognise and use the web search keywords in applications that can "
+"use them"
+msgstr ""
+"チェックを入れると、ウェブ検索キーワードに対応するアプリケーションでキーワー"
+"ドを認識して使用できるようになります"
+
+#. i18n: ectx: property (text), widget (QLabel, lbQuickHelp)
+#: webshortcuts/ikwsopts_ui.ui:36
+#, kde-format
+msgid "<a href=\"whatsthis\">How do these work?</a>"
+msgstr "<a href=\"whatsthis\">仕組みについて</a>"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, cbUseSelectedShortcutsOnly)
+#: webshortcuts/ikwsopts_ui.ui:52
+#, kde-format
+msgid ""
+"<p>Check to only use the preferred web search keywords, as selected in the "
+"list below, where necessary.</p><p>If this is checked, then applications "
+"that can only show a limited number of search keywords (for example, "
+"Konqueror when text on a page is selected) will only show the preferred "
+"keywords.</p>"
+msgstr ""
+"<p>チェックを入れると、必要に応じて下の一覧で選択した優先ウェブ検索キーワード"
+"のみを使用するようになります。</p><p>限られた数の検索キーワードしか表示できな"
+"いアプリケーション (ページ上のテキストを選択したときの Konqueror など) では、"
+"優先キーワードのみが表示されます。</p>"
+
+#. i18n: ectx: property (placeholderText), widget (QLineEdit, searchLineEdit)
+#: webshortcuts/ikwsopts_ui.ui:62
+#, kde-format
+msgid "Search..."
+msgstr "検索..."
+
+#. i18n: ectx: property (toolTip), widget (QComboBox, cmbDefaultEngine)
+#: webshortcuts/ikwsopts_ui.ui:186
+#, kde-format
+msgid ""
+"<p>Select a default web search keyword.</p><p>This may be used by "
+"applications which automatically search if input cannot be recognised, for "
+"example in Konqueror's address bar.  This keyword will be used for the "
+"search. To disable this feature select <tt>(None)</tt> from the list.</p>"
+msgstr ""
+"<p>デフォルトのウェブ検索キーワードを選択できます。</p><p>Konqueror のアドレ"
+"スバーなど、入力内容を認識できない場合に自動的に検索を行うアプリケーションで"
+"は、ここで選択したキーワードが検索に使用されます。この機能を無効にするには、"
+"一覧から <tt>なし</tt> を選択してください。</p>"
+
+#. i18n: ectx: property (toolTip), widget (QComboBox, cmbDelimiter)
+#: webshortcuts/ikwsopts_ui.ui:221
+#, kde-format
+msgid ""
+"Choose the delimiter to separate the keyword from the phrase or word to be "
+"searched."
+msgstr "キーワードと検索する語句を分ける区切り文字を選択できます。"

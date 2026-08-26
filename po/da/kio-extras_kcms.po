@@ -83,8 +83,8 @@ msgstr "Markér &delvist uploadede filer"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Markerer filer der er delvist uploadet via SMB, SFTP og andre protokoller."
@@ -327,8 +327,8 @@ msgstr ""
 "undtages fra at bruge proxy-indstillingerne ovenfor.</p>\n"
 "<p>Hvis du vil undtage alle værtsmaskiner for et givent domæne, så angiv "
 "simpelthen domænenavnet med punktum foran. For eksempel, for at undtage alle "
-"værtsnavne for <i>kde.org</i>, så angiv <i>.kde.org</i>. Jokertegn såsom \"*"
-"\" eller \"?\" er ikke understøttet og har ingen virkning.</p>\n"
+"værtsnavne for <i>kde.org</i>, så angiv <i>.kde.org</i>. Jokertegn såsom "
+"\"*\" eller \"?\" er ikke understøttet og har ingen virkning.</p>\n"
 "<p>Ydermere kan du også angive IP-adresser, f.eks. 127.0.0.1 og IP-adresser "
 "med et subnet, f.eks. 192.168.0.1/24.</p>\n"
 "</qt>"
@@ -650,8 +650,8 @@ msgid ""
 msgstr ""
 "<para>At tømme KDE's papirkurv vil kun fjerne KDE's papirkurvselementer, "
 "hvorimod <br>tømning af papirkurven via Finder vil slette alt.</"
-"para><para>KDE's papirkurvselementer vil dukke op i en mappe med navnet KDE."
-"trash, i papirkurven.</para>"
+"para><para>KDE's papirkurvselementer vil dukke op i en mappe med navnet "
+"KDE.trash, i papirkurven.</para>"
 
 #: trash/kcmtrash.cpp:249
 #, kde-format
@@ -1067,11 +1067,11 @@ msgstr ""
 "uændrede søgestreng.<br />Du kan bruge \\{1} ... \\{n} til at angive visse "
 "ord fra forespørgslen og \\{name} til at angive en værdi givet af "
 "'navn=værdi' i brugerforespørgslen.<br />Derudover er det muligt at angive "
-"flere referencer (navne, tal og strenge) samtidigt (\\{navn1,navn2,...,"
-"\"streng\"}).<br /> Den første matchende værdi (fra venstre) vil blive "
-"anvendt som udskiftningsværdi for den resulterende URI.<br />En citeret "
-"streng kan bruges som standard hvis intet matcher fra venstre i "
-"referencelisten.\n"
+"flere referencer (navne, tal og strenge) samtidigt (\\"
+"{navn1,navn2,...,\"streng\"}).<br /> Den første matchende værdi (fra "
+"venstre) vil blive anvendt som udskiftningsværdi for den resulterende URI."
+"<br />En citeret streng kan bruges som standard hvis intet matcher fra "
+"venstre i referencelisten.\n"
 "</qt>"
 
 #. i18n: ectx: property (text), widget (QLabel, lbQuery)
@@ -1164,6 +1164,172 @@ msgstr "&Tegnsæt"
 #, kde-format
 msgid "Insert query placeholder"
 msgstr "Indsæt pladsholder til forespørgsel"
+
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Genstart kørende programmer, for at ændringerne træder i kraft for dem."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Ingen proxy"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Detektér proxy-konfiguration automatisk"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Automatisk konfiguration, også kendt som Web Proxy Auto-Discovery (WPAD), er "
+"næsten aldrig den rigtige konfiguration. Hvis den aktiveres, når den ikke er "
+"nødvendig, kan det gøre netværket langsommere og mindre sikkert. Din "
+"netværksadministrator ved, om den skal aktiveres."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Brug URL til auto-konfiguration af proxy"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Vælg fil…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Brug systemets proxy-konfiguration"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Autodetektér"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP-proxy:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL-proxy:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP-proxy:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS-proxy:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Undtagelser:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Kommasepareret liste over IP-adresser"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Vis værdien af miljøvariablerne"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Brug manuelt angivet proxy-konfiguration"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP-proxy"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Brug denne proxy-server til alle protokoller"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL-proxy"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP-proxy"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS-proxy"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Brug kun proxy-indstillinger for adresser i listen Undtagelser"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Port:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Åbn fil til automatisk proxy-konfiguration"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Filer til automatisk proxy-konfiguration (*.pac)"
 
 #, fuzzy
 #~| msgctxt "@info:tooltip"
@@ -1468,12 +1634,12 @@ msgstr "Indsæt pladsholder til forespørgsel"
 #~ msgstr ""
 #~ "<qt>\n"
 #~ "Afslå alle såkaldte tredjeparts-cookies. Dette er cookies der kommer fra "
-#~ "et andet sted end det du bad om. Hvis du for eksempel besøger <b>www."
-#~ "foobar.com</b> og har dette afkrydset, er det kun cookies der kommer fra "
-#~ "www.foobar.com der vil blive behandlet ifølge din standard- eller sted-"
-#~ "specifikke politik. Alle andre cookies vil automatisk blive afslået. "
-#~ "Dette reducerer chancerne for stedets operatører for at samle en profil "
-#~ "om dine daglige vaner angående webbrowsing.\n"
+#~ "et andet sted end det du bad om. Hvis du for eksempel besøger "
+#~ "<b>www.foobar.com</b> og har dette afkrydset, er det kun cookies der "
+#~ "kommer fra www.foobar.com der vil blive behandlet ifølge din standard- "
+#~ "eller sted-specifikke politik. Alle andre cookies vil automatisk blive "
+#~ "afslået. Dette reducerer chancerne for stedets operatører for at samle en "
+#~ "profil om dine daglige vaner angående webbrowsing.\n"
 #~ "</qt>"
 
 #~ msgid "Only acce&pt cookies from originating server"
@@ -1610,8 +1776,8 @@ msgstr "Indsæt pladsholder til forespørgsel"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -2687,8 +2853,8 @@ msgstr "Indsæt pladsholder til forespørgsel"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "UNIX-miljøer er i almindelighed i stand til at linke en fil eller mappe "
 #~ "til et separat navn og/eller placering. Under den anmodede kopiering "
@@ -2943,8 +3109,9 @@ msgstr "Indsæt pladsholder til forespørgsel"
 #~ "<strong>%1</strong>, such as the resource name, type, size, etc., was "
 #~ "unsuccessful."
 #~ msgstr ""
-#~ "Et forsøg på at bestemme informationer om status for ressourcen <strong>"
-#~ "%1</strong>, såsom ressourcens navn, type, størrelse osv., lykkedes ikke."
+#~ "Et forsøg på at bestemme informationer om status for ressourcen "
+#~ "<strong>%1</strong>, såsom ressourcens navn, type, størrelse osv., "
+#~ "lykkedes ikke."
 
 #~ msgid ""
 #~ "The specified resource may not have existed or may not be accessible."
@@ -3097,8 +3264,9 @@ msgstr "Indsæt pladsholder til forespørgsel"
 #~ "det KDE-program der implementerer protokollen %1."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Indsend venligst en fejlrapport på <a href=\"https://bugs.kde.org/"
 #~ "\">https://bugs.kde.org/</a> for at informere KDE-holdet om den ikke-"
@@ -3219,8 +3387,8 @@ msgstr "Indsæt pladsholder til forespørgsel"
 #~ msgstr "Kunne ikke omdøbe midlertidig fil"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "Den forespurgte operation krævede oprettelse af en midlertidig fil "
 #~ "<strong>%1</strong>. Den kunne imidlertid ikke oprettes."
@@ -3331,8 +3499,8 @@ msgstr "Indsæt pladsholder til forespørgsel"
 
 #, fuzzy
 #~| msgid ""
-#~| "klauncher could not find or start the plugin which provides the protocol."
-#~| "This means you may have an outdated version of the plugin."
+#~| "klauncher could not find or start the plugin which provides the "
+#~| "protocol.This means you may have an outdated version of the plugin."
 #~ msgid ""
 #~ "klauncher could not find or start the plugin which provides the protocol. "
 #~ "This means you may have an outdated version of the plugin."
@@ -3738,9 +3906,9 @@ msgstr "Indsæt pladsholder til forespørgsel"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Dette er placeringen som er tilknyttet punktet. Enhver gyldig URL kan "
 #~ "bruges. For eksempel:<br /><br />%1<br />http://www.kde.org<br />ftp://"
@@ -6728,9 +6896,9 @@ msgstr "Indsæt pladsholder til forespørgsel"
 #~| "</emphasis>"
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Vil du virkelig slette dette element permanent?<nl/><filename>%1</"
 #~ "filename><nl/><nl/><emphasis strong='true'>Denne handling kan ikke "
@@ -7391,8 +7559,8 @@ msgstr "Indsæt pladsholder til forespørgsel"
 #~ msgstr ""
 #~ "<qt>\n"
 #~ "Her kan du ændre standard browseridentifikationstekst eller sætte en "
-#~ "side- <code>(f.eks. www.kde.org)</code> eller domæne- <code>(f.eks. kde."
-#~ "org)</code> specifik identifikationstekst.<P>\n"
+#~ "side- <code>(f.eks. www.kde.org)</code> eller domæne- <code>(f.eks. "
+#~ "kde.org)</code> specifik identifikationstekst.<P>\n"
 #~ "For at tilføje en ny hjemmesidespecifik identifikationstekst, klikker du "
 #~ "på <code>Ny</code>-knappen og giver den nødvendige information. For at "
 #~ "ændre en eksisterende sidespecifik indgang, klikker du på <code>Ændr</"
@@ -8048,9 +8216,9 @@ msgstr "Indsæt pladsholder til forespørgsel"
 #~ "Samba lokalt. Felterne <em>Broadcast-adresse</em> og <em>WINS-adresse</"
 #~ "em> vil også være tilgængelige, hvis du bruger indfødt kode, eller hvis "
 #~ "'smb.conf'-filens placering hvorfra indstillinger læses ved brug af "
-#~ "Samba. Under alle omstændigheder, broadcast-adressen (brugerflader i 'smb."
-#~ "conf') skal sættes op, hvis der gættes forkert eller du har flere kort. "
-#~ "En WINS-server forbedrer sædvanligvis ydelsen og kan reducere "
+#~ "Samba. Under alle omstændigheder, broadcast-adressen (brugerflader i "
+#~ "'smb.conf') skal sættes op, hvis der gættes forkert eller du har flere "
+#~ "kort. En WINS-server forbedrer sædvanligvis ydelsen og kan reducere "
 #~ "netværksbelastningen meget.</p><p> Bindingerne bruges til at knytte en "
 #~ "standardbruger for en given server, muligvis med tilsvarende adgangskode "
 #~ "eller for at få adgang til specifikke shares. Hvis du vælger det, kan nye "
@@ -8118,8 +8286,8 @@ msgstr "Indsæt pladsholder til forespørgsel"
 #~ "\">bookmarks:/</a>.</p>"
 #~ msgstr ""
 #~ "<h1>Mine bogmærker</h1><p>Dette modul lader dig konfigurere bogmærke-"
-#~ "startsiden .</p><p>Bogmærke-startsiden er tilgængelig på <a href="
-#~ "\"bookmarks:/\">bookmarks:/</a>.</p>"
+#~ "startsiden .</p><p>Bogmærke-startsiden er tilgængelig på <a "
+#~ "href=\"bookmarks:/\">bookmarks:/</a>.</p>"
 
 #~ msgid ""
 #~ "If this option is unchecked, bookmarks at the root of the hierarchy (not "
@@ -8353,8 +8521,9 @@ msgstr "Indsæt pladsholder til forespørgsel"
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>Indtast en gyldig adresse eller URL.<br /><br /><b><u>BEMÆRK:</u></b> "
 #~ "Matchning af jokertegn såsom <code>*.kde.org</code> er ikke understøttet. "
@@ -8547,9 +8716,9 @@ msgstr "Indsæt pladsholder til forespørgsel"
 #~ "are actually offered by the host. <i>Never</i> means that you will never "
 #~ "have the links to the services. In both cases you will not contact the "
 #~ "host, so nobody will ever regard you as an attacker.<br /><br />More "
-#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-home."
-#~ "sourceforge.net\">the LISa Homepage</a> or contact Alexander Neundorf &lt;"
-#~ "<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">the LISa Homepage</a> or contact Alexander "
+#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 #~ msgstr ""
 #~ "<h1>Lokal netsøgning</h1>Her indstiller du dit <b>\"Netværksområde\"</b>. "
 #~ "Du kan enten bruge LISa-dæmonen og lan:/ ioslave eller ResLISa-dæmonen og "
@@ -8561,9 +8730,9 @@ msgstr "Indsæt pladsholder til forespørgsel"
 #~ "faktisk tilbydes af værten eller ej. <i>Aldrig</i> betyder at du aldrig "
 #~ "vil have link til tjenesterne. I begge tilfælde vil du ikke kontakte "
 #~ "værten, så ingen kan opfatte dig som angriber på nogen måde.<br /><br /"
-#~ ">Mere information om <b>LISa</b> findes på <a href=\"http://lisa-home."
-#~ "sourceforge.net\">LISa-hjemmesiden</a> eller kontakt Alexander Neundorf "
-#~ "&lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ ">Mere information om <b>LISa</b> findes på <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">LISa-hjemmesiden</a> eller kontakt Alexander "
+#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 
 #~ msgid "&Windows Shares"
 #~ msgstr "&Windows Shares"

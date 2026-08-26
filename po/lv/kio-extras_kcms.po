@@ -85,13 +85,14 @@ msgstr "Atzīmēt &daļēji augšupielādētās datnes"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Atzīmē datnes, kas ir daļēji augšupielādētas no SMB, SFTP un citiem "
-"protokoliem.</p><p>Ieslēdzot šo iespēju, daļēji augšupielādētām datnēm būs „."
-"part“ paplašinājums, ko noņems tiklīdz datnes augšupielāde būs pabeigta.</p>"
+"protokoliem.</p><p>Ieslēdzot šo iespēju, daļēji augšupielādētām datnēm būs "
+"„.part“ paplašinājums, ko noņems tiklīdz datnes augšupielāde būs pabeigta.</"
+"p>"
 
 #: netpref/netpref.cpp:51
 #, kde-format
@@ -1111,6 +1112,174 @@ msgstr "&Rakstzīmju kopa:"
 msgid "Insert query placeholder"
 msgstr "Ierakstiet vaicājuma vietturi"
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Pārstartējiet darbojošās lietotnes, lai šīs izmaiņas tajās stātos spēkā."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Bez starpniekservera"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Automātiski noteikt starpniekservera konfigurāciju"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Automātiskā konfigurācija jeb tīmekļa starpniekservera automātiskā atklāšana "
+"(WPAD) gandrīz nekad nav pareizā konfigurācija. Tās ieslēgšana, kad tā nav "
+"vajadzīga, var palēnināt piekļuvi tīklam un padarīt jūsu tīklu mazāk drošu. "
+"Jūsu tīkla administrators zinās, vai tā ir jāieslēdz."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Izmantot starpniekservera automātiskās konfigurācijas URL"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Izvēlēties datni…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Izmantot sistēmas starpniekservera konfigurāciju"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Noteikt automātiski"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP starpniekserveris:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL starpniekserveris:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP starpniekserveris:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS starpniekserveris:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Izņēmumi:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Ar komatu atdalīts IP adrešu saraksts"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Rādīt vides mainīgo vērtības"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Izmantot pašrocīgi norādītu starpniekservera konfigurāciju"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP starpniekserveris"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Izmantot šo starpniekserveri visiem protokoliem"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL starpniekserveris"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP starpniekserveris"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS starpniekserveris"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr ""
+"Izmantot starpniekservera iestatījumus tikai izņēmumu sarakstā esošajām "
+"adresēm"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Ports:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Atvērt starpniekservera automātiskās konfigurācijas datni"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Starpniekservera automātiskās konfigurācijas datnes (*.pac)"
+
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
 #~ "Check this box to select the highlighted Web search keyword as preferred."
@@ -1559,8 +1728,8 @@ msgstr "Ierakstiet vaicājuma vietturi"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>Ievadiet resursdatora vai domēna nosaukumu, uz kuru šie noteikumi "
@@ -2313,9 +2482,9 @@ msgstr "Ierakstiet vaicājuma vietturi"
 #~ msgstr ""
 #~ "Jūsu ievadītais <strong>U</strong>niform <strong>R</strong>esource "
 #~ "<strong>L</strong>ocator (URL) nav korekti formatēts. URL formāts parasti "
-#~ "ir sekojošs:<blockquote><strong>protokols://lietotājs:parole@www.example."
-#~ "org:ports/mape/failavārds.paplašinājums?pieprasījums=vērtība</strong></"
-#~ "blockquote>"
+#~ "ir sekojošs:<blockquote><strong>protokols://"
+#~ "lietotājs:parole@www.example.org:ports/mape/failavārds.paplašinājums?"
+#~ "pieprasījums=vērtība</strong></blockquote>"
 
 #~ msgid "Unsupported Protocol %1"
 #~ msgstr "Neatbalstīts protokols %1"
@@ -2545,8 +2714,8 @@ msgstr "Ierakstiet vaicājuma vietturi"
 #~ "roundabout way) linked to itself."
 #~ msgstr ""
 #~ "Unix vidēs datni vai mapi var piesaistīt uz citu nosaukumu un/vai vietu. "
-#~ "KDE atrada saiti vai saišu sērijas, kuru rezultāts ir mūžīgā cilpa - t."
-#~ "i., datne bija (iespējams, pa apkārtceļu) piesaistīta pati sev."
+#~ "KDE atrada saiti vai saišu sērijas, kuru rezultāts ir mūžīgā cilpa - "
+#~ "t.i., datne bija (iespējams, pa apkārtceļu) piesaistīta pati sev."
 
 #~ msgid ""
 #~ "Delete one part of the loop in order that it does not cause an infinite "
@@ -2570,8 +2739,8 @@ msgstr "Ierakstiet vaicājuma vietturi"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "Unix vidēs datni vai mapi var piesaistīt uz citu nosaukumu un/vai vietu. "
 #~ "KDE pieprasītās kopēšanas laikā atklāja saiti vai saišu sērijas, kuru "
@@ -2730,8 +2899,8 @@ msgstr "Ierakstiet vaicājuma vietturi"
 #~ "this device may cause the device to remain in use."
 #~ msgstr ""
 #~ "Ierīce var būt aizņemta, tas ir, to vēl izmanto kāda programma vai "
-#~ "lietotājs. Arī tādas lietas, kā atvērts pārlūka logs uz vietu šajā ierīcē,"
-#~ "var likt ierīcei palikt aizņemtai."
+#~ "lietotājs. Arī tādas lietas, kā atvērts pārlūka logs uz vietu šajā "
+#~ "ierīcē,var likt ierīcei palikt aizņemtai."
 
 #~ msgid ""
 #~ "You may not have permissions to uninitialize (\"unmount\") the device. On "
@@ -2970,11 +3139,13 @@ msgstr "Ierakstiet vaicājuma vietturi"
 
 #, fuzzy
 #~| msgid ""
-#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://bugs.kde."
-#~| "org/</a> to inform the KDE team of the unsupported authentication method."
+#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://"
+#~| "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~| "authentication method."
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Lūdzu, sūtiet kļūdas ziņojumu uz <a href=\"http://bugs.kde.org/\">http://"
 #~ "bugs.kde.org/</a>, lai informētu KDE komandu par neatbalstītu "
@@ -3093,8 +3264,8 @@ msgstr "Ierakstiet vaicājuma vietturi"
 #~ msgstr "Nevar pārdēvēt pagaidu failu"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "Pieprasītā operācija prasa pagaidu faila <strong>%1</strong> izveidošanu, "
 #~ "tomēr to nevar izveidot."
@@ -3572,9 +3743,9 @@ msgstr "Ierakstiet vaicājuma vietturi"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Šī ir ierakstam piesaistītā vieta. Varat izmantot jebkuru derīgu URL. "
 #~ "Piemēram:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp.kde.org/"
@@ -6409,9 +6580,9 @@ msgstr "Ierakstiet vaicājuma vietturi"
 #~| "cannot be undone."
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Vai tiešām vēlaties pilnībā iztukšot miskasti? Šo darbību nevar atcelt."
 
@@ -7056,8 +7227,8 @@ msgstr "Ierakstiet vaicājuma vietturi"
 #~ "<u>Atcerieties:</u> daudzas vietas izmanto šo informāciju, lai korekti "
 #~ "parādītu lapas, tādēļ tiek ļoti rekomendēts, ka jūs neizslēdzat šo "
 #~ "iespēju pilnībā, bet pielāgojiet to. <P>\n"
-#~ "Noklusēti tiek nosūtīta tikai minimālā identifikācijas informācija."
-#~ "Nosūtītais teksts ir parādīts zemāk.\n"
+#~ "Noklusēti tiek nosūtīta tikai minimālā identifikācijas "
+#~ "informācija.Nosūtītais teksts ir parādīts zemāk.\n"
 #~ "</qt>"
 
 #~ msgid "&Send identification"
@@ -7158,8 +7329,8 @@ msgstr "Ierakstiet vaicājuma vietturi"
 #~ "<u>ATCERIETIES:</u> Šablonu sintakse (\\\"*,?\\\") NAV atļauta. Tā vietā "
 #~ "ievadiet vietas augšējā līmeņa adresi, lai atbilstu visām vietām zem tās. "
 #~ "Piemēram, ja jūs vēlaties, lai visas vietas <code>kde.org</code> saņemtu "
-#~ "kādu viltus pārlūka identifikāciju, vienkārši ievadiet šeit <code>kde."
-#~ "org</code>.</p>\n"
+#~ "kādu viltus pārlūka identifikāciju, vienkārši ievadiet šeit "
+#~ "<code>kde.org</code>.</p>\n"
 #~ " </qt>"
 
 #~ msgid "&When browsing the following site:"
@@ -7665,8 +7836,8 @@ msgstr "Ierakstiet vaicājuma vietturi"
 #~ "\">bookmarks:/</a>.</p>"
 #~ msgstr ""
 #~ "<h1>Manas grāmatzīmes</h1><p>Šis modulis ļauj konfigurēt grāmatzīmju "
-#~ "mājas lapu.</p><p>Grāmatzīmju mājas lapa ir pieejama no <a href="
-#~ "\"bookmarks:/\">bookmarks:/</a>.</p>"
+#~ "mājas lapu.</p><p>Grāmatzīmju mājas lapa ir pieejama no <a "
+#~ "href=\"bookmarks:/\">bookmarks:/</a>.</p>"
 
 #~ msgid ""
 #~ "If this option is unchecked, bookmarks at the root of the hierarchy (not "
@@ -7813,8 +7984,8 @@ msgstr "Ierakstiet vaicājuma vietturi"
 #~ msgstr ""
 #~ "<qt>Lai uzzinātu vairāk par mainīgo nosaukumiem, kurus meklē automātiski, "
 #~ "nospiediet OK un nospiediet uz ātrās palīdzības pogas iepriekšējā loga "
-#~ "virsraksta joslā un tad noklikšķiniet uz pogas \"<b>Atrast automātiski</b>"
-#~ "\"pogas.</qt>"
+#~ "virsraksta joslā un tad noklikšķiniet uz pogas \"<b>Atrast automātiski</"
+#~ "b>\"pogas.</qt>"
 
 #~ msgctxt "@title:window"
 #~ msgid "Automatic Proxy Variable Detection"
@@ -7886,8 +8057,9 @@ msgstr "Ierakstiet vaicājuma vietturi"
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>Ievadiet derīgu adresi vai URL.<br /><br /><b><u>IEVĒROJIET:</u></b> "
 #~ "Aizstājējzīmju - <code>*.kde.org</code> - izmantošana nav uzturēta. Ja "

@@ -82,8 +82,8 @@ msgstr "قىسمەن يۈكلەنگەن ھۆججەت بەلگىسى قوي(&P)"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>SMB، SFTP ۋە باشقا كېلىشىم بىلەن قىسمەن يۈكلەنگەن ھۆججەتكە بەلگە قويىدۇ.</"
@@ -1023,8 +1023,8 @@ msgid ""
 "</qt>"
 msgstr ""
 "<qt>\n"
-"بۇ جايغا ئىزدەش موتورىنىڭ تور ئادرېسى كىرگۈزلىدۇ.<br/>ئىزدەيدىغان سۆزنى "
-"\\{@} ياكى \\{0} بىلەن ئىپادىلىگىلى بولىدۇ.<br/>\n"
+"بۇ جايغا ئىزدەش موتورىنىڭ تور ئادرېسى كىرگۈزلىدۇ.<br/>ئىزدەيدىغان سۆزنى \\"
+"{@} ياكى \\{0} بىلەن ئىپادىلىگىلى بولىدۇ.<br/>\n"
 "تەۋسىيە قىلىنىدىغىنى \\{@}، چۈنكى ئۇ بارلىق سۈرۈشتۈرۈشنى ئۆزگەرگۈچى "
 "مىقدارغا  ئايلاندۇرغاندىن كېيىن (name=value) نەتىجىدىن چىقىرىۋېتىدۇ، \\{0} "
 "پۈتكۈل سۈرۈشتۈرۈش ھەرپ تىزىقى بىلەن ئالماشتۇرۇلىدۇ.<br/>\n"
@@ -1111,6 +1111,174 @@ msgstr "ھەرپ توپلىمى(&C):"
 msgid "Insert query placeholder"
 msgstr "سۈرۈشتۈرۈش ئورۇن بەلگىسى قىستۇر"
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"بۇ ئۆزگەرتىشلەر كۈچكە ئىگە بولۇشى ئۈچۈن ئىجرا بولۇۋاتقان پروگراممىلارنى "
+"قايتا قوزغىتىڭ."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "ۋاكالەتچى يوق"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "ۋاكالەتچى مۇلازىمېتىر سەپلىمىسىنى ئۆزلۈكىدىن بايقا"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"ئۆزلۈكىدىن سەپلەش، تور ۋاكالەتچى مۇلازىمېتىرنى ئۆزلۈكىدىن بايقاش (WPAD) "
+"دەپمۇ ئاتىلىدۇ، ئادەتتە ئاساسەن ھەرگىز توغرا سەپلىمە ئەمەس. بۇ ئىقتىدارغا "
+"ئېھتىياجلىق بولمىغاندا ئۇنى قوزغاتقاندا تور زىيارەت سۈرئىتى ۋە تور "
+"بىخەتەرلىكىگە ئەكس تەسىر پەيدا قىلىشى مۇمكىن. ئۇنى قوزغىتىش قوزغاتماسلىقنى "
+"تور باشقۇرغۇچىڭىزدىن سوراپ بېقىڭ."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "ۋاكالەتچى مۇلازىمېتىر ئۆزلۈكىدىن سەپلەش تور ئادرېسىنى ئىشلىتىدۇ"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "ھۆججەت تاللاڭ…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "سىستېما ۋاكالەتچى مۇلازىمېتىر سەپلىمىسىنى ئىشلىتىدۇ"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "ئۆزلۈكىدىن تەكشۈر"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP ۋاكالەتچى مۇلازىمېتىرى:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL ۋاكالەتچى مۇلازىمېتىر:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP ۋاكالەتچى مۇلازىمېتىر:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS ۋاكالەتچى مۇلازىمېتىر:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "مۇستەسنا:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "پەش بىلەن ئايرىلغان IP ئادرېسلار تىزىمى"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "مۇھىت ئۆزگەرگۈچىلىرىنىڭ قىممىتىنى كۆرسەت"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "قولدا بەلگىلەنگەن ۋاكالەتچى مۇلازىمېتىر سەپلىمىسى ئىشلىتىلىدۇ"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP ۋاكالەتچى مۇلازىمېتىرى"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "ھەممە كېلىشىم بۇ ۋاكالەتچى مۇلازىمېتىرنى ئىشلىتىدۇ"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL ۋاكالەتچى مۇلازىمېتىر"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP ۋاكالەتچى مۇلازىمېتىر"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS ۋاكالەتچى مۇلازىمېتىر"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "پەقەت مۇستەسنا تىزىمىدىكى ئادرېسقىلا ۋاكالەتچى مۇلازىمېتىر ئىشلىتىدۇ"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "تور ئادرېسى:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "ئېغىز:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "ۋاكالەتچى مۇلازىمېتىر ئۆزلۈكىدىن سەپلەش ھۆججىتىنى ئېچىش"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "ۋاكالەتچى مۇلازىمېتىر ئۆزلۈكىدىن سەپلەش ھۆججەتلىرى (*.pac)"
+
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
 #~ "Check this box to select the highlighted Web search keyword as preferred."
@@ -1167,8 +1335,8 @@ msgstr "سۈرۈشتۈرۈش ئورۇن بەلگىسى قىستۇر"
 #~ msgstr ""
 #~ "<html><head/><body><p>كۆڭۈلدىكى تور ئىزدەش ئاچقۇچلۇق سۆزى تاللىنىدۇ. </"
 #~ "p><p>پىروگرامما تور ئادرېسى دەپ تونۇيالمىغان مەزمۇننى كۆڭۈلدىكى ئاچقۇچلۇق "
-#~ "سۆز ئارقىلىق ئىزدەيدۇ. </p><p>بۇ ئىقتىدارنى چەكلەشتە تىزىمدىن <span style="
-#~ "\" font-weight:600;\">يوق</span> تاللىنىدۇ. </p></body></html>"
+#~ "سۆز ئارقىلىق ئىزدەيدۇ. </p><p>بۇ ئىقتىدارنى چەكلەشتە تىزىمدىن <span "
+#~ "style=\" font-weight:600;\">يوق</span> تاللىنىدۇ. </p></body></html>"
 
 #~ msgid "The minimum file size for keeping aborted downloads"
 #~ msgstr "ئۈزۈلگەن چۈشۈرۈشنىڭ ساقلاپ قالىدىغان ئەڭ كىچىك ھۆججەت چوڭلۇقى"
@@ -1406,8 +1574,8 @@ msgstr "سۈرۈشتۈرۈش ئورۇن بەلگىسى قىستۇر"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -1989,10 +2157,10 @@ msgstr "سۈرۈشتۈرۈش ئورۇن بەلگىسى قىستۇر"
 #~| "party maintainer of this software by submitting a high quality bug "
 #~| "report. If the software is provided by a third party, please contact "
 #~| "them directly. Otherwise, first look to see if the same bug has been "
-#~| "submitted by someone else by searching at the <a href=\"http://bugs.kde."
-#~| "org/\">KDE bug reporting website</a>. If not, take note of the details "
-#~| "given above, and include them in your bug report, along with as many "
-#~| "other details as you think might help."
+#~| "submitted by someone else by searching at the <a href=\"http://"
+#~| "bugs.kde.org/\">KDE bug reporting website</a>. If not, take note of the "
+#~| "details given above, and include them in your bug report, along with as "
+#~| "many other details as you think might help."
 #~ msgid ""
 #~ "When all else fails, please consider helping the KDE team or the third "
 #~ "party maintainer of this software by submitting a high quality bug "
@@ -2124,8 +2292,8 @@ msgstr "سۈرۈشتۈرۈش ئورۇن بەلگىسى قىستۇر"
 #~ "strong></blockquote>"
 #~ msgstr ""
 #~ "سىز كىرگۈزگەن ئورتاق مەنبە بېكىتىش بەلگىسى(<strong>URL</strong>) نىڭ "
-#~ "پىچىمى ناتوغرا. URL نىڭ پىچىمى:  <blockquote><strong>protocol://user:"
-#~ "password@www.example.org:port/folder/filename.extension?query=value</"
+#~ "پىچىمى ناتوغرا. URL نىڭ پىچىمى:  <blockquote><strong>protocol://"
+#~ "user:password@www.example.org:port/folder/filename.extension?query=value</"
 #~ "strong></blockquote>"
 
 #~ msgid "Unsupported Protocol %1"
@@ -2160,8 +2328,8 @@ msgstr "سۈرۈشتۈرۈش ئورۇن بەلگىسى قىستۇر"
 #~ msgstr ""
 #~ "سىز ئىنتېرنېتتىن بۇ كېلىشىمنى قوللايدىغان KDE پروگرامما (kioslave ياكى "
 #~ "ioslave دەپ ئاتىلىدۇ) نى ئىزدەپ بېقىڭ. تەۋسىيە قىلىدىغان ئىزدەش ئادرېسى "
-#~ "<a href=\"http://kde-apps.org/\">http://kde-apps.org/</a> ۋە <a href="
-#~ "\"http://freshmeat.net/\">http://freshmeat.net/</a>."
+#~ "<a href=\"http://kde-apps.org/\">http://kde-apps.org/</a> ۋە <a "
+#~ "href=\"http://freshmeat.net/\">http://freshmeat.net/</a>."
 
 #~ msgid "URL Does Not Refer to a Resource."
 #~ msgstr "URL بىر مەنبە ئەمەس."
@@ -2374,8 +2542,8 @@ msgstr "سۈرۈشتۈرۈش ئورۇن بەلگىسى قىستۇر"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "UNIX مۇھىتى ئادەتتە ھۆججەت ۋە قىسقۇچنى باشقا ئات ۋە ياكى ئورۇنغا ئۇلاشقا "
 #~ "يول قويىدۇ. ئىلتىماس قىلغان كۆچۈرۈش جەريانىدا KDE ئۇلانمىنىڭ چەكسىز "
@@ -2768,11 +2936,13 @@ msgstr "سۈرۈشتۈرۈش ئورۇن بەلگىسى قىستۇر"
 #~ "قويىدىغان KDE پىروگراممسى قوللىمايدۇ."
 
 #~| msgid ""
-#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://bugs.kde."
-#~| "org/</a> to inform the KDE team of the unsupported authentication method."
+#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://"
+#~| "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~| "authentication method."
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "<a href=\"http://bugs.kde.org/\">http://bugs.kde.org/</a> غا كەمتۈكلۈك "
 #~ "دوكلاتى يوللاپ، KDE قوشۇنىغا قوللىمايدىغان دەلىللەش ئۇسۇلىنى ئۇقتۇرۇڭ."
@@ -2890,8 +3060,8 @@ msgstr "سۈرۈشتۈرۈش ئورۇن بەلگىسى قىستۇر"
 #~ msgstr "ۋاقىتلىق ھۆججەت ئاتىنى ئۆزگەرتەلمەيدۇ"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "تەلەپ قىلغان مەشغۇلات ۋاقىتلىق ھۆججەت <strong>%1</strong> قۇرۇشقا "
 #~ "ئېھتىياجلىق ئەمما ئۇ ھۆججەتنى قۇرالمايدۇ."
@@ -3370,9 +3540,9 @@ msgstr "سۈرۈشتۈرۈش ئورۇن بەلگىسى قىستۇر"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>بۇ مەزكۇر تۈر بىلەن باغلانغان ئورۇن، ھەر قانداق قانۇنلۇق URL نى "
 #~ "ئىشلىتىشكە بولىدۇ. مەسىلەن:<br /><br />%1<br />http://www.kde.org<br /"
@@ -6018,9 +6188,9 @@ msgstr "سۈرۈشتۈرۈش ئورۇن بەلگىسى قىستۇر"
 #~| "cannot be undone."
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "ئەخلەتخانىدىكى تۈرلەرنى مەڭگۈلۈك ئۆچۈرەمسىز؟ بۇ مەشغۇلاتتىن يېنىۋالغىلى "
 #~ "بولمايدۇ."

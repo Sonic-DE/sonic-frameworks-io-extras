@@ -93,8 +93,8 @@ msgstr "&Жарым-жарты жүктеп берілген файлдарды 
 #| "will be removed once the transfer is complete.</p>"
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Жарым-жарты жүктеп берілген FTP файлдарды белгілеу.</p><p>Бұл параметр "
@@ -1115,6 +1115,172 @@ msgstr ""
 msgid "Insert query placeholder"
 msgstr "Ішінаралау режімі"
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Бұл өзгерістер күшіне енуі үшін істеп тұрған қолданбаларды қайта жегіңіз."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Прокси жоқ"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Проксидің баптауын автобайқау"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Web Proxy Auto-Discovery (WPAD) деп те аталатын автоматты баптау ешқашан "
+"дерлік дұрыс баптау болмайды. Қажет емес кезде оны қосу желіге қатынауды "
+"баяулатып, желіңіздің қауіпсіздігін төмендетуі мүмкін. Оны қосу қажет пе "
+"екенін желі әкімшіңіз біледі."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Проксиді автобаптау URL-адресін қолдану"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Файлды таңдау…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Жүйелік прокси параметрлерін қолдану"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Автобайқау"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP проксиі:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL проксиі:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP проксиі:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS проксиі:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Ерекшеліктері:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Үтірмен бөлінген IP адрестер тізімі"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Ортаның айнымалылардың мәндері көрсетілсін"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Қолмен келтірілген прокси конфигурациясын қолдану"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP проксиі"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Барлық протоколдар үшін осы прокси сервер қолданылсын"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL проксиі"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP проксиі"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS проксиі"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Прокси тек \"Ерекшеліктері\" тізімдегілер үшін қолданылсын"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Порты:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Проксиді автобаптау файлын ашу"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Проксиді автобаптау файлдары (*.pac)"
+
 #, fuzzy
 #~| msgid "Default password:"
 #~ msgid "Search for Web search keywords"
@@ -1454,8 +1620,8 @@ msgstr "Ішінаралау режімі"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -1469,8 +1635,8 @@ msgstr "Ішінаралау режімі"
 #~ msgid ""
 #~ "Enter the host or domain name, e.g. .kde.org, this policy applies to."
 #~ msgstr ""
-#~ " Бұл саясатты қай хост не домен үшін ұстануы керегін келтіріңіз, мысалы: ."
-#~ "kde.org"
+#~ " Бұл саясатты қай хост не домен үшін ұстануы керегін келтіріңіз, "
+#~ "мысалы: .kde.org"
 
 #~ msgid ""
 #~ "<qt>\n"
@@ -2080,10 +2246,10 @@ msgstr "Ішінаралау режімі"
 #~| "party maintainer of this software by submitting a high quality bug "
 #~| "report. If the software is provided by a third party, please contact "
 #~| "them directly. Otherwise, first look to see if the same bug has been "
-#~| "submitted by someone else by searching at the <a href=\"http://bugs.kde."
-#~| "org/\">KDE bug reporting website</a>. If not, take note of the details "
-#~| "given above, and include them in your bug report, along with as many "
-#~| "other details as you think might help."
+#~| "submitted by someone else by searching at the <a href=\"http://"
+#~| "bugs.kde.org/\">KDE bug reporting website</a>. If not, take note of the "
+#~| "details given above, and include them in your bug report, along with as "
+#~| "many other details as you think might help."
 #~ msgid ""
 #~ "When all else fails, please consider helping the KDE team or the third "
 #~ "party maintainer of this software by submitting a high quality bug "
@@ -2252,8 +2418,8 @@ msgstr "Ішінаралау режімі"
 #~ msgstr ""
 #~ "Осы протоколды қолдайтын KDE бағдарламасын (kioslave немесе ioslave) "
 #~ "Интернет арқылы іздеп табуға болады. Іздеу адрестері: <a href=\"http://"
-#~ "kde-apps.org/\">http://kde-apps.org/</a> және <a href=\"http://freshmeat."
-#~ "net/\">http://freshmeat.net/</a>."
+#~ "kde-apps.org/\">http://kde-apps.org/</a> және <a href=\"http://"
+#~ "freshmeat.net/\">http://freshmeat.net/</a>."
 
 #~ msgid "URL Does Not Refer to a Resource."
 #~ msgstr "URL ресурсқа сілтеме жасамайды."
@@ -2466,8 +2632,8 @@ msgstr "Ішінаралау режімі"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "UNIX ортасында басқа файл немесе қапшыққа сілтенетін файл мен қапшықты "
 #~ "жасауға болады. Көшіру операциясы орындалғанда тұйық сілтеме, немесе "
@@ -2853,14 +3019,17 @@ msgstr "Ішінаралау режімі"
 
 #, fuzzy
 #~| msgid ""
-#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://bugs.kde."
-#~| "org/</a> to inform the KDE team of the unsupported authentication method."
+#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://"
+#~| "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~| "authentication method."
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
-#~ "Аутентификацияның қолданбайтын әдісі туралы KDE командасына <a href="
-#~ "\"http://bugs.kde.org/\">http://bugs.kde.org/</a> сайты арқылы хабарлаңыз."
+#~ "Аутентификацияның қолданбайтын әдісі туралы KDE командасына <a "
+#~ "href=\"http://bugs.kde.org/\">http://bugs.kde.org/</a> сайты арқылы "
+#~ "хабарлаңыз."
 
 #~ msgid "Request Aborted"
 #~ msgstr "Сұрау доғарылды"
@@ -2974,8 +3143,8 @@ msgstr "Ішінаралау режімі"
 #~ msgstr "Уақытша файлды қайта атауы болмады"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "Сұралған операция барысында <strong>%1</strong> деген уақытша файлды "
 #~ "құруы қажет болған, бірақ ол әрекет болмады."
@@ -3487,13 +3656,13 @@ msgstr "Ішінаралау режімі"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Бұл жазуына сәйкестірілген орын. Кез келген дұрыс URL адресі болуға "
-#~ "тиіс. Мысалы:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp.kde."
-#~ "org/pub/kde/stable <br /><br />Мәтінді енгізу өрісінің қасындағы "
+#~ "тиіс. Мысалы:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable <br /><br />Мәтінді енгізу өрісінің қасындағы "
 #~ "батырманы басып, URL-ді шолып таңдауыңызға болады.</qt>"
 
 #~ msgid "&Location:"
@@ -5763,8 +5932,8 @@ msgstr "Ішінаралау режімі"
 #~ "which requires the 'Modify Content' permission."
 #~ msgstr ""
 #~ "Тек қапшықтың иесі ғана ішіндегі файлдар мен қапшықтарды өшіруге я қайта "
-#~ "атауға құқылы болсын десеңіз, осыны таңдаңыз. Өзгелер \"Мазмұнын өзгерту"
-#~ "\" рұқсатына сәйкес тек жаңа файлдарды қоса алады."
+#~ "атауға құқылы болсын десеңіз, осыны таңдаңыз. Өзгелер \"Мазмұнын "
+#~ "өзгерту\" рұқсатына сәйкес тек жаңа файлдарды қоса алады."
 
 #~ msgid ""
 #~ "Enable this option to mark the file as executable. This only makes sense "
@@ -6304,9 +6473,9 @@ msgstr "Ішінаралау режімі"
 #~| "cannot be undone."
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Шелектегілерінің барлығын мүлдем өшірмексіз бе? Бұл амалдан қайтуға "
 #~ "болмайды."
@@ -7037,9 +7206,9 @@ msgstr "Ішінаралау режімі"
 #~ "<u>ЕСКЕРТУ:</u> \\\"*,?\\\" секілді үлгі қалқаларды қолдануға БОЛМАЙДЫ. "
 #~ "Оның орнына бүкіл төменгі деңгейдегі домендерге сілтеу үшін жоғарғы "
 #~ "деңгейдегі доменнің атауын келтіріңіз, мысалы бүкіл KDE сайттары жалған "
-#~ "идентификаторды алу үшін  <code>.kde.org</code> деп жазыңыз, сонда <code>."
-#~ "kde.org</code> жұрнағымен аяқаталатын сайттар сол индентификаторды көреді."
-#~ "</p>\n"
+#~ "идентификаторды алу үшін  <code>.kde.org</code> деп жазыңыз, сонда "
+#~ "<code>.kde.org</code> жұрнағымен аяқаталатын сайттар сол индентификаторды "
+#~ "көреді.</p>\n"
 #~ "</qt>"
 
 #~ msgid "&When browsing the following site:"
@@ -7773,8 +7942,8 @@ msgstr "Ішінаралау режімі"
 #~ "мысалы бос орын, жұлдызша (*), не сұрақ белгілісі (?) қалып қоймағанын "
 #~ "тексеріңіз.<br /><br /><u>ЖАРАМДЫ мысалдары:</u><br /><code>http://"
 #~ "mycompany.com, 192.168.10.1, mycompany.com, localhost, http://localhost</"
-#~ "code><br /><br /><u>ЖАРАМСЫЗ мысалдары:</u> <br /><code>http://my company."
-#~ "com, http:/mycompany.com, file:/localhost</code></qt>"
+#~ "code><br /><br /><u>ЖАРАМСЫЗ мысалдары:</u> <br /><code>http://my "
+#~ "company.com, http:/mycompany.com, file:/localhost</code></qt>"
 
 #~ msgid "Enter the URL or address that should use the above proxy settings:"
 #~ msgstr "Жоғардағы прокси параметрлерді қай адрес қолданатынын келтіріңіз:"
@@ -7787,13 +7956,15 @@ msgstr "Ішінаралау режімі"
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>Жарамды адрес не URL-ді келтіріңіз.<br /><br /><b><u>ЕСКЕРТУ:</u></b> "
-#~ "<code>*.kde.org</code> секілді үлгілерді келтіруге болмайды. Егер <code>."
-#~ "kde.org</code> деген домендегі (мысалы <code>printing.kde.org</code>) "
-#~ "барлық хосттарды атаймын десеңіз былай жазыңыз: <code>.kde.org</code></qt>"
+#~ "<code>*.kde.org</code> секілді үлгілерді келтіруге болмайды. Егер "
+#~ "<code>.kde.org</code> деген домендегі (мысалы <code>printing.kde.org</"
+#~ "code>) барлық хосттарды атаймын десеңіз былай жазыңыз: <code>.kde.org</"
+#~ "code></qt>"
 
 #~ msgid ""
 #~ "The address of the automatic proxy configuration script is invalid. "
@@ -7978,9 +8149,9 @@ msgstr "Ішінаралау режімі"
 #~ "are actually offered by the host. <i>Never</i> means that you will never "
 #~ "have the links to the services. In both cases you will not contact the "
 #~ "host, so nobody will ever regard you as an attacker.<br /><br />More "
-#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-home."
-#~ "sourceforge.net\">the LISa Homepage</a> or contact Alexander Neundorf &lt;"
-#~ "<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">the LISa Homepage</a> or contact Alexander "
+#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 #~ msgstr ""
 #~ "<h1>Жергілікті желіні шолу</h1>Мұнда Сіз<b>\"Желі төңірегін\"</b> баптап "
 #~ "ала аласыз. Сіз LISa қызметі мен lan:/ ioslave модулін, немесе ResLISa "
@@ -7993,10 +8164,10 @@ msgstr "Ішінаралау режімі"
 #~ "ескермей Сізге оларға сілтемелерді көрсетеді.<i>Ешқашан</i> деген Сізге "
 #~ "оларға сілтемелерді ешқашанда көрсетпейді. Екеуінде де хостпен контакт "
 #~ "болмайды да Сіз кінәсіз шабуылшы атағынан аман қаласыз.<br /><br /"
-#~ "><b>LISa</b> туралы толығрақ <a href=\"http://lisa-home.sourceforge.net"
-#~ "\">the LISa Homepage</a> сайтынан біле аласыз, немесе Alexander Neundorf "
-#~ "&lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt; дегенге "
-#~ "жазыңыз."
+#~ "><b>LISa</b> туралы толығрақ <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">the LISa Homepage</a> сайтынан біле аласыз, немесе "
+#~ "Alexander Neundorf &lt;<a "
+#~ "href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt; дегенге жазыңыз."
 
 #~ msgid "&Windows Shares"
 #~ msgstr "&Windows ресурстары"

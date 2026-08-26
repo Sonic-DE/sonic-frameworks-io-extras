@@ -82,8 +82,8 @@ msgstr "Đánh dấu các tệp được tải lên một &phần"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Đánh dấu các tệp được tải lên một phần, qua SMB, SFTP và các giao thức "
@@ -483,8 +483,9 @@ msgid ""
 "automatic discovery of this variable.</p></qt>"
 msgstr ""
 "<qt>Nhập tên biến môi trường, vd. <b>SOCKS_PROXY</b>, dùng để lưu địa chỉ "
-"của máy chủ uỷ nhiệm SOCKS.<p>Một cách khác, bạn có thể bấm vào nút <b>&quot;"
-"Tự động phát hiện&quot;</b> để thử tự động phát hiện biến này.</p></qt>"
+"của máy chủ uỷ nhiệm SOCKS.<p>Một cách khác, bạn có thể bấm vào nút "
+"<b>&quot;Tự động phát hiện&quot;</b> để thử tự động phát hiện biến này.</p></"
+"qt>"
 
 #. i18n: ectx: property (text), widget (QLabel, sysNoProxyLabel)
 #: proxy/kproxydlg.ui:557
@@ -637,8 +638,8 @@ msgid ""
 msgstr ""
 "<para>Làm trống thùng rác của KDE sẽ chỉ xoá các thứ rác của KDE, trong "
 "khi<br>làm trống \"Thùng rác\" thông qua Finder sẽ xoá mọi thứ.</"
-"para><para>Các thứ rác của KDE sẽ xuất hiện trong một thư mục tên là KDE."
-"trash, trong \"Thùng rác\".</para>"
+"para><para>Các thứ rác của KDE sẽ xuất hiện trong một thư mục tên là "
+"KDE.trash, trong \"Thùng rác\".</para>"
 
 #: trash/kcmtrash.cpp:249
 #, kde-format
@@ -1148,6 +1149,174 @@ msgstr "&Bộ mã tự:"
 msgid "Insert query placeholder"
 msgstr "Chèn phần giữ chỗ truy vấn"
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Hãy khởi động lại các ứng dụng đang chạy để những thay đổi này có hiệu lực "
+"với chúng."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Không uỷ nhiệm"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Tự động phát hiện cấu hình uỷ nhiệm"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Cấu hình tự động, còn gọi là Web Proxy Auto-Discovery (WPAD), hầu như không "
+"bao giờ là cấu hình đúng. Bật nó khi không cần thiết có thể làm chậm truy "
+"cập mạng và khiến mạng của bạn kém an toàn hơn. Quản trị viên mạng của bạn "
+"sẽ biết có cần bật nó hay không."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Dùng URL cấu hình uỷ nhiệm tự động"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Chọn tệp…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Dùng cấu hình uỷ nhiệm hệ thống"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Tự động phát hiện"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "Uỷ nhiệm HTTP:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "Uỷ nhiệm SSL:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "Uỷ nhiệm FTP:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "Uỷ nhiệm SOCKS:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Ngoại lệ:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Danh sách các địa chỉ IP phân cách bằng dấu phẩy"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Hiện giá trị của các biến môi trường"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Dùng cấu hình uỷ nhiệm được chỉ định một cách thủ công"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "Uỷ nhiệm HTTP"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Dùng máy chủ uỷ nhiệm này cho tất cả các giao thức"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "Uỷ nhiệm SSL"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "Uỷ nhiệm FTP"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "Uỷ nhiệm SOCKS"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr ""
+"Chỉ dùng các thiết lập uỷ nhiệm cho các địa chỉ trong danh sách \"Ngoại lệ\""
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Cổng:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Mở tệp cấu hình uỷ nhiệm tự động"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Các tệp cấu hình uỷ nhiệm tự động (*.pac)"
+
 #, fuzzy
 #~| msgctxt "@info:tooltip"
 #~| msgid ""
@@ -1614,8 +1783,8 @@ msgstr "Chèn phần giữ chỗ truy vấn"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -1666,8 +1835,7 @@ msgstr "Chèn phần giữ chỗ truy vấn"
 
 #~ msgctxt "EMAIL OF TRANSLATORS"
 #~ msgid "Your emails"
-#~ msgstr ""
-#~ "phu.nguyen@kdemail.net,herophuong93@gmail.com,clytie@riverland.net.au"
+#~ msgstr "phu.nguyen@kdemail.net,herophuong93@gmail.com,clytie@riverland.net.au"
 
 #~ msgid "Could not modify the ownership of file %1"
 #~ msgstr "Không chỉnh sửa được quyền sở hữu của tệp %1"
@@ -2326,10 +2494,10 @@ msgstr "Chèn phần giữ chỗ truy vấn"
 #~ "đội ngũ KDE hoặc bảo trì viên bên thứ ba của phần mềm này bằng cách gửi "
 #~ "một bản báo lỗi chi tiết. Nếu phần mềm này được cung cấp bởi một bên thứ "
 #~ "ba, vui lòng liên hệ trực tiếp với họ. Nếu không, trước tiên kiểm tra xem "
-#~ "có ai khác đã từng gửi cùng một lỗi đó chưa, bằng cách tìm kiếm ở <a href="
-#~ "\"https://bugs.kde.org/\">địa điểm web báo lỗi KDE</a>. Nếu chưa, ghi lại "
-#~ "những chi tiết được đưa ra ở trên và cho chúng vào bản báo lỗi của bạn, "
-#~ "cùng với tất cả những thông tin khác mà bạn nghĩ là có ích."
+#~ "có ai khác đã từng gửi cùng một lỗi đó chưa, bằng cách tìm kiếm ở <a "
+#~ "href=\"https://bugs.kde.org/\">địa điểm web báo lỗi KDE</a>. Nếu chưa, "
+#~ "ghi lại những chi tiết được đưa ra ở trên và cho chúng vào bản báo lỗi "
+#~ "của bạn, cùng với tất cả những thông tin khác mà bạn nghĩ là có ích."
 
 #~ msgid "There may have been a problem with your network connection."
 #~ msgstr "Có thể đã có vấn đề với kết nối mạng của bạn."
@@ -2687,8 +2855,8 @@ msgstr "Chèn phần giữ chỗ truy vấn"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "Môi trường UNIX thường có khả năng liên kết một tệp hay thư mục đến một "
 #~ "tên và/hoặc địa điểm riêng biệt. Trong thao tác sao chép được yêu cầu, "
@@ -3017,8 +3185,8 @@ msgstr "Chèn phần giữ chỗ truy vấn"
 #~ "An attempt to alter the permissions on the specified resource <strong>%1</"
 #~ "strong> failed."
 #~ msgstr ""
-#~ "Một cố gắng thay đổi quyền truy cập ở tài nguyên được chỉ định <strong>"
-#~ "%1</strong> đã thất bại."
+#~ "Một cố gắng thay đổi quyền truy cập ở tài nguyên được chỉ định "
+#~ "<strong>%1</strong> đã thất bại."
 
 #~ msgid "Could Not Change Ownership of Resource"
 #~ msgstr "Không thay đổi được quyền sở hữu của tài nguyên"
@@ -3027,8 +3195,8 @@ msgstr "Chèn phần giữ chỗ truy vấn"
 #~ "An attempt to change the ownership of the specified resource <strong>%1</"
 #~ "strong> failed."
 #~ msgstr ""
-#~ "Một cố gắng thay đổi quyền sở hữu của tài nguyên được chỉ định <strong>"
-#~ "%1</strong> đã thất bại."
+#~ "Một cố gắng thay đổi quyền sở hữu của tài nguyên được chỉ định "
+#~ "<strong>%1</strong> đã thất bại."
 
 #~ msgid "Could Not Delete Resource"
 #~ msgstr "Không xoá được tài nguyên"
@@ -3095,11 +3263,13 @@ msgstr "Chèn phần giữ chỗ truy vấn"
 #~ "KDE thực hiện giao thức %1."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
-#~ "Vui lòng gửi một lỗi ở <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> để báo cho đội ngũ KDE về phương thức xác thực không được hỗ trợ."
+#~ "Vui lòng gửi một lỗi ở <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> để báo cho đội ngũ KDE về phương thức xác thực không "
+#~ "được hỗ trợ."
 
 #~ msgid "Request Aborted"
 #~ msgstr "Yêu cầu bị huỷ bỏ"
@@ -3213,8 +3383,8 @@ msgstr "Chèn phần giữ chỗ truy vấn"
 #~ msgstr "Không đổi tên được tệp tạm"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "Thao tác được yêu cầu đòi hỏi việc tạo một tệp tạm <strong>%1</strong>, "
 #~ "tuy nhiên không tạo được nó."
@@ -3312,8 +3482,8 @@ msgstr "Chèn phần giữ chỗ truy vấn"
 #~ "The KIO worker which provides access to the <strong>%1</strong> protocol "
 #~ "could not be started. This is usually due to technical reasons."
 #~ msgstr ""
-#~ "Không khởi động được thợ KIO mà cho phép truy cập vào giao thức <strong>"
-#~ "%1</strong>. Việc này thường là vì lí do kĩ thuật."
+#~ "Không khởi động được thợ KIO mà cho phép truy cập vào giao thức "
+#~ "<strong>%1</strong>. Việc này thường là vì lí do kĩ thuật."
 
 #~ msgid ""
 #~ "klauncher could not find or start the plugin which provides the protocol. "
@@ -3717,9 +3887,9 @@ msgstr "Chèn phần giữ chỗ truy vấn"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Đây là địa điểm được liên kết với mục này. Bất kì URL hợp lệ nào cũng "
 #~ "có thể dùng được. Ví dụ:<br /><br />%1<br />http://www.kde.org<br />ftp://"
@@ -3888,8 +4058,8 @@ msgstr "Chèn phần giữ chỗ truy vấn"
 #~ "Một hoặc nhiều tệp trên thiết bị này đang mở trong một ứng dụng nào đó."
 
 #~ msgid ""
-#~ "One or more files on this device are opened in application <application>"
-#~ "\"%2\"</application>."
+#~ "One or more files on this device are opened in application "
+#~ "<application>\"%2\"</application>."
 #~ msgid_plural ""
 #~ "One or more files on this device are opened in following applications: "
 #~ "<application>%2</application>."
@@ -6660,9 +6830,9 @@ msgstr "Chèn phần giữ chỗ truy vấn"
 
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Bạn có thật sự muốn xoá hoàn toàn thứ này?<nl/><nl/><filename>%1</"
 #~ "filename> <nl/><nl/><emphasis strong='true'>Hành động này không thể đảo "
@@ -6898,11 +7068,11 @@ msgstr "Chèn phần giữ chỗ truy vấn"
 #~ "<para>Trong khối này bạn có thể cấu hình tính năng từ khoá tìm kiếm web. "
 #~ "Từ khoá tìm kiếm web cho phép bạn nhanh chóng tìm kiếm hay tra cứu các từ "
 #~ "trên Liên Mạng. Ví dụ, để tìm kiếm thông tin về dự án KDE bằng dụng cụ "
-#~ "Google, bạn chỉ cần gõ <emphasis>gg:KDE</emphasis> hoặc <emphasis>google:"
-#~ "KDE</emphasis>.</para><para>Nếu bạn chọn một dụng cụ tìm kiếm mặc định, "
-#~ "thì bạn có thể tìm kiếm các từ hay cụm từ thông thường, đơn giản bằng "
-#~ "cách gõ chúng vào khiển tố nhập của những ứng dụng có hỗ trợ sẵn một tính "
-#~ "năng như vậy, vd. Konqueror.</para>"
+#~ "Google, bạn chỉ cần gõ <emphasis>gg:KDE</emphasis> hoặc "
+#~ "<emphasis>google:KDE</emphasis>.</para><para>Nếu bạn chọn một dụng cụ tìm "
+#~ "kiếm mặc định, thì bạn có thể tìm kiếm các từ hay cụm từ thông thường, "
+#~ "đơn giản bằng cách gõ chúng vào khiển tố nhập của những ứng dụng có hỗ "
+#~ "trợ sẵn một tính năng như vậy, vd. Konqueror.</para>"
 
 #~ msgid "Using sub-URLs with %1 is not supported."
 #~ msgstr "Việc dùng URL con với %1 không được hỗ trợ."
@@ -7393,8 +7563,8 @@ msgstr "Chèn phần giữ chỗ truy vấn"
 #~ "đó, hãy dùng địa chỉ cấp cao nhất của một địa điểm để tạo các so khớp "
 #~ "chung; ví dụ, nếu bạn muốn tất cả các địa điểm KDE nhận được một định "
 #~ "danh trình duyệt giả, bạn sẽ nhập <code>kde.org</code> - danh tính giả "
-#~ "sau đó sẽ được gửi đến bất kì địa điểm KDE nào mà kết thúc bằng <code>kde."
-#~ "org</code>.</p>\n"
+#~ "sau đó sẽ được gửi đến bất kì địa điểm KDE nào mà kết thúc bằng "
+#~ "<code>kde.org</code>.</p>\n"
 #~ "</qt>"
 
 #~ msgid "&When browsing the following site:"

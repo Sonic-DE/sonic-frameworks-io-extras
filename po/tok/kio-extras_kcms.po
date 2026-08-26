@@ -70,8 +70,8 @@ msgstr "o sitelen e lipu pi pana ale ala."
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 
@@ -1015,6 +1015,171 @@ msgstr "kulupu &sitelen:"
 msgid "Insert query placeholder"
 msgstr "o sitelen e nimi poki"
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr "o open sin e ilo pali. ante ni li kama lon insa ona."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "ilo pi nasin linluwi li lon ala"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "O kepeken e sona ilo tawa lawa pi ilo nasin linluwi"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"nasin ni li jo e nimi Web Proxy Auto-Discovery (WPAD) kin. mute la ona li "
+"nasin pona ala. sina wile ala e ona la o open ala e ona. sina open e ona la "
+"linluwi li ken tawa lili, li ken awen ala pona. jan lawa pi linluwi sina li "
+"sona e ni: sina wile anu wile ala open e ona."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "o kepeken nasin URL lawa pi ilo pi nasin linluwi"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "o wile e lipu…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "O kepeken e lawa ilo tawa ilo pi nasin linluwi"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "o alasa e sona"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "ilo pi nasin linluwi pi toki HTTP:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "ilo pi nasin linluwi pi toki SSL:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "ilo pi nasin linluwi pi toki FTP:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "ilo pi nasin linluwi pi toki SOCKS:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Lawa ante:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "kulupu pi nimi IP. sitelen , li lon insa ona"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "o sitelen e insa pi sona ma"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "O kepeken e lawa pana tawa ilo pi nasin linluwi"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "ilo pi nasin linluwi pi toki HTTP"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "o kepeken e ilo ni tawa toki ale"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "ilo pi nasin linluwi pi toki SSL"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "ilo pi nasin linluwi pi toki FTP"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "ilo pi nasin linluwi pi toki SOCKS"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "O kepeken e lawa ni tawa nimi lon kulupu ante taso"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "nasin URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Nanpa:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "o open e lipu lawa pi ilo pi nasin linluwi"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "lipu lawa pi ilo pi nasin linluwi (*.pac)"
+
 #, fuzzy
 #~| msgid ""
 #~| "<html><head/><body><p>Enable or disable web search keywords. </p><p>Web "
@@ -1252,9 +1417,10 @@ msgstr "o sitelen e nimi poki"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
-#~ "o weka e sona lili awen tan lipu ante. ni li lon la sina lon lipu <b>www."
-#~ "foobar.com</b> la sona lili awen tan lipu www.foobar.com taso li awen. "
-#~ "sona lili awen tan lipu ante li weka. ni li len e tawa sina lon linluwi.\n"
+#~ "o weka e sona lili awen tan lipu ante. ni li lon la sina lon lipu "
+#~ "<b>www.foobar.com</b> la sona lili awen tan lipu www.foobar.com taso li "
+#~ "awen. sona lili awen tan lipu ante li weka. ni li len e tawa sina lon "
+#~ "linluwi.\n"
 #~ "</qt>"
 
 #~ msgid "Only acce&pt cookies from originating server"
@@ -2471,8 +2637,9 @@ msgstr "o sitelen e nimi poki"
 #~ "KDE pi toki linluwi %1 li sona ala e nasin toki."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "o pana e lipu pi ilo pakala tawa <a href=\"https://bugs.kde.org/"
 #~ "\">https://bugs.kde.org/</a> o toki e nasin pi sona ala."
@@ -4680,9 +4847,9 @@ msgstr "o sitelen e nimi poki"
 #~ "toki ni li sitelen e kule lipu pi sona tawa ilo sina. nasin sitelen li "
 #~ "kepeken kule <u>MIME Types</u>.</p>\n"
 #~ "<p>kule MIME (Multipurpose Internet Email Extension) li kulupu pi nimi "
-#~ "mute tawa kule lipu. ona li sama ni: nimi \".bmp\" lon pini nimi \"kasi."
-#~ "bmp\" li toki e ni: ona li kule MIME <u>image/x-bmp</u>. mi wile sona e "
-#~ "ilo tawa lipu la, mi wile sona kin e ken ilo tawa kule lipu.</p>\n"
+#~ "mute tawa kule lipu. ona li sama ni: nimi \".bmp\" lon pini nimi "
+#~ "\"kasi.bmp\" li toki e ni: ona li kule MIME <u>image/x-bmp</u>. mi wile "
+#~ "sona e ilo tawa lipu la, mi wile sona kin e ken ilo tawa kule lipu.</p>\n"
 #~ "<p>sina wile toki e ni tawa mi la, o pilin e nena \"o sin\" lon anpa. "
 #~ "kule pi ken ala tawa ilo ni li lon la, o pilin e nena \"o weka\" anpa.</"
 #~ "p>\n"
@@ -5293,9 +5460,9 @@ msgstr "o sitelen e nimi poki"
 #~| "><emphasis strong='true'>This action cannot be undone.</emphasis>"
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "sina wile ala wile weka pi tenpo ale e ijo %1?<nl/><nl/><emphasis "
 #~ "strong='true'>sina ken ala weka e pali ni.</emphasis>"

@@ -23,8 +23,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
-"%100==4 ? 3 : 0);\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || "
+"n%100==4 ? 3 : 0);\n"
 "Translator: Andrej Mernik <andrejm@ubuntu.si>\n"
 "X-Generator: Poedit 3.9\n"
 
@@ -89,13 +89,14 @@ msgstr "Označi &delno poslane datoteke"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Označi delno poslane datoteke preko SMB, SFTP in drugih protokolov.</"
-"p><p>Ko je ta možnost omogočena, bodo imele delno poslane datoteke končnico "
-"».part«. Ta končnica bo odstranjena, ko bo pošiljanje zaključeno.</p>"
+"p><p>Ko je ta možnost omogočena, bodo imele delno poslane datoteke "
+"končnico ».part«. Ta končnica bo odstranjena, ko bo pošiljanje zaključeno.</"
+"p>"
 
 #: netpref/netpref.cpp:51
 #, kde-format
@@ -327,9 +328,9 @@ msgstr ""
 "<p>Vnesite seznam imen gostiteljev ali naslovov IP, ločenih z vejico, za "
 "katere naj se gornje nastavitve posredniškega strežnika ne uporabijo.</p>\n"
 "<p>Če želite izločiti vse gostitelje neke domene, preprosto vnesite piko, ki "
-"ji sledi ime domene. Na primer, da izločite vse gostitelje domene <i>kde."
-"org</i> vnesite <i>.kde.org</i>. Nadomestni znaki kot sta »*« in »?« niso "
-"podprti in nimajo vpliva.</p>\n"
+"ji sledi ime domene. Na primer, da izločite vse gostitelje domene "
+"<i>kde.org</i> vnesite <i>.kde.org</i>. Nadomestni znaki kot sta »*« in »?« "
+"niso podprti in nimajo vpliva.</p>\n"
 "<p>Vnesete lahko tudi naslove IP, npr. 127.0.0.1, in naslove IP s "
 "podomrežjem, npr. 192.168.0.1/24.</p>\n"
 "</qt>"
@@ -1048,13 +1049,13 @@ msgstr ""
 "iskano besedilo je podano z \\{@} ali \\{0}.<br/>\n"
 "Priporočamo \\{@}, ker se tako iz poizvedbe odstranijo vse spremenljivke "
 "(ime=vrednost). Če uporabite \\{0}, bo iskalni niz ostal nespremenjen.<br/"
-">Da bi določili posamezne besede iz poizvedbe, lahko uporabite \\{1} … "
-"\\{n}. Za določitev vrednosti za neko ime iz »ime=vrednost« pa uporabite "
-"\\{ime}.<br/>Mogoče je določiti več referenc (imen, števil in nizov) "
-"naenkrat (\\{ime1,ime2,…,\"niz\"}).<br/>Prva ujemajoča vrednost (gledano z "
-"leve) se bo uporabila kot nadomestna vrednost v končnem URI-ju.<br/>Niz v "
-"narekovajih lahko uporabite kot privzeto vrednost, če se ne ujema nič z leve "
-"strani seznama referenc.\n"
+">Da bi določili posamezne besede iz poizvedbe, lahko uporabite \\{1} … \\"
+"{n}. Za določitev vrednosti za neko ime iz »ime=vrednost« pa uporabite \\"
+"{ime}.<br/>Mogoče je določiti več referenc (imen, števil in nizov) naenkrat "
+"(\\{ime1,ime2,…,\"niz\"}).<br/>Prva ujemajoča vrednost (gledano z leve) se "
+"bo uporabila kot nadomestna vrednost v končnem URI-ju.<br/>Niz v narekovajih "
+"lahko uporabite kot privzeto vrednost, če se ne ujema nič z leve strani "
+"seznama referenc.\n"
 "</qt>"
 
 #. i18n: ectx: property (text), widget (QLabel, lbQuery)
@@ -1132,6 +1133,171 @@ msgstr "Nabor znakov:"
 msgid "Insert query placeholder"
 msgstr "Vstavite vsebnik poizvedbe"
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr "Znova zaženi delujoče aplikacije, da bodo te spremembe začele veljati."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Ni posrednika"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Samodejno zaznaj konfiguracijo posrednika"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Samodejna konfiguracija, znana tudi kot samodejno odkrivanje spletnega "
+"posrednika (WPAD), skoraj nikoli ni pravilna konfiguracija. Če jo omogočite, "
+"ko ni potrebna, lahko upočasnite dostop do omrežja in zmanjšate varnost "
+"omrežja. Skrbnik omrežja bo vedel, ali jo je treba omogočiti."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Uporabi samodejno konfiguracijo URL posredniškega strežnika"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Izberi datoteko…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Uporabi konfiguracijo sistemskega posrednika"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Samodejno zaznaj"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "Posrednik HTTP:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "Posrednik SSL:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "Posrednik FTP:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "Posrednik SOCKS:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Izjeme:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Seznam naslovov IP ločenih z vejicami"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Prikaži vrednosti okoljskih spremenljivk"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Uporabi ročno določene nastavitve posredniškega strežnika"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "Posrednik HTTP"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Ta posredniški strežnik uporabi za vse protokole"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "Posrednik SSL"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "Posrednik FTP"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "Posrednik SOCKS"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Uporabi nastavitve posrednika samo za naslove na seznamu izjem"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "Url:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Vrata:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Odpri datoteko za samodejno konfiguracijo posrednika"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Datoteke za samodejno konfiguracijo posrednika (*.pac)"
+
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
 #~ "Check this box to select the highlighted Web search keyword as preferred."
@@ -1158,8 +1324,8 @@ msgstr "Vstavite vsebnik poizvedbe"
 #~ "disku. </p><p>KDE ima veliko vnaprej določenih ključnih besed. Eno takšno "
 #~ "ključno besedo lahko uporabite za iskanje Google (TM); če ga želite "
 #~ "uporabiti, preprosto vtipkate ključno besedo 'gg', ki ji sledita ločilo "
-#~ "ključnih besed in iskalni izraz, npr. <span style=\" font-weight:600;"
-#~ "\">gg:KDE</span>.</p></body></html>"
+#~ "ključnih besed in iskalni izraz, npr. <span style=\" font-"
+#~ "weight:600;\">gg:KDE</span>.</p></body></html>"
 
 #~ msgid "Search for Web search keywords"
 #~ msgstr "Išči ključne besede spletnega iskanja"
@@ -1587,8 +1753,8 @@ msgstr "Vstavite vsebnik poizvedbe"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -1637,14 +1803,12 @@ msgstr "Vstavite vsebnik poizvedbe"
 #~ msgctxt "NAME OF TRANSLATORS"
 #~ msgid "Your names"
 #~ msgstr ""
-#~ "Roman Maurer,Gregor Rakar,Andrej Vernekar,Jure Repinc,Andrej Mernik,"
-#~ "Matjaž Jeran,Martin Srebotnjak"
+#~ "Roman Maurer,Gregor Rakar,Andrej Vernekar,Jure Repinc,Andrej "
+#~ "Mernik,Matjaž Jeran,Martin Srebotnjak"
 
 #~ msgctxt "EMAIL OF TRANSLATORS"
 #~ msgid "Your emails"
-#~ msgstr ""
-#~ "roman.maurer@amis.net,gregor.rakar@kiss.si,andrej.vernekar@moj.net,"
-#~ "jlp@holodeck1.com,andrejm@ubuntu.si,matjaz.jeran@amis.net,miles@filmsi.net"
+#~ msgstr "roman.maurer@amis.net,gregor.rakar@kiss.si,andrej.vernekar@moj.net,jlp@holodeck1.com,andrejm@ubuntu.si,matjaz.jeran@amis.net,miles@filmsi.net"
 
 #~ msgid "Could not modify the ownership of file %1"
 #~ msgstr "Ni bilo mogoče spremeniti lastništva datoteke %1"
@@ -2314,11 +2478,11 @@ msgstr "Vstavite vsebnik poizvedbe"
 #~ "Ko vse drugo spodleti, potem poskusite pomagati ekipi KDE ali tretjemu "
 #~ "razvijalcu te programske opreme s pošiljanjem kakovostnega poročila o "
 #~ "napaki. Če je programska oprema od tretje osebe, potem vzpostavite stik z "
-#~ "njo neposredno. Sicer pa najprej poglejte na <a href=\"http://bugs.kde."
-#~ "org/\">spletišče poročanja napak v KDE</a>, če je bila ista napaka že "
-#~ "poslana od koga drugega. Če ne, potem si zapomnite zgoraj podane "
-#~ "podrobnosti in jih vključite v vašem poročilu o napaki skupaj z drugimi "
-#~ "podrobnostmi, za katere menite, da bi lahko pomagale k odpravi."
+#~ "njo neposredno. Sicer pa najprej poglejte na <a href=\"http://"
+#~ "bugs.kde.org/\">spletišče poročanja napak v KDE</a>, če je bila ista "
+#~ "napaka že poslana od koga drugega. Če ne, potem si zapomnite zgoraj "
+#~ "podane podrobnosti in jih vključite v vašem poročilu o napaki skupaj z "
+#~ "drugimi podrobnostmi, za katere menite, da bi lahko pomagale k odpravi."
 
 #~ msgid "There may have been a problem with your network connection."
 #~ msgstr "Morda so bile težave z vašo omrežno povezavo."
@@ -2427,9 +2591,9 @@ msgstr "Vstavite vsebnik poizvedbe"
 #~ msgstr ""
 #~ "Naslov <strong>U</strong>niform <strong>R</strong>esource <strong>L</"
 #~ "strong>ocator (URL), ki ste ga vnesli, ni pravilno oblikovan. Oblika URL-"
-#~ "ja je običajno:<blockquote><strong>protokol://uporabnik@geslo:www.primer."
-#~ "org:vrata/imenik/ime_datoteke.pripona?poizvedba=vrednost</strong></"
-#~ "blockquote>"
+#~ "ja je običajno:<blockquote><strong>protokol://"
+#~ "uporabnik@geslo:www.primer.org:vrata/imenik/ime_datoteke.pripona?"
+#~ "poizvedba=vrednost</strong></blockquote>"
 
 #~ msgid "Unsupported Protocol %1"
 #~ msgstr "Nepodprt protokol: %1"
@@ -2457,8 +2621,8 @@ msgstr "Vstavite vsebnik poizvedbe"
 #~ "href=\"https://store.kde.org/\">https://store.kde.org</a>."
 #~ msgstr ""
 #~ "Na internetu lahko poiščete program za KDE (imenovan KIO worker), ki "
-#~ "podpira ta protokol. Med drugim lahko iščete na <a href=\"https://store."
-#~ "kde.org/\">https://store.kde.org</a>."
+#~ "podpira ta protokol. Med drugim lahko iščete na <a href=\"https://"
+#~ "store.kde.org/\">https://store.kde.org</a>."
 
 #~ msgid "URL Does Not Refer to a Resource."
 #~ msgstr "URL se ne nanaša na vir."
@@ -2677,8 +2841,8 @@ msgstr "Vstavite vsebnik poizvedbe"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "Okolja UNIX so običajno zmožna povezati datoteko ali mapo z ločenim "
 #~ "imenom in/ali mesto. KDE je med zahtevanim dejanjem kopiranja zaznal "
@@ -3046,9 +3210,9 @@ msgstr "Vstavite vsebnik poizvedbe"
 #~ "strong>, an Unknown Host error was encountered. An unknown host error "
 #~ "indicates that the requested name could not be located on the Internet."
 #~ msgstr ""
-#~ "Med pridobivanjem podatkov o navedenem posredniškem gostitelju <strong>"
-#~ "%1</strong>, je prišlo do neznane strežniške napake. Ta nakazuje, da "
-#~ "zahtevanega imena v internetu ni bilo mogoče najti."
+#~ "Med pridobivanjem podatkov o navedenem posredniškem gostitelju "
+#~ "<strong>%1</strong>, je prišlo do neznane strežniške napake. Ta nakazuje, "
+#~ "da zahtevanega imena v internetu ni bilo mogoče najti."
 
 #~ msgid ""
 #~ "There may have been a problem with your network configuration, "
@@ -3076,8 +3240,9 @@ msgstr "Vstavite vsebnik poizvedbe"
 #~ "podpira protokol %1."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Pošljite sporočilo o napaki na <a href=\"http://bugs.kde.org/\">https://"
 #~ "bugs.kde.org/</a>, da obvestite ekipo KDE o nepodprti overitveni metodi."
@@ -3179,8 +3344,8 @@ msgstr "Vstavite vsebnik poizvedbe"
 #~ "<strong>%1</strong> could not be deleted."
 #~ msgstr ""
 #~ "Zahtevano opravilo je želelo ustvariti začasno datoteko v katero naj bi "
-#~ "se shranjevala nova datoteka med prejemom. Te začasne datoteke <strong>"
-#~ "%1</strong> ni bilo mogoče izbrisati."
+#~ "se shranjevala nova datoteka med prejemom. Te začasne datoteke "
+#~ "<strong>%1</strong> ni bilo mogoče izbrisati."
 
 #~ msgid "Could Not Rename Original File"
 #~ msgstr "Ni bilo mogoče preimenovati izvorne datoteke"
@@ -3189,15 +3354,15 @@ msgstr "Vstavite vsebnik poizvedbe"
 #~ "The requested operation required the renaming of the original file "
 #~ "<strong>%1</strong>, however it could not be renamed."
 #~ msgstr ""
-#~ "Zahtevano opravilo je zahtevalo preimenovanje izvorne datoteke <strong>"
-#~ "%1</strong>, vendar pa te ni bilo mogoče preimenovati."
+#~ "Zahtevano opravilo je zahtevalo preimenovanje izvorne datoteke "
+#~ "<strong>%1</strong>, vendar pa te ni bilo mogoče preimenovati."
 
 #~ msgid "Could Not Rename Temporary File"
 #~ msgstr "Ni bilo mogoče preimenovati začasne datoteke"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "Zahtevano opravilo je želelo ustvariti začasno datoteko <strong>%1</"
 #~ "strong>, vendar pa te ni bilo mogoče ustvariti."
@@ -3695,14 +3860,14 @@ msgstr "Vstavite vsebnik poizvedbe"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>To je mesto, povezano z vnosom. Katerikoli veljaven URL je lahko "
-#~ "uporabljen. Npr:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp.kde."
-#~ "org/pub/kde/stable<br /><br />S klikom na gumb zraven polja za urejanje "
-#~ "besedila lahko brskate do primernega URL-ja.</qt>"
+#~ "uporabljen. Npr:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />S klikom na gumb zraven polja za "
+#~ "urejanje besedila lahko brskate do primernega URL-ja.</qt>"
 
 #~ msgid "&Location:"
 #~ msgstr "&Mesto:"
@@ -3861,23 +4026,23 @@ msgstr "Vstavite vsebnik poizvedbe"
 #~ msgstr "Ena ali več datotek na tej napravi je odprtih v aplikaciji."
 
 #~ msgid ""
-#~ "One or more files on this device are opened in application <application>"
-#~ "\"%2\"</application>."
+#~ "One or more files on this device are opened in application "
+#~ "<application>\"%2\"</application>."
 #~ msgid_plural ""
 #~ "One or more files on this device are opened in following applications: "
 #~ "<application>%2</application>."
 #~ msgstr[0] ""
-#~ "Ena ali več datotek na tej napravi je odprtih v aplikaciji <application>"
-#~ "\"%2\"</application>."
+#~ "Ena ali več datotek na tej napravi je odprtih v aplikaciji "
+#~ "<application>\"%2\"</application>."
 #~ msgstr[1] ""
-#~ "Ena ali več datotek na tej napravi je odprtih v aplikaciji <application>"
-#~ "\"%2\"</application>."
+#~ "Ena ali več datotek na tej napravi je odprtih v aplikaciji "
+#~ "<application>\"%2\"</application>."
 #~ msgstr[2] ""
-#~ "Ena ali več datotek na tej napravi je odprtih v aplikaciji <application>"
-#~ "\"%2\"</application>."
+#~ "Ena ali več datotek na tej napravi je odprtih v aplikaciji "
+#~ "<application>\"%2\"</application>."
 #~ msgstr[3] ""
-#~ "Ena ali več datotek na tej napravi je odprtih v aplikaciji <application>"
-#~ "\"%2\"</application>."
+#~ "Ena ali več datotek na tej napravi je odprtih v aplikaciji "
+#~ "<application>\"%2\"</application>."
 
 #~ msgctxt "separator in list of apps blocking device unmount"
 #~ msgid ", "
@@ -4152,8 +4317,8 @@ msgstr "Vstavite vsebnik poizvedbe"
 #~ "keep this option enabled as it makes your files more manageable."
 #~ msgstr ""
 #~ "Ta možnost omogoči nekaj priročnih možnosti za shranjevanje datotek s "
-#~ "priponami: <br /> <ol> <li>Vsaka pripona, navedena v besedilnem polju <b>"
-#~ "%1</b>, bo posodobljena, če spremenite vrsto datoteke za shranjevanje. "
+#~ "priponami: <br /> <ol> <li>Vsaka pripona, navedena v besedilnem polju "
+#~ "<b>%1</b>, bo posodobljena, če spremenite vrsto datoteke za shranjevanje. "
 #~ "<br /> <br /></li> <li>Če ni navedene pripone v besedilnem polju <b>%2</"
 #~ "b> ob kliku na <b>Shrani</b>, bo %3 dodano na konec imena datoteke (če "
 #~ "ime datoteke še ne obstaja). Ta pripona je odvisna od izbrane vrste "
@@ -5595,8 +5760,8 @@ msgstr "Vstavite vsebnik poizvedbe"
 
 #~ msgid "<qt>Select the program you want to use to open the file<br/>%1</qt>"
 #~ msgstr ""
-#~ "<qt>Izberite program, ki ga želite uporabiti za odpiranje datoteke<br/>"
-#~ "%1</qt>"
+#~ "<qt>Izberite program, ki ga želite uporabiti za odpiranje datoteke<br/"
+#~ ">%1</qt>"
 
 #~ msgid "<qt>Select the program you want to use to open the file.</qt>"
 #~ msgid_plural ""
@@ -6690,9 +6855,9 @@ msgstr "Vstavite vsebnik poizvedbe"
 
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Ali želite trajno izbrisati to postavko? <nl/><filename>%1</filename><nl/"
 #~ "><nl/><emphasis strong='true'>Tega dejanja ni mogoče razveljaviti.</"
@@ -6932,11 +7097,11 @@ msgstr "Vstavite vsebnik poizvedbe"
 #~ "<h1>Izboljšano brskanje</h1> V tem modulu lahko nastavite nekatere "
 #~ "izboljšane zmožnosti brskanja iz KDE-ja. <h2>Ključne besede iskanja po "
 #~ "spletu</h2>S ključneimi besedami iskanja po spletu lahko zelo hitro "
-#~ "uporabljate spletne iskalnike. Na primer, natipkajte \"duckduckgo:frobozz"
-#~ "\" ali \"dd:frobozz\" in vaš brskalnik bo namesto vas izvedel iskanje na "
-#~ "DuckDuckGo, ter vrnil vse zadetke besede \"frobozz\". Še lažje: "
-#~ "pritisnite Alt-F2 (če niste spremenili te bližnjice) in vnesite to "
-#~ "iskalno bližnjico v pogovorno okno za zaganjanje ukazov."
+#~ "uporabljate spletne iskalnike. Na primer, natipkajte "
+#~ "\"duckduckgo:frobozz\" ali \"dd:frobozz\" in vaš brskalnik bo namesto vas "
+#~ "izvedel iskanje na DuckDuckGo, ter vrnil vse zadetke besede \"frobozz\". "
+#~ "Še lažje: pritisnite Alt-F2 (če niste spremenili te bližnjice) in vnesite "
+#~ "to iskalno bližnjico v pogovorno okno za zaganjanje ukazov."
 
 #~ msgctxt "@info:whatsthis"
 #~ msgid ""

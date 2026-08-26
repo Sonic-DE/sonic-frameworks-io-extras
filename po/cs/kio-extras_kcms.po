@@ -88,8 +88,8 @@ msgstr "Označit část&ečně odeslané soubory"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Označí soubory částečně odeslané přes SMT, FTP a další protokoly.</"
@@ -650,8 +650,8 @@ msgid ""
 msgstr ""
 "<para>Vyprázdnění odpadkového koše KDE odstraní pouze položky odpadkového "
 "koše KDE, zatímco<br>vyprázdnění Koše přes Finder odstraní vše.</"
-"para><para>Položky odpadkového koše KDE se zobrazí v složce s názvem KDE."
-"trash v Koši.</para>"
+"para><para>Položky odpadkového koše KDE se zobrazí v složce s názvem "
+"KDE.trash v Koši.</para>"
 
 #: trash/kcmtrash.cpp:249
 #, kde-format
@@ -825,16 +825,16 @@ msgid ""
 "located online or on your hard drive. </p><p>KDE comes with many predefined "
 "keywords. One such keyword can be used to perform a the Google (TM) search; "
 "to use it, you simply type the keyword 'gg' followed by the keyword "
-"delimiter and the search term, e.g. <span style=\" font-weight:600;\">gg:"
-"KDE</span>.</p></body></html>"
+"delimiter and the search term, e.g. <span style=\" font-"
+"weight:600;\">gg:KDE</span>.</p></body></html>"
 msgstr ""
 "<html><head/><body><p>Povolit nebo zakázat klíčová slova pro hledání na "
 "webu. </p><p>Klíčová slova pro hledání na webu vám umožňují rychlý přístup "
 "nebo vyhledávání informací umístěných online nebo na vašem pevném disku. </"
 "p><p>KDE přináší spoustu přednastavených klíčových slov. Jedno takové je "
 "Google (TM) search. Pro jeho použití jednoduše napište klíčové slovo 'gg' "
-"následované oddělovačem klíčových slov a hledaným termínem např. <span style="
-"\" font-weight:600;\">gg:KDE</span>.</p></body></html>"
+"následované oddělovačem klíčových slov a hledaným termínem např. <span "
+"style=\" font-weight:600;\">gg:KDE</span>.</p></body></html>"
 
 #. i18n: ectx: property (text), widget (QCheckBox, cbEnableShortcuts)
 #: webshortcuts/ikwsopts_ui.ui:20
@@ -919,8 +919,8 @@ msgid ""
 "<html><head/><body><p>Select a default Web search keyword. </p><p>This "
 "allows applications to automatically convert the typed word or phrase to Web "
 "search keyword queries when they cannot be filtered into a proper URL. </"
-"p><p>To disable this functionality select <span style=\" font-weight:600;"
-"\">None</span> from the list. </p></body></html>"
+"p><p>To disable this functionality select <span style=\" font-"
+"weight:600;\">None</span> from the list. </p></body></html>"
 msgstr ""
 "<html><head/><body><p>Vyberte výchozí klíčové slovo pro hledání na webu. </"
 "p><p>To aplikacím umožní automaticky převést automaticky převést napsané "
@@ -1140,3 +1140,257 @@ msgstr "&Znaková sada:"
 #, kde-format
 msgid "Insert query placeholder"
 msgstr "Zadejte zástupný znak dotazu"
+
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr "Restartujte spuštěné aplikace, aby se v nich tyto změny projevily."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Žádná proxy"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Automaticky detekovat nastavení proxy"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Automatická konfigurace, také známá jako Web Proxy Auto-Discovery (WPAD), "
+"není téměř nikdy správnou konfigurací. Jejím povolením, i když není "
+"vyžadována, se může zpomalit přístup k síti a učinit vaši síť méně "
+"bezpečnou. Váš správce sítě bude vědět, zda je povolení vyžadováno."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Použít URL s automatickým nastavením proxy:"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Vyberte soubor…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Použít systémové nastavení proxy"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Automatická detekce"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP proxy:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL Proxy:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP Proxy:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS Proxy:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Výjimky:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Seznam IP adres oddělených čárkou"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Zobrazit hodnoty proměnných prostředí"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Použít ručně zadanou konfiguraci proxy"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP proxy"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Používat tento proxy server pro všechny protokoly"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL Proxy"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP Proxy"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS Proxy"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Používat nastavení proxy pouze pro adresy ze seznamu výjimek"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "Url:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Port:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Otevřít soubor pro automatickou konfiguraci proxy"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Soubory pro automatickou konfiguraci proxy (*.pac)"
+
+#: webshortcuts/ikwsopts.cpp:104
+#, kde-kuit-format
+msgctxt "@info:tooltip"
+msgid "Check to select this web search keyword as preferred."
+msgstr "Zvolte toto klíčové slovo pro vyhledávání na webu jako preferované."
+
+#: webshortcuts/ikwsopts.cpp:299
+#, kde-kuit-format
+msgctxt "@info:whatsthis"
+msgid ""
+"<para>Web search keywords allow you to quickly search or look up words on "
+"the Internet. They work in Plasma's <application>KRunner</application> "
+"search, <application>Konqueror</application>'s address bar, and in any other "
+"applications that support them. For example, to search for information about "
+"the KDE project using the Google search engine, you can simply type "
+"<icode>gg:KDE</icode> or <icode>google:KDE</icode>.</para>"
+msgstr ""
+"<para>Klíčová slova pro vyhledávání na webu vám umožňují rychle vyhledávat "
+"nebo dohledávat slova na internetu. Fungují ve vyhledávači "
+"<application>KRunner</application> v prostředí Plasma, v adresním řádku "
+"<application>Konqueroru</application> a v jakýchkoli dalších aplikacích, "
+"které je podporují. Chcete-li například vyhledat informace o projektu KDE "
+"pomocí vyhledávače Google, stačí zadat <icode>gg:KDE</icode> nebo "
+"<icode>google:KDE</icode>.</para>"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, cbEnableShortcuts)
+#: webshortcuts/ikwsopts_ui.ui:17
+#, kde-format
+msgid ""
+"Check to recognise and use the web search keywords in applications that can "
+"use them"
+msgstr ""
+"Zvolte si, zda dokážete rozpoznat a používat klíčová slova pro vyhledávání "
+"na webu v aplikacích, které je podporují"
+
+#. i18n: ectx: property (text), widget (QLabel, lbQuickHelp)
+#: webshortcuts/ikwsopts_ui.ui:36
+#, kde-format
+msgid "<a href=\"whatsthis\">How do these work?</a>"
+msgstr "<a href=\"whatsthis\">Jak to funguje?</a>"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, cbUseSelectedShortcutsOnly)
+#: webshortcuts/ikwsopts_ui.ui:52
+#, kde-format
+msgid ""
+"<p>Check to only use the preferred web search keywords, as selected in the "
+"list below, where necessary.</p><p>If this is checked, then applications "
+"that can only show a limited number of search keywords (for example, "
+"Konqueror when text on a page is selected) will only show the preferred "
+"keywords.</p>"
+msgstr ""
+"<p>Zaškrtněte toto políčko, chcete-li v případě potřeby používat pouze "
+"preferovaná klíčová slova pro vyhledávání na webu, vybraná v níže uvedeném "
+"seznamu.</p><p>Je-li toto políčko zaškrtnuto, aplikace, které mohou zobrazit "
+"pouze omezený počet klíčových slov pro vyhledávání (například Konqueror při "
+"výběru textu na stránce), budou zobrazovat pouze preferovaná klíčová slova.</"
+"p>"
+
+#. i18n: ectx: property (placeholderText), widget (QLineEdit, searchLineEdit)
+#: webshortcuts/ikwsopts_ui.ui:62
+#, kde-format
+msgid "Search..."
+msgstr "Hledat..."
+
+#. i18n: ectx: property (toolTip), widget (QComboBox, cmbDefaultEngine)
+#: webshortcuts/ikwsopts_ui.ui:186
+#, kde-format
+msgid ""
+"<p>Select a default web search keyword.</p><p>This may be used by "
+"applications which automatically search if input cannot be recognised, for "
+"example in Konqueror's address bar.  This keyword will be used for the "
+"search. To disable this feature select <tt>(None)</tt> from the list.</p>"
+msgstr ""
+"<p>Vyberte výchozí klíčové slovo pro vyhledávání na webu.</p><p>Tuto funkci "
+"mohou využívat aplikace, které automaticky spouštějí vyhledávání, pokud "
+"nelze rozpoznat zadaný text, například v adresním řádku prohlížeče "
+"Konqueror.  Toto klíčové slovo bude použito pro vyhledávání. Chcete-li tuto "
+"funkci deaktivovat, vyberte ze seznamu možnost <tt>(Žádné)</tt>.</p>"
+
+#. i18n: ectx: property (toolTip), widget (QComboBox, cmbDelimiter)
+#: webshortcuts/ikwsopts_ui.ui:221
+#, kde-format
+msgid ""
+"Choose the delimiter to separate the keyword from the phrase or word to be "
+"searched."
+msgstr ""
+"Vyberte oddělovač, který bude oddělovat klíčové slovo od hledané fráze nebo "
+"slova."

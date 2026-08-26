@@ -86,8 +86,8 @@ msgstr "Segnala i file per cui l'invio non è &completo"
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Segna i file per cui l'invio tramite SMB, SFTP ed altri protocolli non è "
@@ -816,8 +816,8 @@ msgstr ""
 "application> in Plasma, nella barra degli indirizzi <application>Konqueror</"
 "application>, e in ogni altra applicazione che le supporta. Ad esempio. Per "
 "cercare informazioni sul progetto KDE usando il motore di ricerca Google è "
-"sufficiente digitare semplicemente <icode>gg:KDE</icode> o <icode>google:"
-"KDE</icode>.</para>"
+"sufficiente digitare semplicemente <icode>gg:KDE</icode> o "
+"<icode>google:KDE</icode>.</para>"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, cbEnableShortcuts)
 #: webshortcuts/ikwsopts_ui.ui:17
@@ -1135,6 +1135,176 @@ msgstr "Insieme di &caratteri:"
 #, kde-format
 msgid "Insert query placeholder"
 msgstr "Inserisci segnaposto della ricerca"
+
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Riavvia le applicazioni attive affinché queste modifiche abbiano effetto su "
+"di esse."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Nessun proxy"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Rileva automaticamente la configurazione del proxy"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"La configurazione automatica, nota come scoperta automatica dei proxy web "
+"(Web Proxy Auto-Discovery, WPAD), non è quasi mai la configurazione "
+"corretta. Se la si abilita quando non è richiesta, potrebbe rallentare "
+"l'accesso alla rete e rendere la rete stessa meno sicura. L'amministratore "
+"di rete saprà se è necessario abilitarla."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Usa l'URL di configurazione automatica del proxy"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Scegli file…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Usa la configurazione dei proxy di sistema"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Rilevamento automatico"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "Proxy HTTP:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "Proxy SSL:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "Proxy FTP:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "Proxy SOCKS:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Eccezioni:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Elenco di indirizzi IP separati da virgola"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Mostra il valore delle variabili d'ambiente"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Usa la configurazione dei proxy specificata manualmente"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "Proxy HTTP"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Usa questo server proxy per tutti i protocolli"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "Proxy SSL"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "Proxy FTP"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "Proxy SOCKS"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr ""
+"Usa le impostazioni dei proxy solo per gli indirizzi nell'elenco delle "
+"eccezioni"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Porta:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Apri file di configurazione automatica del proxy"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "File di configurazione automatica del proxy (*.pac)"
 
 #~ msgctxt "@info:tooltip"
 #~ msgid ""
@@ -1581,8 +1751,8 @@ msgstr "Inserisci segnaposto della ricerca"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -2425,8 +2595,9 @@ msgstr "Inserisci segnaposto della ricerca"
 #~ "L'URL (<strong>U</strong>niform <strong>R</strong>esource <strong>L</"
 #~ "strong>ocator, localizzatore uniforme di risorsa) che hai immesso non è "
 #~ "scritto nel formato corretto. Il formato degli URL è di solito il "
-#~ "seguente:<blockquote><strong>protocollo://utente:password@www.esempio.it:"
-#~ "porta/cartella/nomefile.estensione?richiesta=valore</strong></blockquote>"
+#~ "seguente:<blockquote><strong>protocollo://"
+#~ "utente:password@www.esempio.it:porta/cartella/nomefile.estensione?"
+#~ "richiesta=valore</strong></blockquote>"
 
 #~ msgid "Unsupported Protocol %1"
 #~ msgstr "Protocollo %1 non supportato"
@@ -2454,8 +2625,8 @@ msgstr "Inserisci segnaposto della ricerca"
 #~ "href=\"https://store.kde.org/\">https://store.kde.org</a>."
 #~ msgstr ""
 #~ "Puoi cercare su Internet un'estensione software (chiamata «KIO worker») "
-#~ "che supporti questo protocollo. Tra i luoghi in cui cercare c'è <a href="
-#~ "\"https://store.kde.org/\">https://store.kde.org</a>."
+#~ "che supporti questo protocollo. Tra i luoghi in cui cercare c'è <a "
+#~ "href=\"https://store.kde.org/\">https://store.kde.org</a>."
 
 #~ msgid "URL Does Not Refer to a Resource."
 #~ msgstr "L'URL non si riferisce ad una risorsa."
@@ -2511,8 +2682,8 @@ msgstr "Inserisci segnaposto della ricerca"
 #~ "The request expected a file, however the folder <strong>%1</strong> was "
 #~ "found instead."
 #~ msgstr ""
-#~ "La richiesta si aspettava un file, invece ha trovato la cartella <strong>"
-#~ "%1</strong>."
+#~ "La richiesta si aspettava un file, invece ha trovato la cartella "
+#~ "<strong>%1</strong>."
 
 #~ msgid "This may be an error on the server side."
 #~ msgstr "Questo potrebbe essere un errore dal lato server."
@@ -2681,8 +2852,8 @@ msgstr "Inserisci segnaposto della ricerca"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "Gli ambienti UNIX possono creare collegamenti a file o cartelle situati "
 #~ "in indirizzi diversi. Durante l'operazione di copia richiesta, KDE ha "
@@ -2993,8 +3164,9 @@ msgstr "Inserisci segnaposto della ricerca"
 #~ "The specified request asked that the transfer of file <strong>%1</strong> "
 #~ "be resumed at a certain point of the transfer. This was not possible."
 #~ msgstr ""
-#~ "La richiesta specificata ha chiesto che il trasferimento del file <strong>"
-#~ "%1</strong> fosse ripreso da un certo punto in poi. Non è stato possibile."
+#~ "La richiesta specificata ha chiesto che il trasferimento del file "
+#~ "<strong>%1</strong> fosse ripreso da un certo punto in poi. Non è stato "
+#~ "possibile."
 
 #~ msgid "The protocol, or the server, may not support file resuming."
 #~ msgstr ""
@@ -3103,8 +3275,9 @@ msgstr "Inserisci segnaposto della ricerca"
 #~ "usa non è supportato dal programma di KDE che implementa il protocollo %1."
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Invia una segnalazione di bug a <a href=\"https://bugs.kde.org/\">https://"
 #~ "bugs.kde.org/</a> per segnalare alla squadra di KDE questo metodo di "
@@ -3224,11 +3397,11 @@ msgstr "Inserisci segnaposto della ricerca"
 #~ msgstr "Impossibile rinominare il file temporaneo"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
-#~ "L'operazione richiesta ha richiesto di creare il file temporaneo <strong>"
-#~ "%1</strong>, ma non può essere creato."
+#~ "L'operazione richiesta ha richiesto di creare il file temporaneo "
+#~ "<strong>%1</strong>, ma non può essere creato."
 
 #~ msgid "Could Not Create Link"
 #~ msgstr "Impossibile creare il collegamento"
@@ -3738,14 +3911,14 @@ msgstr "Inserisci segnaposto della ricerca"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Questo è l'indirizzo associato alla voce. È possibile usare un "
-#~ "qualsiasi URL valido. Per esempio:<br /><br />%1<br />http://www.kde."
-#~ "org<br />ftp://ftp.kde.org/pub/kde/stable<br /><br />Facendo clic sul "
-#~ "pulsante accanto alla casella di immissione testo puoi navigare fino "
+#~ "qualsiasi URL valido. Per esempio:<br /><br />%1<br />http://"
+#~ "www.kde.org<br />ftp://ftp.kde.org/pub/kde/stable<br /><br />Facendo clic "
+#~ "sul pulsante accanto alla casella di immissione testo puoi navigare fino "
 #~ "all'URL desiderato.</qt>"
 
 #~ msgid "&Location:"
@@ -3908,8 +4081,8 @@ msgstr "Inserisci segnaposto della ricerca"
 #~ "Uno o più file su questo dispositivo sono aperti in un'applicazione."
 
 #~ msgid ""
-#~ "One or more files on this device are opened in application <application>"
-#~ "\"%2\"</application>."
+#~ "One or more files on this device are opened in application "
+#~ "<application>\"%2\"</application>."
 #~ msgid_plural ""
 #~ "One or more files on this device are opened in following applications: "
 #~ "<application>%2</application>."
@@ -6740,9 +6913,9 @@ msgstr "Inserisci segnaposto della ricerca"
 
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Vuoi eliminare definitivamente questo elemento?<nl/><nl/><filename>%1</"
 #~ "filename><nl/><nl/><emphasis strong='true'>Questa azione non può essere "
@@ -6970,11 +7143,11 @@ msgstr "Inserisci segnaposto della ricerca"
 #~ "<h1>Navigazione avanzata</h1>In questo modulo puoi configurare alcune "
 #~ "caratteristiche speciali della navigazione in KDE. <h2>Parole chiave per "
 #~ "ricerca web</h2>Le parole chiave per ricerca web sono un modo rapido di "
-#~ "usare i motori di ricerca del Web. Per esempio, digita «duckduckgo:"
-#~ "Italia» o «dd:Italia» e il tuo browser cercherà «Italia» su DuckDuckGo. "
-#~ "Ancora più facile: premi semplicemente Alt+F2 (se non hai cambiato questa "
-#~ "scorciatoia di tastiera) e immetti la scorciatoia nella finestra di "
-#~ "esecuzione dei comandi."
+#~ "usare i motori di ricerca del Web. Per esempio, digita "
+#~ "«duckduckgo:Italia» o «dd:Italia» e il tuo browser cercherà «Italia» su "
+#~ "DuckDuckGo. Ancora più facile: premi semplicemente Alt+F2 (se non hai "
+#~ "cambiato questa scorciatoia di tastiera) e immetti la scorciatoia nella "
+#~ "finestra di esecuzione dei comandi."
 
 #~ msgctxt "@info:whatsthis"
 #~ msgid ""
@@ -6990,12 +7163,12 @@ msgstr "Inserisci segnaposto della ricerca"
 #~ "<para>In questo modulo puoi configurare la funzionalità delle parole "
 #~ "chiave perricerca web. Le parole chiave per ricerca web ti permettono di "
 #~ "cercare delle parole su Internet. Per esempio, per cercare informazioni "
-#~ "sul progetto KDE usando il motore Google, basta scrivere <emphasis>gg:"
-#~ "KDE</emphasis> o <emphasis>google:KDE</emphasis>.</para><para>Se "
-#~ "selezioni un motore di ricerca predefinito, puoi cercare parole o frasi "
-#~ "normali semplicemente scrivendole nell'oggetto di immissione delle "
-#~ "applicazioni che hanno supporto integrato per questa funzionalità, come "
-#~ "Konqueror.</para>"
+#~ "sul progetto KDE usando il motore Google, basta scrivere "
+#~ "<emphasis>gg:KDE</emphasis> o <emphasis>google:KDE</emphasis>.</"
+#~ "para><para>Se selezioni un motore di ricerca predefinito, puoi cercare "
+#~ "parole o frasi normali semplicemente scrivendole nell'oggetto di "
+#~ "immissione delle applicazioni che hanno supporto integrato per questa "
+#~ "funzionalità, come Konqueror.</para>"
 
 #~ msgid "Using sub-URLs with %1 is not supported."
 #~ msgstr "Impossibile usare sotto-URL con %1."
@@ -7049,8 +7222,8 @@ msgstr "Inserisci segnaposto della ricerca"
 #~ "<qt>Unable to run the command specified. The file or folder <b>%1</b> "
 #~ "does not exist.</qt>"
 #~ msgstr ""
-#~ "<qt>Impossibile eseguire il comando specificato. Il file o la cartella <b>"
-#~ "%1</b> non esiste.</qt>"
+#~ "<qt>Impossibile eseguire il comando specificato. Il file o la cartella "
+#~ "<b>%1</b> non esiste.</qt>"
 
 #~ msgid "Could not find any application or handler for %1"
 #~ msgstr "Impossibile trovare un'applicazione o un gestore per %1"
@@ -8324,8 +8497,9 @@ msgstr "Inserisci segnaposto della ricerca"
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt> Immetti un indirizzo o URL valido.<br/><br/><b><u>NOTA:</u></b> I "
 #~ "caratteri jolly come <code>*.kde.org</code> non sono supportati. Se vuoi "
@@ -8534,9 +8708,9 @@ msgstr "Inserisci segnaposto della ricerca"
 #~ "are actually offered by the host. <i>Never</i> means that you will never "
 #~ "have the links to the services. In both cases you will not contact the "
 #~ "host, so nobody will ever regard you as an attacker.<br /><br />More "
-#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-home."
-#~ "sourceforge.net\">the LISa Homepage</a> or contact Alexander Neundorf &lt;"
-#~ "<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">the LISa Homepage</a> or contact Alexander "
+#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 #~ msgstr ""
 #~ "<h1> Navigazione Rete Locale</h1> Qui puoi impostare i tuoi <b>«Vicini di "
 #~ "rete»</b>. Puoi usare sia il demone LISa e l'ioslave lan:/ che ResLISa e "
@@ -8550,8 +8724,8 @@ msgstr "Inserisci segnaposto della ricerca"
 #~ "contatterai l'host quindi nessuno potrà pensare che lo stai attaccando. "
 #~ "<br/><br/> Maggiori informazioni su <b>LISa</b> possono essere trovate "
 #~ "sulla <a href=\"http://lisa-home.sourceforge.net\"> Home page di LISa</a> "
-#~ "o contattando Alexander Neundorf &lt;<a href=\"mailto:neundorf@kde.org"
-#~ "\">neundorf@kde.org</a>&gt;."
+#~ "o contattando Alexander Neundorf &lt;<a "
+#~ "href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 
 #~ msgid "&Windows Shares"
 #~ msgstr "&Condivisioni Windows"

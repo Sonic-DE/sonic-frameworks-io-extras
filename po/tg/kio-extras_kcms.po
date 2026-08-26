@@ -79,8 +79,8 @@ msgstr "Файлҳои &қисман боршавандаро муайян ку�
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 
@@ -1106,6 +1106,173 @@ msgstr "&Маҷмӯи аломатҳо:"
 msgid "Insert query placeholder"
 msgstr ""
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Барномаҳои кушодаро аз нав оғоз кунед, то ки ин тағйирот барои онҳо эътибор "
+"пайдо кунад."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Бе прокси"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Ба таври худкор муайян кардани танзимоти прокси"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Танзими худкор, ки бо номи Web Proxy Auto-Discovery (WPAD) низ маълум аст, "
+"қариб ҳеҷ гоҳ танзими дуруст нест. Агар он бе зарурат фаъол карда шавад, "
+"дастрасӣ ба шабака суст ва шабакаи шумо камтар бехатар шуда метавонад. "
+"Маъмури шабакаи шумо медонад, ки оё фаъол кардани он лозим аст."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Истифодаи URL барои танзими худкори прокси"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Интихоби файл…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Истифодаи танзимоти проксии система"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Муайянкунии худкор"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "Проксии HTTP:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "Проксии SSL:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "Проксии FTP:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "Проксии SOCKS:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Истисноҳо:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Рӯйхати нишониҳои IP, ки бо вергул ҷудо шудаанд"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Нишон додани қимати тағйирёбандаҳои муҳит"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Истифодаи танзимоти прокси, ки дастӣ муайян шудааст"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "Проксии HTTP"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Истифодаи ин сервери прокси барои ҳамаи протоколҳо"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "Проксии SSL"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "Проксии FTP"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "Проксии SOCKS"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Истифодаи танзимоти прокси танҳо барои нишониҳои рӯйхати истисноҳо"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Бандар:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Кушодани файли танзими худкори прокси"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Файлҳои танзими худкори прокси (*.pac)"
+
 #, fuzzy
 #~| msgid "Search for shortcut"
 #~ msgid "Search for Web search keywords"
@@ -1359,8 +1526,8 @@ msgstr ""
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -1918,8 +2085,8 @@ msgstr ""
 #~ msgstr ""
 #~ "Рамзи хатои номаълум %1\n"
 #~ "%2\n"
-#~ "Лутфан, гузориши пурраро дар бораи хато тавассути сомонаи https://bugs."
-#~ "kde.org фиристонед."
+#~ "Лутфан, гузориши пурраро дар бораи хато тавассути сомонаи https://"
+#~ "bugs.kde.org фиристонед."
 
 #~ msgctxt "@info url"
 #~ msgid "(unknown)"
@@ -2109,8 +2276,8 @@ msgstr ""
 #~ "The protocol <strong>%1</strong> is not supported by the KDE programs "
 #~ "currently installed on this computer."
 #~ msgstr ""
-#~ "Қарордоди <strong>%1</strong> тавассути барномаҳои KDE-и феъли насб шуда,"
-#~ "рӯи ин компютер пуштибонӣ намешавад."
+#~ "Қарордоди <strong>%1</strong> тавассути барномаҳои KDE-и феъли насб "
+#~ "шуда,рӯи ин компютер пуштибонӣ намешавад."
 
 #~ msgid "The requested protocol may not be supported."
 #~ msgstr "Мумкин аст қарордоди дархостӣ пуштибонӣ нашавад."
@@ -2238,8 +2405,8 @@ msgstr ""
 #~ "An unknown host error indicates that the server with the requested name, "
 #~ "<strong>%1</strong>, could not be located on the Internet."
 #~ msgstr ""
-#~ "Хатои ношинохта баёнгари он аст ки коргузори бо номи дархостшудаи <strong>"
-#~ "%1</strong>,дар интернет имконёбӣ нашуд."
+#~ "Хатои ношинохта баёнгари он аст ки коргузори бо номи дархостшудаи "
+#~ "<strong>%1</strong>,дар интернет имконёбӣ нашуд."
 
 #~ msgid ""
 #~ "The name that you typed, %1, may not exist: it may be incorrectly typed."
@@ -2340,8 +2507,8 @@ msgstr ""
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "Атрофи UNIX умуман қодиранд, ки як файл ё феҳристро ба ном/макони "
 #~ "ҷудогона пайванд кунанд. Дар айни амал дархости нусха, KDE пайванд ё "
@@ -2824,8 +2991,8 @@ msgstr ""
 #~ msgstr "Натавонистам номи файли муваққатиро таъғир бидиҳам"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "Амали дархостшуда ниёз ба эҷоди файли нави <strong>%1</strong>, дошта бо "
 #~ "ин вуҷуди номи ин файл ташкил нашуд."
@@ -4809,8 +4976,8 @@ msgstr ""
 #~ "Could not save properties due to insufficient write access to:<nl/"
 #~ "><filename>%1</filename>."
 #~ msgstr ""
-#~ "<qt>Натавонистам хусусиятро нигоҳ дорам. Шумо ҳуқуқи қайд кардан ба <b>"
-#~ "%1</b>-ро надоред.</qt>"
+#~ "<qt>Натавонистам хусусиятро нигоҳ дорам. Шумо ҳуқуқи қайд кардан ба "
+#~ "<b>%1</b>-ро надоред.</qt>"
 
 #~ msgid "Properties for %1"
 #~ msgstr "Хусусиятҳо барои %1"
@@ -5378,9 +5545,9 @@ msgstr ""
 #~| "</emphasis>"
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Шумо дар ҳақиқат мехоҳед, ки ин ҷузъро бебозгашт нест намоед?<nl/"
 #~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>Ин амал бекор "
@@ -6304,8 +6471,8 @@ msgstr ""
 #~ "\">bookmarks:/</a>.</p>"
 #~ msgstr ""
 #~ "<h1>Мои закладки</h1><p>Здесь можно настроить стартовую страницу закладок."
-#~ "</p> <p>Стартовая страница закладок доступна по адресу <a href="
-#~ "\"bookmarks:/\">bookmarks:/</a>.</p>"
+#~ "</p> <p>Стартовая страница закладок доступна по адресу <a "
+#~ "href=\"bookmarks:/\">bookmarks:/</a>.</p>"
 
 #~ msgid "Pixmap Cache"
 #~ msgstr "Кэш изображений"
@@ -6496,14 +6663,15 @@ msgstr ""
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>Введите действительный адрес или URL.<br /><br /><b><u>Примечание:</"
 #~ "u></b> Шаблоны, такие как <code>*.kde.org</code> не поддерживаются. Если "
 #~ "вы хотите, чтобы соответствовал любой узел из домена <code>.kde.org</"
-#~ "code>, например <code>printing.kde.org</code>, введите просто <code>.kde."
-#~ "org</code>.</qt>"
+#~ "code>, например <code>printing.kde.org</code>, введите просто "
+#~ "<code>.kde.org</code>.</qt>"
 
 #~ msgid ""
 #~ "The address of the automatic proxy configuration script is invalid. "
@@ -6686,9 +6854,9 @@ msgstr ""
 #~ "are actually offered by the host. <i>Never</i> means that you will never "
 #~ "have the links to the services. In both cases you will not contact the "
 #~ "host, so nobody will ever regard you as an attacker.<br /><br />More "
-#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-home."
-#~ "sourceforge.net\">the LISa Homepage</a> or contact Alexander Neundorf &lt;"
-#~ "<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">the LISa Homepage</a> or contact Alexander "
+#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 #~ msgstr ""
 #~ "<h1>Обзор локальной сети</h1>Здесь вы можете настроить свое <b>Сетевое "
 #~ "окружение</b>. Вы можете использовать либо демон LISa и модуль ввода-"
@@ -6701,9 +6869,10 @@ msgstr ""
 #~ "предоставляются они узлом или нет. <i>Никогда</i> означает, что вы "
 #~ "никогда не будете видеть ссылки на службы. В обоих случаях узел не будет "
 #~ "сканироваться, и вы не будете приняты за злоумышленника.<br /><br />Более "
-#~ "подробно о <b>LISa</b> можно узнать на <a href=\"http://lisa-home."
-#~ "sourceforge.net\">домашней странице LISa</a> или связаться с Alexander "
-#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "подробно о <b>LISa</b> можно узнать на <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">домашней странице LISa</a> или связаться с "
+#~ "Alexander Neundorf &lt;<a "
+#~ "href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 
 #~ msgid "&Windows Shares"
 #~ msgstr "Тақсимоти Муштараки &Windows"
@@ -6834,10 +7003,10 @@ msgstr ""
 #~ msgstr ""
 #~ "<h1>SOCKS</h1><p>Ин модул имконияти танзимкунии пуштибонии KDE-ро барои "
 #~ "хидматрасонии SOCKS ё прокси-ро медиҳад.</p><p>SOCKS ин қарордод барои "
-#~ "паймудани фейрволҳо чуноне, ки дар <a href=\"http://rfc.net/rfc1928.html"
-#~ "\">тавсис карда шудааст. RFC 1928</a>. <p>Агар ягон тасаввур оиди мафҳуми "
-#~ "он надошта бошед ва идоракунандаи системавии шумо ба шумо оиди истифодаи "
-#~ "он ҳеҷ чиз нагӯяд, пас онро хомӯш боқӣ монед.</p>"
+#~ "паймудани фейрволҳо чуноне, ки дар <a href=\"http://rfc.net/"
+#~ "rfc1928.html\">тавсис карда шудааст. RFC 1928</a>. <p>Агар ягон тасаввур "
+#~ "оиди мафҳуми он надошта бошед ва идоракунандаи системавии шумо ба шумо "
+#~ "оиди истифодаи он ҳеҷ чиз нагӯяд, пас онро хомӯш боқӣ монед.</p>"
 
 #~ msgid "&Path:"
 #~ msgstr "&Роҳ:"

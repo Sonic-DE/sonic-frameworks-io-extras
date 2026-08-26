@@ -84,8 +84,8 @@ msgstr "Marker les fitchîs eberwetés po ene &pårteye"
 #| "will be removed once the transfer is complete.</p>"
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Marke les fitchîs FTP nén ttafwait eberweté.</p><p>Cwand cisse tchuze est "
@@ -1102,6 +1102,174 @@ msgstr ""
 msgid "Insert query placeholder"
 msgstr ""
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Renondez les programes en alaedje po ces candjmints la s' î mete en ouve."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Pont d' procsi"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Trover tot seu l' apontiaedje do procsi"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"L' apontiaedje otomatike, k' on lome eto Web Proxy Auto-Discovery (WPAD), n' "
+"est cåzu måy li bon apontiaedje. Si vos l' metoz en alaedje cwand i n' fåt "
+"nén, çoula pout alådji l' accès al rantoele eyet rinde vosse rantoele moens "
+"sûre. L' manaedjeu d' vosse rantoele sårè s' i l' fåt mete en alaedje."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Eployî l' URL d' apontiaedje otomatike do procsi"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Tchoezi on fitchî…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Eployî l' apontiaedje do procsi do sistinme"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Trover tot seu"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "Procsi HTTP:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "Procsi SSL:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "Procsi FTP:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "Procsi SOCKS:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Foû-rîle:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Djivêye d' adresses IP separêyes pa des virgules"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Mostrer l' valixhance des variåves d' evironmint"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Eployî l' apontiaedje do procsi dné al mwin"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "Procsi HTTP"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Eployî ç' sierveu procsi ci po tos les protocoles"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "Procsi SSL"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "Procsi FTP"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "Procsi SOCKS"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr ""
+"Eployî les tchuzes do procsi seulmint po ls adresses del djivêye des foû-"
+"rîles"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "Hårdeye:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Pôrt:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Drovi l' fitchî d' apontiaedje otomatike do procsi"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Fitchîs d' apontiaedje otomatike do procsi (*.pac)"
+
 #, fuzzy
 #~| msgid "Default password:"
 #~ msgid "Search for Web search keywords"
@@ -1959,10 +2127,10 @@ msgstr ""
 #~| "party maintainer of this software by submitting a high quality bug "
 #~| "report. If the software is provided by a third party, please contact "
 #~| "them directly. Otherwise, first look to see if the same bug has been "
-#~| "submitted by someone else by searching at the <a href=\"http://bugs.kde."
-#~| "org/\">KDE bug reporting website</a>. If not, take note of the details "
-#~| "given above, and include them in your bug report, along with as many "
-#~| "other details as you think might help."
+#~| "submitted by someone else by searching at the <a href=\"http://"
+#~| "bugs.kde.org/\">KDE bug reporting website</a>. If not, take note of the "
+#~| "details given above, and include them in your bug report, along with as "
+#~| "many other details as you think might help."
 #~ msgid ""
 #~ "When all else fails, please consider helping the KDE team or the third "
 #~ "party maintainer of this software by submitting a high quality bug "
@@ -2102,9 +2270,9 @@ msgstr ""
 #~ msgstr ""
 #~ "L' URL (<strong>U</strong>niform <strong>R</strong>esource <strong>L</"
 #~ "strong>ocator) ki vs avoz dné n' est nén bén basti. Normålmint, èn URL "
-#~ "rishonne a çouci:<blockquote><strong>protocole://uzeu:sicret@www.egzimpe."
-#~ "org:pôrt/ridant/no_do_fitchî.cawete?dimande=valixhance</strong></"
-#~ "blockquote>"
+#~ "rishonne a çouci:<blockquote><strong>protocole://"
+#~ "uzeu:sicret@www.egzimpe.org:pôrt/ridant/no_do_fitchî.cawete?"
+#~ "dimande=valixhance</strong></blockquote>"
 
 #~ msgid "Unsupported Protocol %1"
 #~ msgstr "Protocole %1 nén sopoirté"
@@ -2139,8 +2307,8 @@ msgstr ""
 #~ msgstr ""
 #~ "Vos poloz cachî so l' Internet après on programe KDE (lomé kioslave ou "
 #~ "ioslave) ki sopoite ci protocole ci. Les plaeces k' il î fåt cweri sont<a "
-#~ "href=\"http://apps.kde.com/\">http://apps.kde.com/</a> eyet <a href="
-#~ "\"http://freshmeat.net/\">http://freshmeat.net/</a>."
+#~ "href=\"http://apps.kde.com/\">http://apps.kde.com/</a> eyet <a "
+#~ "href=\"http://freshmeat.net/\">http://freshmeat.net/</a>."
 
 #~ msgid "URL Does Not Refer to a Resource."
 #~ msgstr "Li hårdêye ni s' rapoite a nole rissoûce."
@@ -2308,8 +2476,8 @@ msgstr ""
 #~ "This means that an attempt to enter (in other words, to open) the "
 #~ "requested folder <strong>%1</strong> was rejected."
 #~ msgstr ""
-#~ "Ça vout dire k' ene saye po moussî e ridant dmandé (ou l' drovi) <strong>"
-#~ "%1</strong> a stî rfuzêye."
+#~ "Ça vout dire k' ene saye po moussî e ridant dmandé (ou l' drovi) "
+#~ "<strong>%1</strong> a stî rfuzêye."
 
 #~ msgid "Folder Listing Unavailable"
 #~ msgstr "Dji n' sai håyner l' djivêye di l' ådvins do ridant."
@@ -2362,8 +2530,8 @@ msgstr ""
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "Normålmint, les evironmints UNIX sont capåbe d' aloyî on fitchî ou on "
 #~ "ridant a èn ôte no ou èn ôte eplaeçmint. Come i fjheut l' copiaedje ki vs "
@@ -2549,9 +2717,9 @@ msgstr ""
 #~ "This means that although the resource, <strong>%1</strong>, was able to "
 #~ "be opened, an error occurred while reading the contents of the resource."
 #~ msgstr ""
-#~ "Ça vout dire ki mågré k' i gn a-st avou moyén do drovi li rsoûce (<strong>"
-#~ "%1</strong>), åk n' a nén stî come dji sayive do lére çou k' i gn a å "
-#~ "dvins."
+#~ "Ça vout dire ki mågré k' i gn a-st avou moyén do drovi li rsoûce "
+#~ "(<strong>%1</strong>), åk n' a nén stî come dji sayive do lére çou k' i "
+#~ "gn a å dvins."
 
 #~ msgid "You may not have permissions to read from the resource."
 #~ msgstr ""
@@ -2564,8 +2732,8 @@ msgstr ""
 #~ "This means that although the resource, <strong>%1</strong>, was able to "
 #~ "be opened, an error occurred while writing to the resource."
 #~ msgstr ""
-#~ "Ça vout dire ki mågré k' i gn a-st avou moyén do drovi li rsoûce (<strong>"
-#~ "%1</strong>), åk n' a nén stî come dji sayive do scrire å dvins."
+#~ "Ça vout dire ki mågré k' i gn a-st avou moyén do drovi li rsoûce "
+#~ "(<strong>%1</strong>), åk n' a nén stî come dji sayive do scrire å dvins."
 
 #~ msgid "You may not have permissions to write to the resource."
 #~ msgstr "Motoit n' avoz nén l' droet po scrire divins l' rissoûce."
@@ -2725,8 +2893,8 @@ msgstr ""
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has unexpectedly terminated."
 #~ msgstr ""
-#~ "Li programe di voste éndjole ki vs permete d' eployî li protocole <strong>"
-#~ "%1</strong> s' a djoké d' ene façon inatindowe."
+#~ "Li programe di voste éndjole ki vs permete d' eployî li protocole "
+#~ "<strong>%1</strong> s' a djoké d' ene façon inatindowe."
 
 #~ msgid "Out of Memory"
 #~ msgstr "Pupont d' memwere"
@@ -2735,8 +2903,9 @@ msgstr ""
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol could not obtain the memory required to continue."
 #~ msgstr ""
-#~ "Li programe di voste éndjole ki vs permete d' eployî li protocole <strong>"
-#~ "%1</strong> n' a nén avou tote li memwere k' il a dandjî po continouwer."
+#~ "Li programe di voste éndjole ki vs permete d' eployî li protocole "
+#~ "<strong>%1</strong> n' a nén avou tote li memwere k' il a dandjî po "
+#~ "continouwer."
 
 #~ msgid "Unknown Proxy Host"
 #~ msgstr "Procsi nén cnoxhou "
@@ -2778,11 +2947,13 @@ msgstr ""
 
 #, fuzzy
 #~| msgid ""
-#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://bugs.kde."
-#~| "org/</a> to inform the KDE team of the unsupported authentication method."
+#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://"
+#~| "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~| "authentication method."
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Merci d' evoyî on rapoirt di bug a <a href=\"http://bugs.kde.org/"
 #~ "\">http://bugs.kde.org/</a> po mete l' ekipe KDE å corant k' i gn a ene "
@@ -2862,8 +3033,8 @@ msgstr ""
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an unknown error: %2."
 #~ msgstr ""
-#~ "Li programe so voste éndjole ki vs permete d' eployî li protocole <strong>"
-#~ "%1</strong> rapoite ene aroke nén ricnoxhowe: %2."
+#~ "Li programe so voste éndjole ki vs permete d' eployî li protocole "
+#~ "<strong>%1</strong> rapoite ene aroke nén ricnoxhowe: %2."
 
 #~ msgid "Unknown Interruption"
 #~ msgstr "Interompaedje nén cnoxhou"
@@ -2872,8 +3043,9 @@ msgstr ""
 #~ "The program on your computer which provides access to the <strong>%1</"
 #~ "strong> protocol has reported an interruption of an unknown type: %2."
 #~ msgstr ""
-#~ "Li programe so voste éndjole ki vs permete d' eployî li protocole <strong>"
-#~ "%1</strong> rapoite èn interompaedje d' ene sôre nén ricnoxhowe: %2."
+#~ "Li programe so voste éndjole ki vs permete d' eployî li protocole "
+#~ "<strong>%1</strong> rapoite èn interompaedje d' ene sôre nén ricnoxhowe: "
+#~ "%2."
 
 #~ msgid "Could Not Delete Original File"
 #~ msgstr "Dji n' sai disfacer li fitchî d' oridjene"
@@ -2913,12 +3085,12 @@ msgstr ""
 #~ msgstr "Dji n' sai rlomer l' fitchî timporaire"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
-#~ "Po fé çou k' vos avoz dmandé, i faleut fé on fitchî timporaire: <strong>"
-#~ "%1</strong>. Seulmint, ci fitchî timporaire la,  i n' a nén avou moyén "
-#~ "del fé."
+#~ "Po fé çou k' vos avoz dmandé, i faleut fé on fitchî timporaire: "
+#~ "<strong>%1</strong>. Seulmint, ci fitchî timporaire la,  i n' a nén avou "
+#~ "moyén del fé."
 
 #~ msgid "Could Not Create Link"
 #~ msgstr "Dji n' sai fé l' loyén"
@@ -3462,9 +3634,9 @@ msgstr ""
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>C' est l' eplaeçmint loyî a ciste intrêye. Vos poloz eployî tot "
 #~ "l' minme li kéne hårdêye (URL) bén costrûte. Metans:<br /><br />%1<br /"
@@ -6743,10 +6915,10 @@ msgstr ""
 #~ "<qt>Soeyoz seur ki nole des adresses ou URL sipecifieyes n' ont des "
 #~ "caractères nén valide oudonbén des caractères djokers come les espåces, "
 #~ "sitoeletes (*) ou des ponts a kesse (?)<br /><br /><u>Egzimpes di validès "
-#~ "intrêyes:</u><br /><code>http://mycompany.com, 192.168.10.1, mycompany."
-#~ "com, localhost, http://localhost</code><br /><br /><u>Egzimpes di nén "
-#~ "validès intrêyes:</u><br /><code>http://my company.com, http:/mycompany,"
-#~ "com file:/localhost</code></qt>"
+#~ "intrêyes:</u><br /><code>http://mycompany.com, 192.168.10.1, "
+#~ "mycompany.com, localhost, http://localhost</code><br /><br /><u>Egzimpes "
+#~ "di nén validès intrêyes:</u><br /><code>http://my company.com, http:/"
+#~ "mycompany,com file:/localhost</code></qt>"
 
 #~ msgid "Enter the URL or address that should use the above proxy settings:"
 #~ msgstr ""
@@ -6763,14 +6935,15 @@ msgstr ""
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>Intrez ene valide adresse ou URL<br /><br /><b><u>NOTEZ:</u></b> Des "
 #~ "djokers ki sont come <code>*.kde.org</code> ni sont nén sopoirtêyes. Si "
 #~ "vs voloz djonde tolminme ké lodjoe divins l' dominne <code>.kde.org</"
-#~ "code>, metans <code>printing.kde.org</code>, adon, n' intrez ki <code>."
-#~ "kde.org</code>.</qt>"
+#~ "code>, metans <code>printing.kde.org</code>, adon, n' intrez ki "
+#~ "<code>.kde.org</code>.</qt>"
 
 #~ msgid ""
 #~ "The address of the automatic proxy configuration script is invalid. "

@@ -87,8 +87,8 @@ msgstr "نشان‌دار کردن پرونده‌هایی که &نسبتاً ب
 #| "will be removed once the transfer is complete.</p>"
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>پرونده‌های FTP که نسبتاً ‌بارگذاری‌شده را مشخص می‌کند.</p><p>وقتی که این "
@@ -1134,6 +1134,173 @@ msgstr ""
 msgid "Insert query placeholder"
 msgstr ""
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"برنامه‌های در حال اجرا را دوباره راه‌اندازی کنید تا این تغییرات برایشان اعمال "
+"شود."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "بدون پیشکار"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "تشخیص خودکار پیکربندی پیشکار"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"پیکربندی خودکار که با نام Web Proxy Auto-Discovery (WPAD) نیز شناخته می‌شود، "
+"تقریباً هیچ‌گاه پیکربندی درستی نیست. فعال کردن آن هنگامی که لازم نیست، ممکن "
+"است دسترسی به شبکه را کند کند و امنیت شبکهٔ شما را کاهش دهد. سرپرست شبکهٔ شما "
+"می‌داند که آیا فعال کردن آن لازم است یا نه."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "استفاده از نشانی پیکربندی خودکار پیشکار"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "انتخاب پرونده…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "استفاده از پیکربندی پیشکار سامانه"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "تشخیص خودکار"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "پیشکار HTTP:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "پیشکار SSL:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "پیشکار FTP:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "پیشکار SOCKS:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "استثناها:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "فهرست نشانی‌های IP جداشده با ویرگول"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "نمایش مقدار متغیرهای محیطی"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "استفاده از پیکربندی پیشکار مشخص‌شده به‌صورت دستی"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "پیشکار HTTP"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "استفاده از این کارساز پیشکار برای همهٔ قراردادها"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "پیشکار SSL"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "پیشکار FTP"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "پیشکار SOCKS"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "استفاده از تنظیمات پیشکار، فقط برای نشانی‌های درون فهرست استثناها"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "نشانی وب:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "درگاه:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "باز کردن پروندهٔ پیکربندی خودکار پیشکار"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "پرونده‌های پیکربندی خودکار پیشکار (*.pac)"
+
 #, fuzzy
 #~| msgid "Default password:"
 #~ msgid "Search for Web search keywords"
@@ -1531,8 +1698,8 @@ msgstr ""
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -2166,10 +2333,10 @@ msgstr ""
 #~| "party maintainer of this software by submitting a high quality bug "
 #~| "report. If the software is provided by a third party, please contact "
 #~| "them directly. Otherwise, first look to see if the same bug has been "
-#~| "submitted by someone else by searching at the <a href=\"http://bugs.kde."
-#~| "org/\">KDE bug reporting website</a>. If not, take note of the details "
-#~| "given above, and include them in your bug report, along with as many "
-#~| "other details as you think might help."
+#~| "submitted by someone else by searching at the <a href=\"http://"
+#~| "bugs.kde.org/\">KDE bug reporting website</a>. If not, take note of the "
+#~| "details given above, and include them in your bug report, along with as "
+#~| "many other details as you think might help."
 #~ msgid ""
 #~ "When all else fails, please consider helping the KDE team or the third "
 #~ "party maintainer of this software by submitting a high quality bug "
@@ -2334,8 +2501,8 @@ msgstr ""
 #~ msgstr ""
 #~ "ممکن است برای برنامه KDE )با نام kioslave یا ioslave( که این قرارداد را "
 #~ "پشتیبانی می‌کند، در اینترنت جستجویی انجام داده باشید. مکانهای جستجو شامل "
-#~ "<a href=\"http://kde-apps.org/\">http://kde-apps.org/</a> و <a href="
-#~ "\"http://freshmeat.net/\">http://freshmeat.net/</a>می‌باشد."
+#~ "<a href=\"http://kde-apps.org/\">http://kde-apps.org/</a> و <a "
+#~ "href=\"http://freshmeat.net/\">http://freshmeat.net/</a>می‌باشد."
 
 #~ msgid "URL Does Not Refer to a Resource."
 #~ msgstr "نشانی وب به منبع ارجاع داده نمی‌شود."
@@ -2556,8 +2723,8 @@ msgstr ""
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "معمولاً، محیطهای یونیکس قادر به پیوند دادن یک پرونده یا یک پوشه به یک نام "
 #~ "و/یا یک محل جداگانه می‌باشند. طی عملیات رونوشت درخواست‌شده، KDE یک پیوند یا "
@@ -2950,14 +3117,17 @@ msgstr ""
 
 #, fuzzy
 #~| msgid ""
-#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://bugs.kde."
-#~| "org/</a> to inform the KDE team of the unsupported authentication method."
+#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://"
+#~| "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~| "authentication method."
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
-#~ "لطفاً برای آگاه کردن گروه KDE از روش پشتیبانی‌نشده احراز هویت، در <a href="
-#~ "\"http://bugs.kde.org/\">http://bugs.kde.org/</a> یک اشکال پرونده کنید."
+#~ "لطفاً برای آگاه کردن گروه KDE از روش پشتیبانی‌نشده احراز هویت، در <a "
+#~ "href=\"http://bugs.kde.org/\">http://bugs.kde.org/</a> یک اشکال پرونده "
+#~ "کنید."
 
 #~ msgid "Request Aborted"
 #~ msgstr "درخواست ساقط شد"
@@ -3080,8 +3250,8 @@ msgstr ""
 #~ msgstr "نتوانست نام پرونده موقت را تغییر دهد"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "عمل درخواست‌شده به ایجاد پرونده موقت <strong>%1</strong> نیاز دارد، هر چند "
 #~ "آن را نمی‌توان ایجاد کرد."
@@ -3615,14 +3785,14 @@ msgstr ""
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>این محل وابسته به مدخل می‌باشد. ممکن است از هر نشانی وب معتبری استفاده "
-#~ "شود. برای مثال<br /><br />%1<br />http://www.kde.org<br />ftp://ftp.kde."
-#~ "org/pub/kde/stable<br /><br />:با فشار دکمه مجاور جعبه ویرایش متن، "
-#~ "می‌توانید یک نشانی وب مناسب را مرور کنید.</qt>"
+#~ "شود. برای مثال<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />:با فشار دکمه مجاور جعبه ویرایش "
+#~ "متن، می‌توانید یک نشانی وب مناسب را مرور کنید.</qt>"
 
 #~ msgid "&Location:"
 #~ msgstr "&محل:‌"
@@ -6994,8 +7164,8 @@ msgstr ""
 #~| "instead, use the top level address of a site to make generic matches; "
 #~| "for example, if you want all KDE sites to receive a fake browser "
 #~| "identification, you would enter <code>.kde.org</code> - the fake "
-#~| "identity would then be sent to any KDE site that ends with <code>.kde."
-#~| "org</code>.\n"
+#~| "identity would then be sent to any KDE site that ends with "
+#~| "<code>.kde.org</code>.\n"
 #~| "</qt>"
 #~ msgid ""
 #~ "<qt>\n"
@@ -7703,8 +7873,9 @@ msgstr ""
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>وارد کردن یک نشانی یا نشانی وب معتبر <br /><br /><b><u>توجه:</u></b> "
 #~ "تطبیق نویسه عام، نظیر <code>*.kde.org</code> پشتیبانی نمی‌شود. اگر بخواهید "
@@ -7899,9 +8070,9 @@ msgstr ""
 #~ "are actually offered by the host. <i>Never</i> means that you will never "
 #~ "have the links to the services. In both cases you will not contact the "
 #~ "host, so nobody will ever regard you as an attacker.<br /><br />More "
-#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-home."
-#~ "sourceforge.net\">the LISa Homepage</a> or contact Alexander Neundorf &lt;"
-#~ "<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">the LISa Homepage</a> or contact Alexander "
+#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 #~ msgstr ""
 #~ "<h1>مرور شبکه محلی</h1> در اینجا <b>«مجاورت شبکه»</b> خود را برپا می‌کنید. "
 #~ "می‌توانید یا از دمون LISa و lan:/ ioslave، یا دمون ResLISa و rlan:/ "
@@ -7914,9 +8085,9 @@ msgstr ""
 #~ "ارائه شدند، می‌بینید. <i>هرگز</i> به این معناست که هرگز پیوندهایی به خدمات "
 #~ "نخواهید داشت. در هر دو مورد، با میزبان تماس نخواهید داشت؛ بنابراین، هیچ "
 #~ "کس به شما به عنوان یک مهاجم نگاه نخواهد کرد.<br /><br />اطلاعات بیشتر "
-#~ "راجع به  <b>LISa</b> را می‌توان در <a href=\"http://lisa-home.sourceforge."
-#~ "net\">آغازه LISa</a> یافت، یا با الکساندر نئون دورف ><a href=\"mailto:"
-#~ "neundorf@kde.org\">neundorf@kde.org</a>< تماس بگیرید."
+#~ "راجع به  <b>LISa</b> را می‌توان در <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">آغازه LISa</a> یافت، یا با الکساندر نئون دورف ><a "
+#~ "href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>< تماس بگیرید."
 
 #~ msgid "&Windows Shares"
 #~ msgstr "اشتراک &پنجره‌ها‌"
@@ -8037,10 +8208,10 @@ msgstr ""
 #~ msgstr ""
 #~ "<h1>SOCKS</h1><p>این پیمانه به شما اجازه می‌دهد پشتیبانی KDE را برای یک "
 #~ "کارساز یا پیشکار  SOCKS پیکربندی کنید.</p><p>SOCKS، یک قرارداد برای "
-#~ "پیمودن باروها است، همان‌طور که در <a href=\"http://rfc.net/rfc1928.html"
-#~ "\">RFC 1928</a> شرح داده شده است.</p> <p>اگر نظری ندارید که این چیست، و "
-#~ "اگر سرپرست سیستمتان به شما نمی‌گوید که از آن استفاده کنید، سطح آن را "
-#~ "غیرفعال می‌کند.</p>"
+#~ "پیمودن باروها است، همان‌طور که در <a href=\"http://rfc.net/"
+#~ "rfc1928.html\">RFC 1928</a> شرح داده شده است.</p> <p>اگر نظری ندارید که "
+#~ "این چیست، و اگر سرپرست سیستمتان به شما نمی‌گوید که از آن استفاده کنید، سطح "
+#~ "آن را غیرفعال می‌کند.</p>"
 
 #~ msgid "&Path:"
 #~ msgstr "&مسیر:‌"
@@ -8060,8 +8231,9 @@ msgstr ""
 #~ msgid ""
 #~ "<qt>Enter a valid address or url.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code></qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code></"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>وارد کردن یک نشانی یا نشانی وب معتبر <br /><br /><b><u>توجه:</u></b> "
 #~ "تطبیق نویسه عام، نظیر <code>*.kde.org</code> پشتیبانی نمی‌شود. اگر بخواهید "

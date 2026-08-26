@@ -17,8 +17,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
-"%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Lokalize 1.2\n"
 "X-Environment: kde\n"
 "X-Accelerator-Marker: &\n"
@@ -90,8 +90,8 @@ msgstr "Označi &djelomično uploadane datoteke."
 #| "will be removed once the transfer is complete.</p>"
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Označi djelomično uploadane FTP datoteke</p> <p>Ako je ova opcija "
@@ -719,13 +719,15 @@ msgstr[0] "%1 dan %2"
 msgstr[1] "%1 dana %2"
 msgstr[2] "%1 dana %2"
 
-#: trash/kcmtrash.cpp:261
+#: trash/kcmtrash.cpp:262
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
 "<para>Set the number of days that files can remain in the trash. Any files "
 "older than this will be automatically deleted.</para>"
 msgstr ""
+"<para>Postavite broj dana tijekom kojih datoteke mogu ostati u smeću. Sve "
+"datoteke starije od toga će automatski biti izbrisane.</para>"
 
 #: trash/kcmtrash.cpp:265
 #, kde-format
@@ -737,13 +739,16 @@ msgstr ""
 msgid "Limit to"
 msgstr ""
 
-#: trash/kcmtrash.cpp:270
+#: trash/kcmtrash.cpp:271
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
 "<para>Check this box to limit the trash to the maximum amount of disk space "
 "that you specify below. Otherwise, it will be unlimited.</para>"
 msgstr ""
+"<para>Uključite ovu opciju da biste ograničili smeće na najveću količinu "
+"diskovnog prostora koju ispod definirate. U suprotnom, smeće će biti "
+"neograničeno.</para>"
 
 #: trash/kcmtrash.cpp:273
 #, kde-format
@@ -756,21 +761,25 @@ msgctxt "@label:spinbox Percent value"
 msgid "%v%"
 msgstr ""
 
-#: trash/kcmtrash.cpp:280
+#: trash/kcmtrash.cpp:281
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
 "<para>This is the maximum percent of disk space that will be used for the "
 "trash.</para>"
 msgstr ""
+"<para>Ovo je najveći postotak diskovnog prostora koji će biti korišten za "
+"smeće.</para>"
 
-#: trash/kcmtrash.cpp:285
+#: trash/kcmtrash.cpp:286
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
 "<para>This is the calculated amount of disk space that will be allowed for "
 "the trash, the maximum.</para>"
 msgstr ""
+"<para>Ovo je izračunata najveća količina diskovnog prostora koja će biti "
+"dozvoljena za smeće.</para>"
 
 #: trash/kcmtrash.cpp:289
 #, fuzzy, kde-format
@@ -791,7 +800,7 @@ msgstr "Napredak brisanja datoteke/a"
 msgid "Delete biggest files from trash"
 msgstr "Napredak brisanja datoteke/a"
 
-#: trash/kcmtrash.cpp:293
+#: trash/kcmtrash.cpp:294
 #, kde-kuit-format
 msgctxt "@info:whatsthis"
 msgid ""
@@ -799,6 +808,9 @@ msgid ""
 "files that you specify, first. If this is set to warn you, it will do so "
 "instead of automatically deleting files.</para>"
 msgstr ""
+"<para>Kada se dosegne ograničenje, ovo će dati prednost brisanju datoteka "
+"koje odredite. Ako je to postavljeno da Vas upozorava, tako će biti umjesto "
+"brisanja datoteka.</para>"
 
 #: trash/kcmtrash.cpp:295
 #, fuzzy, kde-format
@@ -842,7 +854,7 @@ msgstr "Nijedna"
 #: webshortcuts/ikwsopts.cpp:269
 #, kde-format
 msgid "Search F&ilters"
-msgstr ""
+msgstr "F&iltri traženja:"
 
 #: webshortcuts/ikwsopts.cpp:299
 #, kde-kuit-format
@@ -961,7 +973,7 @@ msgstr ""
 #: webshortcuts/ikwsopts_ui.ui:202
 #, kde-format
 msgid "&Keyword delimiter:"
-msgstr ""
+msgstr "R&azdvojnik:"
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, cmbDelimiter)
 #: webshortcuts/ikwsopts_ui.ui:221
@@ -1012,12 +1024,10 @@ msgid ""
 msgstr ""
 
 #: webshortcuts/searchproviderdlg.cpp:125
-#, fuzzy, kde-format
-#| msgctxt "items: folders, files (size)"
-#| msgid "%1: %2"
+#, kde-format
 msgctxt "- web short cut (e.g. gg): what it refers to (e.g. Google)"
 msgid "- %1: \"%2\""
-msgstr "%1: %2"
+msgstr "- %1: \"%2\""
 
 #: webshortcuts/searchproviderdlg.cpp:129
 #, kde-format
@@ -1037,14 +1047,13 @@ msgstr ""
 #: webshortcuts/searchproviderdlg.cpp:147
 #, kde-format
 msgid "Keep It"
-msgstr ""
+msgstr "Sačuvaj"
 
 #. i18n: ectx: property (whatsThis), widget (QLabel, lbName)
 #: webshortcuts/searchproviderdlg_ui.ui:17
-#, fuzzy, kde-format
-#| msgid "Enter the address of the FTP proxy server."
+#, kde-format
 msgid "Enter the human-readable name of the search provider here."
-msgstr "Unesite adresu FTP posrednika.."
+msgstr "Ovdje unesite čitljivo ime tražilice:"
 
 #. i18n: ectx: property (text), widget (QLabel, lbName)
 #: webshortcuts/searchproviderdlg_ui.ui:23
@@ -1074,6 +1083,20 @@ msgid ""
 "nothing matches from the left of the reference list.\n"
 "</qt>"
 msgstr ""
+"<qt>\n"
+"Ovdje unesite URI koji se koristi za traženje na tražilici.<br/> Cijeli "
+"tekst za pretragu se može odrediti kao \\{@} ili \\{0}.<br/> \n"
+"Preporučeno je \\{@}, jer on ukloni sve varijable upita (ime=vrijednost) iz "
+"rezultata, dok će \\{0} biti zamijenjen sa nepromijenjenim upitom.<br/> "
+"Možete koristiti \\{1}… \\{n} za specificiranje određenih riječi iz upita i "
+"\\{ime} za specificiranje vrijednosti dobivene kao 'ime=vrijednost' iz "
+"korisničkog upita.<br/> Također je moguće specificirati više referenci "
+"(imena, brojevi i tekstovi) odjednom (\\{ime1, ime2,…, \"neki nekst\"}).<br/"
+"> Prva podudarna vrijednost (s lijeva) će se koristiti kao zamjenska "
+"vrijednost za rezultirajući URI.<br/> Tekst pod navodnicima se može "
+"koristiti kao uobičajena vrijednost ako se ništa iz referentnog popisa ne "
+"podudara s lijeva.\n"
+"</qt>"
 
 #. i18n: ectx: property (text), widget (QLabel, lbQuery)
 #: webshortcuts/searchproviderdlg_ui.ui:48
@@ -1087,6 +1110,8 @@ msgstr "URL:"
 #, kde-format
 msgid "Select the character set that will be used to encode your search query."
 msgstr ""
+"Odaberite skup znakova koji će biti korišten za kodiranje Vašeg upita "
+"tražilici."
 
 #. i18n: ectx: property (toolTip), widget (QLineEdit, leShortcut)
 #. i18n: ectx: property (whatsThis), widget (QLineEdit, leShortcut)
@@ -1131,6 +1156,8 @@ msgstr ""
 #, kde-format
 msgid "Select the character set that will be used to encode your search query"
 msgstr ""
+"Odaberite skup znakova koji će biti korišten za kodiranje Vašeg upita "
+"tražilici"
 
 #. i18n: ectx: property (text), widget (QLabel, lbCharset)
 #: webshortcuts/searchproviderdlg_ui.ui:135
@@ -1145,6 +1172,173 @@ msgstr ""
 #| msgid "Interlace Mode"
 msgid "Insert query placeholder"
 msgstr "Način ispreplitanja"
+
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Ponovno pokrenite pokrenute aplikacije kako bi ove promjene u njima stupile "
+"na snagu."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Bez proxyja"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Automatski otkrij postavke proxyja"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Automatsko podešavanje, poznato i kao Web Proxy Auto-Discovery (WPAD), "
+"gotovo nikada nije ispravno podešavanje. Ako se omogući kada nije potrebno, "
+"može usporiti pristup mreži i učiniti vašu mrežu manje sigurnom. Vaš mrežni "
+"administrator znat će je li ga potrebno omogućiti."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Koristi URL za automatsko podešavanje proxyja"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Odaberi datoteku…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Koristi proxy postavke sustava"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Automatski otkrij"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP proxy:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL proxy:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP proxy:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS proxy:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Izuzetci:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Popis IP adresa odvojenih zarezima"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Prikaži vrijednosti varijabli okoline"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Koristi ručno navedene postavke proxyja"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP proxy"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Koristi ovaj proxy poslužitelj za sve protokole"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL proxy"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP proxy"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS proxy"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "Koristi postavke proxyja samo za adrese na popisu iznimaka"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Ulaz:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Otvori datoteku za automatsko podešavanje proxyja"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Datoteke za automatsko podešavanje proxyja (*.pac)"
 
 #, fuzzy
 #~| msgid "Default password:"
@@ -1530,13 +1724,13 @@ msgstr "Način ispreplitanja"
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
-#~ "Unesite domaćina ili domenu na koju se ovo pravilo odnosi, npr. <b>www."
-#~ "kde.org</b> ili <b>.kde.org</b>\n"
+#~ "Unesite domaćina ili domenu na koju se ovo pravilo odnosi, npr. "
+#~ "<b>www.kde.org</b> ili <b>.kde.org</b>\n"
 #~ "</qt>"
 
 #, fuzzy
@@ -2176,10 +2370,10 @@ msgstr "Način ispreplitanja"
 #~| "party maintainer of this software by submitting a high quality bug "
 #~| "report. If the software is provided by a third party, please contact "
 #~| "them directly. Otherwise, first look to see if the same bug has been "
-#~| "submitted by someone else by searching at the <a href=\"http://bugs.kde."
-#~| "org/\">KDE bug reporting website</a>. If not, take note of the details "
-#~| "given above, and include them in your bug report, along with as many "
-#~| "other details as you think might help."
+#~| "submitted by someone else by searching at the <a href=\"http://"
+#~| "bugs.kde.org/\">KDE bug reporting website</a>. If not, take note of the "
+#~| "details given above, and include them in your bug report, along with as "
+#~| "many other details as you think might help."
 #~ msgid ""
 #~ "When all else fails, please consider helping the KDE team or the third "
 #~ "party maintainer of this software by submitting a high quality bug "
@@ -2313,9 +2507,9 @@ msgstr "Način ispreplitanja"
 #~ msgstr ""
 #~ "<strong>U</strong>niformni <strong>R</strong>esursni <strong>L</"
 #~ "strong>okator (URL) koji ste unijeli nije pravilno oblikovan. Oblik URL-a "
-#~ "obično izgleda: <blockquote><strong>protokol://korisnik:zaporka@www."
-#~ "primjer.org:port/mapa/datoteka.nastavak?upit=vrijednost</strong></"
-#~ "blockquote>"
+#~ "obično izgleda: <blockquote><strong>protokol://"
+#~ "korisnik:zaporka@www.primjer.org:port/mapa/datoteka.nastavak?"
+#~ "upit=vrijednost</strong></blockquote>"
 
 #~ msgid "Unsupported Protocol %1"
 #~ msgstr "Nepodržani protokol %1"
@@ -2349,8 +2543,8 @@ msgstr "Način ispreplitanja"
 #~ "href=\"https://store.kde.org/\">https://store.kde.org</a>."
 #~ msgstr ""
 #~ "Možete pretražiti Internet za KDE programe (zvane kioslave ili ioslave) "
-#~ "koje podržavaju ovaj protokol. Mjesta koja ulaze u pretragu su <a href="
-#~ "\"http://kde-apps.org/\">http://kde-apps.org/</a> i <a href=\"http://"
+#~ "koje podržavaju ovaj protokol. Mjesta koja ulaze u pretragu su <a "
+#~ "href=\"http://kde-apps.org/\">http://kde-apps.org/</a> i <a href=\"http://"
 #~ "freshmeat.net/\">http://freshmeat.net/</a>."
 
 #~ msgid "URL Does Not Refer to a Resource."
@@ -2511,8 +2705,8 @@ msgstr "Način ispreplitanja"
 #~ "This means that an attempt to enter (in other words, to open) the "
 #~ "requested folder <strong>%1</strong> was rejected."
 #~ msgstr ""
-#~ "Ovo znači da je odbijen zahtjev za ulazak u navedeni direktorij<strong>"
-#~ "%1</strong>."
+#~ "Ovo znači da je odbijen zahtjev za ulazak u navedeni "
+#~ "direktorij<strong>%1</strong>."
 
 #~ msgid "Folder Listing Unavailable"
 #~ msgstr "Popis direktorija nije dostupan"
@@ -2563,8 +2757,8 @@ msgstr "Način ispreplitanja"
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "Unix okruženja obično pružaju mogućnost stvaranja veza (linkova) datoteka "
 #~ "i direktorija na nekim drugim mjestima. Prilikom izvođenje kopiranja, KDE "
@@ -2933,9 +3127,10 @@ msgstr "Način ispreplitanja"
 #~ "strong>, an Unknown Host error was encountered. An unknown host error "
 #~ "indicates that the requested name could not be located on the Internet."
 #~ msgstr ""
-#~ "Prilikom dohvaćanja informacija o određenom proxy poslužitelju <strong>"
-#~ "%1</strong>, naiđeno je na grešku Nepoznati host. Greška nepoznati host "
-#~ "ukazuje da zatraženo ime ne može biti locirano na Internetu."
+#~ "Prilikom dohvaćanja informacija o određenom proxy poslužitelju "
+#~ "<strong>%1</strong>, naiđeno je na grešku Nepoznati host. Greška "
+#~ "nepoznati host ukazuje da zatraženo ime ne može biti locirano na "
+#~ "Internetu."
 
 #, fuzzy
 #~ msgid ""
@@ -2966,11 +3161,13 @@ msgstr "Način ispreplitanja"
 
 #, fuzzy
 #~| msgid ""
-#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://bugs.kde."
-#~| "org/</a> to inform the KDE team of the unsupported authentication method."
+#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://"
+#~| "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~| "authentication method."
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Molim da prijavite nedostatak na <a href=\"http://bugs.kde.org/\">http://"
 #~ "bugs.kde.org/</a> da bi priopćili KDE-ovom timu o nepodržanoj metodi "
@@ -3072,8 +3269,8 @@ msgstr "Način ispreplitanja"
 #~ "<strong>%1</strong> could not be deleted."
 #~ msgstr ""
 #~ "Zatražena operacija zahtjeva stvaranje privremene datoteke u koju će se "
-#~ "snimiti nova datoteka kad bude skinuta. Ova privremena datoteka <strong>"
-#~ "%1</strong> ne može biti izbrisana."
+#~ "snimiti nova datoteka kad bude skinuta. Ova privremena datoteka "
+#~ "<strong>%1</strong> ne može biti izbrisana."
 
 #~ msgid "Could Not Rename Original File"
 #~ msgstr "Ne mogu promijeniti naziv izvorne datoteke"
@@ -3082,15 +3279,15 @@ msgstr "Način ispreplitanja"
 #~ "The requested operation required the renaming of the original file "
 #~ "<strong>%1</strong>, however it could not be renamed."
 #~ msgstr ""
-#~ "Zatražena operacija zahtijeva preimenovanje originalne datoteke <strong>"
-#~ "%1</strong>, no nije ju moguće preimenovati."
+#~ "Zatražena operacija zahtijeva preimenovanje originalne datoteke "
+#~ "<strong>%1</strong>, no nije ju moguće preimenovati."
 
 #~ msgid "Could Not Rename Temporary File"
 #~ msgstr "Ne mogu promijeniti naziv privremene datoteke"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "Zatražena operacija zahtjeva stvaranje privremene datoteke <strong>%1</"
 #~ "strong>, no ne može biti stvorena."
@@ -3608,9 +3805,9 @@ msgstr "Način ispreplitanja"
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Ova lokacija je povezana s unosom. Svaka valjana URL adresa može biti "
 #~ "korištena. Na primjer:<br /><br/>%1<br />http://www.kde.org<br />ftp://"
@@ -5761,11 +5958,11 @@ msgstr "Način ispreplitanja"
 #~ "<p>MIME, Multipurpose Internet (e)Mail Extension (Višesvrhni dodatak "
 #~ "internet pošti) je standardni protokol za određivanje tipova podataka "
 #~ "prema ekstenzijama imena datoteka i odgovarajućim <u>mimetipovima</u>. Na "
-#~ "primjer: \"bmp\" dio koji dolazi iza točke u imenu datoteke \"cvijet.bmp"
-#~ "\" označava da je to posebna vrsta slike, <u>image/x-bmp</u>. Kako bi "
-#~ "znali koja aplikacija smije otvarati koju vrstu datoteke, sustav za svaku "
-#~ "aplikaciju mora znati koju vrstu ekstenzija i mimetipova ona može "
-#~ "otvarati.</p>\n"
+#~ "primjer: \"bmp\" dio koji dolazi iza točke u imenu datoteke "
+#~ "\"cvijet.bmp\" označava da je to posebna vrsta slike, <u>image/x-bmp</u>. "
+#~ "Kako bi znali koja aplikacija smije otvarati koju vrstu datoteke, sustav "
+#~ "za svaku aplikaciju mora znati koju vrstu ekstenzija i mimetipova ona "
+#~ "može otvarati.</p>\n"
 #~ "<p>Ako želite pridružiti ovoj aplikaciji jedan ili više mimetipova koji "
 #~ "nisu na ovome popisu, kliknite na gumb <b>Dodaj</b>. Ako je naveden jedan "
 #~ "ili više mimetipova koje ova aplikacija ne može koristiti, možda ćete "
@@ -6044,9 +6241,9 @@ msgstr "Način ispreplitanja"
 #~ "This flag allows adding, renaming and deleting of files. Note that "
 #~ "deleting and renaming can be limited using the Sticky flag."
 #~ msgstr ""
-#~ "Ova zastavica dopušta dodavanje, mijanjanje imena i brisanje datoteka."
-#~ "Zapamtite da se brisanje i promjena imena može ograničiti korištenjem "
-#~ "Ljepljivih zastavica."
+#~ "Ova zastavica dopušta dodavanje, mijanjanje imena i brisanje "
+#~ "datoteka.Zapamtite da se brisanje i promjena imena može ograničiti "
+#~ "korištenjem Ljepljivih zastavica."
 
 #~ msgid "Write"
 #~ msgstr "Zapiši"
@@ -6542,9 +6739,9 @@ msgstr "Način ispreplitanja"
 #~| "cannot be undone."
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "Želite li trajno obrisati sve stavke iz vašeg otpada? Ova radnja ne može "
 #~ "biti poništena."
@@ -7853,13 +8050,13 @@ msgstr "Način ispreplitanja"
 #~ "obavezno ako nemate lokalno pokrenutu Sambu. Polja <em>Adresa emitiranja</"
 #~ "em> i <em>WINS adresa</em> će također biti dostupna, ako koristite čisti "
 #~ "kod, ili lokacija'smb.conf' datoteke iz koje će biti pročitane opcije, "
-#~ "ako koristite Sambu. U oba slučaja, adresa emitiranja (sučelja u smb."
-#~ "conf) mora biti postavljena ako je pogrešno pogođena ili ako imate više "
-#~ "mrežnih kartica. WINS poslužitelj obično poboljša brzinu i uvelike smanji "
-#~ "opterećenje mreže.</p> <p>Veze se koriste za dodjeljivanje uobičajenog "
-#~ "korisnika zadanom poslužitelju, moguće s odgovarajućom lozinkom, ili za "
-#~ "pristup specifičnim lokacijama. Ako tako odaberete, nove veze će se "
-#~ "stvoriti za prijave i dijeljenja kojima se pristupa prilikom "
+#~ "ako koristite Sambu. U oba slučaja, adresa emitiranja (sučelja u "
+#~ "smb.conf) mora biti postavljena ako je pogrešno pogođena ili ako imate "
+#~ "više mrežnih kartica. WINS poslužitelj obično poboljša brzinu i uvelike "
+#~ "smanji opterećenje mreže.</p> <p>Veze se koriste za dodjeljivanje "
+#~ "uobičajenog korisnika zadanom poslužitelju, moguće s odgovarajućom "
+#~ "lozinkom, ili za pristup specifičnim lokacijama. Ako tako odaberete, nove "
+#~ "veze će se stvoriti za prijave i dijeljenja kojima se pristupa prilikom "
 #~ "pregledavanja. Sve ih možete urediti odavde. Lozinke će biti spremljene "
 #~ "lokalno, ali ispremiješane kako bi bile nečitljive ljudima (iz "
 #~ "sigurnosnih razloga).</p>"
@@ -7923,8 +8120,8 @@ msgstr "Način ispreplitanja"
 #~ "\">bookmarks:/</a>.</p>"
 #~ msgstr ""
 #~ "<h1>Moje oznake</h1> <p>Ovaj modul Vam omogućuje konfiguraciju naslovne "
-#~ "strane oznaka</p> <p>Naslovna strana oznaka je dostubna na <a href="
-#~ "\"bookmarks:/\">bookmarks:/</a>.</p>"
+#~ "strane oznaka</p> <p>Naslovna strana oznaka je dostubna na <a "
+#~ "href=\"bookmarks:/\">bookmarks:/</a>.</p>"
 
 #~ msgctxt "@title:window"
 #~ msgid "Variable Proxy Configuration"
@@ -8043,8 +8240,9 @@ msgstr "Način ispreplitanja"
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>Unesite valjanu adresu ili URL.<br/> <br /> <b><u>NAPOMENA:</u></"
 #~ "b>Korištenje višeznačnika poput <code>*.kde.org</code> nije podržano. Ako "
@@ -8077,8 +8275,8 @@ msgstr "Način ispreplitanja"
 #~ msgstr ""
 #~ "Ako je ova opcija isključena, oznake na vrhu hijerarhije (koje nisu ni u "
 #~ "jednom direktoriju) neće biti prikazane.\n"
-#~ "Ako je uključena, one će biti prikazane u direktoriju \"korijen\" (\"root"
-#~ "\")."
+#~ "Ako je uključena, one će biti prikazane u direktoriju \"korijen\" "
+#~ "(\"root\")."
 
 #~ msgid "&Show bookmarks without folder"
 #~ msgstr "&Prikaži oznake koje nisu ni u jednom direktoriju"
@@ -8366,9 +8564,9 @@ msgstr "Način ispreplitanja"
 #~ "are actually offered by the host. <i>Never</i> means that you will never "
 #~ "have the links to the services. In both cases you will not contact the "
 #~ "host, so nobody will ever regard you as an attacker.<br /><br />More "
-#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-home."
-#~ "sourceforge.net\">the LISa Homepage</a> or contact Alexander Neundorf &lt;"
-#~ "<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">the LISa Homepage</a> or contact Alexander "
+#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 #~ msgstr ""
 #~ "<h1>Pregledavanje lokalne mreže</h1> Ovdje postavljate svoje <b>\"Mrežno "
 #~ "susjedstvo\"</b>. Možete koristiti ili LISa poslužitelj i lan:/ ioslave, "
@@ -8382,8 +8580,8 @@ msgstr "Način ispreplitanja"
 #~ "kontaktirati domaćina, pa Vas nitko neće smatrati napadačem.<br /> <br /> "
 #~ "Više informacija o <b>LISa</b> možete pronaći na <a href=\"http://lisa-"
 #~ "home.sourceforge.net\">web stranici LISa-e</a> ili možete kontaktirati "
-#~ "Alexandera Neundorfa &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde."
-#~ "org</a>&gt;."
+#~ "Alexandera Neundorfa &lt;<a "
+#~ "href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 
 #~ msgid "&Windows Shares"
 #~ msgstr "&Windows djeljeni resursi"

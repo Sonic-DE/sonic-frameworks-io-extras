@@ -78,8 +78,8 @@ msgstr "ਅਧੂਰੀ ਅੱਪਲੋਡ ਫਾਇਲਾਂ ਨਿਸ਼ਾਨਬ
 #, kde-format
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 
@@ -997,6 +997,171 @@ msgstr "ਅੱਖਰ-ਸੈੱਟ(&C):"
 msgid "Insert query placeholder"
 msgstr ""
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr "ਚੱਲ ਰਹੀਆਂ ਐਪਲੀਕੇਸ਼ਨਾਂ ਉੱਤੇ ਇਹ ਤਬਦੀਲੀਆਂ ਲਾਗੂ ਕਰਨ ਲਈ ਉਹਨਾਂ ਨੂੰ ਮੁੜ-ਚਾਲੂ ਕਰੋ।"
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "ਕੋਈ ਪਰਾਕਸੀ ਨਹੀਂ"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "ਪਰਾਕਸੀ ਸੰਰਚਨਾ ਆਟੋਮੈਟਿਕ ਹੀ ਖੋਜੋ"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"ਆਟੋਮੈਟਿਕ ਸੰਰਚਨਾ, ਜਿਸ ਨੂੰ Web Proxy Auto-Discovery (WPAD) ਵੀ ਕਹਿੰਦੇ ਹਨ, ਲਗਭਗ ਕਦੇ ਵੀ "
+"ਸਹੀ ਸੰਰਚਨਾ ਨਹੀਂ ਹੁੰਦੀ। ਲੋੜ ਨਾ ਹੋਣ ਉੱਤੇ ਇਸ ਨੂੰ ਸਮਰੱਥ ਕਰਨ ਨਾਲ ਨੈੱਟਵਰਕ ਹੌਲੀ ਹੋ ਸਕਦਾ ਹੈ ਅਤੇ ਤੁਹਾਡਾ "
+"ਨੈੱਟਵਰਕ ਘੱਟ ਸੁਰੱਖਿਅਤ ਹੋ ਸਕਦਾ ਹੈ। ਤੁਹਾਡੇ ਨੈੱਟਵਰਕ ਪਰਸ਼ਾਸਕ ਨੂੰ ਪਤਾ ਹੋਵੇਗਾ ਕਿ ਇਸ ਨੂੰ ਸਮਰੱਥ ਕਰਨ ਦੀ "
+"ਲੋੜ ਹੈ ਜਾਂ ਨਹੀਂ।"
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "ਪਰਾਕਸੀ ਆਪੇ ਸੰਰਚਨਾ URL ਵਰਤੋਂ"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "ਫਾਇਲ ਚੁਣੋ…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "ਸਿਸਟਮ ਪਰਾਕਸੀ ਸੰਰਚਨਾ ਵਰਤੋਂ"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "ਆਪੇ ਖੋਜੋ"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP ਪਰਾਕਸੀ:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL ਪਰਾਕਸੀ:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP ਪਰਾਕਸੀ:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS ਪਰਾਕਸੀ:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "ਛੋਟਾਂ:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "ਕਾਮਿਆਂ ਨਾਲ ਵੱਖ ਕੀਤੇ IP ਸਿਰਨਾਵਿਆਂ ਦੀ ਸੂਚੀ"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "ਇਨਵਰਾਇਨਮੈਂਟ ਵੇਰੀਬਲਾਂ ਦਾ ਮੁੱਲ ਵੇਖਾਓ"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "ਖੁਦ ਦਿੱਤੀ ਪਰਾਕਸੀ ਸੰਰਚਨਾ ਵਰਤੋਂ"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP ਪਰਾਕਸੀ"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "ਸਭ ਪਰੋਟੋਕਾਲ ਲਈ ਇਹ ਪਰਾਕਸੀ ਸਰਵਰ ਵਰਤੋਂ"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL ਪਰਾਕਸੀ"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP ਪਰਾਕਸੀ"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS ਪਰਾਕਸੀ"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr "ਪਰਾਕਸੀ ਸੈਟਿੰਗਾਂ ਨੂੰ ਕੇਵਲ ਛੋਟਾਂ ਦੀ ਸੂਚੀ ਵਿਚਲੇ ਸਿਰਨਾਵਿਆਂ ਲਈ ਹੀ ਵਰਤੋਂ"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "ਪੋਰਟ:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "ਪਰਾਕਸੀ ਆਪੇ-ਸੰਰਚਨਾ ਫਾਇਲ ਖੋਲ੍ਹੋ"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "ਪਰਾਕਸੀ ਆਪੇ-ਸੰਰਚਨਾ ਫਾਇਲਾਂ (*.pac)"
+
 #, fuzzy
 #~| msgid "Search for web search keywords"
 #~ msgid "Search for Web search keywords"
@@ -1219,13 +1384,13 @@ msgstr ""
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
-#~ "ਇਹ ਨੀਤੀ ਲਾਗੂ ਕਰਨ ਲਈ ਹੋਸਟ ਜਾਂ ਡੋਮੇਨ ਦਿਓ, ਜਿਵੇਂ ਕਿ <b>www.kde.org</b> ਜਾਂ <b>.kde."
-#~ "org</b>.\n"
+#~ "ਇਹ ਨੀਤੀ ਲਾਗੂ ਕਰਨ ਲਈ ਹੋਸਟ ਜਾਂ ਡੋਮੇਨ ਦਿਓ, ਜਿਵੇਂ ਕਿ <b>www.kde.org</b> ਜਾਂ "
+#~ "<b>.kde.org</b>.\n"
 #~ "</qt>"
 
 #~ msgid "Site name:"
@@ -2426,8 +2591,9 @@ msgstr ""
 #~ msgstr "ਪਰਮਾਣਕਤਾ ਫੇਲ੍ਹ ਹੈ: ਢੰਗ %1 ਸਹਾਇਕ ਨਹੀਂ ਹੈ"
 
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "ਨਾ-ਸਹਾਇਕ ਪਰਮਾਣਕਤਾ ਢੰਗ ਬਾਰੇ KDE ਟੀਮ ਨੂੰ <a href=\"https://bugs.kde.org/"
 #~ "\">https://bugs.kde.org/</a> ਉੱਤੇ ਬੱਗ ਜਾਣਕਾਰੀ ਦਿਓ ਜੀ।"
@@ -2525,8 +2691,8 @@ msgstr ""
 #~ msgstr "ਆਰਜ਼ੀ ਫਾਈਲ ਦਾ ਨਾਂ ਬਦਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
 #~ "ਲੋੜੀਦੇ ਓਪਰੇਸ਼ਨ ਲਈ ਇੱਕ ਆਰਜ਼ੀ ਫਾਈਲ <strong>%1</strong> ਬਣਾਉਣ ਦੀ ਲੋੜ ਸੀ, ਪਰ ਇਹ ਬਣਾਈ "
 #~ "ਨਹੀਂ ਜਾ ਸਕੀ ਹੈ।"
@@ -3003,9 +3169,9 @@ msgstr ""
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>ਇਹ ਐਂਟਰੀ ਨਾਲ ਸਬੰਧਤ ਐਂਟਰੀ ਹੈ। ਇੱਕ ਢੁੱਕਵਾਂ URL ਵੀ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਜਿਵੇਂ ਕਿ:<br /"
 #~ "><br />%1<br />http://www.kde.org<br />ftp://ftp.kde.org/pub/kde/"
@@ -5418,9 +5584,9 @@ msgstr ""
 #~| "</emphasis>"
 #~ msgctxt "@info"
 #~ msgid ""
-#~ "Do you really want to permanently delete this item?<nl/><nl/><filename>"
-#~ "%1</filename><nl/><nl/><emphasis strong='true'>This action cannot be "
-#~ "undone.</emphasis>"
+#~ "Do you really want to permanently delete this item?<nl/><nl/"
+#~ "><filename>%1</filename><nl/><nl/><emphasis strong='true'>This action "
+#~ "cannot be undone.</emphasis>"
 #~ msgstr ""
 #~ "ਕੀ ਤੁਸੀਂ ਇਹ ਚੀਜ਼ ਨੂੰ ਪੱਕੇ ਤੌਰ ਉੱਤੇ ਹਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?<nl/><filename>%1</filename><nl/"
 #~ "><nl/><emphasis strong='true'>ਇਹ ਕਾਰਵਾਈ ਵਾਪਸ ਨਹੀਂ ਲਈ ਜਾ ਸਕੇਗੀ।</emphasis>"

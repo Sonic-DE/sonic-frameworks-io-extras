@@ -89,8 +89,8 @@ msgstr "Означи ги делумно &подигнатите датотек�
 #| "will be removed once the transfer is complete.</p>"
 msgid ""
 "<p>Marks partially uploaded files through SMB, SFTP and other protocols.</"
-"p><p>When this option is enabled, partially uploaded files will have a \"."
-"part\" extension. This extension will be removed once the transfer is "
+"p><p>When this option is enabled, partially uploaded files will have a "
+"\".part\" extension. This extension will be removed once the transfer is "
 "complete.</p>"
 msgstr ""
 "<p>Ги означува делумно подигнатите FTP-датотеки.</p><p>Кога е избрана оваа "
@@ -1141,6 +1141,174 @@ msgstr ""
 msgid "Insert query placeholder"
 msgstr ""
 
+#: proxy/ui/main.qml:33
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Restart running applications to make these changes take effect for them."
+msgstr ""
+"Рестартирајте ги стартуваните апликации за овие промени да важат за нив."
+
+#: proxy/ui/main.qml:49
+#, kde-format
+msgctxt "@label"
+msgid "No proxy"
+msgstr "Без прокси"
+
+#: proxy/ui/main.qml:65
+#, kde-format
+msgctxt "@label"
+msgid "Detect proxy configuration automatically"
+msgstr "Автоматски откриј ја конфигурацијата на проксито"
+
+#: proxy/ui/main.qml:75
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Automatic Configuration, also known as Web Proxy Auto-Discovery (WPAD), is "
+"almost never the correct configuration. Enabling it when it is not required "
+"may slow down network access and make your network less secure. Your network "
+"administrator will know whether enabling it is required."
+msgstr ""
+"Автоматската конфигурација, позната и како Web Proxy Auto-Discovery (WPAD), "
+"речиси никогаш не е вистинската конфигурација. Ако се вклучи кога не е "
+"потребна, може да го забави пристапот до мрежата и да ја направи вашата "
+"мрежа помалку безбедна. Вашиот мрежен администратор ќе знае дали треба да се "
+"вклучи."
+
+#: proxy/ui/main.qml:83
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy auto-configuration URL"
+msgstr "Користи URL за автоматска конфигурација на прокси"
+
+#: proxy/ui/main.qml:104
+#, kde-format
+msgctxt "@label:button"
+msgid "Choose file…"
+msgstr "Избери датотека…"
+
+#: proxy/ui/main.qml:119
+#, kde-format
+msgctxt "@label"
+msgid "Use system proxy configuration"
+msgstr "Користи ја системската конфигурација на прокси"
+
+#: proxy/ui/main.qml:129
+#, kde-format
+msgctxt "@action:button"
+msgid "Auto-Detect"
+msgstr "Автоматско откривање"
+
+#: proxy/ui/main.qml:137
+#, kde-format
+msgctxt "@label"
+msgid "HTTP proxy:"
+msgstr "HTTP-прокси:"
+
+#: proxy/ui/main.qml:143
+#, kde-format
+msgctxt "@label"
+msgid "SSL proxy:"
+msgstr "SSL-прокси:"
+
+#: proxy/ui/main.qml:149
+#, kde-format
+msgctxt "@label"
+msgid "FTP proxy:"
+msgstr "FTP-прокси:"
+
+#: proxy/ui/main.qml:155
+#, kde-format
+msgctxt "@label"
+msgid "SOCKS proxy:"
+msgstr "SOCKS-прокси:"
+
+#: proxy/ui/main.qml:161 proxy/ui/main.qml:304
+#, kde-format
+msgctxt "@label"
+msgid "Exceptions:"
+msgstr "Исклучоци:"
+
+#: proxy/ui/main.qml:162 proxy/ui/main.qml:301
+#, kde-format
+msgctxt "@placeholder"
+msgid "Comma-separated list of IP addresses"
+msgstr "Листа на IP-адреси одделени со запирки"
+
+#: proxy/ui/main.qml:171
+#, kde-format
+msgctxt "@label"
+msgid "Show the value of the environment variables"
+msgstr "Прикажи ги вредностите на променливите на околината"
+
+#: proxy/ui/main.qml:178
+#, kde-format
+msgctxt "@label"
+msgid "Use manually-specified proxy configuration"
+msgstr "Користи рачно наведена конфигурација на прокси"
+
+#: proxy/ui/main.qml:196
+#, kde-format
+msgctxt "@title"
+msgid "HTTP Proxy"
+msgstr "HTTP-прокси"
+
+#: proxy/ui/main.qml:219
+#, kde-format
+msgctxt "@label"
+msgid "Use this proxy server for all protocols"
+msgstr "Користи го овој прокси-сервер за сите протоколи"
+
+#: proxy/ui/main.qml:233
+#, kde-format
+msgctxt "@title"
+msgid "SSL Proxy"
+msgstr "SSL-прокси"
+
+#: proxy/ui/main.qml:256
+#, kde-format
+msgctxt "@title"
+msgid "FTP Proxy"
+msgstr "FTP-прокси"
+
+#: proxy/ui/main.qml:279
+#, kde-format
+msgctxt "@title"
+msgid "SOCKS Proxy"
+msgstr "SOCKS-прокси"
+
+#: proxy/ui/main.qml:320
+#, kde-format
+msgctxt "@label"
+msgid "Use proxy settings only for addresses in the exceptions list"
+msgstr ""
+"Користи ги поставувањата за прокси само за адресите во листата на исклучоци"
+
+#: proxy/ui/main.qml:363
+#, kde-format
+msgctxt "@label"
+msgid "Url:"
+msgstr "URL:"
+
+#: proxy/ui/main.qml:387
+#, kde-format
+msgctxt "@label"
+msgid "Port:"
+msgstr "Порта:"
+
+#: proxy/ui/main.qml:410
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Open Proxy Auto-Configuration File"
+msgstr "Отвори датотека за автоматска конфигурација на прокси"
+
+#: proxy/ui/main.qml:411
+#, kde-format
+msgctxt "@label"
+msgid "Proxy auto-configuration files (*.pac)"
+msgstr "Датотеки за автоматска конфигурација на прокси (*.pac)"
+
 #, fuzzy
 #~| msgid "Default password:"
 #~ msgid "Search for Web search keywords"
@@ -1539,8 +1707,8 @@ msgstr ""
 
 #~ msgid ""
 #~ "<qt>\n"
-#~ "Enter the host or domain to which this policy applies, e.g. <b>www.kde."
-#~ "org</b> or <b>.kde.org</b>.\n"
+#~ "Enter the host or domain to which this policy applies, e.g. "
+#~ "<b>www.kde.org</b> or <b>.kde.org</b>.\n"
 #~ "</qt>"
 #~ msgstr ""
 #~ "<qt>\n"
@@ -2182,10 +2350,10 @@ msgstr ""
 #~| "party maintainer of this software by submitting a high quality bug "
 #~| "report. If the software is provided by a third party, please contact "
 #~| "them directly. Otherwise, first look to see if the same bug has been "
-#~| "submitted by someone else by searching at the <a href=\"http://bugs.kde."
-#~| "org/\">KDE bug reporting website</a>. If not, take note of the details "
-#~| "given above, and include them in your bug report, along with as many "
-#~| "other details as you think might help."
+#~| "submitted by someone else by searching at the <a href=\"http://"
+#~| "bugs.kde.org/\">KDE bug reporting website</a>. If not, take note of the "
+#~| "details given above, and include them in your bug report, along with as "
+#~| "many other details as you think might help."
 #~ msgid ""
 #~ "When all else fails, please consider helping the KDE team or the third "
 #~ "party maintainer of this software by submitting a high quality bug "
@@ -2326,8 +2494,8 @@ msgstr ""
 #~ msgstr ""
 #~ "<strong>У</strong>ниформниот <strong>Р</strong>есурсен <strong>Л</"
 #~ "strong>окатор (URL) којшто го внесовте не е правилно форматиран. Општо, "
-#~ "форматот на URL е следниот:<blockquote><strong>protocol://user:"
-#~ "password@www.example.org:port/folder/filename.extension?query=value</"
+#~ "форматот на URL е следниот:<blockquote><strong>protocol://"
+#~ "user:password@www.example.org:port/folder/filename.extension?query=value</"
 #~ "strong></blockquote>"
 
 #~ msgid "Unsupported Protocol %1"
@@ -2538,8 +2706,8 @@ msgstr ""
 #~ "This means that an attempt to enter (in other words, to open) the "
 #~ "requested folder <strong>%1</strong> was rejected."
 #~ msgstr ""
-#~ "Ова значи дека обидот да се влезе во (т.е. да се отвори) папката <strong>"
-#~ "%1</strong> беше одбиен."
+#~ "Ова значи дека обидот да се влезе во (т.е. да се отвори) папката "
+#~ "<strong>%1</strong> беше одбиен."
 
 #~ msgid "Folder Listing Unavailable"
 #~ msgstr "Не е достапна листа на папката"
@@ -2592,8 +2760,8 @@ msgstr ""
 #~ msgid ""
 #~ "UNIX environments are commonly able to link a file or folder to a "
 #~ "separate name and/or location. During the requested copy operation, KDE "
-#~ "detected a link or series of links that results in an infinite loop - i."
-#~ "e. the file was (perhaps in a roundabout way) linked to itself."
+#~ "detected a link or series of links that results in an infinite loop - "
+#~ "i.e. the file was (perhaps in a roundabout way) linked to itself."
 #~ msgstr ""
 #~ "Околините UNIX се во можност да поврзат датотека или папка во одделно име "
 #~ "односно локација. За време на операцијата копирање, KDE откри врска или "
@@ -2971,9 +3139,9 @@ msgstr ""
 #~ "strong>, an Unknown Host error was encountered. An unknown host error "
 #~ "indicates that the requested name could not be located on the Internet."
 #~ msgstr ""
-#~ "При преземањето на информацијата за зададениот прокси компјутер <strong>"
-#~ "%1</strong>, се појави грешка „Непознат сервер“. Оваа грешка укажува на "
-#~ "тоа дека бараното име не можеше да биде пронајдено на Интернет."
+#~ "При преземањето на информацијата за зададениот прокси компјутер "
+#~ "<strong>%1</strong>, се појави грешка „Непознат сервер“. Оваа грешка "
+#~ "укажува на тоа дека бараното име не можеше да биде пронајдено на Интернет."
 
 #~ msgid ""
 #~ "There may have been a problem with your network configuration, "
@@ -3002,11 +3170,13 @@ msgstr ""
 
 #, fuzzy
 #~| msgid ""
-#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://bugs.kde."
-#~| "org/</a> to inform the KDE team of the unsupported authentication method."
+#~| "Please file a bug at <a href=\"http://bugs.kde.org/\">http://"
+#~| "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~| "authentication method."
 #~ msgid ""
-#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://bugs.kde."
-#~ "org/</a> to inform the KDE team of the unsupported authentication method."
+#~ "Please file a bug at <a href=\"https://bugs.kde.org/\">https://"
+#~ "bugs.kde.org/</a> to inform the KDE team of the unsupported "
+#~ "authentication method."
 #~ msgstr ""
 #~ "Ве молиме испратете извештај за бубачка на <a  href=\"http://bugs.kde.org/"
 #~ "\">http://bugs.kde.org/</a> за да го информирате тимот на KDE за "
@@ -3127,11 +3297,11 @@ msgstr ""
 #~ msgstr "Не можам да ја преименувам привремената датотека"
 
 #~ msgid ""
-#~ "The requested operation required the creation of a temporary file <strong>"
-#~ "%1</strong>, however it could not be created."
+#~ "The requested operation required the creation of a temporary file "
+#~ "<strong>%1</strong>, however it could not be created."
 #~ msgstr ""
-#~ "Бараната операција наложуваше создавање на привремената датотека <strong>"
-#~ "%1</strong>, но таа не можеше да биде создадена."
+#~ "Бараната операција наложуваше создавање на привремената датотека "
+#~ "<strong>%1</strong>, но таа не можеше да биде создадена."
 
 #~ msgid "Could Not Create Link"
 #~ msgstr "Не можам да создадам врска"
@@ -3632,9 +3802,9 @@ msgstr ""
 
 #~ msgid ""
 #~ "<qt>This is the location associated with the entry. Any valid URL may be "
-#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://ftp."
-#~ "kde.org/pub/kde/stable<br /><br />By clicking on the button next to the "
-#~ "text edit box you can browse to an appropriate URL.</qt>"
+#~ "used. For example:<br /><br />%1<br />http://www.kde.org<br />ftp://"
+#~ "ftp.kde.org/pub/kde/stable<br /><br />By clicking on the button next to "
+#~ "the text edit box you can browse to an appropriate URL.</qt>"
 #~ msgstr ""
 #~ "<qt>Ова е локацијата поврзана со елементот. Може да се користи кој било "
 #~ "валиден URL. На пример:<br /><br />%1<br />http://www.kde.org<br />ftp://"
@@ -7154,8 +7324,8 @@ msgstr ""
 #~| "instead, use the top level address of a site to make generic matches; "
 #~| "for example, if you want all KDE sites to receive a fake browser "
 #~| "identification, you would enter <code>.kde.org</code> - the fake "
-#~| "identity would then be sent to any KDE site that ends with <code>kde."
-#~| "org</code>.\n"
+#~| "identity would then be sent to any KDE site that ends with "
+#~| "<code>kde.org</code>.\n"
 #~| "</qt>"
 #~ msgid ""
 #~ "<qt>\n"
@@ -7681,8 +7851,8 @@ msgstr ""
 #~ "\">bookmarks:/</a>.</p>"
 #~ msgstr ""
 #~ "<h1>Мои обележувачи</h1><p>Овој модул Ви овозможува да ја конфигурирате "
-#~ "домашната страница со обележувачи.</p><p>Страницата е достапна на <a href="
-#~ "\"bookmarks:/\">bookmarks:/</a>.</p>"
+#~ "домашната страница со обележувачи.</p><p>Страницата е достапна на <a "
+#~ "href=\"bookmarks:/\">bookmarks:/</a>.</p>"
 
 #~ msgid ""
 #~ "If this option is unchecked, bookmarks at the root of the hierarchy (not "
@@ -7939,8 +8109,9 @@ msgstr ""
 #~ msgid ""
 #~ "<qt>Enter a valid address or URL.<br /><br /><b><u>NOTE:</u></b> Wildcard "
 #~ "matching such as <code>*.kde.org</code> is not supported. If you want to "
-#~ "match any host in the <code>.kde.org</code> domain, e.g. <code>printing."
-#~ "kde.org</code>, then simply enter <code>.kde.org</code>.</qt>"
+#~ "match any host in the <code>.kde.org</code> domain, e.g. "
+#~ "<code>printing.kde.org</code>, then simply enter <code>.kde.org</code>.</"
+#~ "qt>"
 #~ msgstr ""
 #~ "<qt>Внесете валидна адреса или URL.<br /><br /><b><u>ЗАБЕЛЕШКА:</u></b> "
 #~ "Користењето џокер-знаци како <code>*.kde.org</code> не е поддржано. Ако "
@@ -8140,9 +8311,9 @@ msgstr ""
 #~ "are actually offered by the host. <i>Never</i> means that you will never "
 #~ "have the links to the services. In both cases you will not contact the "
 #~ "host, so nobody will ever regard you as an attacker.<br /><br />More "
-#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-home."
-#~ "sourceforge.net\">the LISa Homepage</a> or contact Alexander Neundorf &lt;"
-#~ "<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
+#~ "information about <b>LISa</b> can be found at <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">the LISa Homepage</a> or contact Alexander "
+#~ "Neundorf &lt;<a href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 #~ msgstr ""
 #~ "<h1>Прелистување на локалната мрежа</h1>Тука може да го наместите вашето "
 #~ "<b>„Мрежно соседство“</b>. Може да го користите или даемонот LISa и lan:/ "
@@ -8155,10 +8326,10 @@ msgstr ""
 #~ "понудени од серверот. <i>Никогаш</i> значи дека вие никогаш нема да ги "
 #~ "гледате врските до сервисите. Во двата случаи нема да контактирате со "
 #~ "серверот и така никој нема да ве смета за напаѓач. <br /><br />Повеќе "
-#~ "информации за <b>LISa</b> може да се најдат на <a href=\"http://lisa-home."
-#~ "sourceforge.net\">домашната страница на LISa </a> или може да "
-#~ "контактирате со Alexander Neundorf &lt;<a href=\"mailto:neundorf@kde.org"
-#~ "\">neundorf@kde.org</a>&gt;."
+#~ "информации за <b>LISa</b> може да се најдат на <a href=\"http://lisa-"
+#~ "home.sourceforge.net\">домашната страница на LISa </a> или може да "
+#~ "контактирате со Alexander Neundorf &lt;<a "
+#~ "href=\"mailto:neundorf@kde.org\">neundorf@kde.org</a>&gt;."
 
 #~ msgid "&Windows Shares"
 #~ msgstr "Делени со &Виндоуз"
