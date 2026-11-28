@@ -8,7 +8,7 @@ Sonic Frameworks IO Extras lets SonicDE apps reach more places and file types, s
 
 ## 26.08.2 (2026-10-20)
 
-- Behind the scenes: version updates.
+No SonicDE-specific changes in this release; it brings the package up to date with upstream.
 
 ## 26.08.0 (2026-08-11)
 
