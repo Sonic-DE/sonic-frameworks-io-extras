@@ -551,6 +551,10 @@ QImage ThumbnailProtocol::thumbForDirectory(const QString &directory)
 
     const int extent = qMin(m_width, m_height);
     QPixmap folder = QIcon::fromTheme(item.iconName()).pixmap(QSize(extent, extent), m_devicePixelRatio);
+    // No folder icon in the theme: nothing to draw the previews on
+    if (folder.isNull()) {
+        return QImage();
+    }
 
     // Scale up base icon to ensure overlays are rendered with
     // the best quality possible even for low-res custom folder icons
