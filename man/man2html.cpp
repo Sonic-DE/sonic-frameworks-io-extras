@@ -1871,6 +1871,7 @@ static char *scan_escape_direct(char *c, QByteArray &cstr)
     case 'l':
         cstr = "<HR>";
         curpos = 0;
+        [[fallthrough]];
     case 'b':
     case 'v':
     case 'x':
@@ -2482,6 +2483,7 @@ static char *scan_table(char *c)
                 case '^':
                     if (prev->has(ti1))
                         prev->at(ti1).rowspan = currow->at(ti1).rowspan + 1;
+                    [[fallthrough]];
                 default:
                     if (ti2 < 0)
                         ti2 = ti;
@@ -2523,6 +2525,7 @@ static char *scan_table(char *c)
                 switch (currow->at(curfield).align) {
                 case 'N':
                     currow->at(curfield).space += 4;
+                    [[fallthrough]];
                 case 'R':
                     out_html(" ALIGN=right");
                     break;

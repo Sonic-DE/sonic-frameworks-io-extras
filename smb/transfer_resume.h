@@ -157,8 +157,8 @@ Q_REQUIRED_RESULT std::variant<TransferContext, WorkerResult> shouldResume(const
 // completed. Destination should be closed. isError is the potential error state. When isError is true,
 // the partial file may get discarded (depending on it existing and having an insufficient size).
 // The return value is true when an error has occurred. When isError was true this can only ever return true.
-template<typename ResumeIO, typename WorkerInterface>
-Q_REQUIRED_RESULT WorkerResult concludeResumeHasError(const WorkerResult &result, const TransferContext &resume, WorkerInterface *worker)
+template <typename ResumeIO, typename WorkerInterface>
+Q_REQUIRED_RESULT WorkerResult concludeResumeHasError(const WorkerResult& result, const TransferContext& resume, WorkerInterface* /*worker*/)
 {
     qDebug() << "concluding" << resume.destination << resume.partDestination << resume.completeDestination;
 

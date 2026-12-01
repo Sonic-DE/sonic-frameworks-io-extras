@@ -80,7 +80,7 @@ void FileItemLinkingPluginActionLoader::run()
 
                 QStringList escapedFiles;
                 QSqlField field;
-                field.setType(QVariant::String);
+                field.setMetaType(QMetaType::fromType<QString>());
 
                 const auto urlList = items.urlList();
                 for (const auto &item : urlList) {

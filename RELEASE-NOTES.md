@@ -6,7 +6,7 @@ Sonic Frameworks IO Extras lets SonicDE apps reach more places and file types, s
 
 - Searching by file name is much faster when `fd` is installed, and searching everywhere answers almost at once from your distribution's `locate` database when it keeps one up to date. Without them, search works as before.
 - Watching network shares no longer goes wrong when a shared printer's address comes along.
-- Behind the scenes: the search worker logs through SonicDE's own logging.
+- Behind the scenes: the search worker logs through SonicDE's own logging, and the package builds without compiler warnings.
 
 ## 26.08.3 (2026-11-10)
 

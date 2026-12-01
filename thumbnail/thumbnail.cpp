@@ -532,8 +532,8 @@ QImage ThumbnailProtocol::thumbForDirectory(const QString &directory)
     KFileItem item(QUrl::fromLocalFile(directory));
 
     const KConfigGroup globalConfig(KSharedConfig::openConfig(), QStringLiteral("PreviewSettings"));
-    m_maxFileSize = !item.isSlow() ? globalConfig.readEntry("MaximumSize", std::numeric_limits<KIO::filesize_t>::max())
-                                       : globalConfig.readEntry<KIO::filesize_t>("MaximumRemoteSize", 0);
+    m_maxFileSize = !item.isOnRemoteStorage() ? globalConfig.readEntry("MaximumSize", std::numeric_limits<KIO::filesize_t>::max())
+                                              : globalConfig.readEntry<KIO::filesize_t>("MaximumRemoteSize", 0);
 
     if (m_propagationDirectories.isEmpty()) {
         // Directories that the directory preview will be propagated into if there is no direct sub-directories

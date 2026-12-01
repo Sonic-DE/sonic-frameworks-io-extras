@@ -293,7 +293,7 @@ FilterOptions::FilterOptions(QObject *parent, const KPluginMetaData &data)
     connect(m_dlg.lvSearchProviders, &QAbstractItemView::doubleClicked, this, &FilterOptions::changeSearchProvider);
     connect(m_dlg.searchLineEdit, &QLineEdit::textEdited, searchProviderModel, &QSortFilterProxyModel::setFilterFixedString);
 
-    connect(m_dlg.lbQuickHelp, &QLabel::linkActivated, this, [this](const QString &link) {
+    connect(m_dlg.lbQuickHelp, &QLabel::linkActivated, this, [this](const QString&) {
         QToolTip::showText(QCursor::pos(),
                            xi18nc("@info:whatsthis",
                                   "<para>Web search keywords allow you to quickly search or look up words on the Internet. "
