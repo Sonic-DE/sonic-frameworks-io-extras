@@ -148,6 +148,7 @@ private:
         case SMBURLTYPE_UNKNOWN:
         case SMBURLTYPE_ENTIRE_NETWORK:
         case SMBURLTYPE_WORKGROUP_OR_SERVER:
+        case SMBURLTYPE_PRINTER:
             return false;
         case SMBURLTYPE_SHARE_OR_PATH:
             return true;
