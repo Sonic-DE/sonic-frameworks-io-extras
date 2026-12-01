@@ -134,9 +134,18 @@ private:
 
     /**
      * @brief Searches the directory using external tools if available.
+     * @param script The helper script in kio_filenamesearch/ (kio-filenamesearch-grep or -find).
+     * @param arguments The script's arguments after "--run" and the pattern.
      * @return ERR_UNSUPPORTED_ACTION if the external tool is not available. Otherwise, the result of the search.
      */
-    KIO::WorkerResult searchDirWithExternalTool(const QUrl &dirUrl, const QRegularExpression &regex);
+    KIO::WorkerResult searchDirWithExternalTool(const QUrl& dirUrl, const QRegularExpression& regex, const QString& script, const QStringList& arguments = {});
+
+    /**
+     * @brief Searches every file name through the system's locate database, for "search everywhere".
+     * Only used for a plain search term and a database updated within the last two days.
+     * @return ERR_UNSUPPORTED_ACTION if no usable database exists. Otherwise, the result of the search.
+     */
+    KIO::WorkerResult searchWithLocate(const QString& term, const QRegularExpression& regex, SearchOptions options);
 
 #endif // !defined(Q_OS_WIN32)
 };

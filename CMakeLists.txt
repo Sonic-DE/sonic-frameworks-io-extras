@@ -48,6 +48,7 @@ find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS
     Solid
     SyntaxHighlighting
 )
+find_package(SonicLogging ${KF_MIN_VERSION} CONFIG REQUIRED)
 
 if(BUILD_KCMS)
     find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS KCMUtils)

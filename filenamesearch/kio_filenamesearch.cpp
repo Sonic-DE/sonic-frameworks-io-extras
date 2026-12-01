@@ -9,7 +9,10 @@
 #include "kio_filenamesearch_p.h"
 #include "udsentry_compat.h"
 
-#include "kio_filenamesearch_debug.h"
+#include <Sonic/Logging/Logging>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.io-extras.filenamesearch")
+SONIC_LOGGING_AUTO_INSTALL()
 
 #include <KFileItem>
 #include <KIO/FileCopyJob>
@@ -17,8 +20,12 @@
 #include <KLocalizedString>
 
 #include <QCoreApplication>
+#include <cerrno>
+
 #include <QDBusInterface>
+#include <QDateTime>
 #include <QDir>
+#include <QFileInfo>
 #include <QMimeDatabase>
 #include <QProcess>
 #include <QRegularExpression>
@@ -424,9 +431,9 @@ QStringList FileNameSearchProtocol::splitWordList(const QString pattern)
     //  Spaces are replaced by the regex "\s+" when within quoted phrases,
     //  and as separators otherwise.
 
-    //  The handling of underscores mimics Baloo, where they are treated
-    //  as word separators. A search for Adventures_in_Wonderland works as
-    //  if it is a quoted phrase "Adventures in Wonderland".
+    //  Underscores are treated as word separators: a search for
+    //  Adventures_in_Wonderland works as if it is a quoted phrase
+    //  "Adventures in Wonderland".
 
     QStringList wordList;
     QString escapedPattern = escapeApostrophes(pattern);
@@ -536,8 +543,8 @@ KIO::WorkerResult FileNameSearchProtocol::listDir(const QUrl &url)
 
     //  Check the split up list of search terms or expressions to see whether they are valid.
 
-    auto invalidRegex = [](const QString &search, QString errorString) {
-        qCWarning(KIO_FILENAMESEARCH) << "Invalid QRegularExpression/PCRE search pattern:" << search;
+    auto invalidRegex = [](const QString& search, QString errorString) {
+        sonicWarning() << "Invalid QRegularExpression/PCRE search pattern:" << search;
         errorString[0] = errorString[0].toUpper();
         return KIO::WorkerResult::fail(KIO::ERR_WORKER_DEFINED,
                                        i18nc("@info:status", "Invalid search query: '%1'\nExpected a regular expression: %2", search, errorString));
@@ -556,17 +563,45 @@ KIO::WorkerResult FileNameSearchProtocol::listDir(const QUrl &url)
         && dirUrl.isLocalFile()) {
         const QRegularExpression regex(search, QRegularExpression::CaseInsensitiveOption);
         if (regex.isValid()) {
-            KIO::WorkerResult result = searchDirWithExternalTool(dirUrl, regex);
+            KIO::WorkerResult result = searchDirWithExternalTool(dirUrl, regex, QStringLiteral("kio-filenamesearch-grep"));
             if (result.error() == KIO::ERR_UNSUPPORTED_ACTION) {
                 if (srcs.testFlag(SearchSrc::Internal)) {
-                    qCDebug(KIO_FILENAMESEARCH) << "External tool not available. Fall back to KIO.";
+                    sonicDebug() << "External tool not available. Fall back to KIO.";
                 } else {
-                    qCDebug(KIO_FILENAMESEARCH) << "External tool not available. Test fails.";
+                    sonicDebug() << "External tool not available. Test fails.";
                     return KIO::WorkerResult::fail(KIO::ERR_CANNOT_LAUNCH_PROCESS, QStringLiteral("External tool not available"));
                 }
             } else {
                 return result;
             }
+        }
+    }
+
+    // Name searches: the locate database for "everywhere", then a fast external walker. Both apply hidden
+    // files and folders together, so a search wanting only one of them uses the built-in walk.
+    const bool hiddenFiles = options.testFlag(SearchOption::IncludeHiddenFiles);
+    const bool hiddenFolders = options.testFlag(SearchOption::IncludeHiddenFolders);
+    if (srcs.testFlag(SearchSrc::External) && !options.testFlag(SearchOption::SearchContent)
+        && (syntax == SearchSyntax::Phrase || syntax == SearchSyntax::Regex) && dirUrl.isLocalFile() && hiddenFiles == hiddenFolders) {
+        const QRegularExpression regex(search, QRegularExpression::CaseInsensitiveOption);
+        if (regex.isValid()) {
+            KIO::WorkerResult result = KIO::WorkerResult::fail(KIO::ERR_UNSUPPORTED_ACTION);
+            if (QDir::cleanPath(dirUrl.toLocalFile()) == QLatin1String("/")) {
+                result = searchWithLocate(urlQuery.queryItemValue(QStringLiteral("search"), QUrl::FullyDecoded).trimmed(), regex, options);
+            }
+            if (result.error() == KIO::ERR_UNSUPPORTED_ACTION) {
+                result = searchDirWithExternalTool(dirUrl, regex, QStringLiteral("kio-filenamesearch-find"), {hiddenFiles ? QStringLiteral("yes") : QStringLiteral("no")});
+            }
+            if (result.error() == 0) {
+                return result;
+            }
+            // The external regular expression dialect differs a little, so any failure retries with the built-in search.
+            if (!srcs.testFlag(SearchSrc::Internal)) {
+                return result.error() == KIO::ERR_UNSUPPORTED_ACTION
+                    ? KIO::WorkerResult::fail(KIO::ERR_CANNOT_LAUNCH_PROCESS, QStringLiteral("External tool not available"))
+                    : result;
+            }
+            sonicDebug() << "External name search not used:" << result.error() << result.errorString() << "Fall back to KIO.";
         }
     }
 #endif
@@ -631,7 +666,7 @@ void FileNameSearchProtocol::searchDir(const QUrl &dirUrl,
 
     connect(listJob, &KIO::ListJob::entries, this, [&](KJob *, const KIO::UDSEntryList &list) {
         if (listJob->error()) {
-            qCWarning(KIO_FILENAMESEARCH) << "Searching failed:" << listJob->errorText();
+            sonicWarning() << "Searching failed:" << listJob->errorText();
             return;
         }
 
@@ -713,53 +748,67 @@ void FileNameSearchProtocol::searchDir(const QUrl &dirUrl,
 
 #if !defined(Q_OS_WIN32)
 
-KIO::WorkerResult FileNameSearchProtocol::searchDirWithExternalTool(const QUrl &dirUrl, const QRegularExpression &regex)
+// An entry for a local search result, with the type, size, permissions and date a view needs to show it.
+static KIO::UDSEntry localResultEntry(const QString& fullPath, const QUrl& url)
 {
-    qCDebug(KIO_FILENAMESEARCH) << "searchDirWithExternalTool dir:" << dirUrl << "pattern:" << regex.pattern();
+    KIO::UDSEntry uds;
+    const QString fileName = url.fileName();
+    KIOExtras::insertStrings(uds,
+        {
+            {KIO::UDSEntry::UDS_NAME, fileName},
+            {KIO::UDSEntry::UDS_DISPLAY_NAME, fileName},
+            {KIO::UDSEntry::UDS_URL, url.url()},
+            {KIO::UDSEntry::UDS_LOCAL_PATH, fullPath},
+        });
+    QT_STATBUF buf;
+    if (QT_STAT(QFile::encodeName(fullPath).constData(), &buf) == 0) {
+        uds.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, buf.st_mode & QT_STAT_MASK);
+        uds.fastInsert(KIO::UDSEntry::UDS_ACCESS, buf.st_mode & 07777);
+        uds.fastInsert(KIO::UDSEntry::UDS_SIZE, buf.st_size);
+        uds.fastInsert(KIO::UDSEntry::UDS_MODIFICATION_TIME, buf.st_mtime);
+    }
+    return uds;
+}
 
-    const QString programName = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("kio_filenamesearch/kio-filenamesearch-grep"));
+KIO::WorkerResult
+FileNameSearchProtocol::searchDirWithExternalTool(const QUrl& dirUrl, const QRegularExpression& regex, const QString& script, const QStringList& arguments)
+{
+    sonicDebug() << "searchDirWithExternalTool dir:" << dirUrl << "script:" << script << "pattern:" << regex.pattern();
+
+    const QString scriptPath = QStringLiteral("kio_filenamesearch/") + script;
+    const QString programName = QStandardPaths::locate(QStandardPaths::GenericDataLocation, scriptPath);
     if (programName.isEmpty()) {
-        const QString message = QStringLiteral("kio_filenamesearch/kio-filenamesearch-grep not found in ")
-            + QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation).join(QLatin1Char(':'));
-        qCWarning(KIO_FILENAMESEARCH) << message;
+        const QString message = scriptPath + QStringLiteral(" not found in ") + QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation).join(QLatin1Char(':'));
+        sonicWarning() << message;
         return KIO::WorkerResult::fail(KIO::ERR_CANNOT_LAUNCH_PROCESS, message);
     }
 
     QProcess process;
     process.setProgram(programName);
     process.setWorkingDirectory(dirUrl.toLocalFile());
-    process.setArguments({QStringLiteral("--run"), regex.pattern()});
+    process.setArguments(QStringList{QStringLiteral("--run"), regex.pattern()} + arguments);
 
-    qCDebug(KIO_FILENAMESEARCH) << "Start" << process.program() << "args:" << process.arguments() << "in:" << process.workingDirectory();
+    sonicDebug() << "Start" << process.program() << "args:" << process.arguments() << "in:" << process.workingDirectory();
     process.start(QIODeviceBase::ReadWrite | QIODeviceBase::Unbuffered);
     if (!process.waitForStarted()) {
-        qCWarning(KIO_FILENAMESEARCH) << programName << "failed to start:" << process.errorString();
+        sonicWarning() << programName << "failed to start:" << process.errorString();
         return KIO::WorkerResult::fail(KIO::ERR_CANNOT_LAUNCH_PROCESS, QStringLiteral("%1: %2").arg(programName, process.errorString()));
     }
     // Explicitly close the write channel, to avoid some tools waiting for input (e.g. ripgrep, when no path is given on cmdline)
     process.closeWriteChannel();
-    qCDebug(KIO_FILENAMESEARCH) << "Close STDIN.";
+    sonicDebug() << "Close STDIN.";
 
     QDir rootDir(dirUrl.path());
     QUrl url(dirUrl);
     QByteArray output;
     const char sep = '\0';
 
-    auto sendMatch = [this, &rootDir, &url](const QString &result) {
-        qCDebug(KIO_FILENAMESEARCH) << "RESULT:" << result;
+    auto sendMatch = [this, &rootDir, &url](const QString& result) {
+        sonicDebug() << "RESULT:" << result;
         QString relativePath = rootDir.cleanPath(result);
         QString fullPath = rootDir.filePath(relativePath);
         url.setPath(fullPath);
-        KIO::UDSEntry uds;
-        const QString fileName = url.fileName();
-        KIOExtras::insertStrings(uds,
-                                 {
-                                     {KIO::UDSEntry::UDS_NAME, fileName},
-                                     {KIO::UDSEntry::UDS_DISPLAY_NAME, fileName},
-                                     {KIO::UDSEntry::UDS_URL, url.url()},
-                                     {KIO::UDSEntry::UDS_LOCAL_PATH, fullPath},
-                                 });
-        listEntry(uds);
+        listEntry(localResultEntry(fullPath, url));
     };
 
     do {
@@ -767,7 +816,7 @@ KIO::WorkerResult FileNameSearchProtocol::searchDirWithExternalTool(const QUrl &
             continue;
         }
         output.append(process.readAllStandardOutput());
-        qCDebug(KIO_FILENAMESEARCH) << "STDOUT:" << output;
+        sonicDebug() << "STDOUT:" << output;
         int begin = 0;
         while (begin < output.size()) {
             const int end = output.indexOf(sep, begin);
@@ -791,40 +840,144 @@ KIO::WorkerResult FileNameSearchProtocol::searchDirWithExternalTool(const QUrl &
     } while (process.state() == QProcess::Running);
 
     if (!output.isEmpty()) {
-        qCDebug(KIO_FILENAMESEARCH) << "STDOUT:" << output;
+        sonicDebug() << "STDOUT:" << output;
         QString s = QString::fromUtf8(output);
         sendMatch(s);
     }
 
     const QString errors = QString::fromLocal8Bit(process.readAllStandardError()).trimmed();
     if (!errors.isEmpty()) {
-        qCWarning(KIO_FILENAMESEARCH) << "STDERR:" << errors;
+        sonicWarning() << "STDERR:" << errors;
     }
 
     const int code = process.exitCode();
-    qCDebug(KIO_FILENAMESEARCH) << programName << "stopped. Exit code:" << code;
+    sonicDebug() << programName << "stopped. Exit code:" << code;
 
     if (process.exitStatus() == QProcess::CrashExit) {
-        qCWarning(KIO_FILENAMESEARCH) << "Crash exit:" << process.errorString();
+        sonicWarning() << "Crash exit:" << process.errorString();
         return KIO::WorkerResult::fail(KIO::ERR_UNKNOWN, QStringLiteral("%1: %2").arg(programName, process.errorString()));
     } else {
         if (code == 127) {
-            qCDebug(KIO_FILENAMESEARCH) << "Search tool not found.";
+            sonicDebug() << "Search tool not found.";
             return KIO::WorkerResult::fail(KIO::ERR_UNSUPPORTED_ACTION);
         }
         if (code == 0 || errors.isEmpty()) {
             // `rg` returns 1 when no match, and 2 when it encounters broken links or no permission to read
             // a file, even if we suppressed the error message with `--no-messages`. We don't want to fail
             // in these cases.
-            qCDebug(KIO_FILENAMESEARCH) << "Search success.";
+            sonicDebug() << "Search success.";
             return KIO::WorkerResult::pass();
         } else {
-            qCWarning(KIO_FILENAMESEARCH) << "Search failed. " << process.errorString();
+            sonicWarning() << "Search failed. " << process.errorString();
             return KIO::WorkerResult::fail(
                 KIO::ERR_UNKNOWN,
                 i18nc("@info:%1 is the program used to do the search", "%1 failed, exit code: %2, error messages: %3", programName, code, errors));
         }
     }
+}
+
+KIO::WorkerResult FileNameSearchProtocol::searchWithLocate(const QString& term, const QRegularExpression& regex, SearchOptions options)
+{
+    // locate matches its own pattern syntax against whole paths, so only a plain term is handed to it;
+    // the regular expression then checks each result's file name as the built-in search would.
+    static const QRegularExpression special(QStringLiteral("[.^$*+?()\\[\\]{}|\\\\]"));
+    if (term.isEmpty() || term.contains(special)) {
+        return KIO::WorkerResult::fail(KIO::ERR_UNSUPPORTED_ACTION);
+    }
+
+    struct Database {
+        QLatin1StringView program;
+        QLatin1StringView path;
+    };
+    static const Database databases[] = {
+        {QLatin1StringView("plocate"), QLatin1StringView("/var/lib/plocate/plocate.db")},
+        {QLatin1StringView("locate"), QLatin1StringView("/var/lib/plocate/plocate.db")},
+        {QLatin1StringView("locate"), QLatin1StringView("/var/lib/mlocate/mlocate.db")},
+        {QLatin1StringView("locate"), QLatin1StringView("/var/db/locate.database")},
+    };
+    constexpr qint64 maxDatabaseAge = 2 * 24 * 60 * 60;
+    QString program;
+    for (const Database& database : databases) {
+        // mlocate keeps its database where only its setgid locate can look, so its age is unknown
+        // to us; that case trusts the distribution's daily update.
+        QT_STATBUF buf;
+        if (QT_STAT(database.path.data(), &buf) != 0) {
+            if (errno != EACCES) {
+                continue;
+            }
+        } else if (QDateTime::fromSecsSinceEpoch(buf.st_mtime).secsTo(QDateTime::currentDateTime()) > maxDatabaseAge) {
+            continue;
+        }
+        program = QStandardPaths::findExecutable(database.program);
+        if (!program.isEmpty()) {
+            break;
+        }
+    }
+    if (program.isEmpty()) {
+        sonicDebug() << "No locate database updated within the last two days.";
+        return KIO::WorkerResult::fail(KIO::ERR_UNSUPPORTED_ACTION);
+    }
+
+    QProcess process;
+    process.setProgram(program);
+    process.setArguments({QStringLiteral("-0"), QStringLiteral("-i"), QStringLiteral("--"), term});
+    process.start(QIODeviceBase::ReadOnly);
+    if (!process.waitForStarted()) {
+        sonicWarning() << program << "failed to start:" << process.errorString();
+        return KIO::WorkerResult::fail(KIO::ERR_UNSUPPORTED_ACTION);
+    }
+
+    const bool includeHidden = options.testFlag(SearchOption::IncludeHiddenFiles);
+    auto sendMatch = [this, &regex, includeHidden](const QByteArray& line) {
+        const QString path = QFile::decodeName(line);
+        for (const auto dir : {QLatin1String("/dev/"), QLatin1String("/proc/"), QLatin1String("/sys/")}) {
+            if (path.startsWith(dir)) {
+                return;
+            }
+        }
+        const QString fileName = path.section(QLatin1Char('/'), -1);
+        if (!regex.match(fileName).hasMatch() || (!includeHidden && path.contains(QLatin1String("/.")))) {
+            return;
+        }
+        // The database can be a day old: leave out files that are gone.
+        QT_STATBUF buf;
+        if (QT_LSTAT(QFile::encodeName(path).constData(), &buf) != 0) {
+            return;
+        }
+        listEntry(localResultEntry(path, QUrl::fromLocalFile(path)));
+    };
+
+    QByteArray output;
+    while (process.state() == QProcess::Running || process.bytesAvailable() > 0) {
+        if (wasKilled()) {
+            process.kill();
+            process.waitForFinished();
+            return KIO::WorkerResult::pass();
+        }
+        if (process.bytesAvailable() == 0 && !process.waitForReadyRead(100)) {
+            continue;
+        }
+        output.append(process.readAllStandardOutput());
+        qsizetype begin = 0;
+        for (qsizetype end = output.indexOf('\0', begin); end >= 0; end = output.indexOf('\0', begin)) {
+            if (end > begin) {
+                sendMatch(output.mid(begin, end - begin));
+            }
+            begin = end + 1;
+        }
+        output.remove(0, begin);
+    }
+    if (!output.isEmpty()) {
+        sendMatch(output);
+    }
+
+    // locate exits with 1 when nothing matches; only a message on STDERR means it failed.
+    const QString errors = QString::fromLocal8Bit(process.readAllStandardError()).trimmed();
+    if (process.exitStatus() == QProcess::CrashExit || (process.exitCode() != 0 && !errors.isEmpty())) {
+        sonicWarning() << program << "failed:" << errors;
+        return KIO::WorkerResult::fail(KIO::ERR_UNSUPPORTED_ACTION);
+    }
+    return KIO::WorkerResult::pass();
 }
 
 #endif // !defined(Q_OS_WIN32)
@@ -834,7 +987,7 @@ extern "C" int Q_DECL_EXPORT kdemain(int argc, char **argv)
     QCoreApplication app(argc, argv);
 
     if (argc != 4) {
-        qCDebug(KIO_FILENAMESEARCH) << "Usage: kio_filenamesearch protocol domain-socket1 domain-socket2";
+        sonicDebug() << "Usage: kio_filenamesearch protocol domain-socket1 domain-socket2";
         return -1;
     }
 

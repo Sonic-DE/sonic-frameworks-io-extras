@@ -1,0 +1,80 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 SonicDE contributors
+# SPDX-License-Identifier: GPL-2.0-or-later
+set -ef
+
+# Searches file and folder names below the current directory with a fast external tool.
+# The same contract as kio-filenamesearch-grep:
+#
+# 1. When no external search program (`fd`, called `fdfind` on Debian) is installed,
+#    exit with status 127; the search then uses its slower built-in code.
+# 2. STDOUT only contains paths separated by '\0', absolute or relative to the
+#    current directory.
+# 3. A search succeeds when the exit code is 0 or STDERR is empty.
+# 4. Any other failure exits non-zero with a message on STDERR; the search then
+#    falls back to its built-in code.
+#
+# Usage: kio-filenamesearch-find --check
+#        kio-filenamesearch-find --run REGEX HIDDEN
+# HIDDEN is "yes" to include hidden files and folders, "no" otherwise.
+
+find_tool() {
+    for tool in fd fdfind; do
+        if "$tool" --version 2>/dev/null | grep -q '^fd'; then
+            echo "$tool"
+            return 0
+        fi
+    done
+    return 1
+}
+
+case $1 in
+    --check)
+        find_tool >/dev/null || exit 127
+        ;;
+
+    --run)
+        TOOL=$(find_tool) || exit 127
+
+        # These options are required for the search to work: match the regular expression
+        # against file names, case-insensitively, and print '\0'-separated paths.
+        REQUIRED_OPTIONS="--regex --ignore-case --print0 --color never"
+
+        # You can modify these options.
+        # --follow:    Follow symlinks.
+        # --no-ignore: Don't respect .gitignore/.ignore settings.
+        # --threads N: Limit the number of threads (the default uses all cores).
+        OPTIONS="--follow --no-ignore"
+        if [ "$3" = "yes" ]; then
+            OPTIONS="$OPTIONS --hidden"
+        fi
+
+        # Never descend into /dev, /proc or /sys.
+        PWD=$(pwd)
+        case $PWD in
+            ("/dev"|"/proc"|"/sys")
+                echo "Invalid directory:" "$PWD" 1>&2
+                exit 1;;
+            ("/")
+                set +f
+                ROOTS=""
+                for dir in /*; do
+                    case $dir in
+                        ("/dev"|"/proc"|"/sys") ;;
+                        (*) ROOTS="$ROOTS $dir" ;;
+                    esac
+                done
+                set -f
+                # shellcheck disable=SC2086
+                exec "$TOOL" $OPTIONS $REQUIRED_OPTIONS -- "$2" $ROOTS;;
+        esac
+
+        # shellcheck disable=SC2086
+        exec "$TOOL" $OPTIONS $REQUIRED_OPTIONS -- "$2" .
+        ;;
+
+    *)
+        echo "Invalid argument: $1" >&2
+        exit 1
+        ;;
+esac
