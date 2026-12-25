@@ -42,10 +42,10 @@ WorkerResult SMBWorker::getACE(QDataStream &stream)
                     value.resize(value.size() + pageSize);
                     continue;
                 }
-                qCWarning(KIO_SMB_LOG) << "could not read" << xattr << "of" << url << strerror(error);
+                sonicWarning() << "could not read" << xattr << "of" << url << strerror(error);
                 return WorkerResult::fail(ERR_INTERNAL, strerror(error));
             }
-            qCDebug(KIO_SMB_LOG) << "XATTR" << xattr << value.data();
+            sonicDebug() << "XATTR" << xattr << value.data();
             if (QLatin1String("system.nt_sec_desc.acl.*+") == QLatin1String(xattr)) {
                 setMetaData("ACL", QString::fromUtf8(value.constData()));
             }
@@ -72,14 +72,14 @@ KIO::WorkerResult SMBWorker::setACE(QDataStream &stream)
     stream >> sid >> aceString;
 
     const QString attr = QLatin1String("system.nt_sec_desc.acl+:") + sid;
-    qCDebug(KIO_SMB_LOG) << "setting" << attr << "of" << url << "to" << aceString;
+    sonicDebug() << "setting" << attr << "of" << url << "to" << aceString;
 
     // https://bugzilla.samba.org/show_bug.cgi?id=15089
     auto flags = SMBC_XATTR_FLAG_REPLACE | SMBC_XATTR_FLAG_CREATE;
     const QByteArray ace = aceString.toUtf8();
     int result = smbc_setxattr(url.toSmbcUrl(), qUtf8Printable(attr), ace.constData(), ace.size(), flags);
     if (const auto error = errno; result < 0) {
-        qCDebug(KIO_SMB_LOG) << "smbc_setxattr" << result << strerror(error);
+        sonicDebug() << "smbc_setxattr" << result << strerror(error);
         return WorkerResult::fail(ERR_INTERNAL, strerror(error));
     }
     return WorkerResult::pass();
@@ -88,7 +88,7 @@ KIO::WorkerResult SMBWorker::setACE(QDataStream &stream)
 // TODO: rename this file _special instead of _mount. Or better yet: stop having multiple cpp files for the same class.
 KIO::WorkerResult SMBWorker::special(const QByteArray &data)
 {
-    qCDebug(KIO_SMB_LOG) << "Smb::special()";
+    sonicDebug() << "Smb::special()";
     int tmp;
     QDataStream stream(data);
     stream >> tmp;
@@ -107,12 +107,12 @@ KIO::WorkerResult SMBWorker::special(const QByteArray &data)
         if (sl.count() >= 2) {
             host = sl.at(0).mid(2);
             share = sl.at(1);
-            qCDebug(KIO_SMB_LOG) << "special() host -" << host << "- share -" << share << "-";
+            sonicDebug() << "special() host -" << host << "- share -" << share << "-";
         }
 
         remotePath.replace('\\', '/'); // smbmounterplugin sends \\host/share
 
-        qCDebug(KIO_SMB_LOG) << "mounting: " << remotePath.toLocal8Bit() << " to " << mountPoint.toLocal8Bit();
+        sonicDebug() << "mounting: " << remotePath.toLocal8Bit() << " to " << mountPoint.toLocal8Bit();
 
         if (tmp == 3) {
             if (!QDir().mkpath(mountPoint)) {
@@ -166,7 +166,7 @@ KIO::WorkerResult SMBWorker::special(const QByteArray &data)
         QString mybuf = QString::fromLocal8Bit(proc.readAllStandardOutput());
         QString mystderr = QString::fromLocal8Bit(proc.readAllStandardError());
 
-        qCDebug(KIO_SMB_LOG) << "mount exit " << proc.exitCode() << "stdout:" << mybuf << "\nstderr:" << mystderr;
+        sonicDebug() << "mount exit " << proc.exitCode() << "stdout:" << mybuf << "\nstderr:" << mystderr;
 
         if (proc.exitCode() != 0) {
             return WorkerResult::fail(KIO::ERR_CANNOT_MOUNT,
@@ -192,7 +192,7 @@ KIO::WorkerResult SMBWorker::special(const QByteArray &data)
         QString mybuf = QString::fromLocal8Bit(proc.readAllStandardOutput());
         QString mystderr = QString::fromLocal8Bit(proc.readAllStandardError());
 
-        qCDebug(KIO_SMB_LOG) << "smbumount exit " << proc.exitCode() << "stdout:" << mybuf << "\nstderr:" << mystderr;
+        sonicDebug() << "smbumount exit " << proc.exitCode() << "stdout:" << mybuf << "\nstderr:" << mystderr;
 
         if (proc.exitCode() != 0) {
             return WorkerResult::fail(KIO::ERR_CANNOT_UNMOUNT, i18n("Unmounting of mountpoint \"%1\" failed.\n%2", mountPoint, mybuf + '\n' + mystderr));

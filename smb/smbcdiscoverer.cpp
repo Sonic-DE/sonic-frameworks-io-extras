@@ -153,8 +153,8 @@ bool SMBCDiscoverer::discoverNextFileInfo()
     const struct libsmb_file_info *fileInfo = smbc_readdirplus2(m_dirFd, &st);
     if (fileInfo) {
         const QString name = QString::fromUtf8(fileInfo->name);
-        qCDebug(KIO_SMB_LOG) << "fileInfo"
-                             << "name:" << name;
+        sonicDebug() << "fileInfo"
+                     << "name:" << name;
         if (name == ".") {
             return true;
         } else if (name == "..") {
@@ -208,10 +208,10 @@ void SMBCDiscoverer::discoverNext()
         return;
     }
 
-    qCDebug(KIO_SMB_LOG) << "smbc_readdir ";
+    sonicDebug() << "smbc_readdir ";
     struct smbc_dirent *dirp = smbc_readdir(m_dirFd);
     if (dirp == nullptr) {
-        qCDebug(KIO_SMB_LOG) << "done with smbc";
+        sonicDebug() << "done with smbc";
         stop();
         return;
     }
@@ -226,8 +226,8 @@ void SMBCDiscoverer::discoverNext()
     const QString name = QString::fromUtf8(std::addressof(dirp->name[0]));
     const QString comment = QString::fromUtf8(dirp->comment);
 
-    qCDebug(KIO_SMB_LOG) << "dirent "
-                         << "name:" << name << "comment:" << comment << "type:" << dirp->smbc_type;
+    sonicDebug() << "dirent "
+                 << "name:" << name << "comment:" << comment << "type:" << dirp->smbc_type;
 
     UDSEntry entry;
     // Minimal potential size. The actual size depends on this function,
@@ -267,7 +267,7 @@ void SMBCDiscoverer::discoverNext()
             // The entry can disappear in the time span between
             // listing and the stat call. There's nothing we or the user
             // can do about it. Log the incident and move on with listing.
-            qCWarning(KIO_SMB_LOG) << "Failed to stat" << m_url << statErr;
+            sonicWarning() << "Failed to stat" << m_url << statErr;
         } else {
             Q_EMIT newDiscovery(Discovery::Ptr(new SMBCDiscovery(entry)));
         }
@@ -282,7 +282,7 @@ void SMBCDiscoverer::discoverNext()
     } else if (dirp->smbc_type == SMBC_WORKGROUP) {
         Q_EMIT newDiscovery(Discovery::Ptr(new SMBCWorkgroupDiscovery(entry)));
     } else {
-        qCDebug(KIO_SMB_LOG) << "SMBC_UNKNOWN :" << name;
+        sonicDebug() << "SMBC_UNKNOWN :" << name;
     }
 }
 
@@ -330,7 +330,7 @@ void SMBCDiscoverer::init()
         stop();
     }
 
-    qCDebug(KIO_SMB_LOG) << "open" << m_url.toSmbcUrl() << "url-type:" << m_url.getType() << "dirfd:" << m_dirFd << "errNum:" << m_error;
+    sonicDebug() << "open" << m_url.toSmbcUrl() << "url-type:" << m_url.getType() << "dirfd:" << m_dirFd << "errNum:" << m_error;
 
     return;
 }

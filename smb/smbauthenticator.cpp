@@ -12,8 +12,9 @@
 #include <KIO/AuthInfo>
 #include <KLocalizedString>
 
-#include "smb-logsettings.h"
 #include "smburl.h"
+
+#include <Sonic/Logging/Log>
 
 SMBAuthenticator::SMBAuthenticator(SMBAbstractFrontend &frontend)
     : m_frontend(frontend)
@@ -40,7 +41,7 @@ void SMBAuthenticator::auth(SMBCCTX *context,
                             char *password,
                             int pwmaxlen)
 {
-    qCDebug(KIO_SMB_LOG) << "auth_smbc_get_dat: set user=" << username << ", workgroup=" << workgroup << " server=" << server << ", share=" << share;
+    sonicDebug() << "auth_smbc_get_dat: set user=" << username << ", workgroup=" << workgroup << " server=" << server << ", share=" << share;
 
     QString s_server = QString::fromUtf8(server);
     QString s_share = QString::fromUtf8(share);
@@ -58,7 +59,7 @@ void SMBAuthenticator::auth(SMBCCTX *context,
 
     // check this to see if we "really" need to authenticate...
     if (SMBUrl(info.url).getType() == SMBURLTYPE_ENTIRE_NETWORK) {
-        qCDebug(KIO_SMB_LOG) << "we don't really need to authenticate for this top level url, returning";
+        sonicDebug() << "we don't really need to authenticate for this top level url, returning";
         return;
     }
 
@@ -66,7 +67,7 @@ void SMBAuthenticator::auth(SMBCCTX *context,
     info.password = s_password;
     info.verifyPath = true;
 
-    qCDebug(KIO_SMB_LOG) << "libsmb-auth-callback URL:" << info.url;
+    sonicDebug() << "libsmb-auth-callback URL:" << info.url;
 
     // NOTE: By suggestion from upstream we do not default to any amount of
     //   anonymous/guest logins as it's not safe to do in many environments:
@@ -74,7 +75,7 @@ void SMBAuthenticator::auth(SMBCCTX *context,
 
     // An empty username means the url names no user, so whichever login was saved for this share will do.
     if (m_frontend.checkCachedAuthentication(info)) {
-        qCDebug(KIO_SMB_LOG) << "got password through cache" << info.username;
+        sonicDebug() << "got password through cache" << info.username;
         // Split "DOMAIN/user" or "DOMAIN\user" so the domain goes into the
         // workgroup buffer and only the bare username into the username buffer.
         // KIO encodes domain-qualified usernames as "DOMAIN/user" in the URL.
@@ -85,12 +86,12 @@ void SMBAuthenticator::auth(SMBCCTX *context,
             workgroup[wgmaxlen - 1] = '\0';
         }
         info.username = bareUser;
-        qCDebug(KIO_SMB_LOG) << "got password through cache: user=" << info.username << " domain=" << workgroup;
+        sonicDebug() << "got password through cache: user=" << info.username << " domain=" << workgroup;
     } else if (!m_defaultUser.isEmpty()) {
         // user defined a default username/password in kcontrol; try this
         info.username = m_defaultUser;
         info.password = m_defaultPassword;
-        qCDebug(KIO_SMB_LOG) << "trying defaults for user" << info.username;
+        sonicDebug() << "trying defaults for user" << info.username;
     } else if (info.username.isEmpty()) {
         // What libsmbclient would have used without the empty default user of SMBContext.
         info.username = qEnvironmentVariable("USER", QStringLiteral("guest"));

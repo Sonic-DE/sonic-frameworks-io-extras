@@ -7,15 +7,6 @@ set_target_properties(kio_filter PROPERTIES
 
 target_sources(kio_filter PRIVATE filter.cpp)
 
-ecm_qt_declare_logging_category(kio_filter
-    HEADER loggingcategory.h
-    IDENTIFIER KIO_FILTER_DEBUG
-    CATEGORY_NAME kf.kio.workers.filter
-    OLD_CATEGORY_NAMES kio_filter kf.kio.slaves.filter
-    DESCRIPTION "KIO filter"
-    EXPORT KIO_EXTRAS
-)
-
-target_link_libraries(kio_filter KF6::Archive KF6::KIOCore Qt::Network)
+target_link_libraries(kio_filter KF6::Archive KF6::KIOCore Qt::Network Sonic::Logging)
 
 install(TARGETS kio_filter DESTINATION ${KDE_INSTALL_PLUGINDIR}/kf6/kio)

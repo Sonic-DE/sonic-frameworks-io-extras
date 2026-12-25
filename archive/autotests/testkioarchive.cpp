@@ -12,7 +12,6 @@
 #include <KIO/StatJob>
 #include <KTar>
 
-#include <QDebug>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -22,6 +21,7 @@
 #include <QMimeDatabase>
 #include <QStandardPaths>
 #include <QTest>
+#include <Sonic/Logging/Log>
 
 QTEST_MAIN(TestKioArchive)
 static const char s_tarFileName[] = "karchivetest.tar";
@@ -182,7 +182,7 @@ void TestKioArchive::cleanupTestCase()
 void TestKioArchive::copyFromTar(const QUrl &src, const QString &destPath)
 {
     QUrl dest = QUrl::fromLocalFile(destPath);
-    qDebug() << src << "->" << dest;
+    sonicDebug() << src << "->" << dest;
     // Check that src exists
     KIO::StatJob *statJob = KIO::stat(src, KIO::StatJob::SourceSide, KIO::StatNoDetails, KIO::HideProgressInfo);
 
@@ -190,7 +190,7 @@ void TestKioArchive::copyFromTar(const QUrl &src, const QString &destPath)
     QVERIFY(ok);
 
     KIO::Job *job = KIO::copyAs(src, dest, KIO::HideProgressInfo);
-    qDebug() << "copyAs" << src << dest;
+    sonicDebug() << "copyAs" << src << dest;
     ok = job->exec();
     QVERIFY(ok);
     QVERIFY(QFile::exists(destPath));

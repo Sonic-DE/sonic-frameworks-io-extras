@@ -23,10 +23,12 @@ target_sources(kio_activities PRIVATE
    utils/qsqlquery_iterator.cpp
    common/database/Database.cpp
    common/database/schema/ResourcesDatabaseSchema.cpp
+   sonic_logging_component.cpp
 )
 
 target_link_libraries(
    kio_activities
+   Sonic::Logging
    Qt::Sql
    KF6::KIOCore
    KF6::DBusAddons
@@ -44,10 +46,12 @@ target_sources(kio_activities_a PRIVATE
    utils/qsqlquery_iterator.cpp
    common/database/Database.cpp
    common/database/schema/ResourcesDatabaseSchema.cpp
+   sonic_logging_component.cpp
 )
 
 target_link_libraries(
    kio_activities_a
+   Sonic::Logging
    Qt::Sql
    KF6::KIOCore
    KF6::DBusAddons

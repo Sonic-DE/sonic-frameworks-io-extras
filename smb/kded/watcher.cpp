@@ -8,13 +8,16 @@
 #include <QCoreApplication>
 #include <QDBusConnection>
 #include <QDateTime>
-#include <QDebug>
 #include <QProcess>
 #include <QTimer>
 
 #include "config.h"
-#include <smb-logsettings.h>
 #include <smburl.h>
+
+#include <Sonic/Logging/Logging>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.io-extras.smbwatcher")
+SONIC_LOGGING_AUTO_INSTALL()
 
 class Notifier : public QObject
 {
@@ -127,7 +130,7 @@ private Q_SLOTS:
         notifier->start();
 
         m_watches[url] = notifier;
-        qCDebug(KIO_SMB_LOG) << "entered" << url << m_watches;
+        sonicDebug() << "entered" << url << m_watches;
     }
 
     void unwatchDirectory(const QString &url)
@@ -137,7 +140,7 @@ private Q_SLOTS:
         }
         auto notifier = m_watches.take(url);
         notifier->deleteLater();
-        qCDebug(KIO_SMB_LOG) << "leftDirectory" << url << m_watches;
+        sonicDebug() << "leftDirectory" << url << m_watches;
     }
 
 private:
@@ -153,7 +156,7 @@ private:
         case SMBURLTYPE_SHARE_OR_PATH:
             return true;
         }
-        qCWarning(KIO_SMB_LOG) << "Unexpected url type" << url.getType() << url;
+        sonicWarning() << "Unexpected url type" << url.getType() << url;
         Q_UNREACHABLE();
         return false;
     }
@@ -167,7 +170,7 @@ private:
             }
         }
         unwatchDirectory(oldestIt.key());
-        qCDebug(KIO_SMB_LOG) << "made space:" << m_watches;
+        sonicDebug() << "made space:" << m_watches;
     }
 
     // Cap the amount of notifiers we can run. Each notifier weighs about 1MiB in private heap

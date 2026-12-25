@@ -21,7 +21,7 @@
 
 WorkerResult SMBWorker::get(const QUrl &kurl)
 {
-    qCDebug(KIO_SMB_LOG) << kurl;
+    sonicDebug() << kurl;
 
     // check (correct) URL
     QUrl kvurl = checkURL(kurl);
@@ -121,7 +121,7 @@ WorkerResult SMBWorker::get(const QUrl &kurl)
 
     data(QByteArray());
     if (totalbytesread != static_cast<KIO::filesize_t>(st.st_size)) {
-        qCWarning(KIO_SMB_LOG) << "Got" << totalbytesread << "bytes but expected" << st.st_size;
+        sonicWarning() << "Got" << totalbytesread << "bytes but expected" << st.st_size;
     }
     processedSize(static_cast<KIO::filesize_t>(st.st_size));
 
@@ -131,7 +131,7 @@ WorkerResult SMBWorker::get(const QUrl &kurl)
 WorkerResult SMBWorker::open(const QUrl &kurl, QIODevice::OpenMode mode)
 {
     int errNum = 0;
-    qCDebug(KIO_SMB_LOG) << kurl;
+    sonicDebug() << kurl;
 
     // check (correct) URL
     QUrl kvurl = checkURL(kurl);
@@ -234,7 +234,7 @@ WorkerResult SMBWorker::read(KIO::filesize_t bytesRequested)
     Q_ASSERT(bytesRead <= static_cast<ssize_t>(bytesRequested));
 
     if (bytesRead < 0) {
-        qCDebug(KIO_SMB_LOG) << "Could not read " << m_openUrl;
+        sonicDebug() << "Could not read " << m_openUrl;
         closeWithoutFinish();
         return WorkerResult::fail(KIO::ERR_CANNOT_READ, m_openUrl.toDisplayString());
     }
@@ -252,7 +252,7 @@ WorkerResult SMBWorker::write(const QByteArray &fileData)
 
     ssize_t size = smbc_write(m_openFd, buf.data(), buf.size());
     if (size < 0) {
-        qCDebug(KIO_SMB_LOG) << "Could not write to " << m_openUrl;
+        sonicDebug() << "Could not write to " << m_openUrl;
         closeWithoutFinish();
         return WorkerResult::fail(KIO::ERR_CANNOT_WRITE, m_openUrl.toDisplayString());
     }
@@ -268,7 +268,7 @@ WorkerResult SMBWorker::seek(KIO::filesize_t offset)
         closeWithoutFinish();
         return WorkerResult::fail(KIO::ERR_CANNOT_SEEK, m_openUrl.path());
     }
-    qCDebug(KIO_SMB_LOG) << "res" << res;
+    sonicDebug() << "res" << res;
     position(res);
     return WorkerResult::pass();
 }
@@ -280,7 +280,7 @@ WorkerResult SMBWorker::truncate(KIO::filesize_t length)
         closeWithoutFinish();
         return WorkerResult::fail(KIO::ERR_CANNOT_TRUNCATE, m_openUrl.path());
     }
-    qCDebug(KIO_SMB_LOG) << "res" << res;
+    sonicDebug() << "res" << res;
     truncated(length);
     return WorkerResult::pass();
 }
@@ -310,27 +310,27 @@ WorkerResult SMBWorker::put(const QUrl &kurl, int permissions, KIO::JobFlags fla
     mode_t mode;
     QByteArray filedata;
 
-    qCDebug(KIO_SMB_LOG) << kurl << flags;
+    sonicDebug() << kurl << flags;
 
     errNum = cache_stat(m_current_url, &st);
     exists = (errNum == 0);
     if (exists && !(flags & KIO::Overwrite) && !(flags & KIO::Resume)) {
         if (S_ISDIR(st.st_mode)) {
-            qCDebug(KIO_SMB_LOG) << kurl << " already isdir !!";
+            sonicDebug() << kurl << " already isdir !!";
             return WorkerResult::fail(KIO::ERR_DIR_ALREADY_EXIST, m_current_url.toDisplayString());
         }
-        qCDebug(KIO_SMB_LOG) << kurl << " already exist !!";
+        sonicDebug() << kurl << " already exist !!";
         return WorkerResult::fail(KIO::ERR_FILE_ALREADY_EXIST, m_current_url.toDisplayString());
     }
 
     if (exists && !(flags & KIO::Resume) && (flags & KIO::Overwrite)) {
-        qCDebug(KIO_SMB_LOG) << "exists try to remove " << m_current_url.toSmbcUrl();
+        sonicDebug() << "exists try to remove " << m_current_url.toSmbcUrl();
         //   remove(m_current_url.url().toLocal8Bit());
     }
 
     if (flags & KIO::Resume) {
         // append if resuming
-        qCDebug(KIO_SMB_LOG) << "resume " << m_current_url.toSmbcUrl();
+        sonicDebug() << "resume " << m_current_url.toSmbcUrl();
         filefd = smbc_open(m_current_url.toSmbcUrl(), O_RDWR, 0);
         if (filefd < 0) {
             errNum = errno;
@@ -351,7 +351,7 @@ WorkerResult SMBWorker::put(const QUrl &kurl, int permissions, KIO::JobFlags fla
             mode = S_IWUSR | S_IRUSR;
         }
 
-        qCDebug(KIO_SMB_LOG) << "NO resume " << m_current_url.toSmbcUrl();
+        sonicDebug() << "NO resume " << m_current_url.toSmbcUrl();
         filefd = smbc_open(m_current_url.toSmbcUrl(), O_CREAT | O_TRUNC | O_WRONLY, mode);
         if (filefd < 0) {
             errNum = errno;
@@ -362,10 +362,10 @@ WorkerResult SMBWorker::put(const QUrl &kurl, int permissions, KIO::JobFlags fla
 
     if (filefd < 0) {
         if (errNum == EACCES) {
-            qCDebug(KIO_SMB_LOG) << "error " << kurl << " access denied !!";
+            sonicDebug() << "error " << kurl << " access denied !!";
             return WorkerResult::fail(KIO::ERR_WRITE_ACCESS_DENIED, m_current_url.toDisplayString());
         }
-        qCDebug(KIO_SMB_LOG) << "error " << kurl << " can not open for writing !!";
+        sonicDebug() << "error " << kurl << " can not open for writing !!";
         return WorkerResult::fail(KIO::ERR_CANNOT_OPEN_FOR_WRITING, m_current_url.toDisplayString());
     }
     auto closeFileFd = qScopeGuard([filefd] {
@@ -377,28 +377,28 @@ WorkerResult SMBWorker::put(const QUrl &kurl, int permissions, KIO::JobFlags fla
         if (wasKilled()) {
             break;
         }
-        qCDebug(KIO_SMB_LOG) << "request data ";
+        sonicDebug() << "request data ";
         dataReq(); // Request for data
-        qCDebug(KIO_SMB_LOG) << "write " << m_current_url.toSmbcUrl();
+        sonicDebug() << "write " << m_current_url.toSmbcUrl();
 
         if (readData(filedata) <= 0) {
-            qCDebug(KIO_SMB_LOG) << "readData <= 0";
+            sonicDebug() << "readData <= 0";
             break;
         }
-        qCDebug(KIO_SMB_LOG) << "write " << m_current_url.toSmbcUrl();
+        sonicDebug() << "write " << m_current_url.toSmbcUrl();
         buf = filedata.data();
         bufsize = filedata.size();
         ssize_t size = smbc_write(filefd, buf, bufsize);
         if (size < 0) {
-            qCDebug(KIO_SMB_LOG) << "error " << kurl << "could not write !!";
+            sonicDebug() << "error " << kurl << "could not write !!";
             return WorkerResult::fail(KIO::ERR_CANNOT_WRITE, m_current_url.toDisplayString());
         }
-        qCDebug(KIO_SMB_LOG) << "wrote " << size;
+        sonicDebug() << "wrote " << size;
     }
-    qCDebug(KIO_SMB_LOG) << "close " << m_current_url.toSmbcUrl();
+    sonicDebug() << "close " << m_current_url.toSmbcUrl();
 
     if (smbc_close(filefd) < 0) {
-        qCDebug(KIO_SMB_LOG) << kurl << "could not write !!";
+        sonicDebug() << kurl << "could not write !!";
         return WorkerResult::fail(KIO::ERR_CANNOT_WRITE, m_current_url.toDisplayString());
     }
 

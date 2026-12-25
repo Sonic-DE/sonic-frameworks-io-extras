@@ -65,7 +65,7 @@ public:
     bool renameTo(const SMBUrl &newUrl)
     {
         if (smbc_rename(m_url.toSmbcUrl(), newUrl.toSmbcUrl()) < 0) {
-            qCDebug(KIO_SMB_LOG) << "SMB failed to rename" << m_url << "to" << newUrl << "->" << strerror(errno);
+            sonicDebug() << "SMB failed to rename" << m_url << "to" << newUrl << "->" << strerror(errno);
             return false;
         }
         return true;
@@ -105,7 +105,7 @@ public:
     {
         QFile::remove(newUrl.path());
         if (!QFile::rename(filePath(), newUrl.path())) {
-            qCDebug(KIO_SMB_LOG) << "failed to rename" << filePath() << "to" << newUrl.path();
+            sonicDebug() << "failed to rename" << filePath() << "to" << newUrl.path();
             return false;
         }
         return true;
@@ -167,8 +167,8 @@ Q_REQUIRED_RESULT std::variant<TransferContext, WorkerResult> shouldResume(const
 template <typename ResumeIO, typename WorkerInterface>
 Q_REQUIRED_RESULT WorkerResult concludeResumeHasError(const WorkerResult& result, const TransferContext& resume, WorkerInterface* /*worker*/)
 {
-    qCDebug(KIO_SMB_LOG) << "concluding transfer to" << resume.destination << "part file" << resume.partDestination << "final destination"
-                         << resume.completeDestination;
+    sonicDebug() << "concluding transfer to" << resume.destination << "part file" << resume.partDestination << "final destination"
+                 << resume.completeDestination;
 
     if (resume.destination == resume.completeDestination) {
         return result;

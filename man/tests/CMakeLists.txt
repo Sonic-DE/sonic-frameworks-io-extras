@@ -20,7 +20,7 @@ target_sources(kio_man_test PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/../kio_man.cpp 
 )
 
-target_link_libraries(kio_man_test Qt::Widgets KF6::I18n KF6::KIOCore KF6::Archive KF6::Codecs Qt::Network kio_man_debug)
+target_link_libraries(kio_man_test Qt::Widgets KF6::I18n KF6::KIOCore KF6::Archive KF6::Codecs Qt::Network kio_man_logging)
 
 if (AVOID_NULLPTR_WARNING_FLAG)
     target_compile_options(kio_man_test PRIVATE ${AVOID_NULLPTR_WARNING_FLAG})
@@ -45,7 +45,7 @@ target_sources(man2html PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/../man2html.cpp 
 )
 
-target_link_libraries(man2html Qt::Core KF6::Codecs KF6::Archive kio_man_debug)
+target_link_libraries(man2html Qt::Core KF6::Codecs KF6::Archive kio_man_logging)
 
 if (AVOID_NULLPTR_WARNING_FLAG)
     target_compile_options(man2html PRIVATE ${AVOID_NULLPTR_WARNING_FLAG})

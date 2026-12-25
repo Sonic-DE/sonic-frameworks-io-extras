@@ -7,7 +7,8 @@
 */
 
 #include "nfsv3.h"
-#include "kio_nfs_debug.h"
+
+#include <Sonic/Logging/Log>
 
 #include <config-runtime.h>
 
@@ -32,7 +33,6 @@
 #include <unistd.h>
 #include <utime.h>
 
-#include <QDebug>
 #include <QDir>
 #include <QFile>
 #include <QMimeDatabase>
@@ -52,7 +52,7 @@
 #define NFS3_MAXDATA 32768
 #define NFS3_MAXPATHLEN PATH_MAX
 
-#define KIO_NFS_DEBUG_PRINT_REQUEST qCDebug(LOG_KIO_NFS) << __func__ << " " << url;
+#define KIO_NFS_DEBUG_PRINT_REQUEST sonicDebug() << __func__ << " " << url;
 
 NFSProtocolV3::NFSProtocolV3(NFSWorker *worker)
     : NFSProtocol(worker)
@@ -64,7 +64,7 @@ NFSProtocolV3::NFSProtocolV3(NFSWorker *worker)
     , m_writeBufferSize(0)
     , m_readDirSize(0)
 {
-    qCDebug(LOG_KIO_NFS);
+    sonicDebug();
 
     clnt_timeout.tv_sec = 20;
     clnt_timeout.tv_usec = 0;
@@ -91,7 +91,7 @@ bool NFSProtocolV3::isCompatible(bool &connectionError)
 
         connectionError = false;
     } else {
-        qCDebug(LOG_KIO_NFS) << "openConnection failed";
+        sonicDebug() << "openConnection failed";
         connectionError = true;
     }
 
@@ -103,7 +103,7 @@ bool NFSProtocolV3::isCompatible(bool &connectionError)
         CLNT_DESTROY(client);
     }
 
-    qCDebug(LOG_KIO_NFS) << "RPC status" << ret << "connectionError" << connectionError;
+    sonicDebug() << "RPC status" << ret << "connectionError" << connectionError;
     return (ret == RPC_SUCCESS);
 }
 
@@ -114,7 +114,7 @@ bool NFSProtocolV3::isConnected() const
 
 void NFSProtocolV3::closeConnection()
 {
-    qCDebug(LOG_KIO_NFS);
+    sonicDebug();
 
     // Unmount all exported dirs(if any)
     if (m_mountClient != nullptr) {
@@ -185,7 +185,7 @@ std::optional<NFSFileHandle> NFSProtocolV3::lookupFileHandle(const QString &path
                     // with the link source recorded in it.
                     NFSFileHandle linkFh = linkRes.LOOKUP3res_u.resok.object;
                     linkFh.setLinkSource(res.LOOKUP3res_u.resok.object);
-                    qCDebug(LOG_KIO_NFS) << "Found link target" << linkPath;
+                    sonicDebug() << "Found link target" << linkPath;
                     return linkFh;
                 }
             }
@@ -194,7 +194,7 @@ std::optional<NFSFileHandle> NFSProtocolV3::lookupFileHandle(const QString &path
         // If we have reached this point the file is a link,
         // but we failed to read the target.
         fh.setBadLink();
-        qCDebug(LOG_KIO_NFS) << "Invalid link" << path;
+        sonicDebug() << "Invalid link" << path;
     }
 
     return fh;
@@ -209,7 +209,7 @@ std::optional<NFSFileHandle> NFSProtocolV3::lookupFileHandle(const QString &path
 KIO::WorkerResult NFSProtocolV3::openConnection()
 {
     const QString host = currentHost();
-    qCDebug(LOG_KIO_NFS) << "to" << host;
+    sonicDebug() << "to" << host;
 
     // Destroy the old connection first
     closeConnection();
@@ -262,7 +262,7 @@ KIO::WorkerResult NFSProtocolV3::openConnection()
             addFileHandle(fname, static_cast<NFSFileHandle>(fhStatus.mountres3_u.mountinfo.fhandle));
             addExportedDir(fname);
         } else { // mount failed with error
-            qCDebug(LOG_KIO_NFS) << "Cannot mount" << fname << "- status" << fhStatus.fhs_status;
+            sonicDebug() << "Cannot mount" << fname << "- status" << fhStatus.fhs_status;
 
             // Even if the mount failed, record the directory path as exported
             // so that it can be listed as a virtual directory.  However, do
@@ -282,11 +282,11 @@ KIO::WorkerResult NFSProtocolV3::openConnection()
             // server may have many exported directories.
             if (fhStatus.fhs_status == MNT3ERR_ACCES) {
                 if (!mountHint) {
-                    qCWarning(LOG_KIO_NFS) << "Check that the NFS server is exporting the filesystem";
-                    qCWarning(LOG_KIO_NFS) << "with appropriate access permissions.  Note that it must";
-                    qCWarning(LOG_KIO_NFS) << "allow mount requests originating from an unprivileged";
-                    qCWarning(LOG_KIO_NFS) << "source port (see exports(5), the 'insecure' option may";
-                    qCWarning(LOG_KIO_NFS) << "be required).";
+                    sonicWarning() << "Check that the NFS server is exporting the filesystem";
+                    sonicWarning() << "with appropriate access permissions.  Note that it must";
+                    sonicWarning() << "allow mount requests originating from an unprivileged";
+                    sonicWarning() << "source port (see exports(5), the 'insecure' option may";
+                    sonicWarning() << "be required).";
                     mountHint = true;
                 }
             }
@@ -302,7 +302,7 @@ KIO::WorkerResult NFSProtocolV3::openConnection()
         return KIO::WorkerResult::fail(connErr, host);
     }
 
-    qCDebug(LOG_KIO_NFS) << "openConnection succeeded";
+    sonicDebug() << "openConnection succeeded";
 
     return KIO::WorkerResult::pass();
 }
@@ -368,7 +368,7 @@ KIO::WorkerResult NFSProtocolV3::listDir(const QUrl &url)
 
         // Not a supported call? Try the old READDIR method.
         if (listres.status == NFS3ERR_NOTSUPP) {
-            qCDebug(LOG_KIO_NFS) << "NFS server does not support READDIRPLUS3, listing in compatibility mode";
+            sonicDebug() << "NFS server does not support READDIRPLUS3, listing in compatibility mode";
             return listDirCompat(url);
         }
 
@@ -452,7 +452,7 @@ KIO::WorkerResult NFSProtocolV3::listDir(const QUrl &url)
                 // subdirectory is accessed later on it will be listed again
                 // which seems to work properly.
                 if (entryFH.isInvalid()) {
-                    qCDebug(LOG_KIO_NFS) << "NFS server returned invalid handle for" << (path + "/" + dirEntry->name);
+                    sonicDebug() << "NFS server returned invalid handle for" << (path + "/" + dirEntry->name);
                     completeInvalidUDSEntry(entry);
                 } else {
                     addFileHandle(filePath, entryFH);
@@ -477,7 +477,7 @@ KIO::WorkerResult NFSProtocolV3::listDirCompat(const QUrl &url)
         // We should never get here, if the path is an exported dir
         // it will have been checked in listDir() and there will have been
         // no attempt to access the NFS server.
-        qCWarning(LOG_KIO_NFS) << "Called for an exported dir";
+        sonicWarning() << "Called for an exported dir";
         return KIO::WorkerResult::fail(KIO::ERR_INTERNAL, path);
     }
 
@@ -538,7 +538,7 @@ KIO::WorkerResult NFSProtocolV3::listDirCompat(const QUrl &url)
         int rpcStatus;
         LOOKUP3res dirres;
         if (!lookupHandle(filePath, rpcStatus, dirres)) {
-            qCDebug(LOG_KIO_NFS) << "Failed to lookup" << filePath << ", rpc:" << rpcStatus << ", nfs:" << dirres.status;
+            sonicDebug() << "Failed to lookup" << filePath << ", rpc:" << rpcStatus << ", nfs:" << dirres.status;
             // Try the next file instead of aborting
             continue;
         }
@@ -614,7 +614,7 @@ KIO::WorkerResult NFSProtocolV3::stat(const QUrl &url)
     auto &fh = getHandle(maybeFH);
 
     if (fh.isInvalid()) {
-        qCDebug(LOG_KIO_NFS) << "File handle is invalid";
+        sonicDebug() << "File handle is invalid";
         return KIO::WorkerResult::fail(KIO::ERR_DOES_NOT_EXIST, path);
     }
 
@@ -632,7 +632,7 @@ KIO::WorkerResult NFSProtocolV3::stat(const QUrl &url)
     // Is it a symlink?
     auto linkResult = KIO::WorkerResult::pass();
     if (attrAndStat.GETATTR3res_u.resok.obj_attributes.type == NF3LNK) {
-        qCDebug(LOG_KIO_NFS) << "It's a symlink";
+        sonicDebug() << "It's a symlink";
 
         // get the link dest
         QString linkDest;
@@ -650,7 +650,7 @@ KIO::WorkerResult NFSProtocolV3::stat(const QUrl &url)
             return KIO::WorkerResult::pass(); // have result, no more to do
         }
 
-        qCDebug(LOG_KIO_NFS) << "link dest is" << linkDest;
+        sonicDebug() << "link dest is" << linkDest;
 
         entry.fastInsert(KIO::UDSEntry::UDS_LINK_DEST, linkDest);
 
@@ -945,7 +945,7 @@ KIO::WorkerResult NFSProtocolV3::put(const QUrl &url, int _mode, KIO::JobFlags f
 
 KIO::WorkerResult NFSProtocolV3::rename(const QUrl &src, const QUrl &dest, KIO::JobFlags _flags)
 {
-    qCDebug(LOG_KIO_NFS) << src << dest;
+    sonicDebug() << src << dest;
 
     const QString srcPath(src.path());
     if (isExportedDir(srcPath)) {
@@ -969,7 +969,7 @@ KIO::WorkerResult NFSProtocolV3::rename(const QUrl &src, const QUrl &dest, KIO::
 
 KIO::WorkerResult NFSProtocolV3::copySame(const QUrl &src, const QUrl &dest, int _mode, KIO::JobFlags _flags)
 {
-    qCDebug(LOG_KIO_NFS) << src << "to" << dest;
+    sonicDebug() << src << "to" << dest;
 
     const QString srcPath(src.path());
     if (isExportedDir(QFileInfo(srcPath).path())) {
@@ -1040,7 +1040,7 @@ KIO::WorkerResult NFSProtocolV3::copySame(const QUrl &src, const QUrl &dest, int
         // Remove the part file if we are not resuming
         if (!bResume) {
             if (!remove(partFilePath)) {
-                qCDebug(LOG_KIO_NFS) << "Could not remove part file, ignoring...";
+                sonicDebug() << "Could not remove part file, ignoring...";
             }
         }
     }
@@ -1067,12 +1067,12 @@ KIO::WorkerResult NFSProtocolV3::copySame(const QUrl &src, const QUrl &dest, int
         // which should exist at this point.
         auto maybeDestFH = getFileHandle(partFilePath);
         if (!handleIsValid(maybeDestFH)) { // check just in case
-            qCDebug(LOG_KIO_NFS) << "Failed to resume old transfer (probably a bug in the nfs kio)";
+            sonicDebug() << "Failed to resume old transfer (probably a bug in the nfs kio)";
             return getHandleError(maybeDestFH);
         }
 
         destFH = getHandle(maybeDestFH);
-        qCDebug(LOG_KIO_NFS) << "Resuming old transfer";
+        sonicDebug() << "Resuming old transfer";
     }
 
     // Check what buffer size we should use, always use the smallest one.
@@ -1163,7 +1163,7 @@ KIO::WorkerResult NFSProtocolV3::copySame(const QUrl &src, const QUrl &dest, int
             // Remove the part file if it's smaller than the minimum keep size.
             if (writeArgs.offset < DEFAULT_MINIMUM_KEEP_SIZE) {
                 if (!remove(partFilePath)) {
-                    qCDebug(LOG_KIO_NFS) << "Could not remove part file, ignoring...";
+                    sonicDebug() << "Could not remove part file, ignoring...";
                 }
             }
         }
@@ -1175,11 +1175,11 @@ KIO::WorkerResult NFSProtocolV3::copySame(const QUrl &src, const QUrl &dest, int
     if (bMarkPartial) {
         // Remove the destination file(if it exists)
         if (handleIsValid(getFileHandle(destPath)) && !remove(destPath)) {
-            qCDebug(LOG_KIO_NFS) << "Could not remove destination file" << destPath << ", ignoring...";
+            sonicDebug() << "Could not remove destination file" << destPath << ", ignoring...";
         }
 
         if (!rename(partFilePath, destPath)) {
-            qCDebug(LOG_KIO_NFS) << "failed to rename" << partFilePath << "to" << destPath;
+            sonicDebug() << "failed to rename" << partFilePath << "to" << destPath;
             return KIO::WorkerResult::fail(KIO::ERR_CANNOT_RENAME_PARTIAL, partFilePath);
         }
     }
@@ -1196,11 +1196,11 @@ KIO::WorkerResult NFSProtocolV3::copySame(const QUrl &src, const QUrl &dest, int
 
         SETATTR3res attrSetRes;
         if (!setAttr(destPath, attributes, rpcStatus, attrSetRes)) {
-            qCDebug(LOG_KIO_NFS) << "Failed to restore mtime, ignoring..." << rpcStatus << attrSetRes.status;
+            sonicDebug() << "Failed to restore mtime, ignoring..." << rpcStatus << attrSetRes.status;
         }
     }
 
-    qCDebug(LOG_KIO_NFS) << "Copied" << writeArgs.offset << "bytes of data";
+    sonicDebug() << "Copied" << writeArgs.offset << "bytes of data";
 
     worker()->processedSize(readArgs.offset);
     return KIO::WorkerResult::pass();
@@ -1208,7 +1208,7 @@ KIO::WorkerResult NFSProtocolV3::copySame(const QUrl &src, const QUrl &dest, int
 
 KIO::WorkerResult NFSProtocolV3::copyFrom(const QUrl &src, const QUrl &dest, int _mode, KIO::JobFlags _flags)
 {
-    qCDebug(LOG_KIO_NFS) << src << "to" << dest;
+    sonicDebug() << src << "to" << dest;
 
     const QString srcPath(src.path());
     auto maybeSrcFH = getFileHandle(srcPath);
@@ -1230,7 +1230,7 @@ KIO::WorkerResult NFSProtocolV3::copyFrom(const QUrl &src, const QUrl &dest, int
 
     // Is it a link? No need to copy the data then, just copy the link destination.
     if (srcFH.isLink()) {
-        qCDebug(LOG_KIO_NFS) << "Is a link";
+        sonicDebug() << "Is a link";
 
         // get the link dest
         int rpcStatus;
@@ -1382,7 +1382,7 @@ KIO::WorkerResult NFSProtocolV3::copyFrom(const QUrl &src, const QUrl &dest, int
             QFile::remove(destPath);
         }
         if (!QFile::rename(sPart, destPath)) {
-            qCDebug(LOG_KIO_NFS) << "failed to rename" << sPart << "to" << destPath;
+            sonicDebug() << "failed to rename" << sPart << "to" << destPath;
             return KIO::WorkerResult::fail(KIO::ERR_CANNOT_RENAME_PARTIAL, sPart);
         }
     }
@@ -1399,7 +1399,7 @@ KIO::WorkerResult NFSProtocolV3::copyFrom(const QUrl &src, const QUrl &dest, int
         }
     }
 
-    qCDebug(LOG_KIO_NFS) << "Copied" << readArgs.offset << "bytes of data";
+    sonicDebug() << "Copied" << readArgs.offset << "bytes of data";
 
     worker()->processedSize(readArgs.offset);
 
@@ -1408,7 +1408,7 @@ KIO::WorkerResult NFSProtocolV3::copyFrom(const QUrl &src, const QUrl &dest, int
 
 KIO::WorkerResult NFSProtocolV3::copyTo(const QUrl &src, const QUrl &dest, int _mode, KIO::JobFlags _flags)
 {
-    qCDebug(LOG_KIO_NFS) << src << "to" << dest;
+    sonicDebug() << src << "to" << dest;
 
     // The source does not exist, how strange
     const QString srcPath(src.path());
@@ -1462,7 +1462,7 @@ KIO::WorkerResult NFSProtocolV3::copyTo(const QUrl &src, const QUrl &dest, int _
         // Remove the part file if we are not resuming
         if (!bResume) {
             if (!remove(partFilePath)) {
-                qCDebug(LOG_KIO_NFS) << "Could not remove part file, ignoring...";
+                sonicDebug() << "Could not remove part file, ignoring...";
             }
         }
     }
@@ -1495,12 +1495,12 @@ KIO::WorkerResult NFSProtocolV3::copyTo(const QUrl &src, const QUrl &dest, int _
         // which should exist at this point.
         auto maybeDestFH = getFileHandle(partFilePath);
         if (!handleIsValid(maybeDestFH)) { // check just in case
-            qCDebug(LOG_KIO_NFS) << "Failed to resume old transfer (probably a bug in the nfs kio)";
+            sonicDebug() << "Failed to resume old transfer (probably a bug in the nfs kio)";
             return getHandleError(maybeDestFH);
         }
 
         destFH = getHandle(maybeDestFH);
-        qCDebug(LOG_KIO_NFS) << "Resuming old transfer";
+        sonicDebug() << "Resuming old transfer";
     }
 
     // Send the total size to the worker.
@@ -1567,7 +1567,7 @@ KIO::WorkerResult NFSProtocolV3::copyTo(const QUrl &src, const QUrl &dest, int _
             // Remove the part file if it's smaller than the minimum keep size.
             if (writeArgs.offset < DEFAULT_MINIMUM_KEEP_SIZE) {
                 if (!remove(partFilePath)) {
-                    qCDebug(LOG_KIO_NFS) << "Could not remove part file, ignoring...";
+                    sonicDebug() << "Could not remove part file, ignoring...";
                 }
             }
         }
@@ -1579,11 +1579,11 @@ KIO::WorkerResult NFSProtocolV3::copyTo(const QUrl &src, const QUrl &dest, int _
     if (bMarkPartial) {
         // Remove the destination file(if it exists)
         if (handleIsValid(getFileHandle(destPath)) && !remove(destPath)) {
-            qCDebug(LOG_KIO_NFS) << "Could not remove destination file" << destPath << ", ignoring...";
+            sonicDebug() << "Could not remove destination file" << destPath << ", ignoring...";
         }
 
         if (!rename(partFilePath, destPath)) {
-            qCDebug(LOG_KIO_NFS) << "failed to rename" << partFilePath << "to" << destPath;
+            sonicDebug() << "failed to rename" << partFilePath << "to" << destPath;
             return KIO::WorkerResult::fail(KIO::ERR_CANNOT_RENAME_PARTIAL, partFilePath);
         }
     }
@@ -1602,12 +1602,12 @@ KIO::WorkerResult NFSProtocolV3::copyTo(const QUrl &src, const QUrl &dest, int _
             int rpcStatus;
             SETATTR3res attrSetRes;
             if (!setAttr(destPath, attributes, rpcStatus, attrSetRes)) {
-                qCDebug(LOG_KIO_NFS) << "Failed to restore mtime, ignoring..." << rpcStatus << attrSetRes.status;
+                sonicDebug() << "Failed to restore mtime, ignoring..." << rpcStatus << attrSetRes.status;
             }
         }
     }
 
-    qCDebug(LOG_KIO_NFS) << "Copied" << writeArgs.offset << "bytes of data";
+    sonicDebug() << "Copied" << writeArgs.offset << "bytes of data";
 
     worker()->processedSize(writeArgs.offset);
 
@@ -1658,12 +1658,12 @@ void NFSProtocolV3::initPreferredSizes(const NFSFileHandle &fh)
         m_readDirSize = NFS3_MAXDATA;
     }
 
-    qCDebug(LOG_KIO_NFS) << "Preferred sizes - write" << m_writeBufferSize << ", read" << m_readBufferSize << ", read dir" << m_readDirSize;
+    sonicDebug() << "Preferred sizes - write" << m_writeBufferSize << ", read" << m_readBufferSize << ", read dir" << m_readDirSize;
 }
 
 MaybeNFSFileHandle NFSProtocolV3::create(const QString &path, int mode)
 {
-    qCDebug(LOG_KIO_NFS) << path;
+    sonicDebug() << path;
 
     if (!isConnected()) {
         return KIO::WorkerResult::fail(KIO::ERR_CANNOT_CONNECT, path);
@@ -1720,7 +1720,7 @@ MaybeNFSFileHandle NFSProtocolV3::create(const QString &path, int mode)
 
 bool NFSProtocolV3::getAttr(const QString &path, int &rpcStatus, GETATTR3res &result)
 {
-    qCDebug(LOG_KIO_NFS) << path;
+    sonicDebug() << path;
 
     memset(&rpcStatus, 0, sizeof(int));
     memset(&result, 0, sizeof(result));
@@ -1790,7 +1790,7 @@ bool NFSProtocolV3::lookupHandle(const QString &path, int &rpcStatus, LOOKUP3res
 
 bool NFSProtocolV3::symLinkTarget(const QString &path, int &rpcStatus, READLINK3res &result, char *dataBuffer)
 {
-    qCDebug(LOG_KIO_NFS) << path;
+    sonicDebug() << path;
 
     memset(&rpcStatus, 0, sizeof(int));
     memset(&result, 0, sizeof(result));
@@ -1833,7 +1833,7 @@ bool NFSProtocolV3::remove(const QString &path)
 
 bool NFSProtocolV3::remove(const QString &path, int &rpcStatus, REMOVE3res &result)
 {
-    qCDebug(LOG_KIO_NFS) << path;
+    sonicDebug() << path;
 
     memset(&rpcStatus, 0, sizeof(int));
     memset(&result, 0, sizeof(result));
@@ -1906,7 +1906,7 @@ bool NFSProtocolV3::rename(const QString &src, const QString &dest)
 
 bool NFSProtocolV3::rename(const QString &src, const QString &dest, int &rpcStatus, RENAME3res &result)
 {
-    qCDebug(LOG_KIO_NFS) << src << dest;
+    sonicDebug() << src << dest;
 
     memset(&rpcStatus, 0, sizeof(int));
     memset(&result, 0, sizeof(result));
@@ -1971,7 +1971,7 @@ bool NFSProtocolV3::rename(const QString &src, const QString &dest, int &rpcStat
 
 bool NFSProtocolV3::setAttr(const QString &path, const sattr3 &attributes, int &rpcStatus, SETATTR3res &result)
 {
-    qCDebug(LOG_KIO_NFS) << path;
+    sonicDebug() << path;
 
     memset(&rpcStatus, 0, sizeof(int));
     memset(&result, 0, sizeof(result));
@@ -2000,7 +2000,7 @@ bool NFSProtocolV3::setAttr(const QString &path, const sattr3 &attributes, int &
 
 bool NFSProtocolV3::symLink(const QString &target, const QString &dest, int &rpcStatus, SYMLINK3res &result)
 {
-    qCDebug(LOG_KIO_NFS) << target << dest;
+    sonicDebug() << target << dest;
 
     memset(&rpcStatus, 0, sizeof(int));
     memset(&result, 0, sizeof(result));

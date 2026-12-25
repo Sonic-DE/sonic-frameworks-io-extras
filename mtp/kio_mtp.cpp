@@ -8,8 +8,9 @@
  */
 
 #include "kio_mtp.h"
-#include "kio_mtp_debug.h"
 #include "udsentry_compat.h"
+
+#include <Sonic/Logging/Log>
 
 // #include <KComponentData>
 #include <QCoreApplication>
@@ -25,6 +26,8 @@
 #include "kmtpdeviceinterface.h"
 #include "kmtpstorageinterface.h"
 #include "listerinterface.h"
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.io-extras.mtp")
 
 // Pseudo plugin class to embed meta data
 class KIOPluginForMetaData : public QObject
@@ -130,7 +133,7 @@ extern "C" int Q_DECL_EXPORT kdemain(int argc, char **argv)
 
     worker.dispatchLoop();
 
-    qCDebug(LOG_KIO_MTP) << "Worker EventLoop ended";
+    sonicDebug() << "Worker EventLoop ended";
 
     return 0;
 }
@@ -138,13 +141,13 @@ extern "C" int Q_DECL_EXPORT kdemain(int argc, char **argv)
 MTPWorker::MTPWorker(const QByteArray &pool, const QByteArray &app)
     : WorkerBase("mtp", pool, app)
 {
-    qCDebug(LOG_KIO_MTP) << "Worker started";
-    qCDebug(LOG_KIO_MTP) << "Connected to kiod module:" << m_kmtpDaemon.isValid();
+    sonicDebug() << "Worker started";
+    sonicDebug() << "Connected to kiod module:" << m_kmtpDaemon.isValid();
 }
 
 MTPWorker::~MTPWorker()
 {
-    qCDebug(LOG_KIO_MTP) << "Worker destroyed";
+    sonicDebug() << "Worker destroyed";
 }
 
 enum MTPWorker::Url MTPWorker::checkUrl(const QUrl &url)
@@ -152,7 +155,7 @@ enum MTPWorker::Url MTPWorker::checkUrl(const QUrl &url)
     if (url.path().startsWith(QLatin1String("udi="))) {
         const QString udi = url.adjusted(QUrl::StripTrailingSlash).path().remove(0, 4);
 
-        qCDebug(LOG_KIO_MTP) << "udi = " << udi;
+        sonicDebug() << "udi = " << udi;
 
         const KMTPDeviceInterface *device = m_kmtpDaemon.deviceFromUdi(udi);
         if (!device) {
@@ -206,7 +209,7 @@ WorkerResult MTPWorker::listDir(const QUrl &url)
     const QStringList pathItems = url.path().split(QLatin1Char('/'), Qt::SkipEmptyParts);
     // list devices
     if (pathItems.isEmpty()) {
-        qCDebug(LOG_KIO_MTP) << "Root directory, listing devices";
+        sonicDebug() << "Root directory, listing devices";
 
         const auto devices = m_kmtpDaemon.devices();
         totalSize(filesize_t(devices.size()));
@@ -215,7 +218,7 @@ WorkerResult MTPWorker::listDir(const QUrl &url)
             listEntry(getEntry(device));
         }
 
-        qCDebug(LOG_KIO_MTP) << "[SUCCESS] :: Devices:" << devices.size();
+        sonicDebug() << "[SUCCESS] :: Devices:" << devices.size();
         return WorkerResult::pass();
     }
 
@@ -223,13 +226,13 @@ WorkerResult MTPWorker::listDir(const QUrl &url)
     KMTPDeviceInterface *mtpDevice = m_kmtpDaemon.deviceFromName(pathItems.first());
     if (!mtpDevice) {
         // device not found
-        qCDebug(LOG_KIO_MTP) << "[ERROR] :: Device";
+        sonicDebug() << "[ERROR] :: Device";
         return WorkerResult::fail(ERR_CANNOT_ENTER_DIRECTORY, url.path());
     }
 
     // list storage media
     if (pathItems.size() == 1) {
-        qCDebug(LOG_KIO_MTP) << "Listing storage media for device " << pathItems.first();
+        sonicDebug() << "Listing storage media for device " << pathItems.first();
 
         const auto storages = mtpDevice->storages();
         totalSize(filesize_t(storages.size()));
@@ -244,7 +247,7 @@ WorkerResult MTPWorker::listDir(const QUrl &url)
         for (KMTPStorageInterface *storage : storages) {
             listEntry(getEntry(storage));
         }
-        qCDebug(LOG_KIO_MTP) << "[SUCCESS] :: Storage media:" << storages.count();
+        sonicDebug() << "[SUCCESS] :: Storage media:" << storages.count();
         return WorkerResult::pass();
     }
 
@@ -252,7 +255,7 @@ WorkerResult MTPWorker::listDir(const QUrl &url)
     const KMTPStorageInterface *storage = mtpDevice->storageFromDescription(pathItems.at(1));
     if (!storage) {
         // storage not found
-        qCDebug(LOG_KIO_MTP) << "[ERROR] :: Storage";
+        sonicDebug() << "[ERROR] :: Storage";
         return WorkerResult::fail(ERR_CANNOT_ENTER_DIRECTORY, url.path());
     }
 
@@ -261,7 +264,7 @@ WorkerResult MTPWorker::listDir(const QUrl &url)
 #ifdef HAVE_LIBMTP_Get_Children
     const auto pathVariant = storage->getFilesAndFolders2(path);
     if (std::holds_alternative<QDBusError>(pathVariant)) {
-        qCWarning(LOG_KIO_MTP) << "[ERROR] :: Failed to get lister dbus path" << std::get<QDBusError>(pathVariant);
+        sonicWarning() << "[ERROR] :: Failed to get lister dbus path" << std::get<QDBusError>(pathVariant);
         return WorkerResult::fail();
     }
     Q_ASSERT(std::holds_alternative<QDBusObjectPath>(pathVariant));
@@ -280,7 +283,7 @@ WorkerResult MTPWorker::listDir(const QUrl &url)
     lister.run();
     loop.exec();
 
-    qCDebug(LOG_KIO_MTP) << "[SUCCESS]";
+    sonicDebug() << "[SUCCESS]";
     return WorkerResult::pass();
 #else
     int result = 0;
@@ -292,7 +295,7 @@ WorkerResult MTPWorker::listDir(const QUrl &url)
             listEntry(getEntry(file));
         }
 
-        qCDebug(LOG_KIO_MTP) << "[SUCCESS] :: Files:" << files.count();
+        sonicDebug() << "[SUCCESS] :: Files:" << files.count();
         return WorkerResult::pass();
     case 2:
         return WorkerResult::fail(ERR_IS_FILE, url.path());
@@ -439,7 +442,7 @@ WorkerResult MTPWorker::get(const QUrl &url)
                 connect(storage, &KMTPStorageInterface::copyFinished, &loop, &QEventLoop::exit);
                 result = loop.exec();
 
-                qCDebug(LOG_KIO_MTP) << "data received";
+                sonicDebug() << "data received";
 
                 if (result) {
                     return WorkerResult::fail(ERR_CANNOT_READ, url.path());
@@ -474,7 +477,7 @@ WorkerResult MTPWorker::put(const QUrl &url, int, JobFlags flags)
     }
 
     // we need to get the entire file first, then we can upload
-    qCDebug(LOG_KIO_MTP) << "use temp file";
+    sonicDebug() << "use temp file";
 
     QTemporaryFile temp;
     if (temp.open()) {
@@ -521,7 +524,7 @@ WorkerResult MTPWorker::put(const QUrl &url, int, JobFlags flags)
 
                 switch (result) {
                 case 0:
-                    qCDebug(LOG_KIO_MTP) << "data sent";
+                    sonicDebug() << "data sent";
                     return WorkerResult::pass();
                 case 2:
                     return WorkerResult::fail(ERR_IS_FILE, urlDirectory(url));
@@ -538,7 +541,7 @@ WorkerResult MTPWorker::put(const QUrl &url, int, JobFlags flags)
 WorkerResult MTPWorker::copy(const QUrl &src, const QUrl &dest, int, JobFlags flags)
 {
     if (src.scheme() == QLatin1String("mtp") && dest.scheme() == QLatin1String("mtp")) {
-        qCDebug(LOG_KIO_MTP) << "Copy on device: Not supported";
+        sonicDebug() << "Copy on device: Not supported";
         // MTP doesn't support moving files directly on the device, so we have to download and then upload...
 
         return WorkerResult::fail(ERR_UNSUPPORTED_ACTION, i18n("Cannot copy/move files on the device itself"));
@@ -563,7 +566,7 @@ WorkerResult MTPWorker::copy(const QUrl &src, const QUrl &dest, int, JobFlags fl
             return WorkerResult::fail(ERR_UNSUPPORTED_ACTION, dest.path());
         }
 
-        qCDebug(LOG_KIO_MTP) << "Copy file " << urlFileName(src) << "from filesystem to device" << urlDirectory(src, true) << urlDirectory(dest, true);
+        sonicDebug() << "Copy file " << urlFileName(src) << "from filesystem to device" << urlDirectory(src, true) << urlDirectory(dest, true);
 
         const KMTPDeviceInterface *mtpDevice = m_kmtpDaemon.deviceFromName(destItems.first());
         if (mtpDevice) {
@@ -590,7 +593,7 @@ WorkerResult MTPWorker::copy(const QUrl &src, const QUrl &dest, int, JobFlags fl
                     return WorkerResult::fail(KIO::ERR_CANNOT_OPEN_FOR_READING, src.path());
                 }
 
-                qCDebug(LOG_KIO_MTP) << "Sending file" << srcFile.fileName() << "with size" << srcFile.size();
+                sonicDebug() << "Sending file" << srcFile.fileName() << "with size" << srcFile.size();
 
                 totalSize(quint64(srcFile.size()));
 
@@ -608,7 +611,7 @@ WorkerResult MTPWorker::copy(const QUrl &src, const QUrl &dest, int, JobFlags fl
                     return WorkerResult::fail(KIO::ERR_CANNOT_WRITE, urlFileName(dest));
                 }
 
-                qCDebug(LOG_KIO_MTP) << "Sent file";
+                sonicDebug() << "Sent file";
                 return WorkerResult::pass();
             }
         }
@@ -627,7 +630,7 @@ WorkerResult MTPWorker::copy(const QUrl &src, const QUrl &dest, int, JobFlags fl
             return WorkerResult::fail(ERR_MALFORMED_URL, src.toDisplayString());
         }
 
-        qCDebug(LOG_KIO_MTP) << "Copy file" << urlFileName(src) << "from device to filesystem" << urlDirectory(src, true) << urlDirectory(dest, true);
+        sonicDebug() << "Copy file" << urlFileName(src) << "from device to filesystem" << urlDirectory(src, true) << urlDirectory(dest, true);
 
         QFileInfo destination(dest.path());
 
@@ -679,7 +682,7 @@ WorkerResult MTPWorker::copy(const QUrl &src, const QUrl &dest, int, JobFlags fl
 
                 ::utime(dest.path().toUtf8().data(), &times);
 
-                qCDebug(LOG_KIO_MTP) << "Received file";
+                sonicDebug() << "Received file";
                 return WorkerResult::pass();
             }
         }
@@ -823,7 +826,7 @@ WorkerResult MTPWorker::rename(const QUrl &src, const QUrl &dest, JobFlags flags
 
 WorkerResult MTPWorker::fileSystemFreeSpace(const QUrl &url)
 {
-    qCDebug(LOG_KIO_MTP) << "fileSystemFreeSpace:" << url;
+    sonicDebug() << "fileSystemFreeSpace:" << url;
 
     switch (checkUrl(url)) {
     case Url::Valid:

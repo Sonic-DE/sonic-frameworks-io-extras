@@ -10,7 +10,6 @@ SPDX-License-Identifier: MIT
 #include "filter.h"
 
 #include <QCoreApplication>
-#include <QDebug>
 #include <QFile>
 #include <QFileInfo>
 #include <QMimeDatabase>
@@ -20,7 +19,9 @@ SPDX-License-Identifier: MIT
 #include <KCompressionDevice>
 #include <KFilterBase>
 
-#include "loggingcategory.h"
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.io-extras.filter")
 
 // Pseudo plugin class to embed meta data
 class KIOPluginForMetaData : public QObject
@@ -38,7 +39,7 @@ int kdemain(int argc, char **argv)
     QCoreApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("kio_filter"));
 
-    qDebug(KIO_FILTER_DEBUG) << "Starting";
+    sonicDebug() << "Starting";
 
     if (argc != 4) {
         fprintf(stderr, "Usage: kio_filter protocol domain-socket1 domain-socket2\n");
@@ -48,7 +49,7 @@ int kdemain(int argc, char **argv)
     FilterProtocol worker(argv[1], argv[2], argv[3]);
     worker.dispatchLoop();
 
-    qDebug(KIO_FILTER_DEBUG) << "Done";
+    sonicDebug() << "Done";
     return 0;
 }
 
@@ -101,7 +102,7 @@ KIO::WorkerResult FilterProtocol::get(const QUrl &url)
         }
         if (filter->inBufferEmpty()) {
             result = localFile.read(inputBuffer.data(), inputBuffer.size());
-            qDebug(KIO_FILTER_DEBUG) << "requestData: got " << result;
+            sonicDebug() << "requestData: got " << result;
             if (result <= 0) {
                 bError = true;
                 break; // Unexpected EOF.
@@ -116,7 +117,7 @@ KIO::WorkerResult FilterProtocol::get(const QUrl &url)
         }
         result = filter->uncompress();
         if ((filter->outBufferAvailable() == 0) || (result == KFilterBase::End)) {
-            qDebug(KIO_FILTER_DEBUG) << "avail_out = " << filter->outBufferAvailable();
+            sonicDebug() << "avail_out = " << filter->outBufferAvailable();
             if (filter->outBufferAvailable() != 0) {
                 // Discard unused space :-)
                 outputBuffer.resize(outputBuffer.size() - filter->outBufferAvailable());
@@ -129,12 +130,12 @@ KIO::WorkerResult FilterProtocol::get(const QUrl &url)
                 if (extension == "gz" || extension == "bz" || extension == "bz2" || extension == "zst") {
                     QString baseName = subURL.path();
                     baseName.truncate(baseName.length() - extension.length() - 1 /*the dot*/);
-                    qDebug(KIO_FILTER_DEBUG) << "baseName=" << baseName;
+                    sonicDebug() << "baseName=" << baseName;
                     mime = db.mimeTypeForFileNameAndData(baseName, outputBuffer);
                 } else {
                     mime = db.mimeTypeForData(outputBuffer);
                 }
-                qDebug(KIO_FILTER_DEBUG) << "Emitting mimetype " << mime.name();
+                sonicDebug() << "Emitting mimetype " << mime.name();
                 mimeType(mime.name());
                 bNeedMimetype = false;
             }
@@ -151,7 +152,7 @@ KIO::WorkerResult FilterProtocol::get(const QUrl &url)
 
     if (!bError) {
         result = localFile.read(inputBuffer.data(), inputBuffer.size());
-        qDebug(KIO_FILTER_DEBUG) << "requestData: got" << result << "(expecting 0)";
+        sonicDebug() << "requestData: got" << result << "(expecting 0)";
         data(QByteArray()); // Send EOF
     }
 

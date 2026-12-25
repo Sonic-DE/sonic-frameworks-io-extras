@@ -7,7 +7,6 @@
 #include "udsentry_compat.h"
 
 #include <QCoreApplication>
-#include <QDebug>
 #include <QHostInfo>
 #include <QRegularExpression>
 #include <QUuid>
@@ -117,8 +116,8 @@ public:
 
         KDSoapMessage response = client.call(QString(), message);
         if (response.isFault()) {
-            qCDebug(KIO_SMB_LOG) << "Failed to obtain PBSD response" << m_endpointUrl.host() << m_destination << response.arguments()
-                                 << response.faultAsString();
+            sonicDebug() << "Failed to obtain PBSD response" << m_endpointUrl.host() << m_destination << response.arguments()
+                         << response.faultAsString();
             // No return! We'd disqualify systems that do not implement pbsd.
         } else {
             // The response xml would be nesting Metdata<MetadataSection<Relationship<Host<Computer
@@ -152,7 +151,7 @@ public:
             if (hostInfo.error() == QHostInfo::NoError) {
                 computer = hostInfo.hostName();
             } else {
-                qCWarning(KIO_SMB_LOG) << "failed to resolve host for endpoint url:" << m_endpointUrl;
+                sonicWarning() << "failed to resolve host for endpoint url:" << m_endpointUrl;
             }
         }
 
@@ -279,7 +278,7 @@ bool WSDiscoverer::isFinished() const
 void WSDiscoverer::matchReceived(const WSDiscoveryTargetService &matchedService)
 {
     if (!m_probeMatchTimer.isActive()) { // R4065 of DPWS spec
-        qCWarning(KIO_SMB_LOG) << "match received too late" << matchedService.endpointReference();
+        sonicWarning() << "match received too late" << matchedService.endpointReference();
         return;
     }
 
@@ -328,8 +327,8 @@ void WSDiscoverer::resolveReceived(const WSDiscoveryTargetService &service)
     }
 
     if (addr.isEmpty()) {
-        qCWarning(KIO_SMB_LOG) << "Failed to resolve any WS transport address."
-                               << "This suggests that DNS resolution may be broken." << service.xAddrList();
+        sonicWarning() << "Failed to resolve any WS transport address."
+                       << "This suggests that DNS resolution may be broken." << service.xAddrList();
         return;
     }
 

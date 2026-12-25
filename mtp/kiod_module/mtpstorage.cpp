@@ -15,8 +15,9 @@
 #include <QDateTime>
 #include <qplatformdefs.h>
 
+#include <Sonic/Logging/Log>
+
 #include "config-mtp.h"
-#include "kiod_kmtpd_debug.h"
 #include "memory.h"
 #include "mtpdevice.h"
 #include "mtpfile.h"
@@ -210,7 +211,7 @@ void MTPStorage::updateStorageInfo()
     if (!LIBMTP_Get_Storage(getDevice(), LIBMTP_STORAGE_SORTBY_NOTSORTED)) {
         for (const LIBMTP_devicestorage_t *storage = getDevice()->storage; storage != nullptr; storage = storage->next) {
             if (m_id == storage->id) {
-                qCDebug(LOG_KIOD_KMTPD) << "storage info updated";
+                sonicDebug() << "storage info updated";
                 setStorageProperties(storage);
                 break;
             }
@@ -232,11 +233,11 @@ KMTPFile MTPStorage::getFileFromPath(const QString &path)
         // 1. check if the file is in the cache
         const auto itemId = queryPath(path);
         if (itemId.has_value()) {
-            qCDebug(LOG_KIOD_KMTPD) << "Match found in cache, checking device";
+            sonicDebug() << "Match found in cache, checking device";
 
             std::unique_ptr<LIBMTP_file_t> file(LIBMTP_Get_Filemetadata(getDevice(), itemId.value()));
             if (file) {
-                qCDebug(LOG_KIOD_KMTPD) << "Found file in cache";
+                sonicDebug() << "Found file in cache";
                 return createKMTPFile(*file);
             }
         }
@@ -247,11 +248,11 @@ KMTPFile MTPStorage::getFileFromPath(const QString &path)
             const auto parentId = queryPath(parentPath);
 
             if (parentId.has_value()) {
-                qCDebug(LOG_KIOD_KMTPD) << "Match for parent found in cache, checking device. Parent id = " << parentId.value();
+                sonicDebug() << "Match for parent found in cache, checking device. Parent id = " << parentId.value();
 
                 std::unique_ptr<LIBMTP_file_t> parent(LIBMTP_Get_Filemetadata(getDevice(), parentId.value()));
                 if (parent) {
-                    qCDebug(LOG_KIOD_KMTPD) << "Found parent in cache";
+                    sonicDebug() << "Found parent in cache";
 
                     const KMTPFileList list = getFilesAndFoldersCached(parentPath, parentId.value());
                     const auto it = std::find_if(list.constBegin(), list.constEnd(), [pathItems](const KMTPFile &file) {
@@ -259,7 +260,7 @@ KMTPFile MTPStorage::getFileFromPath(const QString &path)
                     });
 
                     if (it != list.constEnd()) {
-                        qCDebug(LOG_KIOD_KMTPD) << "Found file from cached parent";
+                        sonicDebug() << "Found file from cached parent";
                         return *it;
                     }
                 }
@@ -274,7 +275,7 @@ KMTPFile MTPStorage::getFileFromPath(const QString &path)
     for (const QString &element : pathItems) {
         std::optional<KMTPFile> optionalFile = findEntry(element, currentPath, currentParent);
         if (!optionalFile.has_value()) {
-            qCDebug(LOG_KIOD_KMTPD) << "File not found!";
+            sonicDebug() << "File not found!";
             return {};
         }
 
@@ -284,7 +285,7 @@ KMTPFile MTPStorage::getFileFromPath(const QString &path)
 
     std::unique_ptr<LIBMTP_file_t> file(LIBMTP_Get_Filemetadata(getDevice(), currentParent));
     if (file) {
-        qCDebug(LOG_KIOD_KMTPD) << "Found file using tree walk";
+        sonicDebug() << "Found file using tree walk";
 
         return createKMTPFile(*file);
     }
@@ -403,13 +404,13 @@ KMTPFileList MTPStorage::getFilesAndFolders(const QString &path, int &result)
 
 KMTPFile MTPStorage::getFileMetadata(const QString &path)
 {
-    qCDebug(LOG_KIOD_KMTPD) << "getFileMetadata:" << path;
+    sonicDebug() << "getFileMetadata:" << path;
     return getFileFromPath(path);
 }
 
 int MTPStorage::getFileToHandler(const QString &path)
 {
-    qCDebug(LOG_KIOD_KMTPD) << "getFileToHandler:" << path;
+    sonicDebug() << "getFileToHandler:" << path;
 
     const KMTPFile source = getFileMetadata(path);
     if (source.isValid()) {
@@ -429,7 +430,7 @@ int MTPStorage::getFileToHandler(const QString &path)
 
 int MTPStorage::getFileToFileDescriptor(const QDBusUnixFileDescriptor &descriptor, const QString &sourcePath)
 {
-    qCDebug(LOG_KIOD_KMTPD) << "getFileToFileDescriptor:" << sourcePath;
+    sonicDebug() << "getFileToFileDescriptor:" << sourcePath;
 
     const KMTPFile source = getFileMetadata(sourcePath);
     if (!source.isValid()) {
@@ -453,7 +454,7 @@ int MTPStorage::getFileToFileDescriptor(const QDBusUnixFileDescriptor &descripto
 
 int MTPStorage::sendFileFromFileDescriptor(const QDBusUnixFileDescriptor &descriptor, const QString &destinationPath)
 {
-    qCDebug(LOG_KIOD_KMTPD) << "sendFileFromFileDescriptor:" << destinationPath;
+    sonicDebug() << "sendFileFromFileDescriptor:" << destinationPath;
 
     QStringList destItems = destinationPath.split(QLatin1Char('/'), Qt::SkipEmptyParts);
     if (destItems.isEmpty()) {
@@ -502,7 +503,7 @@ int MTPStorage::sendFileFromFileDescriptor(const QDBusUnixFileDescriptor &descri
 
 int MTPStorage::setFileName(const QString &path, const QString &newName)
 {
-    qCDebug(LOG_KIOD_KMTPD) << "setFileName:" << path << newName;
+    sonicDebug() << "setFileName:" << path << newName;
 
     const KMTPFile file = getFileFromPath(path);
     if (!file.isValid()) {
@@ -527,7 +528,7 @@ int MTPStorage::setFileName(const QString &path, const QString &newName)
 
 qint64 MTPStorage::createFolder(const QString &path)
 {
-    qCDebug(LOG_KIOD_KMTPD) << "createFolder:" << path;
+    sonicDebug() << "createFolder:" << path;
 
     qint64 folderId = 0;
 
@@ -566,10 +567,10 @@ qint64 MTPStorage::createFolder(const QString &path)
     } else {
         if (destinationFolder.isFolder()) {
             folderId = -1;
-            qCDebug(LOG_KIOD_KMTPD) << "Folder already exists";
+            sonicDebug() << "Folder already exists";
         } else {
             folderId = -2;
-            qCDebug(LOG_KIOD_KMTPD) << "File blocking folder creation";
+            sonicDebug() << "File blocking folder creation";
         }
     }
     return folderId;
@@ -577,7 +578,7 @@ qint64 MTPStorage::createFolder(const QString &path)
 
 int MTPStorage::deleteObject(const QString &path)
 {
-    qCDebug(LOG_KIOD_KMTPD) << "deleteObject:" << path;
+    sonicDebug() << "deleteObject:" << path;
 
     const KMTPFile file = getFileMetadata(path);
     const int ret = LIBMTP_Delete_Object(getDevice(), file.itemId());

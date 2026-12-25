@@ -4,13 +4,16 @@
 */
 
 #include "djvucreator.h"
-#include "thumbnail-djvu-logsettings.h"
 
 #include <QImage>
 #include <QProcess>
 #include <QString>
 
 #include <KPluginFactory>
+
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.io-extras.thumbnail.djvu")
 
 K_PLUGIN_CLASS_WITH_JSON(DjVuCreator, "djvuthumbnail.json")
 
@@ -35,7 +38,7 @@ KIO::ThumbnailResult DjVuCreator::create(const KIO::ThumbnailRequest &request)
     static bool warnOnce = true;
     if (ddjvu.exitCode() != 0) {
         if (warnOnce) {
-            qCWarning(KIO_THUMBNAIL_DJVU_LOG) << ddjvu.error() << ddjvu.readAllStandardError();
+            sonicWarning() << ddjvu.error() << ddjvu.readAllStandardError();
             warnOnce = false;
         }
         return KIO::ThumbnailResult::fail();

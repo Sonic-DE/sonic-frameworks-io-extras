@@ -78,15 +78,6 @@ target_sources(kio_thumbnail PRIVATE
     imagefilter.cpp
 )
 
-ecm_qt_declare_logging_category(kio_thumbnail
-    HEADER thumbnail-logsettings.h
-    IDENTIFIER KIO_THUMBNAIL_LOG
-    CATEGORY_NAME kf.kio.workers.thumbnail
-    OLD_CATEGORY_NAMES log_kio_thumbnail kf.kio.slaves.thumbnail
-    DESCRIPTION "KIO thumbnail"
-    EXPORT KIO_EXTRAS
-)
-
 target_link_libraries(kio_thumbnail
     PUBLIC
         Qt6::Widgets
@@ -94,6 +85,8 @@ target_link_libraries(kio_thumbnail
         KF6::KIOCore
         KF6::KIOGui
         KF6::I18n
+    PRIVATE
+        Sonic::Logging
 )
 
 install(TARGETS kio_thumbnail DESTINATION ${KDE_INSTALL_PLUGINDIR}/kf6/kio)
@@ -170,16 +163,7 @@ if(NOT WIN32)
         SOURCES djvucreator.cpp
     )
 
-    ecm_qt_declare_logging_category(djvuthumbnail
-        HEADER thumbnail-djvu-logsettings.h
-        IDENTIFIER KIO_THUMBNAIL_DJVU_LOG
-        CATEGORY_NAME kf.kio.workers.thumbnail.djvu
-        OLD_CATEGORY_NAMES log_kio_thumbnail.djvu kf.kio.slaves.thumbnail.djvu
-        DESCRIPTION "DjVu files thumbnailer"
-        EXPORT KIO_EXTRAS
-    )
-
-    target_link_libraries(djvuthumbnail KF6::KIOGui)
+    target_link_libraries(djvuthumbnail KF6::KIOGui Sonic::Logging)
 
 endif()
 
@@ -192,18 +176,10 @@ if(OpenEXR_FOUND)
         SOURCES exrcreator.cpp
     )
 
-    ecm_qt_declare_logging_category(exrthumbnail
-        HEADER thumbnail-exr-logsettings.h
-        IDENTIFIER KIO_THUMBNAIL_EXR_LOG
-        CATEGORY_NAME kf.kio.workers.thumbnail.exr
-        OLD_CATEGORY_NAMES log_kio_thumbnail.exr kf.kio.slaves.thumbnail.exr
-        DESCRIPTION "EXR images thumbnailer"
-        EXPORT KIO_EXTRAS
-    )
-
     target_link_libraries(exrthumbnail
         KF6::KIOCore
         KF6::KIOGui
+        Sonic::Logging
     )
     if(TARGET OpenEXR::OpenEXR)
         target_link_libraries(exrthumbnail OpenEXR::OpenEXR)
@@ -257,19 +233,11 @@ kcoreaddons_add_plugin(comicbookthumbnail
     SOURCES comiccreator.cpp
 )
 
-ecm_qt_declare_logging_category(comicbookthumbnail
-    HEADER thumbnail-comic-logsettings.h
-    IDENTIFIER KIO_THUMBNAIL_COMIC_LOG
-    CATEGORY_NAME kf.kio.workers.thumbnail.comic
-    OLD_CATEGORY_NAMES log_kio_thumbnail.comic kf.kio.slaves.thumbnail.comic
-    DESCRIPTION "Comic books thumbnailer"
-    EXPORT KIO_EXTRAS
-)
-
 target_link_libraries(comicbookthumbnail
     Qt::Gui
     KF6::Archive
     KF6::KIOGui
+    Sonic::Logging
 )
 
 # ########### next target ###############

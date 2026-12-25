@@ -7,6 +7,8 @@
 #include <QDate>
 #include <QTest>
 
+#include <Sonic/Logging/Log>
+
 #include "../KioActivities.h"
 #include "../KioActivitiesApi.h"
 #include <utils/d_ptr_implementation.h>
@@ -55,7 +57,7 @@ private:
 private Q_SLOTS:
     void initTestCase()
     {
-        qDebug("Init activity tests");
+        sonicDebug() << "Init activity tests";
 
         filerName = "filerActivity";
 
@@ -173,7 +175,7 @@ private Q_SLOTS:
     void cleanupTestCase()
     {
         QFile::remove(filer);
-        qDebug("Activites test complete.");
+        sonicDebug() << "Activites test complete.";
     }
 };
 

@@ -5,7 +5,6 @@
 
 #include "run_smbserver.h"
 
-#include <QDebug>
 #include <QDir>
 #include <QFile>
 #include <QStandardPaths>

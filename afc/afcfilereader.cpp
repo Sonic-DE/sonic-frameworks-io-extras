@@ -5,7 +5,6 @@
 
 #include "afcfile.h"
 
-#include "afc_debug.h"
 
 #include "afcfilereader.h"
 #include "afcutils.h"

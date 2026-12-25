@@ -22,6 +22,10 @@
 #include <KLocalizedString>
 #include <KShell>
 
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.io-extras.info")
+
 using namespace KIO;
 
 // Pseudo plugin class to embed meta data
@@ -34,7 +38,7 @@ class KIOPluginForMetaData : public QObject
 InfoProtocol::InfoProtocol(const QByteArray &pool, const QByteArray &app)
     : WorkerBase("info", pool, app)
 {
-    qCDebug(LOG_KIO_INFO);
+    sonicDebug();
 
     m_perl = QStandardPaths::findExecutable("perl");
     if (m_perl.isEmpty())
@@ -47,10 +51,10 @@ InfoProtocol::InfoProtocol(const QByteArray &pool, const QByteArray &app)
         m_missingFiles.append("kio_info/kde-info2html.conf");
 
     if (!m_missingFiles.isEmpty()) {
-        qCCritical(LOG_KIO_INFO) << "Cannot locate files for HTML conversion," << qPrintable(m_missingFiles.join(' '));
+        sonicCritical() << "Cannot locate files for HTML conversion," << qPrintable(m_missingFiles.join(' '));
     }
 
-    qCDebug(LOG_KIO_INFO) << "done";
+    sonicDebug() << "done";
 }
 
 KIO::WorkerResult InfoProtocol::missingFilesResult() const
@@ -64,7 +68,7 @@ KIO::WorkerResult InfoProtocol::missingFilesResult() const
 
 KIO::WorkerResult InfoProtocol::get(const QUrl &url)
 {
-    qCDebug(LOG_KIO_INFO) << "URL" << url.toDisplayString() << "path" << url.path();
+    sonicDebug() << "URL" << url.toDisplayString() << "path" << url.path();
 
     if (!m_missingFiles.isEmpty()) {
         return missingFilesResult();
@@ -117,11 +121,11 @@ KIO::WorkerResult InfoProtocol::get(const QUrl &url)
     cmd += ' ';
     cmd += KShell::quoteArg(m_node);
 
-    qCDebug(LOG_KIO_INFO) << "cmd" << cmd;
+    sonicDebug() << "cmd" << cmd;
 
     FILE *file = popen(QFile::encodeName(cmd).constData(), "r");
     if (!file) {
-        qCDebug(LOG_KIO_INFO) << "popen failed";
+        sonicDebug() << "popen failed";
         return KIO::WorkerResult::fail(ERR_CANNOT_LAUNCH_PROCESS, cmd);
     }
 
@@ -137,7 +141,7 @@ KIO::WorkerResult InfoProtocol::get(const QUrl &url)
         }
         if (n < 0) {
             // ERROR
-            qCWarning(LOG_KIO_INFO) << "read error!";
+            sonicWarning() << "read error!";
             return KIO::WorkerResult::fail();
         }
 
@@ -145,13 +149,13 @@ KIO::WorkerResult InfoProtocol::get(const QUrl &url)
         data(QByteArray::fromRawData(buffer, n));
     }
 
-    qCDebug(LOG_KIO_INFO) << "done";
+    sonicDebug() << "done";
     return KIO::WorkerResult::pass();
 }
 
 KIO::WorkerResult InfoProtocol::mimetype(const QUrl & /* url */)
 {
-    qCDebug(LOG_KIO_INFO);
+    sonicDebug();
 
     if (!m_missingFiles.isEmpty()) {
         return missingFilesResult();
@@ -166,7 +170,7 @@ KIO::WorkerResult InfoProtocol::mimetype(const QUrl & /* url */)
 
 void InfoProtocol::decodeURL(const QUrl &url)
 {
-    qCDebug(LOG_KIO_INFO) << url;
+    sonicDebug() << url;
 
     /* Notes:
      *
@@ -185,7 +189,7 @@ void InfoProtocol::decodeURL(const QUrl &url)
     if (url == QUrl("info:/browse_by_file?special=yes")) {
         m_page = "#special#";
         m_node = "browse_by_file";
-        qCDebug(LOG_KIO_INFO) << "InfoProtocol::decodeURL - special - browse by file";
+        sonicDebug() << "InfoProtocol::decodeURL - special - browse by file";
         return;
     }
 
@@ -194,7 +198,7 @@ void InfoProtocol::decodeURL(const QUrl &url)
 
 void InfoProtocol::decodePath(QString path)
 {
-    qCDebug(LOG_KIO_INFO) << path;
+    sonicDebug() << path;
 
     m_page = "dir"; // default
     m_node = "";
@@ -203,7 +207,7 @@ void InfoProtocol::decodePath(QString path)
     if ('/' == path[0]) {
         path = path.mid(1);
     }
-    // qCDebug(LOG_KIO_INFO) << "Path: " << path;
+    // sonicDebug() << "Path: " << path;
 
     int slashPos = path.indexOf("/");
 
@@ -218,7 +222,7 @@ void InfoProtocol::decodePath(QString path)
     // remove leading+trailing whitespace
     m_node = path.right(path.length() - slashPos - 1).trimmed();
 
-    qCDebug(LOG_KIO_INFO) << "-> page" << m_page << "node" << m_node;
+    sonicDebug() << "-> page" << m_page << "node" << m_node;
 }
 
 // A minimalistic stat with only the file type
@@ -252,7 +256,7 @@ int kdemain(int argc, char **argv)
     QCoreApplication app(argc, argv); // needed for QSocketNotifier
     app.setApplicationName(QLatin1String("kio_info"));
 
-    qCDebug(LOG_KIO_INFO) << "kio_info starting" << getpid();
+    sonicDebug() << "kio_info starting" << getpid();
 
     if (argc != 4) {
         fprintf(stderr, "Usage: kio_info protocol domain-socket1 domain-socket2\n");

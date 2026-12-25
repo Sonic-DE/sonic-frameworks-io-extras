@@ -20,20 +20,12 @@ if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID MATCHES "Clang
     endif()
 endif()
 
-ecm_qt_declare_logging_category(recentlyused
-    HEADER recentlyused-logsettings.h
-    IDENTIFIER KIO_RECENTLYUSED_LOG
-    CATEGORY_NAME kf.kio.workers.recentlyused
-    OLD_CATEGORY_NAMES log_kio_recentlyused kf.kio.slaves.recentlyused
-    DESCRIPTION "KIO recentlyused"
-    EXPORT KIO_EXTRAS
-)
-
 target_link_libraries(recentlyused
     KF6::KIOCore
     KF6::I18n
     Plasma::Activities
-    Plasma::ActivitiesStats)
+    Plasma::ActivitiesStats
+    Sonic::Logging)
 
 install(TARGETS recentlyused DESTINATION ${KDE_INSTALL_PLUGINDIR}/kf6/kio)
 

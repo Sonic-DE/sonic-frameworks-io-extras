@@ -7,7 +7,6 @@
 
 #include "thumbnail.h"
 #include "config-thumbnail.h"
-#include "thumbnail-logsettings.h"
 
 #include <stdlib.h>
 #ifdef __FreeBSD__
@@ -28,7 +27,6 @@
 #include <QBuffer>
 #include <QColorSpace>
 #include <QCryptographicHash>
-#include <QDebug>
 #include <QDirIterator>
 #include <QFile>
 #include <QFileInfo>
@@ -42,6 +40,10 @@
 #include <QSaveFile>
 #include <QSettings>
 #include <QUrl>
+
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.io-extras.thumbnail")
 
 #include <KConfigGroup>
 #include <KFileItem>
@@ -201,7 +203,7 @@ extern "C" Q_DECL_EXPORT int kdemain(int argc, char **argv)
     QApplication app(argc, argv);
 
     if (argc != 4) {
-        qCritical() << "Usage: kio_thumbnail protocol domain-socket1 domain-socket2";
+        sonicCritical() << "Usage: kio_thumbnail protocol domain-socket1 domain-socket2";
         exit(-1);
     }
 
@@ -272,10 +274,10 @@ KIO::WorkerResult ThumbnailProtocol::get(const QUrl &url)
         return KIO::WorkerResult::fail(KIO::ERR_CANNOT_READ, url.path());
     }
 
-    // qDebug() << "Wanting MIME Type:" << m_mimeType;
+    // sonicDebug() << "Wanting MIME Type:" << m_mimeType;
     bool direct = false;
     if (m_mimeType.isEmpty()) {
-        // qDebug() << "PATH: " << url.path() << "isDir:" << info.isDir();
+        // sonicDebug() << "PATH: " << url.path() << "isDir:" << info.isDir();
         if (info.isDir()) {
             m_mimeType = "inode/directory";
         } else {
@@ -284,7 +286,7 @@ KIO::WorkerResult ThumbnailProtocol::get(const QUrl &url)
             m_mimeType = db.mimeTypeForFile(info).name();
         }
 
-        // qDebug() << "Guessing MIME Type:" << m_mimeType;
+        // sonicDebug() << "Guessing MIME Type:" << m_mimeType;
         direct = true; // thumbnail: URL was probably typed in Konqueror
     }
 
@@ -298,7 +300,7 @@ KIO::WorkerResult ThumbnailProtocol::get(const QUrl &url)
     if (m_width < 0 || m_height < 0) {
         return KIO::WorkerResult::fail(KIO::ERR_INTERNAL, i18n("No or invalid size specified."));
     } else if (!m_width || !m_height) {
-        // qDebug() << "Guessing height, width, icon size!";
+        // sonicDebug() << "Guessing height, width, icon size!";
         m_width = 128;
         m_height = 128;
     }
@@ -328,7 +330,7 @@ KIO::WorkerResult ThumbnailProtocol::get(const QUrl &url)
             plugin = pluginForMimeType(m_mimeType).fileName();
         }
 
-        // qDebug() << "Guess plugin: " << plugin;
+        // sonicDebug() << "Guess plugin: " << plugin;
         if (plugin.isEmpty()) {
             return KIO::WorkerResult::fail(KIO::ERR_INTERNAL, i18n("No plugin specified."));
         }
@@ -370,7 +372,7 @@ KIO::WorkerResult ThumbnailProtocol::get(const QUrl &url)
 
     if (direct) {
         // If thumbnail was called directly from Konqueror, then the image needs to be raw
-        // qDebug() << "RAW IMAGE TO STREAM";
+        // sonicDebug() << "RAW IMAGE TO STREAM";
         QBuffer buf;
         if (!buf.open(QIODevice::WriteOnly)) {
             return KIO::WorkerResult::fail(KIO::ERR_INTERNAL, i18n("Could not write image."));
@@ -393,12 +395,12 @@ KIO::WorkerResult ThumbnailProtocol::get(const QUrl &url)
     if (shmid.isEmpty())
 #endif
     {
-        // qDebug() << "IMAGE TO STREAM";
+        // sonicDebug() << "IMAGE TO STREAM";
         stream << img;
     }
 #if !defined(Q_OS_WIN) && !defined(Q_OS_HAIKU)
     else {
-        // qDebug() << "IMAGE TO SHMID";
+        // sonicDebug() << "IMAGE TO SHMID";
         void *shmaddr = shmat(shmid.toInt(), nullptr, 0);
         if (shmaddr == (void *)-1) {
             return KIO::WorkerResult::fail(KIO::ERR_INTERNAL, i18n("Failed to attach to shared memory segment %1", shmid));

@@ -10,4 +10,5 @@ ecm_add_tests(
     LINK_LIBRARIES
         Qt::Test
         KF6::KIOWidgets
+        Sonic::Logging
 )

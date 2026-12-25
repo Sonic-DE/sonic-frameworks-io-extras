@@ -19,19 +19,12 @@ target_sources(kio_afc PRIVATE
     afcspringboard.cpp
 )
 
-ecm_qt_declare_logging_category(kio_afc
-    HEADER afc_debug.h
-    IDENTIFIER KIO_AFC_LOG
-    CATEGORY_NAME kf.kio.workers.afc
-    DESCRIPTION "KIO afc"
-    EXPORT KIO_EXTRAS
-)
-
 target_link_libraries(kio_afc
     KF6::KIOCore
     IMobileDevice::IMobileDevice
     PList::PList
     KF6::I18n
+    Sonic::Logging
 )
 
 install(TARGETS kio_afc DESTINATION ${KDE_INSTALL_PLUGINDIR}/kf6/kio)

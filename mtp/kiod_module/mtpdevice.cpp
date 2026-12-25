@@ -15,8 +15,9 @@
 #include <Solid/DeviceNotifier>
 #include <Solid/GenericInterface>
 
-#include "kiod_kmtpd_debug.h"
 #include "mtpstorage.h"
+
+#include <Sonic/Logging/Log>
 
 // D-Bus adaptors
 #include "deviceadaptor.h"
@@ -47,7 +48,7 @@ MTPDevice::MTPDevice(const QString &dbusObjectPath, LIBMTP_mtpdevice_t *device, 
         m_friendlyName = QString::fromUtf8(deviceName);
     }
 
-    qCDebug(LOG_KIOD_KMTPD) << "Created device " << m_friendlyName << "  with udi=" << udi;
+    sonicDebug() << "Created device " << m_friendlyName << "  with udi=" << udi;
 
     new DeviceAdaptor(this);
     QDBusConnection::sessionBus().registerObject(m_dbusObjectName, this);
@@ -60,7 +61,7 @@ MTPDevice::MTPDevice(const QString &dbusObjectPath, LIBMTP_mtpdevice_t *device, 
 
 MTPDevice::~MTPDevice()
 {
-    qCDebug(LOG_KIOD_KMTPD) << "release device:" << m_friendlyName;
+    sonicDebug() << "release device:" << m_friendlyName;
     LIBMTP_Release_Device(m_mtpdevice);
 }
 

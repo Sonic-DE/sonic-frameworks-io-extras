@@ -6,8 +6,6 @@
 #include "kio_afc.h"
 #include "udsentry_compat.h"
 
-#include "afc_debug.h"
-
 #include "afcapp.h"
 #include "afcdevice.h"
 #include "afcfile.h"
@@ -24,8 +22,11 @@
 
 #include <KFileUtils>
 #include <KLocalizedString>
+#include <Sonic/Logging/Log>
 
 #include <algorithm>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.io-extras.afc")
 
 using namespace KIO;
 
@@ -43,10 +44,10 @@ int Q_DECL_EXPORT kdemain(int argc, char **argv)
     QCoreApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("kio_afc"));
 
-    qCDebug(KIO_AFC_LOG) << "*** Starting kio_afc";
+    sonicDebug() << "*** Starting kio_afc";
 
     if (argc != 4) {
-        qCDebug(KIO_AFC_LOG) << "Usage: kio_afc protocol domain-socket1 domain-socket2";
+        sonicDebug() << "Usage: kio_afc protocol domain-socket1 domain-socket2";
         exit(-1);
     }
 
@@ -97,21 +98,21 @@ void AfcWorker::onDeviceEvent(const idevice_event_t *event)
 
     switch (event->event) {
     case IDEVICE_DEVICE_ADD:
-        qCDebug(KIO_AFC_LOG) << "idevice event ADD for" << event->udid;
+        sonicDebug() << "idevice event ADD for" << event->udid;
         addDevice(QString::fromLatin1(event->udid));
         return;
     case IDEVICE_DEVICE_REMOVE:
-        qCDebug(KIO_AFC_LOG) << "idevice event REMOVE for" << event->udid;
+        sonicDebug() << "idevice event REMOVE for" << event->udid;
         removeDevice(QString::fromLatin1(event->udid));
         return;
 #if IMOBILEDEVICE_API >= QT_VERSION_CHECK(1, 3, 0)
     case IDEVICE_DEVICE_PAIRED:
-        qCDebug(KIO_AFC_LOG) << "idevice event PAIRED for" << event->udid;
+        sonicDebug() << "idevice event PAIRED for" << event->udid;
         return;
 #endif
     }
 
-    qCWarning(KIO_AFC_LOG) << "Unhandled idevice event" << event->event << "for" << event->udid;
+    sonicWarning() << "Unhandled idevice event" << event->event << "for" << event->udid;
 }
 
 AfcDevice *AfcWorker::deviceForUrl(const AfcUrl &afcUrl) const
@@ -206,7 +207,7 @@ void AfcWorker::updateDeviceList()
     int count = 0;
 
     idevice_get_device_list(&devices, &count);
-    qCDebug(KIO_AFC_LOG) << "Update device list, found" << count << "devices";
+    sonicDebug() << "Update device list, found" << count << "devices";
     for (int i = 0; i < count; ++i) {
         const QString id = QString::fromLatin1(devices[i]);
         addDevice(id);
@@ -228,9 +229,9 @@ bool AfcWorker::addDevice(const QString &id)
     }
 
     auto *device = new AfcDevice(id);
-    qCDebug(KIO_AFC_LOG) << "Created device:" << id;
+    sonicDebug() << "Created device:" << id;
     if (!device->isValid()) {
-        qCInfo(KIO_AFC_LOG) << "Device" << id << "is not valid";
+        sonicInfo() << "Device" << id << "is not valid";
         delete device;
         return false;
     }
@@ -249,7 +250,7 @@ void AfcWorker::removeDevice(const QString &id)
 
     auto *device = m_devices.take(id.toUpper());
     if (device) {
-        qCDebug(KIO_AFC_LOG) << "Removed device" << id;
+        sonicDebug() << "Removed device" << id;
         if (m_openFile && m_openFile->client()->device() == device) {
             m_openFile.reset();
         }
@@ -259,7 +260,7 @@ void AfcWorker::removeDevice(const QString &id)
 
 Result AfcWorker::listDir(const QUrl &url)
 {
-    qCDebug(KIO_AFC_LOG) << "list directory:" << url;
+    sonicDebug() << "list directory:" << url;
 
     const AfcUrl afcUrl(url);
     if (!afcUrl.isValid()) {
@@ -284,7 +285,7 @@ Result AfcWorker::listDir(const QUrl &url)
             // When there is only one device, redirect to it right away
             if (m_devices.count() == 1) {
                 const QUrl redirectUrl(entry.stringValue(UDSEntry::UDS_TARGET_URL));
-                qCDebug(KIO_AFC_LOG) << "There is only one device, redirecting to" << redirectUrl;
+                sonicDebug() << "There is only one device, redirecting to" << redirectUrl;
                 redirection(redirectUrl);
                 return Result::pass();
             }
@@ -353,7 +354,7 @@ Result AfcWorker::listDir(const QUrl &url)
         if (result.error() == KIO::ERR_ACCESS_DENIED && !afcUrl.appId().isEmpty() && afcUrl.path().isEmpty()) {
             QUrl newUrl = url;
             newUrl.setPath(newUrl.path() + QLatin1String("/Documents"));
-            qCDebug(KIO_AFC_LOG) << "Got access denied on app root folder, redirecting to Documents folder";
+            sonicDebug() << "Got access denied on app root folder, redirecting to Documents folder";
 
             redirection(newUrl);
             return Result::pass();
@@ -372,7 +373,7 @@ Result AfcWorker::listDir(const QUrl &url)
         UDSEntry entry;
         result = client->entry(absolutePath, entry);
         if (!result.success()) {
-            qCWarning(KIO_AFC_LOG) << "Failed to list" << absolutePath << result.error() << result.errorString();
+            sonicWarning() << "Failed to list" << absolutePath << result.error() << result.errorString();
             continue;
         }
 
@@ -567,7 +568,7 @@ Result AfcWorker::put(const QUrl &url, int permissions, JobFlags flags)
         const QDateTime mtime = QDateTime::fromString(modifiedMeta, Qt::ISODate);
 
         if (mtime.isValid() && !client->setModificationTime(afcUrl.path(), mtime).success()) {
-            qCWarning(KIO_AFC_LOG) << "Failed to set mtime for" << afcUrl.path() << "in put";
+            sonicWarning() << "Failed to set mtime for" << afcUrl.path() << "in put";
         }
     }
 
@@ -742,12 +743,12 @@ Result AfcWorker::copy(const QUrl &src, const QUrl &dest, int permissions, JobFl
     }
 
     auto cleanup = qScopeGuard([&client, &destAfcUrl] {
-        qCInfo(KIO_AFC_LOG) << "Cleaning up leftover file" << destAfcUrl.path();
+        sonicInfo() << "Cleaning up leftover file" << destAfcUrl.path();
         // NOTE cannot emit failure here because emitResult
         // will already have been called before
         auto result = client->del(destAfcUrl.path());
         if (!result.success()) {
-            qCWarning(KIO_AFC_LOG) << "Failed to clean up" << result.error() << result.errorString();
+            sonicWarning() << "Failed to clean up" << result.error() << result.errorString();
         }
     });
 

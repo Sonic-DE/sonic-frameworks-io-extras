@@ -22,12 +22,12 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
         include(ECMAddTests)
         ecm_add_test(test_sftp_resume.cpp run_sftpserver.cpp
                 TEST_NAME test_sftp_resume
-                LINK_LIBRARIES Qt::Test KF6::KIOCore
+                LINK_LIBRARIES Qt::Test KF6::KIOCore Sonic::Logging
         )
 
         ecm_add_test(test_sftp_operations.cpp run_sftpserver.cpp
                 TEST_NAME test_sftp_operations
-                LINK_LIBRARIES Qt::Test Qt::Gui KF6::KIOCore
+                LINK_LIBRARIES Qt::Test Qt::Gui KF6::KIOCore Sonic::Logging
         )
 
         # The mock library must be LD_PRELOADed so libssh uses the fake known_hosts.

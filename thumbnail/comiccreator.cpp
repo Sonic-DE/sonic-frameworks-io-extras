@@ -14,7 +14,6 @@
 // comiccreator.cpp
 
 #include "comiccreator.h"
-#include "thumbnail-comic-logsettings.h"
 
 #include <K7Zip>
 #include <KConfigGroup>
@@ -24,7 +23,11 @@
 #include <KTar>
 #include <KZip>
 
+#include <Sonic/Logging/Log>
+
 #include <memory>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.io-extras.thumbnail.comic")
 
 #include <QEventLoop>
 #include <QFile>
@@ -64,7 +67,7 @@ KIO::ThumbnailResult ComicCreator::create(const KIO::ThumbnailRequest &request)
     }
 
     if (cover.isNull()) {
-        qCDebug(KIO_THUMBNAIL_COMIC_LOG) << "Error creating the comic book thumbnail for" << path;
+        sonicDebug() << "Error creating the comic book thumbnail for" << path;
         return KIO::ThumbnailResult::fail();
     }
 
@@ -230,7 +233,7 @@ QString ComicCreator::unrarPath() const
             }
         }
     }
-    qCWarning(KIO_THUMBNAIL_COMIC_LOG) << "A suitable version of unrar is not available.";
+    sonicWarning() << "A suitable version of unrar is not available.";
     return QString();
 }
 

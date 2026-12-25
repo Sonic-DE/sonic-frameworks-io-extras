@@ -22,7 +22,6 @@
 #include <QCoreApplication>
 #include <QDataStream>
 #include <QDateTime>
-#include <QDebug>
 #include <QFile>
 #include <QMimeDatabase>
 #include <QMimeType>
@@ -59,10 +58,13 @@
 #include <KRemoteEncoding>
 
 #include "fishcode.h"
-#include "loggingcategory.h"
+
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.io-extras.fish")
 
 #ifndef NDEBUG
-#define myDebug(x) qCDebug(KIO_FISH_DEBUG) << __LINE__ << ": " x
+#define myDebug(x) sonicDebug() << __LINE__ << ": " x
 #define dataReq()                                                                                                                                              \
     do {                                                                                                                                                       \
         myDebug(<< "_______ emitting dataReq()");                                                                                                              \

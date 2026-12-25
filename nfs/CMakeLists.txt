@@ -55,7 +55,7 @@ add_definitions(-DTRANSLATION_DOMAIN=\"kio6_nfs\")
 include_directories(${TIRPC_INCLUDE_DIRS})
 
 add_library(kio_nfs MODULE kio_nfs.cpp nfsv3.cpp rpc_nfs3_prot_xdr.c)
-target_link_libraries(kio_nfs KF6::KIOCore KF6::ConfigCore KF6::I18n Qt::Network ${TIRPC_LIBRARIES})
+target_link_libraries(kio_nfs KF6::KIOCore KF6::ConfigCore KF6::I18n Qt::Network Sonic::Logging ${TIRPC_LIBRARIES})
 if(HAIKU)
   # for gethostbyname and inet_addr
   target_link_libraries(kio_nfs network)
@@ -73,15 +73,6 @@ if(AVOID_CAST_FUNCTION_TYPE_WARNING_FLAG)
         COMPILE_OPTIONS "${AVOID_CAST_FUNCTION_TYPE_WARNING_FLAG}"
     )
 endif()
-
-ecm_qt_declare_logging_category(kio_nfs
-    HEADER kio_nfs_debug.h
-    IDENTIFIER LOG_KIO_NFS
-    CATEGORY_NAME kf.kio.workers.nfs
-    OLD_CATEGORY_NAMES kde.kio_nfs kf.kio.workers.nfs
-    DESCRIPTION "KIO nfs"
-    EXPORT KIO_EXTRAS
-)
 
 install(TARGETS kio_nfs DESTINATION ${KDE_INSTALL_PLUGINDIR}/kf6/kio)
 

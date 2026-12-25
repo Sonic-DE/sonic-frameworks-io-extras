@@ -19,7 +19,6 @@
 #include <netdb.h>
 
 #include <QCoreApplication>
-#include <QDebug>
 #include <QDir>
 #include <QFile>
 #include <QHostInfo>
@@ -28,10 +27,13 @@
 #include <KLocalizedString>
 #include <KSharedConfig>
 
-#include "kio_nfs_debug.h"
 #include "nfsv3.h"
 
-#define KIO_NFS_DEBUG_PRINT_REQUEST qCDebug(LOG_KIO_NFS) << __func__ << " " << url;
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.io-extras.nfs")
+
+#define KIO_NFS_DEBUG_PRINT_REQUEST sonicDebug() << __func__ << " " << url;
 
 using namespace KIO;
 using namespace std;
@@ -77,14 +79,14 @@ NFSWorker::NFSWorker(const QByteArray &pool, const QByteArray &app)
     , m_usedirplus3(true)
     , m_errorId(KIO::Error(0))
 {
-    qCDebug(LOG_KIO_NFS) << pool << app;
+    sonicDebug() << pool << app;
 }
 
 NFSWorker::~NFSWorker() = default;
 
 KIO::WorkerResult NFSWorker::openConnection()
 {
-    qCDebug(LOG_KIO_NFS);
+    sonicDebug();
 
     if (m_protocol) {
         return m_protocol->openConnection();
@@ -107,19 +109,19 @@ KIO::WorkerResult NFSWorker::openConnection()
 
     minproto = qBound(2, minproto, 4); // enforce limits
     maxproto = qBound(minproto, maxproto, 4);
-    qCDebug(LOG_KIO_NFS) << "configuration for" << m_host;
-    qCDebug(LOG_KIO_NFS) << "minproto" << minproto << "maxproto" << maxproto << "usedirplus3" << m_usedirplus3;
+    sonicDebug() << "configuration for" << m_host;
+    sonicDebug() << "minproto" << minproto << "maxproto" << maxproto << "usedirplus3" << m_usedirplus3;
 
     bool connectionError = false;
 
     int version = maxproto;
     while (version >= minproto) {
-        qCDebug(LOG_KIO_NFS) << "Trying NFS version" << version;
+        sonicDebug() << "Trying NFS version" << version;
 
         // Try to create an NFS protocol handler for that version
         switch (version) {
         case 4: // TODO
-            qCDebug(LOG_KIO_NFS) << "NFSv4 is not supported at this time";
+            sonicDebug() << "NFSv4 is not supported at this time";
             break;
 
         case 3:
@@ -127,7 +129,7 @@ KIO::WorkerResult NFSWorker::openConnection()
             break;
 
         case 2:
-            qCDebug(LOG_KIO_NFS) << "NFSv2 is no longer supported";
+            sonicDebug() << "NFSv2 is no longer supported";
             break;
         }
 
@@ -162,7 +164,7 @@ KIO::WorkerResult NFSWorker::openConnection()
 
 void NFSWorker::closeConnection()
 {
-    qCDebug(LOG_KIO_NFS);
+    sonicDebug();
 
     if (m_protocol) {
         m_protocol->closeConnection();
@@ -171,12 +173,12 @@ void NFSWorker::closeConnection()
 
 void NFSWorker::setHost(const QString &host, quint16 /*port*/, const QString &user, const QString & /*pass*/)
 {
-    qCDebug(LOG_KIO_NFS) << "host" << host << "user" << user;
+    sonicDebug() << "host" << host << "user" << user;
 
     if (m_protocol) {
         // New host or user? New protocol!
         if (host != m_host || user != m_user) {
-            qCDebug(LOG_KIO_NFS) << "Deleting old protocol";
+            sonicDebug() << "Deleting old protocol";
             m_protocol.reset();
         } else {
             // TODO: Doing this is pointless if nothing has changed
@@ -190,7 +192,7 @@ void NFSWorker::setHost(const QString &host, quint16 /*port*/, const QString &us
 
 KIO::WorkerResult NFSWorker::put(const QUrl &url, int _mode, KIO::JobFlags _flags)
 {
-    qCDebug(LOG_KIO_NFS);
+    sonicDebug();
 
     auto result = verifyProtocol(url);
     if (!result.success()) {
@@ -202,7 +204,7 @@ KIO::WorkerResult NFSWorker::put(const QUrl &url, int _mode, KIO::JobFlags _flag
 
 KIO::WorkerResult NFSWorker::get(const QUrl &url)
 {
-    qCDebug(LOG_KIO_NFS);
+    sonicDebug();
 
     auto result = verifyProtocol(url);
     if (!result.success()) {
@@ -226,7 +228,7 @@ KIO::WorkerResult NFSWorker::listDir(const QUrl &url)
 
 KIO::WorkerResult NFSWorker::symlink(const QString &target, const QUrl &dest, KIO::JobFlags _flags)
 {
-    qCDebug(LOG_KIO_NFS);
+    sonicDebug();
 
     auto result = verifyProtocol(dest);
     if (!result.success()) {
@@ -238,7 +240,7 @@ KIO::WorkerResult NFSWorker::symlink(const QString &target, const QUrl &dest, KI
 
 KIO::WorkerResult NFSWorker::stat(const QUrl &url)
 {
-    qCDebug(LOG_KIO_NFS);
+    sonicDebug();
 
     auto result = verifyProtocol(url);
     if (!result.success()) {
@@ -250,7 +252,7 @@ KIO::WorkerResult NFSWorker::stat(const QUrl &url)
 
 KIO::WorkerResult NFSWorker::mkdir(const QUrl &url, int permissions)
 {
-    qCDebug(LOG_KIO_NFS);
+    sonicDebug();
 
     auto result = verifyProtocol(url);
     if (!result.success()) {
@@ -262,7 +264,7 @@ KIO::WorkerResult NFSWorker::mkdir(const QUrl &url, int permissions)
 
 KIO::WorkerResult NFSWorker::del(const QUrl &url, bool isfile)
 {
-    qCDebug(LOG_KIO_NFS);
+    sonicDebug();
 
     auto result = verifyProtocol(url);
     if (!result.success()) {
@@ -274,7 +276,7 @@ KIO::WorkerResult NFSWorker::del(const QUrl &url, bool isfile)
 
 KIO::WorkerResult NFSWorker::chmod(const QUrl &url, int permissions)
 {
-    qCDebug(LOG_KIO_NFS);
+    sonicDebug();
 
     auto result = verifyProtocol(url);
     if (!result.success()) {
@@ -286,7 +288,7 @@ KIO::WorkerResult NFSWorker::chmod(const QUrl &url, int permissions)
 
 KIO::WorkerResult NFSWorker::rename(const QUrl &src, const QUrl &dest, KIO::JobFlags flags)
 {
-    qCDebug(LOG_KIO_NFS);
+    sonicDebug();
 
     auto resultSrc = verifyProtocol(src);
     if (!resultSrc.success()) {
@@ -303,7 +305,7 @@ KIO::WorkerResult NFSWorker::rename(const QUrl &src, const QUrl &dest, KIO::JobF
 
 KIO::WorkerResult NFSWorker::copy(const QUrl &src, const QUrl &dest, int mode, KIO::JobFlags flags)
 {
-    qCDebug(LOG_KIO_NFS);
+    sonicDebug();
 
     auto resultSrc = verifyProtocol(src);
     if (!resultSrc.success()) {
@@ -348,7 +350,7 @@ KIO::WorkerResult NFSWorker::verifyProtocol(const QUrl &url)
         // can't, return an error now and don't bother trying the protocol.
         QHostInfo hostInfo = QHostInfo::fromName(host);
         if (hostInfo.error() != QHostInfo::NoError) {
-            qCDebug(LOG_KIO_NFS) << "host lookup of" << host << "error" << hostInfo.errorString();
+            sonicDebug() << "host lookup of" << host << "error" << hostInfo.errorString();
             return KIO::WorkerResult::fail(KIO::ERR_UNKNOWN_HOST, host);
         }
     }
@@ -358,7 +360,7 @@ KIO::WorkerResult NFSWorker::verifyProtocol(const QUrl &url)
         auto result = openConnection(); // create and open connection
         if (!result.success()) // if that failed, then
         { // no more can be done
-            qCWarning(LOG_KIO_NFS) << "Could not resolve a compatible protocol version: " << result.errorString();
+            sonicWarning() << "Could not resolve a compatible protocol version: " << result.errorString();
             return result;
         }
     } else if (!m_protocol->isConnected()) // already have a protocol
@@ -519,7 +521,7 @@ bool NFSProtocol::isExportedDir(const QString &path)
 
     // The root is always considered to be exported.
     if (path.isEmpty() || path == "/" || QFileInfo(path).isRoot()) {
-        qCDebug(LOG_KIO_NFS) << path << "is root";
+        sonicDebug() << path << "is root";
         return true;
     }
 
@@ -529,7 +531,7 @@ bool NFSProtocol::isExportedDir(const QString &path)
         // We know that both 'path' and the contents of m_exportedDirs
         // have been cleaned of any trailing slashes.
         if (exportedDir.startsWith(dirPath)) {
-            qCDebug(LOG_KIO_NFS) << path << "is exported";
+            sonicDebug() << path << "is exported";
             return true;
         }
     }
@@ -545,7 +547,7 @@ void NFSProtocol::removeExportedDir(const QString &path)
 void NFSProtocol::addFileHandle(const QString &path, NFSFileHandle fh)
 {
     if (fh.isInvalid())
-        qCDebug(LOG_KIO_NFS) << "not adding" << path << "with invalid NFSFileHandle";
+        sonicDebug() << "not adding" << path << "with invalid NFSFileHandle";
     else
         m_handleCache.insert(path, fh);
 }
@@ -568,7 +570,7 @@ MaybeNFSFileHandle NFSProtocol::getFileHandle(const QString &path)
     }
 
     if (!isValidPath(path)) {
-        qCDebug(LOG_KIO_NFS) << path << "is not a valid path";
+        sonicDebug() << path << "is not a valid path";
         return KIO::WorkerResult::fail(KIO::ERR_CANNOT_ENTER_DIRECTORY, path);
     }
 
@@ -576,7 +578,7 @@ MaybeNFSFileHandle NFSProtocol::getFileHandle(const QString &path)
     // However, it should never be seen unless the NFS server is
     // exporting its entire filesystem (which is very unlikely).
     if (path.endsWith('/')) {
-        qCWarning(LOG_KIO_NFS) << "Passed a path ending with '/'.  Fix the caller.";
+        sonicWarning() << "Passed a path ending with '/'.  Fix the caller.";
     }
 
     // The handle may already be in the cache, check it now.
@@ -642,7 +644,7 @@ bool NFSProtocol::isValidPath(const QString &path)
 
 KIO::WorkerResult NFSProtocol::validLinkResult(const QString &parentDir, const QString &linkDest)
 {
-    qCDebug(LOG_KIO_NFS) << "checking" << linkDest << "in" << parentDir;
+    sonicDebug() << "checking" << linkDest << "in" << parentDir;
 
     if (linkDest.isEmpty())
         return KIO::WorkerResult::fail(KIO::ERR_MALFORMED_URL, i18n("Empty destination"));
@@ -658,7 +660,7 @@ KIO::WorkerResult NFSProtocol::validLinkResult(const QString &parentDir, const Q
     // the NFS operation.  This is not an error condition if just checking
     // the target of a link, so do the same check here but ignore any error.
     if (!isValidPath(absDest)) {
-        qCDebug(LOG_KIO_NFS) << "target" << absDest << "is invalid";
+        sonicDebug() << "target" << absDest << "is invalid";
         return KIO::WorkerResult::fail(KIO::ERR_MALFORMED_URL, absDest);
     }
 
@@ -736,12 +738,12 @@ KIO::WorkerResult NFSProtocol::checkResult(int clientStat, int nfsStat, const QS
 {
     if (clientStat != RPC_SUCCESS) {
         const char *errstr = clnt_sperrno(static_cast<clnt_stat>(clientStat));
-        qCDebug(LOG_KIO_NFS) << "RPC error" << clientStat << errstr << "on" << text;
+        sonicDebug() << "RPC error" << clientStat << errstr << "on" << text;
         return KIO::WorkerResult::fail(KIO::ERR_INTERNAL_SERVER, i18n("RPC error %1, %2", QString::number(clientStat), errstr));
     }
 
     if (nfsStat != NFS3_OK) {
-        qCDebug(LOG_KIO_NFS) << "NFS error" << nfsStat << text;
+        sonicDebug() << "NFS error" << nfsStat << text;
         switch (nfsStat) {
         case NFS3ERR_PERM:
             return KIO::WorkerResult::fail(KIO::ERR_ACCESS_DENIED, text);
@@ -800,7 +802,7 @@ QString NFSProtocol::listDirInternal(const QUrl &url)
     const QString path(url.path());
     // Is the path part of an exported (virtual) directory?
     if (isExportedDir(path)) {
-        qCDebug(LOG_KIO_NFS) << "Listing virtual dir" << path;
+        sonicDebug() << "Listing virtual dir" << path;
 
         QString dirPrefix = path;
         if (dirPrefix != "/")
@@ -826,7 +828,7 @@ QString NFSProtocol::listDirInternal(const QUrl &url)
                 name = name.left(idx); // take first path component
 
             if (!virtualList.contains(name)) {
-                qCDebug(LOG_KIO_NFS) << "Found exported" << name;
+                sonicDebug() << "Found exported" << name;
                 virtualList.append(name);
             }
         }
@@ -876,7 +878,7 @@ QString NFSProtocol::statInternal(const QUrl &url)
         // descend into any subdirectories.  The same location with a root
         // path ("nfs://server/") works, so redirect to that.
         QUrl redir = url.resolved(QUrl("/"));
-        qDebug() << "root with empty path, redirecting to" << redir;
+        sonicDebug() << "root with empty path, redirecting to" << redir;
         worker()->redirection(redir);
         return (QString());
     }
@@ -905,7 +907,7 @@ QString NFSProtocol::statInternal(const QUrl &url)
 
 KIO::WorkerResult NFSProtocol::setHost(const QString &host, const QString &user)
 {
-    qCDebug(LOG_KIO_NFS) << "host" << host << "user" << user;
+    sonicDebug() << "host" << host << "user" << user;
 
     if (host.isEmpty()) // must have a host name
     {

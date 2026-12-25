@@ -5,7 +5,6 @@
  */
 
 #include "recentlyused.h"
-#include "recentlyused-logsettings.h"
 #include "udsentry_compat.h"
 
 #include <QCoreApplication>
@@ -20,6 +19,10 @@
 #include <PlasmaActivities/Stats/Cleaning>
 #include <PlasmaActivities/Stats/ResultModel>
 #include <PlasmaActivities/Stats/Terms>
+
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.io-extras.recentlyused")
 
 #ifdef Q_OS_WIN
 #include <sys/stat.h>
@@ -91,7 +94,7 @@ QString resourceId(const QString &resource)
 
 ResultModel *runQuery(const QUrl &url, int limit)
 {
-    qCDebug(KIO_RECENTLYUSED_LOG) << "runQuery for url" << url.toString();
+    sonicDebug() << "runQuery for url" << url.toString();
 
     auto query = UsedResources | Limit(limit);
 
@@ -178,7 +181,7 @@ ResultModel *runQuery(const QUrl &url, int limit)
 
 KIO::UDSEntry RecentlyUsed::udsEntryFromResource(const QString &resource, const QString &mimeType, const QString &agent, int lastUpdateTime)
 {
-    qCDebug(KIO_RECENTLYUSED_LOG) << "udsEntryFromResource" << resource;
+    sonicDebug() << "udsEntryFromResource" << resource;
 
     // the query only returns files and folders
     QUrl resourceUrl = QUrl::fromUserInput(resource);
@@ -293,7 +296,7 @@ KIO::WorkerResult RecentlyUsed::listDir(const QUrl &url)
     for (int row = 0; row < model->rowCount(); ++row) {
         const QString resource = model->data(model->index(row, 0), ResultModel::ResourceRole).toString();
         if (resourceId(resource) == id) {
-            qCDebug(KIO_RECENTLYUSED_LOG) << "redirection to " << resource << url;
+            sonicDebug() << "redirection to " << resource << url;
             redirection(QUrl::fromUserInput(resource));
             return KIO::WorkerResult::pass();
         }
@@ -327,8 +330,8 @@ KIO::UDSEntry RecentlyUsed::udsEntryForRoot(const QString &dirName, const QStrin
 
 KIO::WorkerResult RecentlyUsed::stat(const QUrl &url)
 {
-    qCDebug(KIO_RECENTLYUSED_LOG) << "stating"
-                                  << " " << url;
+    sonicDebug() << "stating"
+                 << " " << url;
 
     if (isRootUrl(url)) {
         //

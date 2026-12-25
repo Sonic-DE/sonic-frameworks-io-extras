@@ -10,7 +10,11 @@
 
 #include <KIO/ListJob>
 
+#include <Sonic/Logging/Log>
+
 #include <filesystem>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.io-extras.filenamesearch.tests")
 
 class FilenameSearchExternalTest : public QObject
 {
@@ -111,7 +115,7 @@ QByteArrayList FilenameSearchExternalTest::doSearchQuery(QUrl url, KIO::ListJob:
 
     connect(listJob, &KIO::ListJob::entries, this, [&](KJob *, const KIO::UDSEntryList &list) {
         if (listJob->error()) {
-            qWarning() << "Searching failed:" << listJob->errorText();
+            sonicWarning() << "Searching failed:" << listJob->errorText();
             return;
         }
 
@@ -132,7 +136,7 @@ QByteArrayList FilenameSearchExternalTest::doSearchQuery(QUrl url, KIO::ListJob:
 bool FilenameSearchExternalTest::externalSearchInstalled(const QString searchScript)
 {
     bool externalScript = false;
-    qInfo() << searchScript;
+    sonicInfo() << searchScript;
 
     if (!searchScript.isEmpty()) {
         QProcess process;
@@ -145,7 +149,7 @@ bool FilenameSearchExternalTest::externalSearchInstalled(const QString searchScr
             process.waitForFinished(5000);
             externalScript = (process.exitCode() == 0);
         } else {
-            qWarning() << searchScript << "failed to start:" << process.errorString();
+            sonicWarning() << searchScript << "failed to start:" << process.errorString();
         }
     }
 
@@ -168,7 +172,7 @@ void FilenameSearchExternalTest::initTestCase()
     destinationPath.replace("/folderTree", "/folderTreeSymlinks");
 
     if (sourcePath.indexOf(QStringLiteral("filenamesearch/autotests/data")) < 0) {
-        qInfo() << "Cannot find location of \"data/folderTree\"";
+        sonicInfo() << "Cannot find location of \"data/folderTree\"";
         m_workingFolder = "";
         return;
     } else {
@@ -185,7 +189,7 @@ void FilenameSearchExternalTest::initTestCase()
     QFile::remove(sourcePath + QStringLiteral("/alice1.txt.bak"));
 
     if (!QFile::copy(sourcePath + QStringLiteral("/alice1.txt"), sourcePath + QStringLiteral("/alice1.txt.bak"))) {
-        qInfo() << "Failed copying testfile alice1.txt to alice1.txt.bak";
+        sonicInfo() << "Failed copying testfile alice1.txt to alice1.txt.bak";
     }
 
     //  Use std::filesystem::copy to copy folderTree as there's not a Qt equivalent.
@@ -197,7 +201,7 @@ void FilenameSearchExternalTest::initTestCase()
     std::filesystem::copy(sourceStdPath, destinationStdPath, std::filesystem::copy_options::recursive | std::filesystem::copy_options::skip_symlinks, result);
 
     if (result.value() != 0) {
-        qWarning() << "Copy failed" << result.message();
+        sonicWarning() << "Copy failed" << result.message();
         m_workingFolder = "";
     } else {
         m_workingFolder = destinationPath;
@@ -223,7 +227,7 @@ void FilenameSearchExternalTest::cleanupTestCase()
     if (m_workingFolder.indexOf(QStringLiteral("filenamesearch/autotests/data")) >= 0) {
         QDir dir(m_workingFolder);
         if (!dir.removeRecursively()) {
-            qWarning() << "Failed to clean:" << m_workingFolder;
+            sonicWarning() << "Failed to clean:" << m_workingFolder;
         }
     }
 };

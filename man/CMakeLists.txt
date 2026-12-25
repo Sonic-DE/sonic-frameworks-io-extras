@@ -23,20 +23,12 @@ if(BUILD_TESTING)
 endif()
 
 # intermediate target/library, also used by the tests
-add_library(kio_man_debug OBJECT)
-target_link_libraries(kio_man_debug
-    PRIVATE Qt::Core
-)
-ecm_qt_declare_logging_category(kio_man_debug
-    HEADER kio_man_debug.h
-    IDENTIFIER KIO_MAN_LOG
-    CATEGORY_NAME kf.kio.workers.man
-    OLD_CATEGORY_NAMES log_kio_man kf.kio.slaves.man
-    DESCRIPTION "KIO man"
-    EXPORT KIO_EXTRAS
+add_library(kio_man_logging STATIC sonic_logging_component.cpp)
+target_link_libraries(kio_man_logging
+    PUBLIC Sonic::Logging
 )
 
-set_property(TARGET kio_man_debug PROPERTY POSITION_INDEPENDENT_CODE ON)
+set_property(TARGET kio_man_logging PROPERTY POSITION_INDEPENDENT_CODE ON)
 
 ########### next target ###############
 
@@ -59,7 +51,7 @@ if (AVOID_NULLPTR_WARNING_FLAG)
 endif()
 
 target_link_libraries(kio_man
-    PRIVATE KF6::KIOCore Qt::Widgets KF6::Archive KF6::I18n KF6::Codecs Qt::Network kio_man_debug
+    PRIVATE KF6::KIOCore Qt::Widgets KF6::Archive KF6::I18n KF6::Codecs Qt::Network kio_man_logging
 )
 
 install(TARGETS kio_man DESTINATION ${KDE_INSTALL_PLUGINDIR}/kf6/kio)

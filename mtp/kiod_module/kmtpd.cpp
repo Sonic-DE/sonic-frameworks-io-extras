@@ -12,7 +12,6 @@
 #include <chrono>
 
 #include <QDBusConnection>
-#include <QDebug>
 
 #include <KDirNotify>
 #include <KPluginFactory>
@@ -21,9 +20,13 @@
 #include <Solid/PortableMediaPlayer>
 
 #include "daemonadaptor.h"
-#include "kiod_kmtpd_debug.h"
 #include "mtpprotocols_p.h"
 #include "mtpdevice.h"
+
+#include <Sonic/Logging/Logging>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.io-extras.kmtpd")
+SONIC_LOGGING_AUTO_INSTALL()
 
 using namespace std::chrono_literals;
 
@@ -77,11 +80,11 @@ QString KMTPd::version() const
 bool KMTPd::checkDevice(const Solid::Device &solidDevice)
 {
     if (!deviceFromUdi(solidDevice.udi())) {
-        qCDebug(LOG_KIOD_KMTPD) << "new device, getting raw devices";
+        sonicDebug() << "new device, getting raw devices";
 
         const Solid::GenericInterface *iface = solidDevice.as<Solid::GenericInterface>();
         if (!iface) {
-            qCDebug(LOG_KIOD_KMTPD) << "Solid device " << solidDevice.udi() << " has NOT a Solid::GenericInterface";
+            sonicDebug() << "Solid device " << solidDevice.udi() << " has NOT a Solid::GenericInterface";
             return false;
         }
 
@@ -96,13 +99,13 @@ bool KMTPd::checkDevice(const Solid::Device &solidDevice)
         err = LIBMTP_Detect_Raw_Devices(&rawdevices, &numrawdevices);
         switch (err) {
         case LIBMTP_ERROR_CONNECTING:
-            qCWarning(LOG_KIOD_KMTPD) << "There has been an error connecting to the devices";
+            sonicWarning() << "There has been an error connecting to the devices";
             break;
         case LIBMTP_ERROR_MEMORY_ALLOCATION:
-            qCWarning(LOG_KIOD_KMTPD) << "Encountered a Memory Allocation Error";
+            sonicWarning() << "Encountered a Memory Allocation Error";
             break;
         case LIBMTP_ERROR_NONE: {
-            qCDebug(LOG_KIOD_KMTPD) << "No Error, continuing";
+            sonicDebug() << "No Error, continuing";
 
             for (int i = 0; i < numrawdevices; i++) {
                 LIBMTP_raw_device_t *rawDevice = &rawdevices[i];
@@ -110,7 +113,7 @@ bool KMTPd::checkDevice(const Solid::Device &solidDevice)
                 uint32_t rawDevNum = rawDevice->devnum;
 
                 if (rawBusNum == solidBusNum && rawDevNum == solidDevNum) {
-                    qCDebug(LOG_KIOD_KMTPD) << "Found device matching the Solid description";
+                    sonicDebug() << "Found device matching the Solid description";
 
                     LIBMTP_mtpdevice_t *mtpDevice = LIBMTP_Open_Raw_Device_Uncached(rawDevice);
                     if (mtpDevice) {
@@ -127,14 +130,14 @@ bool KMTPd::checkDevice(const Solid::Device &solidDevice)
                         Q_EMIT devicesChanged();
                         return true;
                     } else {
-                        qCWarning(LOG_KIOD_KMTPD) << "LIBMTP_Open_Raw_Device_Uncached: Could not open MTP device";
+                        sonicWarning() << "LIBMTP_Open_Raw_Device_Uncached: Could not open MTP device";
                     }
                 }
             }
         } break;
         case LIBMTP_ERROR_GENERAL:
         default:
-            qCWarning(LOG_KIOD_KMTPD) << "Unknown connection error";
+            sonicWarning() << "Unknown connection error";
             break;
         }
         free(rawdevices);
@@ -164,11 +167,11 @@ QList<QDBusObjectPath> KMTPd::listDevices() const
 
 void KMTPd::deviceAdded(const QString &udi)
 {
-    qCDebug(LOG_KIOD_KMTPD) << "New device attached with udi=" << udi << ". Checking if it supports MTP...";
+    sonicDebug() << "New device attached with udi=" << udi << ". Checking if it supports MTP...";
 
     const Solid::Device device(udi);
     if (isSupportedMtpPlayer(device) && checkDevice(device)) {
-        qCDebug(LOG_KIOD_KMTPD) << "SOLID: New Device with udi=" << udi;
+        sonicDebug() << "SOLID: New Device with udi=" << udi;
 
         org::kde::KDirNotify::emitFilesAdded(QUrl(QStringLiteral("mtp:/")));
     }
@@ -178,7 +181,7 @@ void KMTPd::deviceRemoved(const QString &udi)
 {
     MTPDevice *device = deviceFromUdi(udi);
     if (device) {
-        qCDebug(LOG_KIOD_KMTPD) << "SOLID: Device with udi=" << udi << " removed.";
+        sonicDebug() << "SOLID: Device with udi=" << udi << " removed.";
 
         const QUrl url = device->url();
 
@@ -188,7 +191,7 @@ void KMTPd::deviceRemoved(const QString &udi)
         // temporary remove-add dance, we'll emit it.
         QTimer::singleShot(5s, this, [this, udi, url] {
             if (!deviceFromUdi(udi)) {
-                qCDebug(LOG_KIOD_KMTPD) << "executing scheduled removal of " << udi;
+                sonicDebug() << "executing scheduled removal of " << udi;
                 org::kde::KDirNotify::emitFilesRemoved({url});
             }
         });

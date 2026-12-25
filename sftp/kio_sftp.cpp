@@ -41,8 +41,10 @@
 #endif
 
 #include "../filenamesearch/kio_filenamesearch_p.h"
-#include "kio_sftp_debug.h"
-#include "kio_sftp_trace_debug.h"
+
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.io-extras.sftp")
 
 // For MinGW compatibility
 #ifndef QT_STAT_LNK
@@ -268,10 +270,10 @@ int Q_DECL_EXPORT kdemain(int argc, char **argv)
     QCoreApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("kio_sftp"));
 
-    qCDebug(KIO_SFTP_LOG) << "*** Starting kio_sftp ";
+    sonicDebug() << "*** Starting kio_sftp ";
 
     if (argc != 4) {
-        qCWarning(KIO_SFTP_LOG) << "Usage: kio_sftp protocol domain-socket1 domain-socket2";
+        sonicWarning() << "Usage: kio_sftp protocol domain-socket1 domain-socket2";
         exit(-1);
     }
 
@@ -279,7 +281,7 @@ int Q_DECL_EXPORT kdemain(int argc, char **argv)
     SFTPWorker worker(args[2], args[3]);
     worker.dispatchLoop();
 
-    qCDebug(KIO_SFTP_LOG) << "*** kio_sftp Done";
+    sonicDebug() << "*** kio_sftp Done";
     return 0;
 }
 }
@@ -293,7 +295,7 @@ SFTPWorker::SFTPWorker(const QByteArray &poolSocket, const QByteArray &appSocket
 
 SFTPWorker::~SFTPWorker()
 {
-    qCDebug(KIO_SFTP_LOG) << "pid = " << qApp->applicationPid();
+    sonicDebug() << "pid = " << qApp->applicationPid();
     closeConnection();
 
     delete mCallbacks;
@@ -333,10 +335,10 @@ int SFTPWorker::auth_callback(const char *prompt, char *buf, size_t len, int ech
     mPublicKeyAuthInfo->setExtraField(QLatin1String("hide-username-line"), true);
     mPublicKeyAuthInfo->setModified(false);
 
-    qCDebug(KIO_SFTP_LOG) << "Entering authentication callback, prompt=" << mPublicKeyAuthInfo->prompt;
+    sonicDebug() << "Entering authentication callback, prompt=" << mPublicKeyAuthInfo->prompt;
 
     if (openPasswordDialog(*mPublicKeyAuthInfo, errMsg) != 0) {
-        qCDebug(KIO_SFTP_LOG) << "User canceled public key password dialog";
+        sonicDebug() << "User canceled public key password dialog";
         return -1;
     }
 
@@ -351,13 +353,13 @@ int SFTPWorker::auth_callback(const char *prompt, char *buf, size_t len, int ech
 void SFTPWorker::log_callback(int priority, const char *function, const char *buffer, void *userdata)
 {
     Q_UNUSED(userdata)
-    qCDebug(KIO_SFTP_LOG) << "[" << function << "] (" << priority << ") " << buffer;
+    sonicDebug() << "[" << function << "] (" << priority << ") " << buffer;
 }
 
 Result SFTPWorker::init()
 {
-    qCDebug(KIO_SFTP_LOG) << "pid = " << qApp->applicationPid();
-    qCDebug(KIO_SFTP_LOG) << "debug = " << getenv("KIO_SFTP_LOG_VERBOSITY");
+    sonicDebug() << "pid = " << qApp->applicationPid();
+    sonicDebug() << "debug = " << getenv("KIO_SFTP_LOG_VERBOSITY");
 
     // Members are 'value initialized' to zero because of non-user defined ()!
     mCallbacks = new struct ssh_callbacks_struct();
@@ -401,7 +403,7 @@ SFTPWorker::KeyboardInteractiveResult SFTPWorker::authenticateKeyboardInteractiv
         const QString instruction = QString::fromUtf8(ssh_userauth_kbdint_getinstruction(mSession));
         const int n = ssh_userauth_kbdint_getnprompts(mSession);
 
-        qCDebug(KIO_SFTP_LOG) << "name=" << name << " instruction=" << instruction << " prompts=" << n;
+        sonicDebug() << "name=" << name << " instruction=" << instruction << " prompts=" << n;
 
         for (int iInt = 0; iInt < n; ++iInt) {
             const auto i = static_cast<unsigned int>(iInt); // can only be >0
@@ -409,7 +411,7 @@ SFTPWorker::KeyboardInteractiveResult SFTPWorker::authenticateKeyboardInteractiv
             QByteArray answer;
 
             const QString prompt = QString::fromUtf8(ssh_userauth_kbdint_getprompt(mSession, i, &echo));
-            qCDebug(KIO_SFTP_LOG) << "prompt=" << prompt << " echo=" << QString::number(echo);
+            sonicDebug() << "prompt=" << prompt << " echo=" << QString::number(echo);
             if (echo) {
                 // See RFC4256 Section 3.3 User Interface
                 KIO::AuthInfo infoKbdInt;
@@ -442,11 +444,11 @@ SFTPWorker::KeyboardInteractiveResult SFTPWorker::authenticateKeyboardInteractiv
                 if (dialogError != KJob::NoError) {
                     return {SSH_AUTH_DENIED, dialogError};
                 }
-                qCDebug(KIO_SFTP_LOG) << "Got the answer from the password dialog";
+                sonicDebug() << "Got the answer from the password dialog";
                 answer = infoKbdInt.username.toUtf8();
 
                 if (ssh_userauth_kbdint_setanswer(mSession, i, answer.constData()) < 0) {
-                    qCDebug(KIO_SFTP_LOG) << "An error occurred setting the answer: " << ssh_get_error(mSession);
+                    sonicDebug() << "An error occurred setting the answer: " << ssh_get_error(mSession);
                     return {SSH_AUTH_ERROR};
                 }
                 continue;
@@ -465,11 +467,11 @@ SFTPWorker::KeyboardInteractiveResult SFTPWorker::authenticateKeyboardInteractiv
             if (dialogError != KJob::NoError) {
                 return {SSH_AUTH_DENIED, dialogError};
             }
-            qCDebug(KIO_SFTP_LOG) << "Got the answer from the password dialog";
+            sonicDebug() << "Got the answer from the password dialog";
             answer = info.password.toUtf8();
 
             if (ssh_userauth_kbdint_setanswer(mSession, i, answer.constData()) < 0) {
-                qCDebug(KIO_SFTP_LOG) << "An error occurred setting the answer: " << ssh_get_error(mSession);
+                sonicDebug() << "An error occurred setting the answer: " << ssh_get_error(mSession);
                 return {SSH_AUTH_ERROR};
             }
         }
@@ -483,10 +485,10 @@ Result SFTPWorker::reportError(const QUrl &url, int err)
 {
     const auto sftpError = sftp_get_error(mSftp);
     const auto sshError = ssh_get_error_code(mSession);
-    qCDebug(KIO_SFTP_LOG) << "reportError: " << url << err << "\n"
-                          << "- SFTP error:" << sftpError << "\n"
-                          << "- SSH error:" << sshError << "\n"
-                          << "- SSH errorString:" << ssh_get_error(mSession);
+    sonicDebug() << "reportError: " << url << err << "\n"
+                 << "- SFTP error:" << sftpError << "\n"
+                 << "- SSH error:" << sshError << "\n"
+                 << "- SSH errorString:" << ssh_get_error(mSession);
 
     // The assumption here is that if the error is fatal we won't be able to recover
     // naturally from it, so forecefully close the connection so it gets opened
@@ -495,7 +497,7 @@ Result SFTPWorker::reportError(const QUrl &url, int err)
     // errors.
     // https://bugs.kde.org/show_bug.cgi?id=495801
     if (sshError == SSH_FATAL) {
-        qCDebug(KIO_SFTP_LOG) << "Fatal ssh session error, closing connection";
+        sonicDebug() << "Fatal ssh session error, closing connection";
         closeConnection();
     }
 
@@ -609,7 +611,7 @@ Result SFTPWorker::createUDSEntry(SFTPAttributesPtr sb, UDSEntry &entry, const Q
 
 QString SFTPWorker::canonicalizePath(const QString &path)
 {
-    qCDebug(KIO_SFTP_LOG) << "Path to canonicalize: " << path;
+    sonicDebug() << "Path to canonicalize: " << path;
     QString cPath;
     char *sPath = nullptr;
 
@@ -619,21 +621,21 @@ QString SFTPWorker::canonicalizePath(const QString &path)
 
     sPath = sftp_canonicalize_path(mSftp, path.toUtf8().constData());
     if (sPath == nullptr) {
-        qCDebug(KIO_SFTP_LOG) << "Could not canonicalize path: " << path;
+        sonicDebug() << "Could not canonicalize path: " << path;
         return cPath;
     }
 
     cPath = QFile::decodeName(sPath);
     ssh_string_free_char(sPath);
 
-    qCDebug(KIO_SFTP_LOG) << "Canonicalized path: " << cPath;
+    sonicDebug() << "Canonicalized path: " << cPath;
 
     return cPath;
 }
 
 void SFTPWorker::setHost(const QString &host, quint16 port, const QString &user, const QString &pass)
 {
-    qCDebug(KIO_SFTP_LOG) << user << "@" << host << ":" << port;
+    sonicDebug() << user << "@" << host << ":" << port;
 
     // Close connection if the request is to another server...
     if (host != mHost || port != mPort || user != mUsername || pass != mPassword) {
@@ -658,7 +660,7 @@ Result SFTPWorker::sftpOpenConnection(const AuthInfo &info)
     const long timeout_sec = 30;
     const long timeout_usec = 0;
 
-    qCDebug(KIO_SFTP_LOG) << "Creating the SSH session and setting options";
+    sonicDebug() << "Creating the SSH session and setting options";
 
     // Set timeout
     int rc = ssh_options_set(mSession, SSH_OPTIONS_TIMEOUT, &timeout_sec);
@@ -717,7 +719,7 @@ Result SFTPWorker::sftpOpenConnection(const AuthInfo &info)
 
     ssh_set_callbacks(mSession, mCallbacks);
 
-    qCDebug(KIO_SFTP_LOG) << "Trying to connect to the SSH server";
+    sonicDebug() << "Trying to connect to the SSH server";
 
     unsigned int effectivePort = mPort;
     if (effectivePort <= 0) {
@@ -725,7 +727,7 @@ Result SFTPWorker::sftpOpenConnection(const AuthInfo &info)
         ssh_options_get_port(mSession, &effectivePort);
     }
 
-    qCDebug(KIO_SFTP_LOG) << "username=" << mUsername << ", host=" << mHost << ", port=" << effectivePort;
+    sonicDebug() << "username=" << mUsername << ", host=" << mHost << ", port=" << effectivePort;
 
     infoMessage(xi18n("Opening SFTP connection to host %1:%2", mHost, QString::number(effectivePort)));
 
@@ -803,7 +805,7 @@ Result SFTPWorker::openConnectionWithoutCloseOnError()
     }
 
     if (mHost.isEmpty()) {
-        qCDebug(KIO_SFTP_LOG) << "openConnection(): Need hostname...";
+        sonicDebug() << "openConnection(): Need hostname...";
         return Result::fail(KIO::ERR_UNKNOWN_HOST, QString());
     }
 
@@ -818,7 +820,7 @@ Result SFTPWorker::openConnectionWithoutCloseOnError()
 
     // Check for cached authentication info if no password is specified...
     if (mPassword.isEmpty()) {
-        qCDebug(KIO_SFTP_LOG) << "checking cache: info.username =" << info.username << ", info.url =" << info.url.toDisplayString();
+        sonicDebug() << "checking cache: info.username =" << info.username << ", info.url =" << info.url.toDisplayString();
         checkCachedAuthentication(info);
     } else {
         info.password = mPassword;
@@ -832,7 +834,7 @@ Result SFTPWorker::openConnectionWithoutCloseOnError()
     }
 
     // get the hash
-    qCDebug(KIO_SFTP_LOG) << "Getting the SSH server hash";
+    sonicDebug() << "Getting the SSH server hash";
     const ServerKeyInspection inspection = fingerprint(mSession);
     if (!inspection.result.success()) {
         return inspection.result;
@@ -840,7 +842,7 @@ Result SFTPWorker::openConnectionWithoutCloseOnError()
     const QString fingerprint = QString::fromUtf8(inspection.fingerprint);
     const QString serverPublicKeyType = QString::fromUtf8(inspection.serverPublicKeyType);
 
-    qCDebug(KIO_SFTP_LOG) << "Checking if the SSH server is known";
+    sonicDebug() << "Checking if the SSH server is known";
 
     /* check the server public key hash */
     enum ssh_known_hosts_e state = ssh_session_is_known_server(mSession);
@@ -892,7 +894,7 @@ Result SFTPWorker::openConnectionWithoutCloseOnError()
         }
 
         /* write the known_hosts file */
-        qCDebug(KIO_SFTP_LOG) << "Adding server to known_hosts file.";
+        sonicDebug() << "Adding server to known_hosts file.";
         int rc = ssh_session_update_known_hosts(mSession);
         if (rc != SSH_OK) {
             return Result::fail(KIO::ERR_USER_CANCELED, QString::fromUtf8(ssh_get_error(mSession)));
@@ -905,7 +907,7 @@ Result SFTPWorker::openConnectionWithoutCloseOnError()
         break;
     }
 
-    qCDebug(KIO_SFTP_LOG) << "Trying to authenticate with the server";
+    sonicDebug() << "Trying to authenticate with the server";
 
     // Try to login without authentication
     int rc = ssh_userauth_none(mSession, nullptr);
@@ -923,16 +925,16 @@ Result SFTPWorker::openConnectionWithoutCloseOnError()
 
     // Try to authenticate with public key first
     if (rc != SSH_AUTH_SUCCESS && (method & SSH_AUTH_METHOD_PUBLICKEY)) {
-        qCDebug(KIO_SFTP_LOG) << "Trying to authenticate with public key";
+        sonicDebug() << "Trying to authenticate with public key";
         for (;;) {
             rc = ssh_userauth_publickey_auto(mSession, nullptr, nullptr);
             if (rc == SSH_AUTH_ERROR) {
-                qCDebug(KIO_SFTP_LOG) << "Public key authentication failed:" << QString::fromUtf8(ssh_get_error(mSession));
+                sonicDebug() << "Public key authentication failed:" << QString::fromUtf8(ssh_get_error(mSession));
                 clearPubKeyAuthInfo();
                 return Result::fail(KIO::ERR_CANNOT_LOGIN, i18n("Authentication failed."));
             }
             if (rc == SSH_AUTH_PARTIAL) {
-                qCDebug(KIO_SFTP_LOG) << "Public key authentication succeeded, but another method is still required";
+                sonicDebug() << "Public key authentication succeeded, but another method is still required";
                 clearPubKeyAuthInfo();
                 method = ssh_auth_list(mSession);
                 break;
@@ -946,35 +948,35 @@ Result SFTPWorker::openConnectionWithoutCloseOnError()
 
     // Try to authenticate with GSSAPI
     if (rc != SSH_AUTH_SUCCESS && (method & SSH_AUTH_METHOD_GSSAPI_MIC)) {
-        qCDebug(KIO_SFTP_LOG) << "Trying to authenticate with GSSAPI";
+        sonicDebug() << "Trying to authenticate with GSSAPI";
         rc = ssh_userauth_gssapi(mSession);
         if (rc == SSH_AUTH_ERROR) {
-            qCDebug(KIO_SFTP_LOG) << "Public key authentication failed:" << QString::fromUtf8(ssh_get_error(mSession));
+            sonicDebug() << "Public key authentication failed:" << QString::fromUtf8(ssh_get_error(mSession));
             return Result::fail(KIO::ERR_CANNOT_LOGIN, i18n("Authentication failed."));
         }
     }
 
     // Try to authenticate with keyboard interactive
     if (rc != SSH_AUTH_SUCCESS && (method & SSH_AUTH_METHOD_INTERACTIVE)) {
-        qCDebug(KIO_SFTP_LOG) << "Trying to authenticate with keyboard interactive";
+        sonicDebug() << "Trying to authenticate with keyboard interactive";
         AuthInfo info2(info);
         const KeyboardInteractiveResult result = authenticateKeyboardInteractive(info2);
         if (result.dialogError != KJob::NoError) {
-            qCDebug(KIO_SFTP_LOG) << "User canceled keyboard interactive dialog";
+            sonicDebug() << "User canceled keyboard interactive dialog";
             return Result::fail(result.dialogError, QString());
         }
         rc = result.sshResult;
         if (rc == SSH_AUTH_SUCCESS) {
             info = info2;
         } else if (rc == SSH_AUTH_ERROR) {
-            qCDebug(KIO_SFTP_LOG) << "Keyboard interactive authentication failed:" << QString::fromUtf8(ssh_get_error(mSession));
+            sonicDebug() << "Keyboard interactive authentication failed:" << QString::fromUtf8(ssh_get_error(mSession));
             return Result::fail(KIO::ERR_CANNOT_LOGIN, i18n("Authentication failed."));
         }
     }
 
     // Try to authenticate with password
     if (rc != SSH_AUTH_SUCCESS && (method & SSH_AUTH_METHOD_PASSWORD)) {
-        qCDebug(KIO_SFTP_LOG) << "Trying to authenticate with password";
+        sonicDebug() << "Trying to authenticate with password";
 
         info.caption = i18n("SFTP Login");
         info.prompt = i18n("Please enter your username and password.");
@@ -990,20 +992,20 @@ Result SFTPWorker::openConnectionWithoutCloseOnError()
                 QString username(info.username);
                 const QString errMsg(isFirstLoginAttempt ? QString() : i18n("Incorrect username or password"));
 
-                qCDebug(KIO_SFTP_LOG) << "Username:" << username << "first attempt?" << isFirstLoginAttempt << "error:" << errMsg;
+                sonicDebug() << "Username:" << username << "first attempt?" << isFirstLoginAttempt << "error:" << errMsg;
 
                 // Handle user canceled or dialog failed to open...
 
                 int errCode = openPasswordDialog(info, errMsg);
                 if (errCode != 0) {
-                    qCDebug(KIO_SFTP_LOG) << "User canceled password/retry dialog";
+                    sonicDebug() << "User canceled password/retry dialog";
                     return Result::fail(errCode, QString());
                 }
 
                 // If the user name changes, we have to re-establish connection again
                 // since the user name must always be set before calling ssh_connect.
                 if (wasUsernameChanged(username, info)) {
-                    qCDebug(KIO_SFTP_LOG) << "Username changed to" << info.username;
+                    sonicDebug() << "Username changed to" << info.username;
                     if (!info.url.userName().isEmpty()) {
                         info.url.setUserName(info.username);
                     }
@@ -1019,7 +1021,7 @@ Result SFTPWorker::openConnectionWithoutCloseOnError()
                 break;
             }
             if (rc == SSH_AUTH_ERROR) {
-                qCDebug(KIO_SFTP_LOG) << "Password authentication failed:" << QString::fromUtf8(ssh_get_error(mSession));
+                sonicDebug() << "Password authentication failed:" << QString::fromUtf8(ssh_get_error(mSession));
                 return Result::fail(KIO::ERR_CANNOT_LOGIN, i18n("Authentication failed."));
             }
 
@@ -1034,13 +1036,13 @@ Result SFTPWorker::openConnectionWithoutCloseOnError()
     }
 
     // start sftp session
-    qCDebug(KIO_SFTP_LOG) << "Trying to request the sftp session";
+    sonicDebug() << "Trying to request the sftp session";
     mSftp = sftp_new(mSession);
     if (mSftp == nullptr) {
         return Result::fail(KIO::ERR_CANNOT_LOGIN, i18n("Unable to request the SFTP subsystem. Make sure SFTP is enabled on the server."));
     }
 
-    qCDebug(KIO_SFTP_LOG) << "Trying to initialize the sftp session";
+    sonicDebug() << "Trying to initialize the sftp session";
     if (sftp_init(mSftp) < 0) {
         return Result::fail(KIO::ERR_CANNOT_LOGIN, i18n("Could not initialize the SFTP session."));
     }
@@ -1048,7 +1050,7 @@ Result SFTPWorker::openConnectionWithoutCloseOnError()
     // Login succeeded!
     infoMessage(i18n("Successfully connected to %1", mHost));
     if (info.keepPassword) {
-        qCDebug(KIO_SFTP_LOG) << "Caching info.username = " << info.username << ", info.url = " << info.url.toDisplayString();
+        sonicDebug() << "Caching info.username = " << info.username << ", info.url = " << info.url.toDisplayString();
         cacheAuthentication(info);
     }
 
@@ -1082,7 +1084,7 @@ Result SFTPWorker::openConnection()
 
 void SFTPWorker::closeConnection()
 {
-    qCDebug(KIO_SFTP_LOG);
+    sonicDebug();
 
     if (mSftp) {
         sftp_free(mSftp);
@@ -1100,7 +1102,7 @@ void SFTPWorker::closeConnection()
 
 Result SFTPWorker::special(const QByteArray &)
 {
-    qCDebug(KIO_SFTP_LOG) << "special(): polling";
+    sonicDebug() << "special(): polling";
 
     if (!mSftp) {
         return Result::fail(KIO::ERR_INTERNAL, i18n("Invalid sftp context"));
@@ -1125,9 +1127,9 @@ Result SFTPWorker::special(const QByteArray &)
     }
 
     if (rc < 0) { // first or second poll failed
-        qCDebug(KIO_SFTP_LOG) << "ssh_channel_poll failed: "
-                              << "- SFTP error:" << sftp_get_error(mSftp) << "- SSH error:" << ssh_get_error_code(mSession)
-                              << "- SSH errorString:" << ssh_get_error(mSession);
+        sonicDebug() << "ssh_channel_poll failed: "
+                     << "- SFTP error:" << sftp_get_error(mSftp) << "- SSH error:" << ssh_get_error_code(mSession)
+                     << "- SSH errorString:" << ssh_get_error(mSession);
     }
 
     setTimeoutSpecialCommand(KIO_SFTP_SPECIAL_TIMEOUT_MS);
@@ -1137,7 +1139,7 @@ Result SFTPWorker::special(const QByteArray &)
 
 Result SFTPWorker::open(const QUrl &url, QIODevice::OpenMode mode)
 {
-    qCDebug(KIO_SFTP_LOG) << "open: " << url;
+    sonicDebug() << "open: " << url;
 
     if (auto loginResult = sftpLogin(); !loginResult.success()) {
         return loginResult;
@@ -1218,7 +1220,7 @@ Result SFTPWorker::open(const QUrl &url, QIODevice::OpenMode mode)
 
 Result SFTPWorker::read(KIO::filesize_t bytes)
 {
-    qCDebug(KIO_SFTP_LOG) << "read, offset = " << openOffset << ", bytes = " << bytes;
+    sonicDebug() << "read, offset = " << openOffset << ", bytes = " << bytes;
 
     Q_ASSERT(mOpenFile != nullptr);
 
@@ -1228,7 +1230,7 @@ Result SFTPWorker::read(KIO::filesize_t bytes)
     Q_ASSERT(bytesRead <= static_cast<ssize_t>(bytes));
 
     if (bytesRead < 0) {
-        qCDebug(KIO_SFTP_LOG) << "Could not read" << mOpenUrl << sftp_get_error(mSftp) << ssh_get_error_code(mSession) << ssh_get_error(mSession);
+        sonicDebug() << "Could not read" << mOpenUrl << sftp_get_error(mSftp) << ssh_get_error_code(mSession) << ssh_get_error(mSession);
         (void)close();
         return Result::fail(KIO::ERR_CANNOT_READ, mOpenUrl.toDisplayString());
     }
@@ -1241,7 +1243,7 @@ Result SFTPWorker::read(KIO::filesize_t bytes)
 
 Result SFTPWorker::write(const QByteArray &data)
 {
-    qCDebug(KIO_SFTP_LOG) << "write, offset = " << openOffset << ", bytes = " << data.size();
+    sonicDebug() << "write, offset = " << openOffset << ", bytes = " << data.size();
 
     Q_ASSERT(mOpenFile != nullptr);
 
@@ -1249,7 +1251,7 @@ Result SFTPWorker::write(const QByteArray &data)
              co_yield ReadResponse(data);
          }())) {
         if (response.error != KJob::NoError) {
-            qCDebug(KIO_SFTP_LOG) << "Could not write to " << mOpenUrl;
+            sonicDebug() << "Could not write to " << mOpenUrl;
             (void)close();
             return Result::fail(KIO::ERR_CANNOT_WRITE, mOpenUrl.toDisplayString());
         }
@@ -1263,7 +1265,7 @@ Result SFTPWorker::write(const QByteArray &data)
 
 Result SFTPWorker::seek(KIO::filesize_t offset)
 {
-    qCDebug(KIO_SFTP_LOG) << "seek, offset = " << offset;
+    sonicDebug() << "seek, offset = " << offset;
 
     Q_ASSERT(mOpenFile != nullptr);
 
@@ -1279,7 +1281,7 @@ Result SFTPWorker::seek(KIO::filesize_t offset)
 
 Result SFTPWorker::truncate(KIO::filesize_t length)
 {
-    qCDebug(KIO_SFTP_LOG) << "truncate, length =" << length;
+    sonicDebug() << "truncate, length =" << length;
 
     Q_ASSERT(mOpenFile);
 
@@ -1315,7 +1317,7 @@ Result SFTPWorker::close()
 
 Result SFTPWorker::get(const QUrl &url)
 {
-    qCDebug(KIO_SFTP_LOG) << url;
+    sonicDebug() << url;
 
     const auto result = sftpGet(url);
     if (!result.success()) {
@@ -1348,7 +1350,7 @@ Result SFTPWorker::sftpSendMimetype(sftp_file file, const QUrl &url)
 
 Result SFTPWorker::sftpGet(const QUrl &url, KIO::fileoffset_t offset, int fd)
 {
-    qCDebug(KIO_SFTP_LOG) << url;
+    sonicDebug() << url;
 
     if (auto loginResult = sftpLogin(); !loginResult.success()) {
         return loginResult;
@@ -1408,7 +1410,7 @@ Result SFTPWorker::sftpGet(const QUrl &url, KIO::fileoffset_t offset, int fd)
             canResume();
             totalbytesread = offset;
             readSize = sb->size - offset;
-            qCDebug(KIO_SFTP_LOG) << "Resume offset: " << QString::number(offset);
+            sonicDebug() << "Resume offset: " << QString::number(offset);
         }
     }
 
@@ -1442,17 +1444,17 @@ Result SFTPWorker::sftpGet(const QUrl &url, KIO::fileoffset_t offset, int fd)
 
 Result SFTPWorker::put(const QUrl &url, int permissions, KIO::JobFlags flags)
 {
-    qCDebug(KIO_SFTP_LOG) << url << ", permissions =" << Qt::oct << permissions << ", overwrite =" << (flags & KIO::Overwrite) << ", resume =" << (flags & KIO::Resume);
+    sonicDebug() << url << ", permissions =" << Qt::oct << permissions << ", overwrite =" << (flags & KIO::Overwrite) << ", resume =" << (flags & KIO::Resume);
 
-    qCDebug(KIO_SFTP_LOG) << url;
+    sonicDebug() << url;
 
     return sftpPut(url, permissions, flags);
 }
 
 Result SFTPWorker::sftpPut(const QUrl &url, int permissionsMode, JobFlags flags, int fd)
 {
-    qCDebug(KIO_SFTP_LOG) << url << ", permissions =" << Qt::oct << permissionsMode << ", overwrite =" << (flags & KIO::Overwrite)
-                          << ", resume =" << (flags & KIO::Resume);
+    sonicDebug() << url << ", permissions =" << Qt::oct << permissionsMode << ", overwrite =" << (flags & KIO::Overwrite)
+                 << ", resume =" << (flags & KIO::Resume);
 
     auto permissions(modeToOptionalPerms(permissionsMode));
 
@@ -1488,19 +1490,19 @@ Result SFTPWorker::sftpPut(const QUrl &url, int permissionsMode, JobFlags flags,
                 // Maybe we can use this partial file for resuming
                 // Tell about the size we have, and the app will tell us
                 // if it's ok to resume or not.
-                qCDebug(KIO_SFTP_LOG) << "calling canResume with " << sbPart->size;
+                sonicDebug() << "calling canResume with " << sbPart->size;
                 flags |= canResume(sbPart->size) ? KIO::Resume : KIO::DefaultFlags;
-                qCDebug(KIO_SFTP_LOG) << "put got answer " << (flags & KIO::Resume);
+                sonicDebug() << "put got answer " << (flags & KIO::Resume);
 
             } else {
                 KIO::filesize_t pos = QT_LSEEK(fd, narrow<off_t>(sbPart->size), SEEK_SET);
                 if (pos != sbPart->size) {
-                    qCDebug(KIO_SFTP_LOG) << "Failed to seek to" << sbPart->size << "bytes in source file. Reason given:" << strerror(errno);
+                    sonicDebug() << "Failed to seek to" << sbPart->size << "bytes in source file. Reason given:" << strerror(errno);
                     return Result::fail(ERR_CANNOT_SEEK, url.toString());
                 }
                 flags |= KIO::Resume;
             }
-            qCDebug(KIO_SFTP_LOG) << "Resuming at" << sbPart->size;
+            sonicDebug() << "Resuming at" << sbPart->size;
         }
     }
 
@@ -1511,10 +1513,10 @@ Result SFTPWorker::sftpPut(const QUrl &url, int permissionsMode, JobFlags flags,
 
     QByteArray dest;
     if (bMarkPartial) {
-        qCDebug(KIO_SFTP_LOG) << "Appending .part extension to" << dest_orig;
+        sonicDebug() << "Appending .part extension to" << dest_orig;
         dest = dest_part_c;
         if (bPartExists && !(flags & KIO::Resume)) {
-            qCDebug(KIO_SFTP_LOG) << "Deleting partial file" << dest_part;
+            sonicDebug() << "Deleting partial file" << dest_part;
             sftp_unlink(mSftp, dest_part_c.constData());
             // Catch errors when we try to open the file.
         }
@@ -1525,7 +1527,7 @@ Result SFTPWorker::sftpPut(const QUrl &url, int permissionsMode, JobFlags flags,
     UniqueSFTPFilePtr destFile{};
     KIO::fileoffset_t totalBytesSent = 0;
     if ((flags & KIO::Resume)) {
-        qCDebug(KIO_SFTP_LOG) << "Trying to open for append: " << dest;
+        sonicDebug() << "Trying to open for append: " << dest;
         destFile.reset(sftp_open(mSftp, dest.constData(), O_RDWR, 0)); // append if resuming
         if (destFile) {
             SFTPAttributesPtr fstat(sftp_fstat(destFile.get()));
@@ -1541,12 +1543,12 @@ Result SFTPWorker::sftpPut(const QUrl &url, int permissionsMode, JobFlags flags,
             initialMode = permissions.value() | perms::owner_write | perms::owner_read;
         }
 
-        qCDebug(KIO_SFTP_LOG) << "Trying to open:" << QString::fromLocal8Bit(dest) << ", permissions =" << Qt::oct << permsToPosix(initialMode);
+        sonicDebug() << "Trying to open:" << QString::fromLocal8Bit(dest) << ", permissions =" << Qt::oct << permsToPosix(initialMode);
         destFile.reset(sftp_open(mSftp, dest.constData(), O_CREAT | O_TRUNC | O_WRONLY, permsToPosix(initialMode)));
     } // flags & KIO::Resume
 
     auto closeOnError = [&destFile, bMarkPartial, this, dest, url](int errorCode) -> Result {
-        qCDebug(KIO_SFTP_LOG) << "Error during 'put'. Aborting.";
+        sonicDebug() << "Error during 'put'. Aborting.";
 
         if (destFile != nullptr) {
             destFile = nullptr; // close to force a data flush before we stat
@@ -1563,8 +1565,8 @@ Result SFTPWorker::sftpPut(const QUrl &url, int permissionsMode, JobFlags flags,
     };
 
     if (destFile == nullptr) {
-        qCDebug(KIO_SFTP_LOG) << "COULD NOT WRITE " << QString::fromLocal8Bit(dest) << ", permissions =" << Qt::oct << permsToPosix(permissions.value_or(perms::none))
-                              << ", error=" << ssh_get_error(mSession);
+        sonicDebug() << "COULD NOT WRITE " << QString::fromLocal8Bit(dest) << ", permissions =" << Qt::oct << permsToPosix(permissions.value_or(perms::none))
+                     << ", error=" << ssh_get_error(mSession);
         if (sftp_get_error(mSftp) == SSH_FX_PERMISSION_DENIED) {
             return closeOnError(KIO::ERR_WRITE_ACCESS_DENIED);
         }
@@ -1578,13 +1580,13 @@ Result SFTPWorker::sftpPut(const QUrl &url, int permissionsMode, JobFlags flags,
                 dataReq(); // Request for data
                 result = readData(response.filedata);
                 if (result < 0) {
-                    qCDebug(KIO_SFTP_LOG) << "unexpected error during readData";
+                    sonicDebug() << "unexpected error during readData";
                 }
             } else {
                 std::array<char, MAX_XFER_BUF_SIZE> buf{};
                 result = ::read(fd, buf.data(), buf.size());
                 if (result < 0) {
-                    qCDebug(KIO_SFTP_LOG) << "failed to read" << errno;
+                    sonicDebug() << "failed to read" << errno;
                     response.error = ERR_CANNOT_READ;
                 } else {
                     response.filedata = QByteArray(buf.data(), narrow<qsizetype>(result));
@@ -1611,7 +1613,7 @@ Result SFTPWorker::sftpPut(const QUrl &url, int permissionsMode, JobFlags flags,
             return closeOnError(KJob::NoError);
         }
         if (response.error != KJob::NoError) {
-            qCDebug(KIO_SFTP_LOG) << "totalBytesSent at error:" << totalBytesSent;
+            sonicDebug() << "totalBytesSent at error:" << totalBytesSent;
             return closeOnError(KIO::ERR_CANNOT_WRITE);
         }
 
@@ -1624,7 +1626,7 @@ Result SFTPWorker::sftpPut(const QUrl &url, int permissionsMode, JobFlags flags,
     }
 
     if (sftp_close(destFile.release()) < 0) {
-        qCWarning(KIO_SFTP_LOG) << "Error when closing file descriptor";
+        sonicWarning() << "Error when closing file descriptor";
         return Result::fail(KIO::ERR_CANNOT_WRITE, url.toString());
     }
 
@@ -1638,7 +1640,7 @@ Result SFTPWorker::sftpPut(const QUrl &url, int permissionsMode, JobFlags flags,
         }
 
         if (sftp_rename(mSftp, dest.constData(), dest_orig_c.constData()) < 0) {
-            qCWarning(KIO_SFTP_LOG) << " Couldn't rename " << dest << " to " << dest_orig;
+            sonicWarning() << " Couldn't rename " << dest << " to " << dest_orig;
             return Result::fail(ERR_CANNOT_RENAME_PARTIAL, url.toString());
         }
     }
@@ -1649,7 +1651,7 @@ Result SFTPWorker::sftpPut(const QUrl &url, int permissionsMode, JobFlags flags,
     // left alone: it will refuse for every file of the copy, and each refusal costs a round trip
     // and, worse, a message the user has to read and dismiss for every single file.
     if (permissions.has_value() && !(flags & KIO::Resume) && mCanSetPermissions) {
-        qCDebug(KIO_SFTP_LOG) << "Trying to set final permissions of " << dest_orig << " to " << Qt::oct << permsToPosix(permissions.value());
+        sonicDebug() << "Trying to set final permissions of " << dest_orig << " to " << Qt::oct << permsToPosix(permissions.value());
         if (sftp_chmod(mSftp, dest_orig_c.constData(), permsToPosix(permissions.value())) < 0) {
             mCanSetPermissions = false;
             warning(i18n("Could not change permissions for\n%1", url.toString()));
@@ -1659,9 +1661,9 @@ Result SFTPWorker::sftpPut(const QUrl &url, int permissionsMode, JobFlags flags,
 
     // set original owner and group
     if (bOrigExists) {
-        qCDebug(KIO_SFTP_LOG) << "Trying to restore original owner and group of " << dest_orig;
+        sonicDebug() << "Trying to restore original owner and group of " << dest_orig;
         if (sftp_chown(mSftp, dest_orig_c.constData(), owner, group) < 0) {
-            qCWarning(KIO_SFTP_LOG) << "Could not change owner and group for" << dest_orig;
+            sonicWarning() << "Could not change owner and group for" << dest_orig;
             // warning(i18n( "Could not change owner and group for\n%1", dest_orig));
         }
     }
@@ -1679,10 +1681,10 @@ Result SFTPWorker::sftpPut(const QUrl &url, int permissionsMode, JobFlags flags,
                 times[1].tv_sec = dt.toSecsSinceEpoch(); // modification time
                 times[0].tv_usec = times[1].tv_usec = 0;
 
-                qCDebug(KIO_SFTP_LOG) << "Trying to restore mtime for " << dest_orig << " to: " << mtimeStr;
+                sonicDebug() << "Trying to restore mtime for " << dest_orig << " to: " << mtimeStr;
                 int result = sftp_utimes(mSftp, dest_orig_c.constData(), times.data());
                 if (result < 0) {
-                    qCWarning(KIO_SFTP_LOG) << "Failed to set mtime for" << dest_orig;
+                    sonicWarning() << "Failed to set mtime for" << dest_orig;
                 }
             }
         }
@@ -1693,8 +1695,8 @@ Result SFTPWorker::sftpPut(const QUrl &url, int permissionsMode, JobFlags flags,
 
 Result SFTPWorker::copy(const QUrl &src, const QUrl &dest, int permissions, KIO::JobFlags flags)
 {
-    qCDebug(KIO_SFTP_LOG) << src << " -> " << dest << " , permissions =" << Qt::oct << permissions << ", overwrite =" << (flags & KIO::Overwrite)
-                          << ", resume =" << (flags & KIO::Resume);
+    sonicDebug() << src << " -> " << dest << " , permissions =" << Qt::oct << permissions << ", overwrite =" << (flags & KIO::Overwrite)
+                 << ", resume =" << (flags & KIO::Resume);
 
     const bool isSourceLocal = src.isLocalFile();
     const bool isDestinationLocal = dest.isLocalFile();
@@ -1711,7 +1713,7 @@ Result SFTPWorker::copy(const QUrl &src, const QUrl &dest, int permissions, KIO:
 
 Result SFTPWorker::sftpCopyGet(const QUrl &url, const QString &sCopyFile, int permissionsMode, KIO::JobFlags flags)
 {
-    qCDebug(KIO_SFTP_LOG) << url << "->" << sCopyFile << ", permissions =" << Qt::oct << permissionsMode;
+    sonicDebug() << url << "->" << sCopyFile << ", permissions =" << Qt::oct << permissionsMode;
 
     auto permissions = modeToOptionalPerms(permissionsMode);
 
@@ -1763,17 +1765,17 @@ Result SFTPWorker::sftpCopyGet(const QUrl &url, const QString &sCopyFile, int pe
         fd = QT_OPEN(QFile::encodeName(sPart).constData(), O_RDWR | O_CLOEXEC); // append if resuming
         offset = QT_LSEEK(fd, partFile.size(), SEEK_SET);
         if (offset != partFile.size()) {
-            qCDebug(KIO_SFTP_LOG) << "Failed to seek to" << partFile.size() << "bytes in target file. Reason given:" << strerror(errno);
+            sonicDebug() << "Failed to seek to" << partFile.size() << "bytes in target file. Reason given:" << strerror(errno);
             ::close(fd);
             return Result::fail(ERR_CANNOT_RESUME, sCopyFile);
         }
-        qCDebug(KIO_SFTP_LOG) << "resuming at" << offset;
+        sonicDebug() << "resuming at" << offset;
     } else {
         fd = QT_OPEN(QFile::encodeName(dest).constData(), O_CREAT | O_TRUNC | O_WRONLY | O_CLOEXEC, permsToPosix(initialMode));
     }
 
     if (fd == -1) {
-        qCDebug(KIO_SFTP_LOG) << "could not write to" << sCopyFile;
+        sonicDebug() << "could not write to" << sCopyFile;
         return Result::fail((errno == EACCES) ? ERR_WRITE_ACCESS_DENIED : ERR_CANNOT_OPEN_FOR_WRITING, sCopyFile);
     }
 
@@ -1795,7 +1797,7 @@ Result SFTPWorker::sftpCopyGet(const QUrl &url, const QString &sCopyFile, int pe
             if (!QFile::rename(sPart, sCopyFile)) {
                 // If rename fails, try removing the destination first if it exists.
                 if (!bDestExists || !QFile::remove(sCopyFile) || !QFile::rename(sPart, sCopyFile)) {
-                    qCDebug(KIO_SFTP_LOG) << "cannot rename " << sPart << " to " << sCopyFile;
+                    sonicDebug() << "cannot rename " << sPart << " to " << sCopyFile;
                     errorCode = ERR_CANNOT_RENAME_PARTIAL;
                     errorString = sCopyFile;
                 }
@@ -1816,7 +1818,7 @@ Result SFTPWorker::sftpCopyGet(const QUrl &url, const QString &sCopyFile, int pe
             if (receivedFile.exists()) {
                 if (!receivedFile.open(QIODevice::ReadWrite | QIODevice::Text)) {
                     QString error_msg = receivedFile.errorString();
-                    qCDebug(KIO_SFTP_LOG) << "Couldn't update modified time : " << error_msg;
+                    sonicDebug() << "Couldn't update modified time : " << error_msg;
                 } else {
                     receivedFile.setFileTime(dt, QFileDevice::FileModificationTime);
                 }
@@ -1828,9 +1830,9 @@ Result SFTPWorker::sftpCopyGet(const QUrl &url, const QString &sCopyFile, int pe
     if (permissions.has_value() && permissions.value() != initialMode) {
         QFile receivedFile(sCopyFile);
         if (receivedFile.exists()) {
-            qCDebug(KIO_SFTP_LOG) << "Trying to set final permissions of" << sCopyFile << "to" << Qt::oct << permsToPosix(permissions.value());
+            sonicDebug() << "Trying to set final permissions of" << sCopyFile << "to" << Qt::oct << permsToPosix(permissions.value());
             if (!receivedFile.setPermissions(permsToQtPermissions(permissions.value()))) {
-                qWarning(KIO_SFTP_LOG) << "Could not change permissions for " << sCopyFile << receivedFile.errorString();
+                sonicWarning() << "Could not change permissions for " << sCopyFile << receivedFile.errorString();
                 return Result::pass();
             }
         }
@@ -1841,7 +1843,7 @@ Result SFTPWorker::sftpCopyGet(const QUrl &url, const QString &sCopyFile, int pe
 
 Result SFTPWorker::sftpCopyPut(const QUrl &url, const QString &sCopyFile, int permissions, JobFlags flags)
 {
-    qCDebug(KIO_SFTP_LOG) << sCopyFile << "->" << url << ", permissions=" << Qt::oct << permissions << ", flags" << flags;
+    sonicDebug() << sCopyFile << "->" << url << ", permissions=" << Qt::oct << permissions << ", flags" << flags;
 
     // check if source is ok ...
     QFileInfo copyFile(sCopyFile);
@@ -1869,7 +1871,7 @@ Result SFTPWorker::sftpCopyPut(const QUrl &url, const QString &sCopyFile, int pe
 
 Result SFTPWorker::stat(const QUrl &url)
 {
-    qCDebug(KIO_SFTP_LOG) << url;
+    sonicDebug() << url;
 
     if (auto loginResult = sftpLogin(); !loginResult.success()) {
         return loginResult;
@@ -1891,7 +1893,7 @@ Result SFTPWorker::stat(const QUrl &url)
         redir.setPath(cPath);
         redirection(redir);
 
-        qCDebug(KIO_SFTP_LOG) << "redirecting to " << redir.url();
+        sonicDebug() << "redirecting to " << redir.url();
 
         return Result::pass();
     }
@@ -1918,7 +1920,7 @@ Result SFTPWorker::stat(const QUrl &url)
 
 Result SFTPWorker::mimetype(const QUrl &url)
 {
-    qCDebug(KIO_SFTP_LOG) << url;
+    sonicDebug() << url;
 
     if (auto loginResult = sftpLogin(); !loginResult.success()) {
         return loginResult;
@@ -1933,7 +1935,7 @@ Result SFTPWorker::mimetype(const QUrl &url)
 
 Result SFTPWorker::listDir(const QUrl &url)
 {
-    qCDebug(KIO_SFTP_LOG) << "list directory: " << url;
+    sonicDebug() << "list directory: " << url;
 
     if (auto loginResult = sftpLogin(); !loginResult.success()) {
         return loginResult;
@@ -1955,7 +1957,7 @@ Result SFTPWorker::listDir(const QUrl &url)
         redir.setPath(cPath);
         redirection(redir);
 
-        qCDebug(KIO_SFTP_LOG) << "redirecting to " << redir.url();
+        sonicDebug() << "redirecting to " << redir.url();
 
         return Result::pass();
     }
@@ -1970,7 +1972,7 @@ Result SFTPWorker::listDir(const QUrl &url)
     const QString sDetails = metaData(QLatin1String("details"));
     const int details = sDetails.isEmpty() ? 2 : sDetails.toInt();
 
-    qCDebug(KIO_SFTP_LOG) << "readdir: " << path << ", details: " << QString::number(details);
+    sonicDebug() << "readdir: " << path << ", details: " << QString::number(details);
 
     UDSEntry entry; // internally this is backed by a heap'd Private, no need allocating that repeatedly
     for (;;) {
@@ -1984,7 +1986,7 @@ Result SFTPWorker::listDir(const QUrl &url)
         const Result result = createUDSEntry(SFTPAttributesPtr(attributes), entry, filePath, QString::fromUtf8(name), details);
         if (!result.success()) {
             // Failing to list one entry in a directory is not a fatal problem. Log the problem and move on.
-            qCWarning(KIO_SFTP_LOG) << result.error() << result.errorString();
+            sonicWarning() << result.error() << result.errorString();
             continue;
         }
 
@@ -1996,7 +1998,7 @@ Result SFTPWorker::listDir(const QUrl &url)
 
 Result SFTPWorker::mkdir(const QUrl &url, int permissions)
 {
-    qCDebug(KIO_SFTP_LOG) << "create directory: " << url;
+    sonicDebug() << "create directory: " << url;
 
     if (auto loginResult = sftpLogin(); !loginResult.success()) {
         return loginResult;
@@ -2010,11 +2012,11 @@ Result SFTPWorker::mkdir(const QUrl &url, int permissions)
 
     // Remove existing file or symlink, if requested.
     if (metaData(QLatin1String("overwrite")) == QLatin1String("true")) {
-        qCDebug(KIO_SFTP_LOG) << "overwrite set, remove existing file or symlink: " << url;
+        sonicDebug() << "overwrite set, remove existing file or symlink: " << url;
         sftp_unlink(mSftp, path_c.constData());
     }
 
-    qCDebug(KIO_SFTP_LOG) << "Trying to create directory: " << path;
+    sonicDebug() << "Trying to create directory: " << path;
     SFTPAttributesPtr sb(sftp_lstat(mSftp, path_c.constData()));
 
     // Note: Remote end, at least in case of openssh-server
@@ -2029,7 +2031,7 @@ Result SFTPWorker::mkdir(const QUrl &url, int permissions)
             return reportError(url, sftp_get_error(mSftp));
         }
 
-        qCDebug(KIO_SFTP_LOG) << "Successfully created directory: " << url;
+        sonicDebug() << "Successfully created directory: " << url;
         return Result::pass();
     }
 
@@ -2039,7 +2041,7 @@ Result SFTPWorker::mkdir(const QUrl &url, int permissions)
 
 Result SFTPWorker::rename(const QUrl &src, const QUrl &dest, KIO::JobFlags flags)
 {
-    qCDebug(KIO_SFTP_LOG) << "rename " << src << " to " << dest << flags;
+    sonicDebug() << "rename " << src << " to " << dest << flags;
 
     if (auto loginResult = sftpLogin(); !loginResult.success()) {
         return loginResult;
@@ -2076,7 +2078,7 @@ Result SFTPWorker::rename(const QUrl &src, const QUrl &dest, KIO::JobFlags flags
 
 Result SFTPWorker::symlink(const QString &target, const QUrl &dest, KIO::JobFlags flags)
 {
-    qCDebug(KIO_SFTP_LOG) << "link " << target << "->" << dest << ", overwrite=" << (flags & KIO::Overwrite) << ", resume=" << (flags & KIO::Resume);
+    sonicDebug() << "link " << target << "->" << dest << ", overwrite=" << (flags & KIO::Overwrite) << ", resume=" << (flags & KIO::Resume);
 
     if (auto loginResult = sftpLogin(); !loginResult.success()) {
         return loginResult;
@@ -2112,7 +2114,7 @@ Result SFTPWorker::symlink(const QString &target, const QUrl &dest, KIO::JobFlag
 
 Result SFTPWorker::chmod(const QUrl &url, int permissions)
 {
-    qCDebug(KIO_SFTP_LOG) << "change permission of " << url << " to " << Qt::oct << permissions;
+    sonicDebug() << "change permission of " << url << " to " << Qt::oct << permissions;
 
     if (auto loginResult = sftpLogin(); !loginResult.success()) {
         return loginResult;
@@ -2129,7 +2131,7 @@ Result SFTPWorker::chmod(const QUrl &url, int permissions)
 
 Result SFTPWorker::setModificationTime(const QUrl &url, const QDateTime &mtime)
 {
-    qCDebug(KIO_SFTP_LOG) << "change mtime of" << url << "to" << mtime.toString(Qt::ISODateWithMs);
+    sonicDebug() << "change mtime of" << url << "to" << mtime.toString(Qt::ISODateWithMs);
 
     if (auto loginResult = sftpLogin(); !loginResult.success()) {
         return loginResult;
@@ -2161,7 +2163,7 @@ Result SFTPWorker::setModificationTime(const QUrl &url, const QDateTime &mtime)
 
 Result SFTPWorker::del(const QUrl &url, bool isfile)
 {
-    qCDebug(KIO_SFTP_LOG) << "deleting " << (isfile ? "file: " : "directory: ") << url;
+    sonicDebug() << "deleting " << (isfile ? "file: " : "directory: ") << url;
 
     if (auto loginResult = sftpLogin(); !loginResult.success()) {
         return loginResult;
@@ -2192,7 +2194,7 @@ void SFTPWorker::requiresUserNameRedirection()
     if (mPort > 0 && mPort != DEFAULT_SFTP_PORT) {
         redirectUrl.setPort(mPort);
     }
-    qCDebug(KIO_SFTP_LOG) << "redirecting to" << redirectUrl;
+    sonicDebug() << "redirecting to" << redirectUrl;
     redirection(redirectUrl);
 }
 
@@ -2202,7 +2204,7 @@ Result SFTPWorker::sftpLogin()
     if (auto openResult = openConnection(); !openResult.success()) {
         return openResult;
     }
-    qCDebug(KIO_SFTP_LOG) << "connected ?" << mConnected << "username: old=" << origUsername << "new=" << mUsername;
+    sonicDebug() << "connected ?" << mConnected << "username: old=" << origUsername << "new=" << mUsername;
     if (!origUsername.isEmpty() && origUsername != mUsername) {
         requiresUserNameRedirection();
         return Result::fail();
@@ -2220,7 +2222,7 @@ void SFTPWorker::clearPubKeyAuthInfo()
 
 Result SFTPWorker::fileSystemFreeSpace(const QUrl &url)
 {
-    qCDebug(KIO_SFTP_LOG) << "file system free space of" << url;
+    sonicDebug() << "file system free space of" << url;
 
     if (auto loginResult = sftpLogin(); !loginResult.success()) {
         return loginResult;
@@ -2255,10 +2257,10 @@ QCoro::Generator<SFTPWorker::ReadResponse> SFTPWorker::asyncRead(sftp_file file,
         sftp_limits_free(limit);
     });
     if (!limit) {
-        qCWarning(KIO_SFTP_LOG) << "Failed to sftp_limits" //
-                                << "- SFTP error:" << sftp_get_error(file->sftp) //
-                                << "- SSH error:" << ssh_get_error_code(file->sftp->session) //
-                                << "- SSH errorString:" << ssh_get_error(file->sftp->session);
+        sonicWarning() << "Failed to sftp_limits" //
+                       << "- SFTP error:" << sftp_get_error(file->sftp) //
+                       << "- SSH error:" << ssh_get_error_code(file->sftp->session) //
+                       << "- SSH errorString:" << ssh_get_error(file->sftp->session);
         co_yield ReadResponse(KIO::ERR_CANNOT_READ);
         co_return;
     }
@@ -2276,10 +2278,10 @@ QCoro::Generator<SFTPWorker::ReadResponse> SFTPWorker::asyncRead(sftp_file file,
         const auto requestLength = std::min<size_t>(chunkSize, size - queuedBytes);
         sftp_aio aio = nullptr;
         if (sftp_aio_begin_read(file, requestLength, &aio) == SSH_ERROR) {
-            qCWarning(KIO_SFTP_LOG) << "Failed to sftp_aio_begin_read" //
-                                    << "- SFTP error:" << sftp_get_error(file->sftp) //
-                                    << "- SSH error:" << ssh_get_error_code(file->sftp->session) //
-                                    << "- SSH errorString:" << ssh_get_error(file->sftp->session);
+            sonicWarning() << "Failed to sftp_aio_begin_read" //
+                           << "- SFTP error:" << sftp_get_error(file->sftp) //
+                           << "- SSH error:" << ssh_get_error_code(file->sftp->session) //
+                           << "- SSH errorString:" << ssh_get_error(file->sftp->session);
             return KIO::ERR_CANNOT_READ;
         }
 
@@ -2318,14 +2320,14 @@ QCoro::Generator<SFTPWorker::ReadResponse> SFTPWorker::asyncRead(sftp_file file,
                 continue;
             }
             if (readBytes == SSH_ERROR) {
-                qCWarning(KIO_SFTP_TRACE_LOG) << "read SSH_ERROR";
+                sonicWarning() << "read SSH_ERROR";
                 co_yield ReadResponse(KIO::ERR_CANNOT_READ);
                 co_return;
             }
 
             receivedBytes += readBytes;
             if (readBytes != chunkSize && receivedBytes != size) { // short read
-                qCWarning(KIO_SFTP_TRACE_LOG) << "unexpected short read. the file probably was truncated";
+                sonicWarning() << "unexpected short read. the file probably was truncated";
                 co_yield ReadResponse(KIO::ERR_CANNOT_READ);
                 co_return;
             }
@@ -2343,10 +2345,10 @@ QCoro::Generator<SFTPWorker::WriteResponse> SFTPWorker::asyncWrite(sftp_file fil
         sftp_limits_free(limit);
     });
     if (!limit) {
-        qCWarning(KIO_SFTP_LOG) << "Failed to sftp_limits" //
-                                << "- SFTP error:" << sftp_get_error(file->sftp) //
-                                << "- SSH error:" << ssh_get_error_code(file->sftp->session) //
-                                << "- SSH errorString:" << ssh_get_error(file->sftp->session);
+        sonicWarning() << "Failed to sftp_limits" //
+                       << "- SFTP error:" << sftp_get_error(file->sftp) //
+                       << "- SSH error:" << ssh_get_error_code(file->sftp->session) //
+                       << "- SSH errorString:" << ssh_get_error(file->sftp->session);
         co_yield {.error = KIO::ERR_CANNOT_READ};
         co_return;
     }
@@ -2372,10 +2374,10 @@ QCoro::Generator<SFTPWorker::WriteResponse> SFTPWorker::asyncWrite(sftp_file fil
         while (!bufferSpan.empty()) {
             const auto writeSpan = bufferSpan.first(std::min(requestLength, bufferSpan.size()));
             if (sftp_aio_begin_write(file, writeSpan.data(), writeSpan.size(), &aio) == SSH_ERROR) {
-                qCWarning(KIO_SFTP_LOG) << "Failed to sftp_aio_begin_write" //
-                                        << "- SFTP error:" << sftp_get_error(file->sftp) //
-                                        << "- SSH error:" << ssh_get_error_code(file->sftp->session) //
-                                        << "- SSH errorString:" << ssh_get_error(file->sftp->session);
+                sonicWarning() << "Failed to sftp_aio_begin_write" //
+                               << "- SFTP error:" << sftp_get_error(file->sftp) //
+                               << "- SSH error:" << ssh_get_error_code(file->sftp->session) //
+                               << "- SSH errorString:" << ssh_get_error(file->sftp->session);
                 return KIO::ERR_CANNOT_READ;
             }
 
@@ -2412,7 +2414,7 @@ QCoro::Generator<SFTPWorker::WriteResponse> SFTPWorker::asyncWrite(sftp_file fil
                 continue;
             }
             if (writtenBytes == SSH_ERROR) {
-                qCWarning(KIO_SFTP_TRACE_LOG) << "write SSH_ERROR";
+                sonicWarning() << "write SSH_ERROR";
                 co_yield {.error = KIO::ERR_CANNOT_WRITE};
                 co_return;
             }
@@ -2436,7 +2438,7 @@ bool SFTPWorker::GetRequest::enqueueChunks()
 {
     SFTPWorker::GetRequest::Request request;
 
-    qCDebug(KIO_SFTP_TRACE_LOG) << "enqueueChunks";
+    sonicDebug() << "enqueueChunks";
 
     while (m_pendingRequests.count() < m_maxPendingRequests) {
         request.expectedLength = MAX_XFER_BUF_SIZE;
@@ -2459,7 +2461,7 @@ bool SFTPWorker::GetRequest::enqueueChunks()
         }
     }
 
-    qCDebug(KIO_SFTP_TRACE_LOG) << "enqueueChunks done" << QString::number(m_pendingRequests.size());
+    sonicDebug() << "enqueueChunks done" << QString::number(m_pendingRequests.size());
 
     return true;
 }
@@ -2483,7 +2485,7 @@ size_t SFTPWorker::GetRequest::readChunks(QByteArray &data)
 
         bytesread = sftp_async_read(m_file, data.data() + totalRead, request.expectedLength, request.id);
 
-        // qCDebug(KIO_SFTP_LOG) << "bytesread=" << QString::number(bytesread);
+        // sonicDebug() << "bytesread=" << QString::number(bytesread);
 
         if (bytesread == 0 || bytesread == SSH_AGAIN) {
             // Done reading or timeout
@@ -2606,10 +2608,10 @@ QCoro::Generator<SFTPWorker::WriteResponse> SFTPWorker::asyncWrite(sftp_file fil
             const auto length = qMin<int>(MAX_XFER_BUF_SIZE, response.filedata.size() - offset);
             auto bytesWritten = sftp_write(file, response.filedata.data() + offset, length);
             if (bytesWritten < 0) {
-                qCDebug(KIO_SFTP_LOG) << "Failed to sftp_write" << length << "bytes."
-                                      << "- Already written (for this call):" << offset << "- Return of sftp_write:" << bytesWritten
-                                      << "- SFTP error:" << sftp_get_error(mSftp) << "- SSH error:" << ssh_get_error_code(mSession)
-                                      << "- SSH errorString:" << ssh_get_error(mSession);
+                sonicDebug() << "Failed to sftp_write" << length << "bytes."
+                             << "- Already written (for this call):" << offset << "- Return of sftp_write:" << bytesWritten
+                             << "- SFTP error:" << sftp_get_error(mSftp) << "- SSH error:" << ssh_get_error_code(mSession)
+                             << "- SSH errorString:" << ssh_get_error(mSession);
                 co_yield {.error = KIO::ERR_CANNOT_WRITE};
                 break;
             }

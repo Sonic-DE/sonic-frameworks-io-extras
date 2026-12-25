@@ -14,7 +14,7 @@
 
 int SMBWorker::checkPassword(SMBUrl &url)
 {
-    qCDebug(KIO_SMB_LOG) << "checkPassword for " << url;
+    sonicDebug() << "checkPassword for " << url;
 
     KIO::AuthInfo info;
     info.url = QUrl("smb:///");
@@ -59,20 +59,20 @@ int SMBWorker::checkPassword(SMBUrl &url)
     }
 
     info.username = url.userName();
-    qCDebug(KIO_SMB_LOG) << "call openPasswordDialog for " << info.url;
+    sonicDebug() << "call openPasswordDialog for " << info.url;
 
     const int passwordDialogErrorCode = openPasswordDialog(info);
     if (passwordDialogErrorCode == KJob::NoError) {
-        qCDebug(KIO_SMB_LOG) << "openPasswordDialog returned " << info.username;
+        sonicDebug() << "openPasswordDialog returned " << info.username;
         url.setUser(info.username);
 
         if (info.keepPassword) {
-            qCDebug(KIO_SMB_LOG) << "Caching info.username = " << info.username << ", info.url = " << info.url.toDisplayString();
+            sonicDebug() << "Caching info.username = " << info.username << ", info.url = " << info.url.toDisplayString();
             cacheAuthentication(info);
         }
 
         return KJob::NoError;
     }
-    qCDebug(KIO_SMB_LOG) << "no value from openPasswordDialog; error:" << passwordDialogErrorCode;
+    sonicDebug() << "no value from openPasswordDialog; error:" << passwordDialogErrorCode;
     return passwordDialogErrorCode;
 }

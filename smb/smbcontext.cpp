@@ -10,8 +10,9 @@
 #include <KConfig>
 #include <KConfigGroup>
 
-#include "smb-logsettings.h"
 #include "smbauthenticator.h"
+
+#include <Sonic/Logging/Log>
 
 SMBContext::SMBContext(SMBAuthenticator *authenticator)
     : m_context(smbc_new_context(), &freeContext)
@@ -22,11 +23,11 @@ SMBContext::SMBContext(SMBAuthenticator *authenticator)
         return;
     }
 
-    qCDebug(KIO_SMB_LOG) << "auth_initialize_smbc";
+    sonicDebug() << "auth_initialize_smbc";
 
     KConfig cfg("kioslaverc", KConfig::SimpleConfig);
     int debugLevel = cfg.group("SMB").readEntry("DebugLevel", 0);
-    qCDebug(KIO_SMB_LOG) << "Setting debug level to:" << debugLevel;
+    sonicDebug() << "Setting debug level to:" << debugLevel;
 
     smbc_setOptionUserData(m_context.get(), this);
     smbc_setFunctionAuthDataWithContext(m_context.get(), auth_cb);

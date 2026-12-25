@@ -41,15 +41,7 @@ target_sources(kio_smb_static PRIVATE
     smbcdiscoverer.cpp
     smbcontext.cpp
     smbauthenticator.cpp
-)
-
-ecm_qt_declare_logging_category(kio_smb_static
-    HEADER smb-logsettings.h
-    IDENTIFIER KIO_SMB_LOG
-    CATEGORY_NAME kf.kio.workers.smb
-    OLD_CATEGORY_NAMES log_kio_smb kf.kio.slaves.smb
-    DESCRIPTION "KIO smb"
-    EXPORT KIO_EXTRAS
+    sonic_logging_component.cpp
 )
 
 set_property(TARGET kio_smb_static PROPERTY POSITION_INDEPENDENT_CODE ON)
@@ -69,6 +61,7 @@ target_link_libraries(kio_smb_static
     KF6::DNSSD
     KDSoap::WSDiscoveryClient
     Threads::Threads # std::async
+    Sonic::Logging
 )
 
 # Final plugin target.

@@ -25,7 +25,6 @@ include(KDEGitCommitHooks)
 include(ECMMarkNonGuiExecutable)
 include(ECMMarkAsTest)
 include(ECMOptionalAddSubdirectory)
-include(ECMQtDeclareLoggingCategory)
 include(ECMDeprecationSettings)
 include(CheckIncludeFile)
 include(CMakePushCheckState)
@@ -240,12 +239,6 @@ if(IMobileDevice_FOUND AND PList_FOUND)
 endif()
 
 configure_file (config-runtime.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config-runtime.h )
-
-ecm_qt_install_logging_categories(
-    EXPORT KIO_EXTRAS
-    FILE kio-extras.categories
-    DESTINATION "${KDE_INSTALL_LOGGINGCATEGORIESDIR}"
-)
 
 if(BUILD_DOC)
     add_subdirectory(doc)

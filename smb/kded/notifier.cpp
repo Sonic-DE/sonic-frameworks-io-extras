@@ -6,20 +6,22 @@
 
 #include <QCommandLineParser>
 #include <QCoreApplication>
-#include <QDebug>
 #include <QElapsedTimer>
 #include <QScopeGuard>
 #include <QThread>
 #include <QTimer>
 #include <QUrl>
 
-#include <smb-logsettings.h>
 #include <smbauthenticator.h>
 #include <smbcontext.h>
+
+#include <Sonic/Logging/Logging>
 
 #include <mutex>
 
 #include <errno.h>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.io-extras.smbnotifier")
 
 // Frontend implementation in place of workerbase
 class Frontend : public SMBAbstractFrontend
@@ -98,7 +100,7 @@ public:
             return;
         }
         if (action == SMBC_NOTIFY_ACTION_OLD_NAME && url == m_url) {
-            qCDebug(KIO_SMB_LOG) << "Discarding pending remove because it was followed by a move from the same url" << m_url;
+            sonicDebug() << "Discarding pending remove because it was followed by a move from the same url" << m_url;
             resetWithLock();
         } else {
             sendWithLock();
@@ -146,7 +148,7 @@ public:
     {
         QElapsedTimer *timer = m_limiter.value(url, nullptr);
         if (timer && timer->isValid() && !timer->hasExpired(m_timelimit)) {
-            qCDebug(KIO_SMB_LOG) << "  withholding modification signal; timer hasn't expired";
+            sonicDebug() << "  withholding modification signal; timer hasn't expired";
             return;
         }
         if (!timer) {
@@ -198,6 +200,7 @@ private:
 
 int main(int argc, char **argv)
 {
+    Sonic::Logging::install();
     QCoreApplication app(argc, argv);
 
     QCommandLineParser parser;
@@ -224,7 +227,7 @@ int main(int argc, char **argv)
         //   https://docs.microsoft.com/en-us/openspecs/windows_protocols/ms-fasod/271a36e8-c94b-4527-8735-e884f5504cd9
         //   https://docs.microsoft.com/en-us/openspecs/windows_protocols/ms-smb2/14f9d050-27b2-49df-b009-54e08e8bf7b5
 
-        qCDebug(KIO_SMB_LOG) << "notifying for n actions:" << num_actions;
+        sonicDebug() << "notifying for n actions:" << num_actions;
 
         // Moves are a bit award. They arrive in two subsequent events this object helps us collect the events.
         MoveAction pendingMove;
@@ -232,7 +235,7 @@ int main(int argc, char **argv)
         // Values @ 2.7.1 FILE_NOTIFY_INFORMATION
         //   https://docs.microsoft.com/en-us/openspecs/windows_protocols/ms-fscc/634043d7-7b39-47e9-9e26-bda64685e4c9
         for (size_t i = 0; i < num_actions; ++i, ++actions) {
-            qCDebug(KIO_SMB_LOG) << "  " << actions->action << actions->filename;
+            sonicDebug() << "  " << actions->action << actions->filename;
             QUrl url(context->url);
             url.setPath(url.path() + "/" + actions->filename);
 
@@ -275,19 +278,19 @@ int main(int argc, char **argv)
                 // information an application might attach to a file.
                 continue;
             }
-            qCWarning(KIO_SMB_LOG) << "Unhandled action" << actions->action << "on URL" << url;
+            sonicWarning() << "Unhandled action" << actions->action << "on URL" << url;
         }
 
         return 0;
     };
 
-    qCDebug(KIO_SMB_LOG) << "notifying on" << context.url.toString();
+    sonicDebug() << "notifying on" << context.url.toString();
     const int dh = smbc_opendir(qUtf8Printable(context.url.toString()));
     auto dhClose = qScopeGuard([dh] {
         smbc_closedir(dh);
     });
     if (dh < 0) {
-        qCWarning(KIO_SMB_LOG) << "-- Failed to smbc_opendir:" << strerror(errno);
+        sonicWarning() << "-- Failed to smbc_opendir:" << strerror(errno);
         return 1;
     }
     Q_ASSERT(dh >= 0);
@@ -305,7 +308,7 @@ int main(int argc, char **argv)
                                notify,
                                &context);
     if (nh == -1) {
-        qCWarning(KIO_SMB_LOG) << "-- Failed to smbc_notify:" << strerror(errno);
+        sonicWarning() << "-- Failed to smbc_notify:" << strerror(errno);
         return 2;
     }
     Q_ASSERT(nh == 0);

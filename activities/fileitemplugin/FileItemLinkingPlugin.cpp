@@ -12,7 +12,6 @@
 
 #include <QCursor>
 #include <QDBusPendingCall>
-#include <QDebug>
 #include <QFileInfo>
 #include <QMenu>
 #include <QSqlDatabase>

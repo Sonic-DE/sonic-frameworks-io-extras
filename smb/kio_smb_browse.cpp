@@ -54,7 +54,7 @@ int SMBWorker::cache_stat(const SMBUrl &url, struct stat *st)
     } else {
         cacheStatErr = errno;
     }
-    qCDebug(KIO_SMB_LOG) << "size " << static_cast<KIO::filesize_t>(st->st_size);
+    sonicDebug() << "size " << static_cast<KIO::filesize_t>(st->st_size);
     return cacheStatErr;
 }
 
@@ -71,7 +71,7 @@ int SMBWorker::browse_stat_path(const SMBUrl &url, UDSEntry &udsentry)
 int SMBWorker::statToUDSEntry(const QUrl &url, const struct stat &st, KIO::UDSEntry &udsentry)
 {
     if (!S_ISDIR(st.st_mode) && !S_ISREG(st.st_mode)) {
-        qCDebug(KIO_SMB_LOG) << "mode: " << st.st_mode;
+        sonicDebug() << "mode: " << st.st_mode;
         warning(
             i18n("%1:\n"
                  "Unknown file type, neither directory or file.",
@@ -135,13 +135,13 @@ int SMBWorker::statToUDSEntry(const QUrl &url, const struct stat &st, KIO::UDSEn
 
 WorkerResult SMBWorker::stat(const QUrl &kurl)
 {
-    qCDebug(KIO_SMB_LOG) << kurl;
+    sonicDebug() << kurl;
     // make a valid URL
     QUrl url = checkURL(kurl);
 
     // if URL is not valid we have to redirect to correct URL
     if (url != kurl) {
-        qCDebug(KIO_SMB_LOG) << "redirection " << url;
+        sonicDebug() << "redirection " << url;
         redirection(url);
         return WorkerResult::pass();
     }
@@ -184,7 +184,7 @@ WorkerResult SMBWorker::stat(const QUrl &kurl)
             return WorkerResult::fail(passwordError, url.toString());
         }
         if (ret != 0) {
-            qCDebug(KIO_SMB_LOG) << "stat() error" << ret << url;
+            sonicDebug() << "stat() error" << ret << url;
             return reportError(url, ret);
         }
 
@@ -193,7 +193,7 @@ WorkerResult SMBWorker::stat(const QUrl &kurl)
     }
     }
 
-    qCDebug(KIO_SMB_LOG) << "UNKNOWN " << url;
+    sonicDebug() << "UNKNOWN " << url;
     return WorkerResult::pass();
 }
 
@@ -203,7 +203,7 @@ WorkerResult SMBWorker::stat(const QUrl &kurl)
 //    to do a similar thing but is much less complete.
 QUrl SMBWorker::checkURL(const QUrl &kurl_) const
 {
-    qCDebug(KIO_SMB_LOG) << "checkURL " << kurl_;
+    sonicDebug() << "checkURL " << kurl_;
 
     QUrl kurl(kurl_);
     // We treat cifs as an alias but need to translate it to smb.
@@ -236,11 +236,11 @@ QUrl SMBWorker::checkURL(const QUrl &kurl_) const
         const QString dnssd(host + ".local");
         auto dnssdHost = KDNSSD::ServiceBrowser::resolveHostName(dnssd);
         if (!dnssdHost.isNull()) {
-            qCDebug(KIO_SMB_LOG) << "Resolved DNSSD name:" << dnssd;
+            sonicDebug() << "Resolved DNSSD name:" << dnssd;
             host = dnssd;
         } else {
-            qCDebug(KIO_SMB_LOG) << "Failed to resolve DNSSD name:" << dnssd;
-            qCDebug(KIO_SMB_LOG) << "Falling back to LLMNR name:" << host;
+            sonicDebug() << "Failed to resolve DNSSD name:" << dnssd;
+            sonicDebug() << "Falling back to LLMNR name:" << host;
         }
         kurl.setHost(host);
     }
@@ -253,7 +253,7 @@ QUrl SMBWorker::checkURL(const QUrl &kurl_) const
         }
         if (surl.at(5) != '/') {
             surl = "smb://" + surl.mid(5);
-            qCDebug(KIO_SMB_LOG) << "checkURL return1 " << surl << " " << QUrl(surl);
+            sonicDebug() << "checkURL return1 " << surl << " " << QUrl(surl);
             return QUrl(surl);
         }
     }
@@ -273,7 +273,7 @@ QUrl SMBWorker::checkURL(const QUrl &kurl_) const
         } else {
             url.setUserName(userinfo);
         }
-        qCDebug(KIO_SMB_LOG) << "checkURL return2 " << url;
+        sonicDebug() << "checkURL return2 " << url;
         return url;
     }
 
@@ -284,13 +284,13 @@ QUrl SMBWorker::checkURL(const QUrl &kurl_) const
         url.setPath("/");
     }
 
-    qCDebug(KIO_SMB_LOG) << "checkURL return3 " << url;
+    sonicDebug() << "checkURL return3 " << url;
     return url;
 }
 
 SMBWorker::SMBError SMBWorker::errnumToKioError(const SMBUrl &url, const int errNum)
 {
-    qCDebug(KIO_SMB_LOG) << "errNum" << errNum;
+    sonicDebug() << "errNum" << errNum;
 
     switch (errNum) {
     case ENOENT:
@@ -381,7 +381,7 @@ void SMBWorker::reportWarning(const SMBUrl &url, const int errNum)
 
 WorkerResult SMBWorker::listDir(const QUrl &kurl)
 {
-    qCDebug(KIO_SMB_LOG) << kurl;
+    sonicDebug() << kurl;
 
     // check (correct) URL
     QUrl url = checkURL(kurl);
@@ -461,7 +461,7 @@ WorkerResult SMBWorker::listDir(const QUrl &kurl)
         QSharedPointer<WSDiscoverer> wsd(new WSDiscoverer);
         discoverers << dnssd << wsd;
 
-        qCDebug(KIO_SMB_LOG) << "Adding modern discovery (dnssd/wsdiscovery)";
+        sonicDebug() << "Adding modern discovery (dnssd/wsdiscovery)";
 
         connect(dnssd.data(), &DNSSDDiscoverer::newDiscovery, this, appendDiscovery);
         connect(wsd.data(), &WSDiscoverer::newDiscovery, this, appendDiscovery);
@@ -472,34 +472,34 @@ WorkerResult SMBWorker::listDir(const QUrl &kurl)
         dnssd->start();
         wsd->start();
 
-        qCDebug(KIO_SMB_LOG) << "Modern discovery set up.";
+        sonicDebug() << "Modern discovery set up.";
     }
 
-    qCDebug(KIO_SMB_LOG) << "Starting discovery.";
+    sonicDebug() << "Starting discovery.";
     smbc->start();
     e.exec();
 
-    qCDebug(KIO_SMB_LOG) << "Discovery finished.";
+    sonicDebug() << "Discovery finished.";
 
     if (m_current_url.getType() != SMBURLTYPE_ENTIRE_NETWORK && smbc->error() != 0) {
         // not smb:// and had an error -> handle it
         const int err = smbc->error();
         if (err == EPERM || err == EACCES || err == EINVAL || workaroundEEXIST(err)) {
-            qCDebug(KIO_SMB_LOG) << "trying checkPassword";
+            sonicDebug() << "trying checkPassword";
             const int passwordError = checkPassword(m_current_url);
             if (passwordError == KJob::NoError) {
                 redirection(m_current_url);
                 return WorkerResult::pass();
             }
             if (passwordError == KIO::ERR_USER_CANCELED) {
-                qCDebug(KIO_SMB_LOG) << "user cancelled password request";
+                sonicDebug() << "user cancelled password request";
                 return reportError(m_current_url, err);
             }
-            qCDebug(KIO_SMB_LOG) << "generic password error:" << passwordError;
+            sonicDebug() << "generic password error:" << passwordError;
             return WorkerResult::fail(passwordError, m_current_url.toString());
         }
 
-        qCDebug(KIO_SMB_LOG) << "reporting generic error:" << err;
+        sonicDebug() << "reporting generic error:" << err;
         return reportError(m_current_url, err);
     }
 
@@ -539,7 +539,7 @@ WorkerResult SMBWorker::fileSystemFreeSpace(const QUrl &url)
     if (url.host().endsWith("kio-discovery-wsd")) {
         return WorkerResult::fail(KIO::ERR_UNKNOWN_HOST, url.url());
     }
-    qCDebug(KIO_SMB_LOG) << url;
+    sonicDebug() << url;
 
     // Avoid crashing in smbc_fstatvfs below when
     // requesting free space for smb:// which doesn't

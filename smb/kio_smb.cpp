@@ -30,10 +30,10 @@ bool needsEEXISTWorkaround()
     static const QVersionNumber lastBrokenVer{4, 7, 6};
 
     const QVersionNumber currentVer = QVersionNumber::fromString(smbc_version());
-    qCDebug(KIO_SMB_LOG) << "Using libsmbclient library version" << currentVer;
+    sonicDebug() << "Using libsmbclient library version" << currentVer;
 
     if (currentVer >= firstBrokenVer && currentVer <= lastBrokenVer) {
-        qCDebug(KIO_SMB_LOG) << "Detected broken libsmbclient version" << currentVer;
+        sonicDebug() << "Detected broken libsmbclient version" << currentVer;
         return true;
     }
 

@@ -5,7 +5,6 @@
 */
 
 #include "exrcreator.h"
-#include "thumbnail-exr-logsettings.h"
 
 #include <QFile>
 #include <QImage>
@@ -20,7 +19,11 @@
 
 #include <KIO/Global>
 
+#include <Sonic/Logging/Log>
+
 #include <limits>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.io-extras.thumbnail.exr")
 
 K_PLUGIN_CLASS_WITH_JSON(EXRCreator, "exrthumbnail.json")
 
@@ -36,7 +39,7 @@ KIO::ThumbnailResult EXRCreator::create(const KIO::ThumbnailRequest &request)
         Imf::InputFile in(encodedPath.constData());
         const Imf::Header &h = in.header();
         if (h.hasPreviewImage()) {
-            qCDebug(KIO_THUMBNAIL_EXR_LOG) << "EXRcreator - using preview";
+            sonicDebug() << "EXRcreator - using preview";
             const Imf::PreviewImage &preview = h.previewImage();
             QImage qpreview(preview.width(), preview.height(), QImage::Format_RGB32);
             for (unsigned int y = 0; y < preview.height(); y++) {
@@ -48,7 +51,7 @@ KIO::ThumbnailResult EXRCreator::create(const KIO::ThumbnailRequest &request)
             return KIO::ThumbnailResult::pass(qpreview);
         }
     } catch (const std::exception &e) {
-        qCDebug(KIO_THUMBNAIL_EXR_LOG) << e.what();
+        sonicDebug() << e.what();
         return KIO::ThumbnailResult::fail();
     }
 
@@ -57,7 +60,7 @@ KIO::ThumbnailResult EXRCreator::create(const KIO::ThumbnailRequest &request)
     // from the header, but it is very expensive to render large
     // EXR images just to turn it into an icon, so we go back
     // to honoring it in here.
-    qCDebug(KIO_THUMBNAIL_EXR_LOG) << "EXRcreator - using original image";
+    sonicDebug() << "EXRcreator - using original image";
     KSharedConfig::Ptr config = KSharedConfig::openConfig();
     KConfigGroup configGroup(config, "PreviewSettings");
     const KIO::filesize_t maxSize = configGroup.readEntry("MaximumSize", std::numeric_limits<KIO::filesize_t>::max());

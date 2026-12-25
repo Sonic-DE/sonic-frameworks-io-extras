@@ -6,7 +6,8 @@
 */
 
 #include "smburl.h"
-#include "smb-logsettings.h"
+
+#include <Sonic/Logging/Log>
 
 #include <KConfig>
 #include <KIO/Global>
@@ -70,7 +71,7 @@ void SMBUrl::updateCache()
     QUrl::setPath(QDir::cleanPath(path()));
 
     // SMB URLs are UTF-8 encoded
-    qCDebug(KIO_SMB_LOG) << "updateCache " << QUrl::path();
+    sonicDebug() << "updateCache " << QUrl::path();
 
     QUrl sambaUrl(*this);
 
@@ -95,7 +96,7 @@ void SMBUrl::updateCache()
             literal.append('0');
         }
         literal += ".ipv6-literal.net"; // reserved host host
-        qCDebug(KIO_SMB_LOG) << "converting IPv6 to literal " << host() << literal;
+        sonicDebug() << "converting IPv6 to literal " << host() << literal;
         sambaUrl.setHost(literal);
         break;
     }

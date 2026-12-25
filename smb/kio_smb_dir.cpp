@@ -36,7 +36,7 @@ WorkerResult SMBWorker::copy(const QUrl &src, const QUrl &dst, int permissions, 
 
 WorkerResult SMBWorker::smbCopy(const QUrl &ksrc, const QUrl &kdst, int permissions, KIO::JobFlags flags)
 {
-    qCDebug(KIO_SMB_LOG) << "SMBWorker::copy with src = " << ksrc << "and dest = " << kdst << flags;
+    sonicDebug() << "SMBWorker::copy with src = " << ksrc << "and dest = " << kdst << flags;
 
     // setup urls
     SMBUrl src = ksrc;
@@ -117,7 +117,7 @@ WorkerResult SMBWorker::smbCopy(const QUrl &ksrc, const QUrl &kdst, int permissi
         if (n > 0) {
             n = smbc_write(dstfd, segment.buf.data(), n);
             if (n == -1) {
-                qCDebug(KIO_SMB_LOG) << "SMBWorker::copy copy now KIO::ERR_CANNOT_WRITE";
+                sonicDebug() << "SMBWorker::copy copy now KIO::ERR_CANNOT_WRITE";
                 return WorkerResult::fail(KIO::ERR_CANNOT_WRITE, dst.toDisplayString());
             }
 
@@ -147,7 +147,7 @@ WorkerResult SMBWorker::smbCopy(const QUrl &ksrc, const QUrl &kdst, int permissi
 
 WorkerResult SMBWorker::smbCopyGet(const QUrl &ksrc, const QUrl &kdst, int permissions, KIO::JobFlags flags)
 {
-    qCDebug(KIO_SMB_LOG) << "src = " << ksrc << ", dest = " << kdst << flags;
+    sonicDebug() << "src = " << ksrc << ", dest = " << kdst << flags;
 
     // check if destination is ok ...
     const QString dstFile = kdst.toLocalFile();
@@ -184,7 +184,7 @@ WorkerResult SMBWorker::smbCopyGet(const QUrl &ksrc, const QUrl &kdst, int permi
     }
 
     if (!file.open(mode)) {
-        qCDebug(KIO_SMB_LOG) << "could not write to" << dstFile;
+        sonicDebug() << "could not write to" << dstFile;
         switch (file.error()) {
         case QFile::OpenError:
             if (resume.resuming) {
@@ -231,7 +231,7 @@ WorkerResult SMBWorker::smbCopyGet(const QUrl &ksrc, const QUrl &kdst, int permi
     }
     errNum = 0;
     if (resume.resuming) {
-        qCDebug(KIO_SMB_LOG) << "seeking to size" << resume.destinationOffset;
+        sonicDebug() << "seeking to size" << resume.destinationOffset;
         off_t offset = smbc_lseek(srcfd, resume.destinationOffset, SEEK_SET);
         if (offset == -1) {
             return WorkerResult::fail(KIO::ERR_CANNOT_SEEK, src.toDisplayString());
@@ -273,7 +273,7 @@ WorkerResult SMBWorker::smbCopyGet(const QUrl &ksrc, const QUrl &kdst, int permi
         if (!wasKilled()) {
             const qint64 bytesWritten = file.write(segment->buf.data(), segment->size);
             if (bytesWritten == -1) {
-                qCDebug(KIO_SMB_LOG) << "copy now KIO::ERR_CANNOT_WRITE";
+                sonicDebug() << "copy now KIO::ERR_CANNOT_WRITE";
                 result = WorkerResult::fail(KIO::ERR_CANNOT_WRITE, kdst.toDisplayString());
                 isErr = true;
                 buffer.unpop();
@@ -319,7 +319,7 @@ WorkerResult SMBWorker::smbCopyGet(const QUrl &ksrc, const QUrl &kdst, int permi
 
 WorkerResult SMBWorker::smbCopyPut(const QUrl &ksrc, const QUrl &kdst, int permissions, KIO::JobFlags flags)
 {
-    qCDebug(KIO_SMB_LOG) << "src = " << ksrc << ", dest = " << kdst << flags;
+    sonicDebug() << "src = " << ksrc << ", dest = " << kdst << flags;
 
     QFile srcFile(ksrc.toLocalFile());
     const QFileInfo srcInfo(srcFile);
@@ -332,7 +332,7 @@ WorkerResult SMBWorker::smbCopyPut(const QUrl &ksrc, const QUrl &kdst, int permi
     }
 
     if (!srcFile.open(QFile::ReadOnly)) {
-        qCDebug(KIO_SMB_LOG) << "could not read from" << ksrc;
+        sonicDebug() << "could not read from" << ksrc;
         switch (srcFile.error()) {
         case QFile::PermissionsError:
             return WorkerResult::fail(KIO::ERR_WRITE_ACCESS_DENIED, ksrc.toDisplayString());
@@ -359,7 +359,7 @@ WorkerResult SMBWorker::smbCopyPut(const QUrl &ksrc, const QUrl &kdst, int permi
     int errNum = 0;
     if (resume.resuming) {
         // append if resuming
-        qCDebug(KIO_SMB_LOG) << "resume" << dstUrl;
+        sonicDebug() << "resume" << dstUrl;
         dstfd = smbc_open(dstUrl.toSmbcUrl(), O_RDWR, 0);
         if (dstfd < 0) {
             errNum = errno;
@@ -379,7 +379,7 @@ WorkerResult SMBWorker::smbCopyPut(const QUrl &ksrc, const QUrl &kdst, int permi
             mode = permissions | S_IRUSR | S_IWUSR;
         }
 
-        qCDebug(KIO_SMB_LOG) << "NO resume" << dstUrl;
+        sonicDebug() << "NO resume" << dstUrl;
         dstfd = smbc_open(dstUrl.toSmbcUrl(), O_CREAT | O_TRUNC | O_WRONLY, mode);
         if (dstfd < 0) {
             errNum = errno;
@@ -388,10 +388,10 @@ WorkerResult SMBWorker::smbCopyPut(const QUrl &ksrc, const QUrl &kdst, int permi
 
     if (dstfd < 0) {
         if (errNum == EACCES) {
-            qCDebug(KIO_SMB_LOG) << "access denied";
+            sonicDebug() << "access denied";
             return WorkerResult::fail(KIO::ERR_WRITE_ACCESS_DENIED, dstUrl.toDisplayString());
         }
-        qCDebug(KIO_SMB_LOG) << "can not open for writing";
+        sonicDebug() << "can not open for writing";
         return WorkerResult::fail(KIO::ERR_CANNOT_OPEN_FOR_WRITING, dstUrl.toDisplayString());
     }
 
@@ -426,7 +426,7 @@ WorkerResult SMBWorker::smbCopyPut(const QUrl &ksrc, const QUrl &kdst, int permi
 
     // FINISHED
     if (smbc_close(dstfd) < 0) {
-        qCDebug(KIO_SMB_LOG) << dstUrl << "could not write";
+        sonicDebug() << dstUrl << "could not write";
         return WorkerResult::fail(KIO::ERR_CANNOT_WRITE, dstUrl.toDisplayString());
     }
 
@@ -441,14 +441,14 @@ WorkerResult SMBWorker::smbCopyPut(const QUrl &ksrc, const QUrl &kdst, int permi
 
 WorkerResult SMBWorker::del(const QUrl &kurl, bool isfile)
 {
-    qCDebug(KIO_SMB_LOG) << kurl;
+    sonicDebug() << kurl;
     m_current_url = kurl;
     int errNum = 0;
     int retVal = 0;
 
     if (isfile) {
         // Delete file
-        qCDebug(KIO_SMB_LOG) << "Deleting file" << kurl;
+        sonicDebug() << "Deleting file" << kurl;
         retVal = smbc_unlink(m_current_url.toSmbcUrl());
         if (retVal < 0) {
             errNum = errno;
@@ -456,7 +456,7 @@ WorkerResult SMBWorker::del(const QUrl &kurl, bool isfile)
             errNum = 0;
         }
     } else {
-        qCDebug(KIO_SMB_LOG) << "Deleting directory" << kurl;
+        sonicDebug() << "Deleting directory" << kurl;
         // Delete directory
         retVal = smbc_rmdir(m_current_url.toSmbcUrl());
         if (retVal < 0) {
@@ -474,7 +474,7 @@ WorkerResult SMBWorker::del(const QUrl &kurl, bool isfile)
 
 WorkerResult SMBWorker::mkdir(const QUrl &kurl, int permissions)
 {
-    qCDebug(KIO_SMB_LOG) << kurl;
+    sonicDebug() << kurl;
     int errNum = 0;
     int retVal = 0;
     m_current_url = kurl;
@@ -494,7 +494,7 @@ WorkerResult SMBWorker::mkdir(const QUrl &kurl, int permissions)
             }
             return WorkerResult::fail(KIO::ERR_FILE_ALREADY_EXIST, m_current_url.toDisplayString());
         }
-        qCDebug(KIO_SMB_LOG) << "exit with error " << kurl;
+        sonicDebug() << "exit with error " << kurl;
         return reportError(kurl, errNum);
     }
 
@@ -516,9 +516,9 @@ static bool sameInodeStat(bool hasSrcStat, const struct stat srcStat, const stru
         return false;
     }
     const bool equal = (srcStat.st_ino == dstStat.st_ino && srcStat.st_dev == dstStat.st_dev);
-    qDebug(KIO_SMB_LOG) << "sameInodeStat"
-                        << "equal" << equal << "hasSrcStat" << hasSrcStat << "srcStat.st_ino" << srcStat.st_ino << "dstStat.st_ino" << dstStat.st_ino
-                        << "badInode" << badInode << "srcStat.st_dev" << srcStat.st_dev << "dstStat.st_dev" << dstStat.st_dev;
+    sonicDebug() << "sameInodeStat"
+                 << "equal" << equal << "hasSrcStat" << hasSrcStat << "srcStat.st_ino" << srcStat.st_ino << "dstStat.st_ino" << dstStat.st_ino
+                 << "badInode" << badInode << "srcStat.st_dev" << srcStat.st_dev << "dstStat.st_dev" << dstStat.st_dev;
     return equal;
 }
 
@@ -529,7 +529,7 @@ WorkerResult SMBWorker::rename(const QUrl &ksrc, const QUrl &kdest, KIO::JobFlag
     int errNum = 0;
     int retVal = 0;
 
-    qCDebug(KIO_SMB_LOG) << "old name = " << ksrc << ", new name = " << kdest << flags;
+    sonicDebug() << "old name = " << ksrc << ", new name = " << kdest << flags;
 
     src = ksrc;
     dst = kdest;
@@ -543,8 +543,8 @@ WorkerResult SMBWorker::rename(const QUrl &ksrc, const QUrl &kdest, KIO::JobFlag
     struct stat srcStat {
     };
     if (src.path().compare(dst.path(), Qt::CaseInsensitive) == 0) {
-        qCDebug(KIO_SMB_LOG) << "smbc_rename "
-                             << "src and dst insensitive equal, performing inode comparision";
+        sonicDebug() << "smbc_rename "
+                     << "src and dst insensitive equal, performing inode comparision";
         errNum = cache_stat(dst, &st);
         if (errNum == 0) {
             hasSrcStat = true;
@@ -554,16 +554,16 @@ WorkerResult SMBWorker::rename(const QUrl &ksrc, const QUrl &kdest, KIO::JobFlag
     errNum = cache_stat(dst, &st);
     if (errNum == 0 && !sameInodeStat(hasSrcStat, srcStat, st)) {
         if (S_ISDIR(st.st_mode)) {
-            qCDebug(KIO_SMB_LOG) << "KIO::ERR_DIR_ALREADY_EXIST";
+            sonicDebug() << "KIO::ERR_DIR_ALREADY_EXIST";
             return WorkerResult::fail(KIO::ERR_DIR_ALREADY_EXIST, dst.toDisplayString());
         }
         if (!(flags & KIO::Overwrite)) {
-            qCDebug(KIO_SMB_LOG) << "KIO::ERR_FILE_ALREADY_EXIST";
+            sonicDebug() << "KIO::ERR_FILE_ALREADY_EXIST";
             return WorkerResult::fail(KIO::ERR_FILE_ALREADY_EXIST, dst.toDisplayString());
         }
     }
 
-    qCDebug(KIO_SMB_LOG) << "smbc_rename " << src.toSmbcUrl() << " " << dst.toSmbcUrl();
+    sonicDebug() << "smbc_rename " << src.toSmbcUrl() << " " << dst.toSmbcUrl();
     retVal = smbc_rename(src.toSmbcUrl(), dst.toSmbcUrl());
     if (retVal < 0) {
         errNum = errno;
@@ -572,28 +572,28 @@ WorkerResult SMBWorker::rename(const QUrl &ksrc, const QUrl &kdest, KIO::JobFlag
     }
 
     if (retVal < 0) {
-        qCDebug(KIO_SMB_LOG) << "failed ";
+        sonicDebug() << "failed ";
         switch (errNum) {
         case ENOENT:
             errNum = cache_stat(src, &st);
             if (errNum != 0) {
                 if (errNum == EACCES) {
-                    qCDebug(KIO_SMB_LOG) << "KIO::ERR_ACCESS_DENIED";
+                    sonicDebug() << "KIO::ERR_ACCESS_DENIED";
                     return WorkerResult::fail(KIO::ERR_ACCESS_DENIED, src.toDisplayString());
                 }
-                qCDebug(KIO_SMB_LOG) << "KIO::ERR_DOES_NOT_EXIST";
+                sonicDebug() << "KIO::ERR_DOES_NOT_EXIST";
                 return WorkerResult::fail(KIO::ERR_DOES_NOT_EXIST, src.toDisplayString());
             }
             break;
         case EACCES:
         case EPERM:
-            qCDebug(KIO_SMB_LOG) << "KIO::ERR_ACCESS_DENIED";
+            sonicDebug() << "KIO::ERR_ACCESS_DENIED";
             return WorkerResult::fail(KIO::ERR_ACCESS_DENIED, dst.toDisplayString());
         }
-        qCDebug(KIO_SMB_LOG) << "exit with error";
+        sonicDebug() << "exit with error";
         return WorkerResult::fail(KIO::ERR_CANNOT_RENAME, src.toDisplayString());
     }
 
-    qCDebug(KIO_SMB_LOG) << "everything fine\n";
+    sonicDebug() << "everything fine\n";
     return WorkerResult::pass();
 }

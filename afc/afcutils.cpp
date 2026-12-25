@@ -5,7 +5,7 @@
 
 #include "afcutils.h"
 
-#include "afc_debug.h"
+#include <Sonic/Logging/Log>
 
 #include <KLocalizedString>
 
@@ -56,7 +56,7 @@ WorkerResult AfcUtils::Result::from(const afc_error_t afcError, const QString &e
         //    case AFC_E_NOT_ENOUGH_DATA:
         //        return WorkerResult::fail(ERR_UNKNOWN_INTERRUPT, errorText);
     default:
-        qCWarning(KIO_AFC_LOG) << "Unhandled afc_error_t" << afcError;
+        sonicWarning() << "Unhandled afc_error_t" << afcError;
         return WorkerResult::fail(ERR_INTERNAL, i18n("Unhandled AFC error code '%1'", afcError));
     }
 }
@@ -69,7 +69,7 @@ WorkerResult AfcUtils::Result::from(const house_arrest_error_t houseArrestError,
     case HOUSE_ARREST_E_CONN_FAILED:
         return WorkerResult::fail(ERR_CANNOT_CONNECT, errorText);
     default:
-        qCWarning(KIO_AFC_LOG) << "Unhandled house_arrest_error_t" << houseArrestError;
+        sonicWarning() << "Unhandled house_arrest_error_t" << houseArrestError;
         return WorkerResult::fail(ERR_INTERNAL, i18n("Unhandled housearrest error code '%1'", houseArrestError));
     }
 }
@@ -85,7 +85,7 @@ WorkerResult AfcUtils::Result::from(const instproxy_error_t instProxyError, cons
         return WorkerResult::fail(ERR_SERVER_TIMEOUT, errorText);
     // We don't actually manage any apps (yet?), so most error codes don't apply to us
     default:
-        qCWarning(KIO_AFC_LOG) << "Unhandled instproxy_error_t" << instProxyError;
+        sonicWarning() << "Unhandled instproxy_error_t" << instProxyError;
         return WorkerResult::fail(ERR_INTERNAL, i18n("Unhandled instproxy error code '%1'", instProxyError));
     }
 }
@@ -130,7 +130,7 @@ WorkerResult AfcUtils::Result::from(const lockdownd_error_t lockdownError, const
     }
     // TODO LOCKDOWN_E_SESSION_INACTIVE
     default:
-        qCWarning(KIO_AFC_LOG) << "Unhandled lockdownd_error_t" << lockdownError;
+        sonicWarning() << "Unhandled lockdownd_error_t" << lockdownError;
         return WorkerResult::fail(ERR_INTERNAL, i18n("Unhandled lockdownd code '%1'", lockdownError));
     }
 }
@@ -143,7 +143,7 @@ WorkerResult AfcUtils::Result::from(const sbservices_error_t springBoardError, c
     case SBSERVICES_E_CONN_FAILED:
         return WorkerResult::fail(ERR_CANNOT_CONNECT, errorText);
     default:
-        qCWarning(KIO_AFC_LOG) << "Unhandled sbservices_error_t" << springBoardError;
+        sonicWarning() << "Unhandled sbservices_error_t" << springBoardError;
         return WorkerResult::fail(ERR_INTERNAL, i18n("Unhandled sbservices code '%1'", springBoardError));
     }
 }

@@ -6,7 +6,7 @@
 #include "afcspringboard.h"
 #include "afcutils.h"
 
-#include "afc_debug.h"
+#include <Sonic/Logging/Log>
 
 #include <QScopeGuard>
 
@@ -18,14 +18,14 @@ AfcSpringBoard::AfcSpringBoard(idevice_t device, lockdownd_client_t lockdowndCli
 {
     auto lockdownRet = lockdownd_start_service(lockdowndClient, SBSERVICES_SERVICE_NAME, &m_springBoardService);
     if (lockdownRet != LOCKDOWN_E_SUCCESS) {
-        qCWarning(KIO_AFC_LOG) << "Failed to start sbservices for getting app icons" << lockdownRet;
+        sonicWarning() << "Failed to start sbservices for getting app icons" << lockdownRet;
         m_result = AfcUtils::Result::from(lockdownRet);
         return;
     }
 
     auto springBoardRet = sbservices_client_new(device, m_springBoardService, &m_springBoardClient);
     if (springBoardRet != SBSERVICES_E_SUCCESS) {
-        qCWarning(KIO_AFC_LOG) << "Failed to create sbservices instance for getting app icons" << springBoardRet;
+        sonicWarning() << "Failed to create sbservices instance for getting app icons" << springBoardRet;
         m_result = AfcUtils::Result::from(springBoardRet);
         return;
     }
@@ -61,7 +61,7 @@ WorkerResult AfcSpringBoard::fetchAppIconData(const QString &bundleId, QByteArra
 
     auto ret = sbservices_get_icon_pngdata(m_springBoardClient, bundleId.toUtf8().constData(), &rawData, &len);
     if (ret != SBSERVICES_E_SUCCESS || !rawData || len == 0) {
-        qCWarning(KIO_AFC_LOG) << "Failed to get pngdata from" << bundleId << ret;
+        sonicWarning() << "Failed to get pngdata from" << bundleId << ret;
         return AfcUtils::Result::from(ret);
     }
 

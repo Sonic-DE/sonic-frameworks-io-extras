@@ -42,14 +42,8 @@ install(FILES
     COMPONENT Devel
 )
 
-ecm_qt_declare_logging_category(kio_archive_debug_SRCS
-    HEADER kio_archive_debug.h
-    IDENTIFIER KIO_ARCHIVE_LOG
-    CATEGORY_NAME kf.kio.workers.archive
-    OLD_CATEGORY_NAMES log_kio_archive kf.kio.slaves.archive
-    DESCRIPTION "KIO archive"
-    EXPORT KIO_EXTRAS
-)
+# The library and the worker each compile this once: their Sonic Logging component.
+set(kio_archive_debug_SRCS ${CMAKE_CURRENT_SOURCE_DIR}/sonic_logging_component.cpp)
 
 ############### ArchiveProtocolBase library ###########
 
@@ -70,6 +64,7 @@ target_link_libraries(kioarchive6
     PRIVATE
     KF6::I18n
     Qt::Network
+    Sonic::Logging
 )
 
 set_target_properties(kioarchive6 PROPERTIES
@@ -87,6 +82,6 @@ install(TARGETS kioarchive6 EXPORT KioArchiveTargets LIBRARY NAMELINK_SKIP ${KDE
 ############### Archive Worker ######################
 
 add_library(kio_archive MODULE kio_archive.cpp ${kio_archive_debug_SRCS})
-target_link_libraries(kio_archive KF6::KIOCore KF6::Archive kioarchive6 Qt::Network)
+target_link_libraries(kio_archive KF6::KIOCore KF6::Archive kioarchive6 Qt::Network Sonic::Logging)
 set_target_properties(kio_archive PROPERTIES OUTPUT_NAME "archive")
 install(TARGETS kio_archive DESTINATION ${KDE_INSTALL_PLUGINDIR}/kf6/kio)

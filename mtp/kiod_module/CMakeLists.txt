@@ -20,15 +20,7 @@ target_link_libraries(kmtpd
     KF6::KIOCore
     Qt::Core
     Libmtp::Libmtp
-)
-
-ecm_qt_declare_logging_category(kmtpd
-    HEADER kiod_kmtpd_debug.h
-    IDENTIFIER LOG_KIOD_KMTPD
-    CATEGORY_NAME kf.kiod.kmtpd.
-    OLD_CATEGORY_NAMES kf5.kiod.kmtpd
-    DESCRIPTION "KIO mtp (demon)"
-    EXPORT KIO_EXTRAS
+    Sonic::Logging
 )
 
 kdbusaddons_generate_dbus_service_file(kiod6 org.kde.kmtpd5 ${KDE_INSTALL_FULL_LIBEXECDIR_KF})

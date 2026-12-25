@@ -10,7 +10,7 @@
 
 #include <config-smb.h>
 
-#include "smb-logsettings.h"
+#include <Sonic/Logging/Log>
 
 //--------------
 // KF includes
@@ -37,7 +37,6 @@
 //-----------------------------
 
 #include <QDateTime>
-#include <QLoggingCategory>
 #include <QObject>
 #include <QUrl>
 
@@ -249,7 +248,7 @@ private:
         if (mtimeStr.isEmpty()) {
             return;
         }
-        qCDebug(KIO_SMB_LOG) << "modified:" << mtimeStr;
+        sonicDebug() << "modified:" << mtimeStr;
 
         const QDateTime dateTime = QDateTime::fromString(mtimeStr, Qt::ISODate);
         if (dateTime.isValid()) {

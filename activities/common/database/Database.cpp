@@ -9,12 +9,12 @@
 #include <common/database/schema/ResourcesDatabaseSchema.h>
 #include <utils/d_ptr_implementation.h>
 
-#include <QDebug>
 #include <QSqlDatabase>
 #include <QSqlDriver>
 #include <QSqlError>
 #include <QSqlField>
 #include <QThread>
+#include <Sonic/Logging/Log>
 
 #include <map>
 #include <mutex>
@@ -73,17 +73,17 @@ public:
         m_open = m_database.open();
 
         if (!m_open) {
-            qWarning() << "KActivities: Database is not open: " << m_database.connectionName() << m_database.databaseName() << m_database.lastError();
+            sonicWarning() << "KActivities: Database is not open: " << m_database.connectionName() << m_database.databaseName() << m_database.lastError();
 
             if (info.openMode == Database::ReadWrite) {
-                qFatal("KActivities: Opening the database in RW mode should always succeed");
+                sonicFatal() << "KActivities: Opening the database in RW mode should always succeed";
             }
         }
     }
 
     ~QSqlDatabaseWrapper()
     {
-        qDebug() << "Closing SQL connection: " << m_connectionName;
+        sonicDebug() << "Closing SQL connection: " << m_connectionName;
     }
 
     QSqlDatabase &get()
@@ -181,21 +181,20 @@ Database::Ptr Database::instance(Source source, OpenMode openMode)
     auto walResult = ptr->pragma(QStringLiteral("journal_mode = WAL"));
 
     if (walResult != "wal") {
-        qFatal(
-            "KActivities: Database can not be opened in WAL mode. Check the "
-            "SQLite version (required >3.7.0). And whether your filesystem "
-            "supports shared memory");
+        sonicFatal() << "KActivities: Database can not be opened in WAL mode. Check the "
+                        "SQLite version (required >3.7.0). And whether your filesystem "
+                        "supports shared memory";
     }
 
     // We don't have a big database, lets flush the WAL when
     // it reaches 400k, not 4M as is default
     ptr->setPragma(QStringLiteral("wal_autocheckpoint = 100"));
 
-    qDebug() << "KActivities: Database connection: " << ptr->d->database->connectionName()
-             << "\n    query_only:         " << ptr->pragma(QStringLiteral("query_only"))
-             << "\n    journal_mode:       " << ptr->pragma(QStringLiteral("journal_mode"))
-             << "\n    wal_autocheckpoint: " << ptr->pragma(QStringLiteral("wal_autocheckpoint"))
-             << "\n    synchronous:        " << ptr->pragma(QStringLiteral("synchronous"));
+    sonicDebug() << "KActivities: Database connection: " << ptr->d->database->connectionName()
+                 << "\n    query_only:         " << ptr->pragma(QStringLiteral("query_only"))
+                 << "\n    journal_mode:       " << ptr->pragma(QStringLiteral("journal_mode"))
+                 << "\n    wal_autocheckpoint: " << ptr->pragma(QStringLiteral("wal_autocheckpoint"))
+                 << "\n    synchronous:        " << ptr->pragma(QStringLiteral("synchronous"));
 
     return ptr;
 }
@@ -231,8 +230,8 @@ QSqlQuery Database::execQuery(const QString &query, bool ignoreErrors) const
     lastExecutedQuery = query;
 
     if (!ignoreErrors && result.lastError().isValid()) {
-        qWarning() << "SQL: "
-                   << "\n    error: " << result.lastError() << "\n    query: " << query;
+        sonicWarning() << "SQL: "
+                       << "\n    error: " << result.lastError() << "\n    query: " << query;
     }
 
     return result;

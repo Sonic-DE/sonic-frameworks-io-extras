@@ -6,7 +6,7 @@
 #include "afcapp.h"
 #include "udsentry_compat.h"
 
-#include "afc_debug.h"
+#include <Sonic/Logging/Log>
 
 using namespace KIO;
 
@@ -47,7 +47,7 @@ AfcApp::AfcApp(plist_t app)
             break;
         }
         default:
-            qCWarning(KIO_AFC_LOG) << "Unhandled plist node type" << type << "for file sharing enabled property";
+            sonicWarning() << "Unhandled plist node type" << type << "for file sharing enabled property";
             break;
         }
     }

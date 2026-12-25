@@ -5,7 +5,7 @@
 
 #include "afcdevice.h"
 
-#include "afc_debug.h"
+#include <Sonic/Logging/Log>
 
 #include "afcapp.h"
 #include "afcspringboard.h"
@@ -28,14 +28,14 @@ AfcDevice::AfcDevice(const QString &id)
 {
     idevice_new(&m_device, id.toUtf8().constData());
     if (!m_device) {
-        qCWarning(KIO_AFC_LOG) << "Failed to create idevice for" << id;
+        sonicWarning() << "Failed to create idevice for" << id;
         return;
     }
 
     lockdownd_client_t lockdowndClient = nullptr;
     auto ret = lockdownd_client_new(m_device, &lockdowndClient, s_lockdownLabel);
     if (ret != LOCKDOWN_E_SUCCESS) {
-        qCWarning(KIO_AFC_LOG) << "Failed to create lockdown client for" << id << ret;
+        sonicWarning() << "Failed to create lockdown client for" << id << ret;
         return;
     }
 
@@ -44,7 +44,7 @@ AfcDevice::AfcDevice(const QString &id)
     char *name = nullptr;
     auto lockdownRet = lockdownd_get_device_name(lockdowndClientPtr.data(), &name);
     if (lockdownRet != LOCKDOWN_E_SUCCESS) {
-        qCWarning(KIO_AFC_LOG) << "Failed to get device name for" << id << lockdownRet;
+        sonicWarning() << "Failed to get device name for" << id << lockdownRet;
     } else {
         m_name = QString::fromUtf8(name);
         free(name);
@@ -53,7 +53,7 @@ AfcDevice::AfcDevice(const QString &id)
     plist_t deviceClassEntry = nullptr;
     lockdownRet = lockdownd_get_value(lockdowndClientPtr.data(), nullptr /*global domain*/, "DeviceClass", &deviceClassEntry);
     if (lockdownRet != LOCKDOWN_E_SUCCESS) {
-        qCWarning(KIO_AFC_LOG) << "Failed to get device class for" << id << lockdownRet;
+        sonicWarning() << "Failed to get device class for" << id << lockdownRet;
     } else {
         char *deviceClass = nullptr;
         plist_get_string_val(deviceClassEntry, &deviceClass);
@@ -118,7 +118,7 @@ WorkerResult AfcDevice::handshake()
         // Instead, create a new one, and when it works, swap the one created in the constructor with this one
         auto ret = lockdownd_client_new_with_handshake(m_device, &lockdownClient, s_lockdownLabel);
         if (ret != LOCKDOWN_E_SUCCESS) {
-            qCWarning(KIO_AFC_LOG) << "Failed to create lockdownd client with handshake on" << id() << "- make sure the device is unlocked" << ret;
+            sonicWarning() << "Failed to create lockdownd client with handshake on" << id() << "- make sure the device is unlocked" << ret;
             return AfcUtils::Result::from(ret);
         }
 
@@ -186,7 +186,7 @@ WorkerResult AfcDevice::apps(QList<AfcApp> &apps)
     lockdownd_service_descriptor_t service = nullptr;
     auto ret = lockdownd_start_service(m_lockdowndClient.data(), INSTPROXY_SERVICE_NAME, &service);
     if (ret != LOCKDOWN_E_SUCCESS) {
-        qCWarning(KIO_AFC_LOG) << "Failed to start instproxy for getting apps" << ret;
+        sonicWarning() << "Failed to start instproxy for getting apps" << ret;
         return AfcUtils::Result::from(ret, m_id);
     }
 
@@ -197,7 +197,7 @@ WorkerResult AfcDevice::apps(QList<AfcApp> &apps)
     instproxy_client_t instProxyClient = nullptr;
     auto instRet = instproxy_client_new(m_device, service, &instProxyClient);
     if (instRet != INSTPROXY_E_SUCCESS) {
-        qCWarning(KIO_AFC_LOG) << "Failed to create instproxy instance" << instRet;
+        sonicWarning() << "Failed to create instproxy instance" << instRet;
         return AfcUtils::Result::from(instRet);
     }
 
@@ -215,7 +215,7 @@ WorkerResult AfcDevice::apps(QList<AfcApp> &apps)
     plist_t appsPlist = nullptr;
     instRet = instproxy_browse(instProxyClient, opts, &appsPlist);
     if (instRet != INSTPROXY_E_SUCCESS) {
-        qCWarning(KIO_AFC_LOG) << "Failed to browse apps via instproxy" << instRet;
+        sonicWarning() << "Failed to browse apps via instproxy" << instRet;
         return AfcUtils::Result::from(instRet);
     }
 
@@ -276,7 +276,7 @@ WorkerResult AfcDevice::fetchAppIcons(QList<AfcApp> &apps)
         return WorkerResult::pass();
     }
 
-    qCDebug(KIO_AFC_LOG) << "About to fetch app icons for" << appIconsToFetch;
+    sonicDebug() << "About to fetch app icons for" << appIconsToFetch;
 
     AfcSpringBoard springBoard(m_device, m_lockdowndClient.data());
     if (!springBoard.result().success()) {
@@ -285,7 +285,7 @@ WorkerResult AfcDevice::fetchAppIcons(QList<AfcApp> &apps)
 
     QDir cacheDir(cacheLocation());
     if (!cacheDir.mkpath(QStringLiteral("."))) { // Returns true if it already exists.
-        qCWarning(KIO_AFC_LOG) << "Failed to create icon cache directory" << cacheLocation();
+        sonicWarning() << "Failed to create icon cache directory" << cacheLocation();
         return WorkerResult::fail(ERR_CANNOT_MKDIR, cacheLocation());
     }
 
@@ -306,7 +306,7 @@ WorkerResult AfcDevice::fetchAppIcons(QList<AfcApp> &apps)
 
         // Basic sanity check whether we got a PNG file.
         if (!data.startsWith(QByteArrayLiteral("\x89PNG\x0d\x0a\x1a\x0a"))) {
-            qCWarning(KIO_AFC_LOG) << "Got bogus app icon data for" << bundleId << data.left(20) << "...";
+            sonicWarning() << "Got bogus app icon data for" << bundleId << data.left(20) << "...";
             result = WorkerResult::fail(ERR_CANNOT_READ);
             continue;
         }
@@ -315,7 +315,7 @@ WorkerResult AfcDevice::fetchAppIcons(QList<AfcApp> &apps)
 
         QSaveFile iconFile(path);
         if (!iconFile.open(QIODevice::WriteOnly)) {
-            qCWarning(KIO_AFC_LOG) << "Failed to open icon cache file for writing" << path << iconFile.errorString();
+            sonicWarning() << "Failed to open icon cache file for writing" << path << iconFile.errorString();
             result = WorkerResult::fail(ERR_CANNOT_OPEN_FOR_WRITING, path);
             continue;
         }
@@ -323,7 +323,7 @@ WorkerResult AfcDevice::fetchAppIcons(QList<AfcApp> &apps)
         iconFile.write(data);
 
         if (!iconFile.commit()) {
-            qCWarning(KIO_AFC_LOG) << "Failed to save icon cache of size" << data.count() << "to" << path;
+            sonicWarning() << "Failed to save icon cache of size" << data.count() << "to" << path;
             result = WorkerResult::fail(ERR_CANNOT_WRITE, path);
             continue;
         }

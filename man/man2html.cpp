@@ -111,7 +111,6 @@
 */
 
 #include "man2html.h"
-#include "kio_man_debug.h"
 #include "request_hash.h"
 
 #include <config-runtime.h>
@@ -125,12 +124,13 @@
 
 #include <QByteArray>
 #include <QDateTime>
-#include <QDebug>
 #include <QMap>
 #include <QRegularExpression>
 #include <QStack>
 #include <QString>
 #include <QStringDecoder>
+
+#include <Sonic/Logging/Log>
 
 #ifdef SIMPLE_MAN2HTML
 #include <KCompressionDevice>
@@ -814,10 +814,10 @@ static void add_links(char *c)
             h = f - 1;
             if (ok) {
                 // Skip &nbsp;
-                qCDebug(KIO_MAN_LOG) << "BEFORE SECTION:" << *h;
+                sonicDebug() << "BEFORE SECTION:" << *h;
                 if ((h > c + 5) && (!memcmp(h - 5, "&nbsp;", 6))) {
                     h -= 6;
-                    qCDebug(KIO_MAN_LOG) << "Skip &nbsp;";
+                    sonicDebug() << "Skip &nbsp;";
                 } else if ((h > (c + 6)) && (!memcmp(h - 6, "&#8239;", 7))) // &#8239;  narrow space
                 {
                     h -= 7;
@@ -1254,7 +1254,7 @@ static QByteArray scan_named_character(char *&c)
             }
         }
         if (!*c || *c == '\n') {
-            qCDebug(KIO_MAN_LOG) << "Found linefeed! Could not parse character name: " << BYTEARRAY(name);
+            sonicDebug() << "Found linefeed! Could not parse character name: " << BYTEARRAY(name);
             return "";
         }
         c++;
@@ -1278,7 +1278,7 @@ static QByteArray scan_named_character(char *&c)
             }
         }
         if (!*c || *c == '\n') {
-            qCDebug(KIO_MAN_LOG) << "Found linefeed! Could not parse (\\C mode) character name: " << BYTEARRAY(name);
+            sonicDebug() << "Found linefeed! Could not parse (\\C mode) character name: " << BYTEARRAY(name);
             return "";
         }
         c++;
@@ -1288,11 +1288,11 @@ static QByteArray scan_named_character(char *&c)
     // Now we have the name, let us find it between the string names
     QMap<QByteArray, StringDefinition>::const_iterator it = s_characterDefinitionMap.constFind(name);
     if (it == s_characterDefinitionMap.constEnd()) {
-        qCDebug(KIO_MAN_LOG) << "EXCEPTION: cannot find character with name: " << BYTEARRAY(name);
+        sonicDebug() << "EXCEPTION: cannot find character with name: " << BYTEARRAY(name);
         // No output, as an undefined string is empty by default
         return "";
     } else {
-        qCDebug(KIO_MAN_LOG) << "Character with name: \"" << BYTEARRAY(name) << "\" => " << BYTEARRAY((*it).m_output);
+        sonicDebug() << "Character with name: \"" << BYTEARRAY(name) << "\" => " << BYTEARRAY((*it).m_output);
         return (*it).m_output;
     }
 }
@@ -1307,7 +1307,7 @@ static QByteArray scan_named_string(char *&c)
         if (c[1] == escapesym) {
             QByteArray cstr;
             c = scan_escape_direct(c + 2, cstr);
-            qCDebug(KIO_MAN_LOG) << "\\(" << BYTEARRAY(cstr);
+            sonicDebug() << "\\(" << BYTEARRAY(cstr);
             // ### HACK: as we convert characters too early to HTML, we need to support more than 2 characters here and assume that all characters passed by the
             // variable are to be used.
             name = cstr;
@@ -1338,7 +1338,7 @@ static QByteArray scan_named_string(char *&c)
             }
         }
         if (!*c || *c == '\n') {
-            qCDebug(KIO_MAN_LOG) << "Found linefeed! Could not parse string name: " << BYTEARRAY(name);
+            sonicDebug() << "Found linefeed! Could not parse string name: " << BYTEARRAY(name);
             return "";
         }
         c++;
@@ -1353,11 +1353,11 @@ static QByteArray scan_named_string(char *&c)
         // try a number register:
         return QByteArray::number(getNumberRegisterValue(name));
 
-        // qCDebug(KIO_MAN_LOG) << "EXCEPTION: cannot find string with name: " << BYTEARRAY(name);
+        // sonicDebug() << "EXCEPTION: cannot find string with name: " << BYTEARRAY(name);
         //  No output, as an undefined string is empty by default
         // return "";
     } else {
-        qCDebug(KIO_MAN_LOG) << "String with name: '" << BYTEARRAY(name) << "' => >>>" << BYTEARRAY((*it).m_output) << "<<<";
+        sonicDebug() << "String with name: '" << BYTEARRAY(name) << "' => >>>" << BYTEARRAY((*it).m_output) << "<<<";
         return (*it).m_output;
     }
 }
@@ -1368,15 +1368,15 @@ static QByteArray scan_dollar_parameter(char *&c)
 {
     int argno = 0; // No dollar argument number yet!
     if (*c == '0') {
-        // qCDebug(KIO_MAN_LOG) << "$0";
+        // sonicDebug() << "$0";
         c++;
         return s_dollarZero;
     } else if (*c >= '1' && *c <= '9') {
-        // qCDebug(KIO_MAN_LOG) << "$ direct";
+        // sonicDebug() << "$ direct";
         argno = (*c - '0');
         c++;
     } else if (*c == '(') {
-        // qCDebug(KIO_MAN_LOG) << "$(";
+        // sonicDebug() << "$(";
         if (c[1] && c[2] && c[1] >= '0' && c[1] <= '9' && c[2] >= '0' && c[2] <= '9') {
             argno = (c[1] - '0') * 10 + (c[2] - '0');
             c += 3;
@@ -1390,7 +1390,7 @@ static QByteArray scan_dollar_parameter(char *&c)
             return "";
         }
     } else if (*c == '[') {
-        // qCDebug(KIO_MAN_LOG) << "$[";
+        // sonicDebug() << "$[";
         argno = 0;
         c++;
         while (*c && *c >= '0' && *c <= '9' && *c != ']') {
@@ -1420,15 +1420,15 @@ static QByteArray scan_dollar_parameter(char *&c)
         c++;
         return param;
     } else {
-        qCDebug(KIO_MAN_LOG) << "EXCEPTION: unknown parameter $" << *c;
+        sonicDebug() << "EXCEPTION: unknown parameter $" << *c;
         return "";
     }
-    // qCDebug(KIO_MAN_LOG) << "ARG $" << argno;
+    // sonicDebug() << "ARG $" << argno;
     if (!s_argumentList.isEmpty() && argno > 0) {
-        // qCDebug(KIO_MAN_LOG) << "ARG $" << argno << " OK!";
+        // sonicDebug() << "ARG $" << argno << " OK!";
         argno--;
         if (argno >= s_argumentList.size()) {
-            qCDebug(KIO_MAN_LOG) << "EXCEPTION: cannot find parameter $" << (argno + 1);
+            sonicDebug() << "EXCEPTION: cannot find parameter $" << (argno + 1);
             return "";
         }
 
@@ -1444,7 +1444,7 @@ static int read_only_number_register(const QByteArray &name)
 {
     // Internal read-only variables
     if (name == ".$") {
-        qCDebug(KIO_MAN_LOG) << "\\n[.$] == " << s_argumentList.size();
+        sonicDebug() << "\\n[.$] == " << s_argumentList.size();
         return s_argumentList.size();
     } else if (name == ".g")
         return 0; // We are not groff(1)
@@ -1478,7 +1478,7 @@ static int read_only_number_register(const QByteArray &name)
         return 0; // Set to 1 in nroff, if -T option used; always 0 in troff.
 
     // ### TODO: groff defines many more read-only number registers
-    qCDebug(KIO_MAN_LOG) << "EXCEPTION: unknown read-only number register: " << BYTEARRAY(name);
+    sonicDebug() << "EXCEPTION: unknown read-only number register: " << BYTEARRAY(name);
 
     return 0; // Undefined variable
 }
@@ -1534,7 +1534,7 @@ static int scan_number_register(char *&c)
             c++;
         }
         if (!*c || *c == '\n') {
-            qCDebug(KIO_MAN_LOG) << "Found linefeed! Could not parse number register name: " << BYTEARRAY(name);
+            sonicDebug() << "Found linefeed! Could not parse number register name: " << BYTEARRAY(name);
             return 0;
         }
         c++;
@@ -1592,7 +1592,7 @@ static QByteArray scan_named_font(char *&c)
         if (c[1] == escapesym) {
             QByteArray cstr;
             c = scan_escape_direct(c + 2, cstr);
-            qCDebug(KIO_MAN_LOG) << "\\(" << BYTEARRAY(cstr);
+            sonicDebug() << "\\(" << BYTEARRAY(cstr);
             // ### HACK: as we convert characters too early to HTML, we need to support more than 2 characters here and assume that all characters passed by the
             // variable are to be used.
             name = cstr;
@@ -1622,7 +1622,7 @@ static QByteArray scan_named_font(char *&c)
             }
         }
         if (!*c || *c == '\n') {
-            qCDebug(KIO_MAN_LOG) << "Found linefeed! Could not parse font name: " << BYTEARRAY(name);
+            sonicDebug() << "Found linefeed! Could not parse font name: " << BYTEARRAY(name);
             return "";
         }
         c++;
@@ -1633,7 +1633,7 @@ static QByteArray scan_named_font(char *&c)
         name += *c;
         c++;
     }
-    // qCDebug(KIO_MAN_LOG) << "FONT NAME: " << BYTEARRAY( name );
+    // sonicDebug() << "FONT NAME: " << BYTEARRAY( name );
     //  Now we have the name, let us find the font
     bool ok = false;
     const unsigned int number = name.toUInt(&ok);
@@ -1642,11 +1642,11 @@ static QByteArray scan_named_font(char *&c)
             const char *const fonts[] = {"R", "I", "B", "BI", "CR"}; // Regular, Italic, Bold, Bold Italic, Courier regular
             name = fonts[number];
         } else {
-            qCDebug(KIO_MAN_LOG) << "EXCEPTION: font has too big number: " << BYTEARRAY(name) << " => " << number;
+            sonicDebug() << "EXCEPTION: font has too big number: " << BYTEARRAY(name) << " => " << number;
             name = "R"; // Let assume Regular // krazy:exclude=doublequote_chars
         }
     } else if (name.isEmpty()) {
-        qCDebug(KIO_MAN_LOG) << "EXCEPTION: font has no name => using R";
+        sonicDebug() << "EXCEPTION: font has no name => using R";
         name = "R"; // Let assume Regular // krazy:exclude=doublequote_chars
     }
     if (!skip_escape)
@@ -2783,7 +2783,7 @@ static char *scan_expression(char *c, int *result, const unsigned int numLoop)
                     value = (value || value2);
                     break;
                 default: {
-                    qCDebug(KIO_MAN_LOG) << "Unknown operator " << char(oper);
+                    sonicDebug() << "Unknown operator " << char(oper);
                 }
                 }
                 oper = 0;
@@ -3269,14 +3269,14 @@ static bool s_whileloop = false;
 static void request_while(char *&c, int j, bool mdoc)
 {
     // ### TODO: .continue
-    qCDebug(KIO_MAN_LOG) << "Entering .while";
+    sonicDebug() << "Entering .while";
     c += j;
     char *newline = skip_till_newline(c);
     const char oldchar = *newline;
     *newline = 0;
     // We store the full .while stuff into a QByteArray as if it would be a macro
     const QByteArray macro = c;
-    qCDebug(KIO_MAN_LOG) << "'Macro' of .while" << BYTEARRAY(macro);
+    sonicDebug() << "'Macro' of .while" << BYTEARRAY(macro);
     // Prepare for continuing after .while loop end
     *newline = oldchar;
     c = newline;
@@ -3288,12 +3288,12 @@ static void request_while(char *&c, int j, bool mdoc)
     while (result && !break_the_while_loop) {
         // Unlike for a normal macro, we have the condition at start, so we do not need to prepend extra bytes
         char *liveloop = qstrdup(macro.data());
-        qCDebug(KIO_MAN_LOG) << "Scanning .while condition";
-        qCDebug(KIO_MAN_LOG) << "Loop macro " << liveloop;
+        sonicDebug() << "Scanning .while condition";
+        sonicDebug() << "Loop macro " << liveloop;
         char *end_expression = scan_expression(liveloop, &result);
-        qCDebug(KIO_MAN_LOG) << "After " << end_expression;
+        sonicDebug() << "After " << end_expression;
         if (result) {
-            qCDebug(KIO_MAN_LOG) << "New .while iteration";
+            sonicDebug() << "New .while iteration";
             // The condition is true, so call the .while's content
             char *help = end_expression + 1;
             while (*help && (*help == ' ' || *help == '\t'))
@@ -3314,7 +3314,7 @@ static void request_while(char *&c, int j, bool mdoc)
 
     //
     s_whileloop = oldwhileloop;
-    qCDebug(KIO_MAN_LOG) << "Ending .while";
+    sonicDebug() << "Ending .while";
 }
 
 //---------------------------------------------------------------------
@@ -3422,7 +3422,7 @@ static QByteArray scan_identifier(char *&c)
     const QByteArray name = c;
     *h = tempchar;
     if (name.isEmpty()) {
-        qCDebug(KIO_MAN_LOG) << "EXCEPTION: identifier empty!";
+        sonicDebug() << "EXCEPTION: identifier empty!";
     }
     c = h;
     return name;
@@ -3452,7 +3452,7 @@ static char *scan_request(char *c)
         /* some pages use .\" .\$1 .\} */
         /* .\$1 is too difficult/stuppid */
         if (c[1] == '$') {
-            qCDebug(KIO_MAN_LOG) << "Found .\\$";
+            sonicDebug() << "Found .\\$";
             c = skip_till_newline(c); // ### TODO
         } else {
             // the result of the escape expansion must be parsed again
@@ -3480,7 +3480,7 @@ static char *scan_request(char *c)
         // ### HACK: e.g. nmap, smb.conf redefine SH, SS to increase the font, etc. for non-TTY output
         // Ignore those to make the HTML result look better
         if ((macroName != "SH") && (macroName != "SS") && it != s_stringDefinitionMap.constEnd()) {
-            qCDebug(KIO_MAN_LOG) << "CALLING MACRO: " << BYTEARRAY(macroName);
+            sonicDebug() << "CALLING MACRO: " << BYTEARRAY(macroName);
             const QByteArray oldDollarZero = s_dollarZero; // Previous value of $0
             s_dollarZero = macroName;
 
@@ -3499,7 +3499,7 @@ static char *scan_request(char *c)
             }
 
             if (!(*it).m_output.isEmpty()) {
-                // qCDebug(KIO_MAN_LOG) << "Macro content is: "<< BYTEARRAY( (*it).m_output );
+                // sonicDebug() << "Macro content is: "<< BYTEARRAY( (*it).m_output );
                 const unsigned int length = (*it).m_output.length();
                 char *work = new char[length + 2];
                 work[0] = '\n'; // The macro must start after an end of line to allow a request on first line
@@ -3519,9 +3519,9 @@ static char *scan_request(char *c)
                 s_argumentList = oldArgumentList;
             }
             s_dollarZero = oldDollarZero;
-            qCDebug(KIO_MAN_LOG) << "ENDING MACRO: " << BYTEARRAY(macroName);
+            sonicDebug() << "ENDING MACRO: " << BYTEARRAY(macroName);
         } else {
-            qCDebug(KIO_MAN_LOG) << "REQUEST: " << BYTEARRAY(macroName);
+            sonicDebug() << "REQUEST: " << BYTEARRAY(macroName);
             switch (RequestNum request = RequestHash::getRequest(macroName, macroName.length())) {
             case REQ_ab: // groff(7) "ABort"
             {
@@ -3531,10 +3531,10 @@ static char *scan_request(char *c)
                 *h = '\0';
                 if (scaninbuff && buffpos) {
                     buffer[buffpos] = '\0';
-                    qCDebug(KIO_MAN_LOG) << "ABORT: " << buffer;
+                    sonicDebug() << "ABORT: " << buffer;
                 }
                 // ### TODO find a way to display it to the user
-                qCDebug(KIO_MAN_LOG) << "Aborting: .ab " << (c + j);
+                sonicDebug() << "Aborting: .ab " << (c + j);
                 return nullptr;
                 break;
             }
@@ -3546,7 +3546,7 @@ static char *scan_request(char *c)
             }
             case REQ_di: // groff(7) "end current DIversion"
             {
-                qCDebug(KIO_MAN_LOG) << "Start .di";
+                sonicDebug() << "Start .di";
                 c += j;
                 if (*c == '\n') {
                     ++c;
@@ -3577,7 +3577,7 @@ static char *scan_request(char *c)
                 if (*c)
                     *c = '.';
                 c = skip_till_newline(c);
-                qCDebug(KIO_MAN_LOG) << "end .di";
+                sonicDebug() << "end .di";
                 break;
             }
             case REQ_ds: // groff(7) "Define String variable"
@@ -3585,7 +3585,7 @@ static char *scan_request(char *c)
                 Q_FALLTHROUGH();
             case REQ_as: // groff (7) "Append String variable"
             {
-                qCDebug(KIO_MAN_LOG) << "start .ds/.as";
+                sonicDebug() << "start .ds/.as";
                 int oldcurpos = curpos;
                 c += j;
                 const QByteArray name(scan_identifier(c));
@@ -3619,7 +3619,7 @@ static char *scan_request(char *c)
                 delete[] result;
                 single_escape = false;
                 curpos = oldcurpos;
-                qCDebug(KIO_MAN_LOG) << "end .ds/.as";
+                sonicDebug() << "end .ds/.as";
                 break;
             }
             case REQ_br: // groff(7) "line BReak"
@@ -3897,7 +3897,7 @@ static char *scan_request(char *c)
                 /* this works alright, except for section 3 */
                 buf = read_man_page(h);
                 if (!buf) {
-                    qCDebug(KIO_MAN_LOG) << "Unable to open or read file: .so " << (h);
+                    sonicDebug() << "Unable to open or read file: .so " << (h);
                     out_html(
                         "<BLOCKQUOTE>"
                         "man2html: unable to open or read file.\n");
@@ -3949,7 +3949,7 @@ static char *scan_request(char *c)
                 c += j;
                 getArguments(c, args);
                 if (args.count())
-                    qCDebug(KIO_MAN_LOG) << ".tm " << args[0];
+                    sonicDebug() << ".tm " << args[0];
                 break;
             }
             case REQ_B: // man(7) "Bold"
@@ -4470,7 +4470,7 @@ static char *scan_request(char *c)
                         out_html("Section not specified");
                     }
                 } else {
-                    qCWarning(KIO_MAN_LOG) << ".TH found but output not possible";
+                    sonicWarning() << ".TH found but output not possible";
                     c = skip_till_newline(c);
                 }
                 curpos = 0;
@@ -4496,11 +4496,11 @@ static char *scan_request(char *c)
             case REQ_rn: // groff(7) "ReName"
                 /* .rn xx yy : Rename request, macro or string xx to yy */
                 {
-                    qCDebug(KIO_MAN_LOG) << "start .rm/.rn";
+                    sonicDebug() << "start .rm/.rn";
                     c += j;
                     const QByteArray name(scan_identifier(c));
                     if (name.isEmpty()) {
-                        qCDebug(KIO_MAN_LOG) << "EXCEPTION: empty origin string to remove/rename";
+                        sonicDebug() << "EXCEPTION: empty origin string to remove/rename";
                         break;
                     }
                     QByteArray name2;
@@ -4509,14 +4509,14 @@ static char *scan_request(char *c)
                             ++c;
                         name2 = scan_identifier(c);
                         if (name2.isEmpty()) {
-                            qCDebug(KIO_MAN_LOG) << "EXCEPTION: empty destination string to rename";
+                            sonicDebug() << "EXCEPTION: empty destination string to rename";
                             break;
                         }
                     }
                     c = skip_till_newline(c);
                     QMap<QByteArray, StringDefinition>::iterator it = s_stringDefinitionMap.find(name);
                     if (it == s_stringDefinitionMap.end()) {
-                        qCDebug(KIO_MAN_LOG) << "EXCEPTION: cannot find string to rename or remove: " << BYTEARRAY(name);
+                        sonicDebug() << "EXCEPTION: cannot find string to rename or remove: " << BYTEARRAY(name);
                     } else {
                         if (mode) {
                             // .rm ReMove
@@ -4528,7 +4528,7 @@ static char *scan_request(char *c)
                             s_stringDefinitionMap.insert(name2, def);
                         }
                     }
-                    qCDebug(KIO_MAN_LOG) << "end .rm/.rn";
+                    sonicDebug() << "end .rm/.rn";
                     break;
                 }
             case REQ_nx:
@@ -4540,11 +4540,11 @@ static char *scan_request(char *c)
             }
             case REQ_nr: // groff(7) "Number Register"
             {
-                qCDebug(KIO_MAN_LOG) << "start .nr";
+                sonicDebug() << "start .nr";
                 c += j;
                 const QByteArray name(scan_identifier(c));
                 if (name.isEmpty()) {
-                    qCDebug(KIO_MAN_LOG) << "EXCEPTION: empty name for register variable";
+                    sonicDebug() << "EXCEPTION: empty name for register variable";
                     break;
                 }
                 while (*c && (*c == ' ' || *c == '\t'))
@@ -4580,7 +4580,7 @@ static char *scan_request(char *c)
                         (*it).m_value = value;
                     (*it).m_increment = increment;
                 }
-                qCDebug(KIO_MAN_LOG) << "end .nr";
+                sonicDebug() << "end .nr";
                 break;
             }
             case REQ_am: // groff(7) "Append Macro"
@@ -4593,7 +4593,7 @@ static char *scan_request(char *c)
             {
                 /* .de xx yy : define or redefine macro xx; end at .yy (..) */
                 /* define or handle as .ig yy */
-                qCDebug(KIO_MAN_LOG) << "Start .am/.de";
+                sonicDebug() << "Start .am/.de";
                 c += j;
                 getArguments(c, args);
                 if (args.count() == 0)
@@ -4639,7 +4639,7 @@ static char *scan_request(char *c)
                     (*it).m_output = macro;
                 }
                 c = skip_till_newline(c);
-                qCDebug(KIO_MAN_LOG) << "End .am/.de";
+                sonicDebug() << "End .am/.de";
                 break;
             }
             case REQ_Bl: // mdoc(7) "Begin List"
@@ -5367,82 +5367,82 @@ static char *scan_request(char *c)
                  * However to make it simplier, we only copy the string.
                  */
                 // Be careful: unlike .rn, the destination is first, origin is second
-                qCDebug(KIO_MAN_LOG) << "start .als";
+                sonicDebug() << "start .als";
                 c += j;
                 const QByteArray name(scan_identifier(c));
                 if (name.isEmpty()) {
-                    qCDebug(KIO_MAN_LOG) << "EXCEPTION: empty destination string to alias";
+                    sonicDebug() << "EXCEPTION: empty destination string to alias";
                     break;
                 }
                 while (*c && isspace(*c) && *c != '\n')
                     ++c;
                 const QByteArray name2(scan_identifier(c));
                 if (name2.isEmpty()) {
-                    qCDebug(KIO_MAN_LOG) << "EXCEPTION: empty origin string to alias";
+                    sonicDebug() << "EXCEPTION: empty origin string to alias";
                     break;
                 }
-                qCDebug(KIO_MAN_LOG) << "Alias " << BYTEARRAY(name2) << " to " << BYTEARRAY(name);
+                sonicDebug() << "Alias " << BYTEARRAY(name2) << " to " << BYTEARRAY(name);
                 c = skip_till_newline(c);
                 if (name == name2) {
-                    qCDebug(KIO_MAN_LOG) << "EXCEPTION: same origin and destination string to alias: " << BYTEARRAY(name);
+                    sonicDebug() << "EXCEPTION: same origin and destination string to alias: " << BYTEARRAY(name);
                     break;
                 }
                 // Second parameter is origin (unlike in .rn)
                 QMap<QByteArray, StringDefinition>::iterator it = s_stringDefinitionMap.find(name2);
                 if (it == s_stringDefinitionMap.end()) {
-                    qCDebug(KIO_MAN_LOG) << "EXCEPTION: cannot find string to make alias of " << BYTEARRAY(name2);
+                    sonicDebug() << "EXCEPTION: cannot find string to make alias of " << BYTEARRAY(name2);
                 } else {
                     StringDefinition def = (*it);
                     s_stringDefinitionMap.insert(name, def);
                 }
-                qCDebug(KIO_MAN_LOG) << "end .als";
+                sonicDebug() << "end .als";
                 break;
             }
             case REQ_rr: // groff(7) "Remove number Register"
             {
-                qCDebug(KIO_MAN_LOG) << "start .rr";
+                sonicDebug() << "start .rr";
                 c += j;
                 const QByteArray name(scan_identifier(c));
                 if (name.isEmpty()) {
-                    qCDebug(KIO_MAN_LOG) << "EXCEPTION: empty origin string to remove/rename: ";
+                    sonicDebug() << "EXCEPTION: empty origin string to remove/rename: ";
                     break;
                 }
                 c = skip_till_newline(c);
                 QMap<QByteArray, NumberDefinition>::iterator it = s_numberDefinitionMap.find(name);
                 if (it == s_numberDefinitionMap.end()) {
-                    qCDebug(KIO_MAN_LOG) << "EXCEPTION: trying to remove inexistant number register: ";
+                    sonicDebug() << "EXCEPTION: trying to remove inexistant number register: ";
                 } else {
                     s_numberDefinitionMap.remove(name);
                 }
-                qCDebug(KIO_MAN_LOG) << "end .rr";
+                sonicDebug() << "end .rr";
                 break;
             }
             case REQ_rnn: // groff(7) "ReName Number register"
             {
-                qCDebug(KIO_MAN_LOG) << "start .rnn";
+                sonicDebug() << "start .rnn";
                 c += j;
                 const QByteArray name(scan_identifier(c));
                 if (name.isEmpty()) {
-                    qCDebug(KIO_MAN_LOG) << "EXCEPTION: empty origin to remove/rename number register";
+                    sonicDebug() << "EXCEPTION: empty origin to remove/rename number register";
                     break;
                 }
                 while (*c && isspace(*c) && *c != '\n')
                     ++c;
                 const QByteArray name2(scan_identifier(c));
                 if (name2.isEmpty()) {
-                    qCDebug(KIO_MAN_LOG) << "EXCEPTION: empty destination to rename number register";
+                    sonicDebug() << "EXCEPTION: empty destination to rename number register";
                     break;
                 }
                 c = skip_till_newline(c);
                 QMap<QByteArray, NumberDefinition>::iterator it = s_numberDefinitionMap.find(name);
                 if (it == s_numberDefinitionMap.end()) {
-                    qCDebug(KIO_MAN_LOG) << "EXCEPTION: cannot find number register to rename" << BYTEARRAY(name);
+                    sonicDebug() << "EXCEPTION: cannot find number register to rename" << BYTEARRAY(name);
                 } else {
                     NumberDefinition def = (*it);
                     s_numberDefinitionMap.remove(name); // ### QT4: removeAll
                     s_numberDefinitionMap.insert(name2, def);
                 }
-                qCDebug(KIO_MAN_LOG) << "end .rnn";
+                sonicDebug() << "end .rnn";
                 break;
             }
             case REQ_aln: // groff(7) "ALias Number Register"
@@ -5452,35 +5452,35 @@ static char *scan_request(char *c)
                  * However to make it simplier, we only copy the string.
                  */
                 // Be careful: unlike .rnn, the destination is first, origin is second
-                qCDebug(KIO_MAN_LOG) << "start .aln";
+                sonicDebug() << "start .aln";
                 c += j;
                 const QByteArray name(scan_identifier(c));
                 if (name.isEmpty()) {
-                    qCDebug(KIO_MAN_LOG) << "EXCEPTION: empty destination number register to alias";
+                    sonicDebug() << "EXCEPTION: empty destination number register to alias";
                     break;
                 }
                 while (*c && isspace(*c) && *c != '\n')
                     ++c;
                 const QByteArray name2(scan_identifier(c));
                 if (name2.isEmpty()) {
-                    qCDebug(KIO_MAN_LOG) << "EXCEPTION: empty origin number register to alias";
+                    sonicDebug() << "EXCEPTION: empty origin number register to alias";
                     break;
                 }
-                qCDebug(KIO_MAN_LOG) << "Alias " << BYTEARRAY(name2) << " to " << BYTEARRAY(name);
+                sonicDebug() << "Alias " << BYTEARRAY(name2) << " to " << BYTEARRAY(name);
                 c = skip_till_newline(c);
                 if (name == name2) {
-                    qCDebug(KIO_MAN_LOG) << "EXCEPTION: same origin and destination number register to alias: " << BYTEARRAY(name);
+                    sonicDebug() << "EXCEPTION: same origin and destination number register to alias: " << BYTEARRAY(name);
                     break;
                 }
                 // Second parameter is origin (unlike in .rnn)
                 QMap<QByteArray, NumberDefinition>::iterator it = s_numberDefinitionMap.find(name2);
                 if (it == s_numberDefinitionMap.end()) {
-                    qCDebug(KIO_MAN_LOG) << "EXCEPTION: cannot find string to make alias: " << BYTEARRAY(name2);
+                    sonicDebug() << "EXCEPTION: cannot find string to make alias: " << BYTEARRAY(name2);
                 } else {
                     NumberDefinition def = (*it);
                     s_numberDefinitionMap.insert(name, def);
                 }
-                qCDebug(KIO_MAN_LOG) << "end .aln";
+                sonicDebug() << "end .aln";
                 break;
             }
             case REQ_shift: // groff(7) "SHIFT parameter"
@@ -5796,7 +5796,7 @@ void scan_man_page(const char *man_page)
     if (!man_page)
         return;
 
-    qCDebug(KIO_MAN_LOG) << "Start scanning man page";
+    sonicDebug() << "Start scanning man page";
 
     // ### Do more init
     // Unlike man2html, we actually call this several times, hence the need to
@@ -5826,11 +5826,11 @@ void scan_man_page(const char *man_page)
     qstrcpy(buf + 1, man_page);
     buf[0] = '\n';
 
-    qCDebug(KIO_MAN_LOG) << "Parse man page";
+    sonicDebug() << "Parse man page";
 
     scan_troff(buf + 1, 0, nullptr);
 
-    qCDebug(KIO_MAN_LOG) << "Man page parsed!";
+    sonicDebug() << "Man page parsed!";
 
     while (itemdepth || dl_set[itemdepth]) {
         checkListStack();
@@ -5922,7 +5922,7 @@ char *manPageToUtf8(const QByteArray &input, const QByteArray &dirName)
     if (QString::fromLatin1(input).indexOf(regex, 0, &rmatch) == 0) {
         encoding = rmatch.captured(1).toLatin1();
 
-        qCDebug(KIO_MAN_LOG) << "found embedded encoding" << encoding;
+        sonicDebug() << "found embedded encoding" << encoding;
     } else {
         // check according to the dirName the man page is in
 
@@ -5938,7 +5938,7 @@ char *manPageToUtf8(const QByteArray &input, const QByteArray &dirName)
             KEncodingProber encodingProber;
             encodingProber.feed(input);
 
-            qCDebug(KIO_MAN_LOG) << "auto-detect encoding; guess=" << encodingProber.encoding()
+            sonicDebug() << "auto-detect encoding; guess=" << encodingProber.encoding()
                          << "confidence=" << encodingProber.confidence();
 
             encoding = encodingProber.encoding();
@@ -5962,7 +5962,7 @@ char *manPageToUtf8(const QByteArray &input, const QByteArray &dirName)
     if (!codec.isValid()) // fallback encoding
         codec = QStringDecoder(QStringDecoder::Latin1);
 
-    qCDebug(KIO_MAN_LOG) << "using the encoding" << codec.name() << "for file in dir" << dirName;
+    sonicDebug() << "using the encoding" << codec.name() << "for file in dir" << dirName;
 
     QString out = codec.decode(input);
     QByteArray array = out.toUtf8();

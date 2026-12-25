@@ -18,6 +18,11 @@
 #include <KPluginFactory>
 #include <KSharedConfig>
 
+#include <Sonic/Logging/Logging>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.io-extras.wpad-detector")
+SONIC_LOGGING_AUTO_INSTALL()
+
 using namespace std::chrono_literals;
 using namespace Qt::StringLiterals;
 
@@ -100,7 +105,7 @@ public:
 private:
     QNetworkInformation *m_networkInformation = []() -> QNetworkInformation * {
         if (!QNetworkInformation::loadBackendByFeatures(QNetworkInformation::Feature::Reachability)) {
-            qDebug() << "Failed to load QNetworkInformation backend";
+            sonicDebug() << "Failed to load QNetworkInformation backend";
             return nullptr;
         }
 

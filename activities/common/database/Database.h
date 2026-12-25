@@ -50,8 +50,8 @@ public:
         QSqlDatabase &m_database;
     };
 
-#define DATABASE_TRANSACTION(A)                                                                                                                                \
-    /* enable this for debugging only: qDebug() << "Location:" << __FILE__ << __LINE__; */                                                                     \
+#define DATABASE_TRANSACTION(A)                                                                \
+    /* enable this for debugging only: sonicDebug() << "Location:" << __FILE__ << __LINE__; */ \
     Common::Database::Locker lock(A)
 
 private:

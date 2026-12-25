@@ -55,16 +55,7 @@ if (MD5SUM_EXECUTABLE)
       ${fishcode_HDR}
    )
 
-   ecm_qt_declare_logging_category(kio_fish
-      HEADER loggingcategory.h
-      IDENTIFIER KIO_FISH_DEBUG
-      CATEGORY_NAME kf.kio.workers.fish
-      OLD_CATEGORY_NAMES kio_fish kf.kio.slaves.fish
-      DESCRIPTION "KIO fish"
-      EXPORT KIO_EXTRAS
-   )
-
-   target_link_libraries(kio_fish KF6::KIOCore KF6::I18n Qt::Network)
+   target_link_libraries(kio_fish KF6::KIOCore KF6::I18n Qt::Network Sonic::Logging)
 
    if (UTIL_LIBRARIES)
       target_link_libraries(kio_fish ${UTIL_LIBRARIES})

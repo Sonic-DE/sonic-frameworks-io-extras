@@ -6,7 +6,7 @@
 
 #include "kio_archivebase.h"
 #include "udsentry_compat.h"
-#include <kio_archive_debug.h>
+#include <Sonic/Logging/Log>
 
 #include <errno.h>
 #include <stdlib.h>
@@ -37,7 +37,7 @@ using namespace KIO;
 ArchiveProtocolBase::ArchiveProtocolBase(const QByteArray &proto, const QByteArray &pool, const QByteArray &app)
     : WorkerBase(proto, pool, app)
 {
-    qCDebug(KIO_ARCHIVE_LOG);
+    sonicDebug();
     m_archiveFile = nullptr;
 }
 
@@ -53,7 +53,7 @@ bool ArchiveProtocolBase::checkNewFile(const QUrl &url, QString &path, KIO::Erro
 #else
     QString fullPath = url.path().remove(0, 1);
 #endif
-    qCDebug(KIO_ARCHIVE_LOG) << fullPath;
+    sonicDebug() << fullPath;
 
     // Are we already looking at that file ? Not a longer file name that starts with it, like a.tar.bz2 for a.tar.
     if (m_archiveFile && fullPath.startsWith(m_archiveName)
@@ -63,12 +63,12 @@ bool ArchiveProtocolBase::checkNewFile(const QUrl &url, QString &path, KIO::Erro
         if (QT_STAT(QFile::encodeName(m_archiveName).constData(), &statbuf) == 0) {
             if (m_mtime == statbuf.st_mtime) {
                 path = fullPath.mid(m_archiveName.length());
-                qCDebug(KIO_ARCHIVE_LOG) << "returning" << path;
+                sonicDebug() << "returning" << path;
                 return true;
             }
         }
     }
-    qCDebug(KIO_ARCHIVE_LOG) << "Need to open a new file";
+    sonicDebug() << "Need to open a new file";
 
     // Close previous file
     if (m_archiveFile) {
@@ -85,12 +85,12 @@ bool ArchiveProtocolBase::checkNewFile(const QUrl &url, QString &path, KIO::Erro
     if (!fullPath.isEmpty() && !fullPath.endsWith(QLatin1Char('/')))
         fullPath += QLatin1Char('/');
 
-    qCDebug(KIO_ARCHIVE_LOG) << "the full path is" << fullPath;
+    sonicDebug() << "the full path is" << fullPath;
     QT_STATBUF statbuf;
     statbuf.st_mode = 0; // be sure to clear the directory bit
     while ((pos = fullPath.indexOf(QLatin1Char('/'), pos + 1)) != -1) {
         QString tryPath = fullPath.left(pos);
-        qCDebug(KIO_ARCHIVE_LOG) << fullPath << "trying" << tryPath;
+        sonicDebug() << fullPath << "trying" << tryPath;
         if (QT_STAT(QFile::encodeName(tryPath).constData(), &statbuf) == -1) {
             if (errno == ENOENT) {
                 // The current path is no longer part of the local filesystem.
@@ -120,22 +120,22 @@ bool ArchiveProtocolBase::checkNewFile(const QUrl &url, QString &path, KIO::Erro
             m_group = group.name();
 #endif
             path = fullPath.mid(pos + 1);
-            qCDebug(KIO_ARCHIVE_LOG).nospace() << "fullPath=" << fullPath << " path=" << path;
+            sonicDebug().nospace() << "fullPath=" << fullPath << " path=" << path;
             if (path.length() > 1) {
                 if (path.endsWith(QLatin1Char('/')))
                     path.chop(1);
             } else
                 path = QStringLiteral("/");
-            qCDebug(KIO_ARCHIVE_LOG).nospace() << "Found. archiveFile=" << archiveFile << " path=" << path;
+            sonicDebug().nospace() << "Found. archiveFile=" << archiveFile << " path=" << path;
             break;
         }
     }
     if (archiveFile.isEmpty()) {
-        qCDebug(KIO_ARCHIVE_LOG) << "not found";
+        sonicDebug() << "not found";
         if (S_ISDIR(statbuf.st_mode)) // Did the last stat() find a directory?
         {
             // Too bad, it is a directory, not an archive.
-            qCDebug(KIO_ARCHIVE_LOG) << "Path is a directory, not an archive.";
+            sonicDebug() << "Path is a directory, not an archive.";
             errorNum = KIO::ERR_IS_DIRECTORY;
         } else
             errorNum = KIO::ERR_DOES_NOT_EXIST;
@@ -145,13 +145,13 @@ bool ArchiveProtocolBase::checkNewFile(const QUrl &url, QString &path, KIO::Erro
     // Open new file
     m_archiveFile = this->createArchive(url.scheme(), archiveFile);
     if (!m_archiveFile) {
-        qCWarning(KIO_ARCHIVE_LOG) << "Protocol" << url.scheme() << "not supported by this IOWorker";
+        sonicWarning() << "Protocol" << url.scheme() << "not supported by this IOWorker";
         errorNum = KIO::ERR_UNSUPPORTED_PROTOCOL;
         return false;
     }
 
     if (!m_archiveFile->open(QIODevice::ReadOnly)) {
-        qCDebug(KIO_ARCHIVE_LOG) << "Opening" << archiveFile << "failed:" << m_archiveFile->errorString();
+        sonicDebug() << "Opening" << archiveFile << "failed:" << m_archiveFile->errorString();
         delete m_archiveFile;
         m_archiveFile = nullptr;
         errorNum = KIO::ERR_CANNOT_OPEN_FOR_READING;
@@ -244,7 +244,7 @@ void ArchiveProtocolBase::createUDSEntry(const KArchiveEntry *archiveEntry, UDSE
 
 KIO::WorkerResult ArchiveProtocolBase::listDir(const QUrl &url)
 {
-    qCDebug(KIO_ARCHIVE_LOG) << url.url();
+    sonicDebug() << url.url();
 
     QString path;
     KIO::Error errorNum;
@@ -260,7 +260,7 @@ KIO::WorkerResult ArchiveProtocolBase::listDir(const QUrl &url)
         }
         // It's a real dir -> redirect
         QUrl redir = QUrl::fromLocalFile(url.path());
-        qCDebug(KIO_ARCHIVE_LOG) << "Ok, redirection to" << redir.url();
+        sonicDebug() << "Ok, redirection to" << redir.url();
         redirection(redir);
         // And let go of the tar file - for people who want to unmount a cdrom after that
         delete m_archiveFile;
@@ -271,18 +271,18 @@ KIO::WorkerResult ArchiveProtocolBase::listDir(const QUrl &url)
     if (path.isEmpty()) {
         QUrl redir;
         redir.setScheme(url.scheme());
-        qCDebug(KIO_ARCHIVE_LOG) << "url.path()=" << url.path();
+        sonicDebug() << "url.path()=" << url.path();
         redir.setPath(url.path() + QLatin1Char('/'));
-        qCDebug(KIO_ARCHIVE_LOG) << "redirection" << redir.url();
+        sonicDebug() << "redirection" << redir.url();
         redirection(redir);
         return KIO::WorkerResult::pass();
     }
 
-    qCDebug(KIO_ARCHIVE_LOG) << "checkNewFile done";
+    sonicDebug() << "checkNewFile done";
     const KArchiveDirectory *root = m_archiveFile->directory();
     const KArchiveDirectory *dir;
     if (!path.isEmpty() && path != QLatin1String("/")) {
-        qCDebug(KIO_ARCHIVE_LOG) << "Looking for entry" << path;
+        sonicDebug() << "Looking for entry" << path;
         const KArchiveEntry *e = root->entry(path);
         if (!e) {
             return KIO::WorkerResult::fail(KIO::ERR_DOES_NOT_EXIST, url.toDisplayString());
@@ -309,7 +309,7 @@ KIO::WorkerResult ArchiveProtocolBase::listDir(const QUrl &url)
         if (wasKilled()) {
             break;
         }
-        qCDebug(KIO_ARCHIVE_LOG) << (*it);
+        sonicDebug() << (*it);
         const KArchiveEntry *archiveEntry = dir->entry((*it));
 
         createUDSEntry(archiveEntry, entry);
@@ -317,7 +317,7 @@ KIO::WorkerResult ArchiveProtocolBase::listDir(const QUrl &url)
         listEntry(entry);
     }
 
-    qCDebug(KIO_ARCHIVE_LOG) << "done";
+    sonicDebug() << "done";
     return KIO::WorkerResult::pass();
 }
 
@@ -341,7 +341,7 @@ KIO::WorkerResult ArchiveProtocolBase::stat(const QUrl &url)
         KIOExtras::reserveEntry(entry, 2, 1);
         // Real directory. Return just enough information for KRun to work
         entry.fastInsert(KIO::UDSEntry::UDS_NAME, url.fileName());
-        qCDebug(KIO_ARCHIVE_LOG) << "returning name" << url.fileName();
+        sonicDebug() << "returning name" << url.fileName();
 
         QT_STATBUF buff;
 #ifdef Q_OS_WIN
@@ -415,7 +415,7 @@ KIO::WorkerResult ArchiveProtocolBase::stat(const QUrl &url)
 
 KIO::WorkerResult ArchiveProtocolBase::get(const QUrl &url)
 {
-    qCDebug(KIO_ARCHIVE_LOG) << url.url();
+    sonicDebug() << url.url();
 
     QString path;
     KIO::Error errorNum;
@@ -443,14 +443,14 @@ KIO::WorkerResult ArchiveProtocolBase::get(const QUrl &url)
     const KArchiveFile *archiveFileEntry = static_cast<const KArchiveFile *>(archiveEntry);
     if (!archiveEntry->symLinkTarget().isEmpty()) {
         const QString target = archiveEntry->symLinkTarget();
-        qCDebug(KIO_ARCHIVE_LOG) << "Redirection to" << target;
+        sonicDebug() << "Redirection to" << target;
         const QUrl realURL = url.resolved(QUrl(target));
-        qCDebug(KIO_ARCHIVE_LOG) << "realURL=" << realURL;
+        sonicDebug() << "realURL=" << realURL;
         redirection(realURL);
         return KIO::WorkerResult::pass();
     }
 
-    // qCDebug(KIO_ARCHIVE_LOG) << "Preparing to get the archive data";
+    // sonicDebug() << "Preparing to get the archive data";
 
     /*
      * The easy way would be to get the data by calling archiveFileEntry->data()
@@ -499,7 +499,7 @@ KIO::WorkerResult ArchiveProtocolBase::get(const QUrl &url)
         }
         const qint64 read = io->read(buffer.data(), buffer.size()); // Avoid to use bufferSize here, in case something went wrong.
         if (read != bufferSize) {
-            qCWarning(KIO_ARCHIVE_LOG) << "Read" << read << "bytes but expected" << bufferSize;
+            sonicWarning() << "Read" << read << "bytes but expected" << bufferSize;
             return KIO::WorkerResult::fail(KIO::ERR_CANNOT_READ, url.toDisplayString());
         }
         if (firstRead) {
@@ -507,7 +507,7 @@ KIO::WorkerResult ArchiveProtocolBase::get(const QUrl &url)
             // (As magic detection is about fixed positions, we can be sure that it is enough data.)
             QMimeDatabase db;
             QMimeType mime = db.mimeTypeForFileNameAndData(path, buffer);
-            qCDebug(KIO_ARCHIVE_LOG) << "Emitting mimetype" << mime.name();
+            sonicDebug() << "Emitting mimetype" << mime.name();
             mimeType(mime.name());
             firstRead = false;
         }

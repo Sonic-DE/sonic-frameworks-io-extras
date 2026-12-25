@@ -9,6 +9,7 @@ target_link_libraries(wpad_detector
     KF6::Notifications
     KF6::CoreAddons
     Qt6::Network
+    Sonic::Logging
 )
 
 add_executable(wpad-detector-helper main.cpp)

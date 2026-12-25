@@ -6,11 +6,14 @@
 #include "run_sftpserver.h"
 
 #include <QCoreApplication>
-#include <QDebug>
 #include <QDir>
 #include <QFile>
 #include <QTcpServer>
 #include <QTest>
+
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.io-extras.sftp.tests")
 
 SftpServer::SftpServer(QObject *parent)
     : QObject(parent)
@@ -31,7 +34,7 @@ int SftpServer::findFreePort()
 {
     QTcpServer server;
     if (!server.listen(QHostAddress::LocalHost, 0)) {
-        qWarning() << "Failed to find free port:" << server.errorString();
+        sonicWarning() << "Failed to find free port:" << server.errorString();
         return -1;
     }
     int port = server.serverPort();
@@ -47,7 +50,7 @@ bool SftpServer::setupKnownHosts(const QString &sftpserverDir, int port)
     QString knownHostsFile = sftpserverDir + "/known_hosts";
 
     if (!QFile::exists(keyFile)) {
-        qDebug() << "Generating server key...";
+        sonicDebug() << "Generating server key...";
         QProcess keygenProc;
         keygenProc.setProgram("python3");
         QString pythonScript = QString(
@@ -61,12 +64,12 @@ bool SftpServer::setupKnownHosts(const QString &sftpserverDir, int port)
         keygenProc.setProcessEnvironment(env);
         keygenProc.start();
         if (!keygenProc.waitForFinished(10000)) {
-            qWarning() << "Key generation timed out";
+            sonicWarning() << "Key generation timed out";
             return false;
         }
         QByteArray output = keygenProc.readAllStandardOutput().trimmed();
         if (output.isEmpty()) {
-            qWarning() << "Failed to generate key:" << keygenProc.readAllStandardError();
+            sonicWarning() << "Failed to generate key:" << keygenProc.readAllStandardError();
             return false;
         }
         QFile pubKey(pubKeyFile);
@@ -78,7 +81,7 @@ bool SftpServer::setupKnownHosts(const QString &sftpserverDir, int port)
 
     QFile pubKey(pubKeyFile);
     if (!pubKey.open(QIODevice::ReadOnly)) {
-        qWarning() << "Cannot read public key file:" << pubKeyFile;
+        sonicWarning() << "Cannot read public key file:" << pubKeyFile;
         return false;
     }
     QByteArray pubKeyData = pubKey.readAll().trimmed();
@@ -86,7 +89,7 @@ bool SftpServer::setupKnownHosts(const QString &sftpserverDir, int port)
 
     QFile knownHosts(knownHostsFile);
     if (!knownHosts.open(QIODevice::WriteOnly)) {
-        qWarning() << "Cannot create known_hosts file:" << knownHostsFile;
+        sonicWarning() << "Cannot create known_hosts file:" << knownHostsFile;
         return false;
     }
     QString keyLine = QString("[127.0.0.1]:%1").arg(port);
@@ -96,7 +99,7 @@ bool SftpServer::setupKnownHosts(const QString &sftpserverDir, int port)
     knownHosts.write("\n");
     knownHosts.close();
 
-    qDebug() << "Created known_hosts file at:" << knownHostsFile;
+    sonicDebug() << "Created known_hosts file at:" << knownHostsFile;
     m_knownHostsFile = knownHostsFile;
     return true;
 }
@@ -152,7 +155,7 @@ bool SftpServer::start()
     m_serverProc.setProcessChannelMode(QProcess::ForwardedOutputChannel);
 
     connect(&m_serverProc, &QProcess::readyReadStandardError, this, [this] {
-        qDebug() << "sftp_server STDERR:" << m_serverProc.readAllStandardError();
+        sonicDebug() << "sftp_server STDERR:" << m_serverProc.readAllStandardError();
     });
 
     m_serverProc.start();
@@ -172,7 +175,7 @@ bool SftpServer::start()
             testSocket.waitForBytesWritten(100);
         }
     }
-    qDebug() << "Server ready on port:" << m_port << "Ready:" << serverReady;
+    sonicDebug() << "Server ready on port:" << m_port << "Ready:" << serverReady;
 
     if (!serverReady) {
         m_lastError = "SFTP server did not become ready on the expected port";

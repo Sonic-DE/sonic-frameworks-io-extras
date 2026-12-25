@@ -5,8 +5,9 @@
 */
 
 #include "kio_man.h"
-#include "kio_man_debug.h"
 #include "udsentry_compat.h"
+
+#include <Sonic/Logging/Log>
 
 #include <QByteArray>
 #include <QCoreApplication>
@@ -111,7 +112,7 @@ static bool parseUrl(const QString &_url, QString &title, QString &section)
         } else {
             // If a full path is specified but does not exist,
             // then it is perhaps a normal man page.
-            qCDebug(KIO_MAN_LOG) << url << " does not exist";
+            sonicDebug() << url << " does not exist";
         }
     }
 
@@ -211,7 +212,7 @@ bool MANProtocol::addWhatIs(QMap<QString, QString> &i, const QString &name, cons
 
 QMap<QString, QString> MANProtocol::buildIndexMap(const QString &section)
 {
-    qCDebug(KIO_MAN_LOG) << "for section" << section;
+    sonicDebug() << "for section" << section;
 
     QMap<QString, QString> i;
     QStringList man_dirs = manDirectories();
@@ -236,7 +237,7 @@ QMap<QString, QString> MANProtocol::buildIndexMap(const QString &section)
         for (const QString &it_name : qAsConst(names)) {
             count0 = i.count();
             if (addWhatIs(i, (it_dir + '/' + it_name), mark)) {
-                qCDebug(KIO_MAN_LOG) << "added" << (i.count() - count0) << "from" << it_name << "in" << it_dir;
+                sonicDebug() << "added" << (i.count() - count0) << "from" << it_name << "in" << it_dir;
                 added = true;
                 break;
             }
@@ -256,11 +257,11 @@ QMap<QString, QString> MANProtocol::buildIndexMap(const QString &section)
 
             count0 = i.count();
             parseWhatIs(i, t, mark);
-            qCDebug(KIO_MAN_LOG) << "added" << (i.count() - count0) << "from whatis in" << it_dir;
+            sonicDebug() << "added" << (i.count() - count0) << "from whatis in" << it_dir;
         }
     }
 
-    qCDebug(KIO_MAN_LOG) << "returning" << i.count() << "index entries";
+    sonicDebug() << "returning" << i.count() << "index entries";
     return i;
 }
 
@@ -299,14 +300,14 @@ QStringList MANProtocol::manDirectories()
             man_dirs += p;
     }
 
-    qCDebug(KIO_MAN_LOG) << "returning" << man_dirs.count() << "man directories";
+    sonicDebug() << "returning" << man_dirs.count() << "man directories";
     return man_dirs;
 }
 
 QStringList MANProtocol::findPages(const QString &_section, const QString &title, FindFlags flags)
 {
     QStringList list;
-    // qCDebug(KIO_MAN_LOG) << "findPages '" << section << "' '" << title << "'\n";
+    // sonicDebug() << "findPages '" << section << "' '" << title << "'\n";
     if (title.startsWith('/')) // absolute man page path
     {
         list.append(title); // just that and nothing else
@@ -375,7 +376,7 @@ QStringList MANProtocol::findPages(const QString &_section, const QString &title
 
                 // Only add sect if not already contained, avoid duplicates
                 if (!sect_list.contains(sect) && _section.isEmpty()) {
-                    // qCDebug(KIO_MAN_LOG) << "another section " << sect;
+                    // sonicDebug() << "another section " << sect;
                     sect_list += sect;
                 }
             }
@@ -391,7 +392,7 @@ QStringList MANProtocol::findPages(const QString &_section, const QString &title
         }
     }
 
-    // qCDebug(KIO_MAN_LOG) << "finished " << list << " " << sect_list;
+    // sonicDebug() << "finished " << list << " " << sect_list;
     return list;
 }
 
@@ -399,7 +400,7 @@ QStringList MANProtocol::findManPagesInSection(const QString &dir, const QString
 {
     QStringList list;
 
-    qCDebug(KIO_MAN_LOG) << "in" << dir << "title" << title;
+    sonicDebug() << "in" << dir << "title" << title;
     const bool title_given = !title.isEmpty();
     const Qt::CaseSensitivity sens = ((flags & CaseInsensitive) ? Qt::CaseInsensitive : Qt::CaseSensitive);
 
@@ -446,7 +447,7 @@ QStringList MANProtocol::findManPagesInSection(const QString &dir, const QString
         list.append(dir + name);
     }
 
-    qCDebug(KIO_MAN_LOG) << "returning" << list.count() << "pages";
+    sonicDebug() << "returning" << list.count() << "pages";
     return (list);
 }
 
@@ -483,7 +484,7 @@ extern void output_real(const char *insert)
 
 KIO::WorkerResult MANProtocol::get(const QUrl &url)
 {
-    qCDebug(KIO_MAN_LOG) << "GET " << url.url();
+    sonicDebug() << "GET " << url.url();
 
     // Indicate the mimetype - this will apply to both
     // formatted man pages and error pages.
@@ -607,9 +608,9 @@ char *MANProtocol::readManPage(const char *_filename)
         array = proc.readAllStandardOutput();
     } else {
         if (QDir::isRelativePath(filename)) {
-            qCDebug(KIO_MAN_LOG) << "relative" << filename;
+            sonicDebug() << "relative" << filename;
             filename = QDir::cleanPath(lastdir + '/' + filename).toUtf8();
-            qCDebug(KIO_MAN_LOG) << "resolved to" << filename;
+            sonicDebug() << "resolved to" << filename;
         }
 
         lastdir = filename.left(filename.lastIndexOf('/'));
@@ -621,7 +622,7 @@ char *MANProtocol::readManPage(const char *_filename)
 
         if (!QFile::exists(QFile::decodeName(filename))) // if given file does not exist, find with suffix
         {
-            qCDebug(KIO_MAN_LOG) << "not existing " << filename;
+            sonicDebug() << "not existing " << filename;
             QDir mandir(lastdir);
             const QString nameFilter = filename.mid(filename.lastIndexOf('/') + 1) + ".*";
             mandir.setNameFilters(QStringList(nameFilter));
@@ -640,7 +641,7 @@ char *MANProtocol::readManPage(const char *_filename)
             }
 
             filename = lastdir + '/' + QFile::encodeName(entries.first());
-            qCDebug(KIO_MAN_LOG) << "resolved to " << filename;
+            sonicDebug() << "resolved to " << filename;
         }
 
         KCompressionDevice fd(QFile::encodeName(filename));
@@ -651,7 +652,7 @@ char *MANProtocol::readManPage(const char *_filename)
         }
 
         array = fd.readAll();
-        qCDebug(KIO_MAN_LOG) << "read " << array.size();
+        sonicDebug() << "read " << array.size();
     }
 
     if (array.isEmpty()) {
@@ -764,7 +765,7 @@ void MANProtocol::outputCloseMatchPages(const QString &title, const QStringList 
 
 KIO::WorkerResult MANProtocol::stat(const QUrl &url)
 {
-    qCDebug(KIO_MAN_LOG) << "STAT " << url.url();
+    sonicDebug() << "STAT " << url.url();
 
     QString title, section;
 
@@ -772,7 +773,7 @@ KIO::WorkerResult MANProtocol::stat(const QUrl &url)
         return KIO::WorkerResult::fail(KIO::ERR_MALFORMED_URL, url.url());
     }
 
-    qCDebug(KIO_MAN_LOG) << "URL" << url.url() << "parsed to title" << title << "section" << section;
+    sonicDebug() << "URL" << url.url() << "parsed to title" << title << "section" << section;
 
     UDSEntry entry;
     // The item is named as its url names it, and what the reader sees is the page or the section.
@@ -811,7 +812,7 @@ int Q_DECL_EXPORT kdemain(int argc, char **argv)
     QCoreApplication app(argc, argv);
     app.setApplicationName(QLatin1String("kio_man"));
 
-    qCDebug(KIO_MAN_LOG) << "STARTING";
+    sonicDebug() << "STARTING";
 
     if (argc != 4) {
         fprintf(stderr, "Usage: kio_man protocol domain-socket1 domain-socket2\n");
@@ -821,7 +822,7 @@ int Q_DECL_EXPORT kdemain(int argc, char **argv)
     MANProtocol worker(argv[2], argv[3]);
     worker.dispatchLoop();
 
-    qCDebug(KIO_MAN_LOG) << "Done";
+    sonicDebug() << "Done";
 
     return 0;
 }
@@ -1126,7 +1127,7 @@ void MANProtocol::checkManPaths()
                 m_mansect += QString( default_sect[i] );
     */
 
-    qCDebug(KIO_MAN_LOG) << "manpath" << m_manpath;
+    sonicDebug() << "manpath" << m_manpath;
 }
 
 // Setup my own structure, with char pointers.
@@ -1350,7 +1351,7 @@ void MANProtocol::showIndex(const QString &section)
 
 KIO::WorkerResult MANProtocol::listDir(const QUrl &url)
 {
-    qCDebug(KIO_MAN_LOG) << url;
+    sonicDebug() << url;
 
     QString title;
     QString section;

@@ -5,7 +5,7 @@
 
 #include "afcdiskusage.h"
 
-#include "afc_debug.h"
+#include <Sonic/Logging/Log>
 
 #include <QScopeGuard>
 
@@ -18,7 +18,7 @@ AfcDiskUsage::AfcDiskUsage(const AfcClient::Ptr &client)
     char **info = nullptr;
     const auto ret = afc_get_device_info(client->internalClient(), &info);
     if (ret != AFC_E_SUCCESS) {
-        qCWarning(KIO_AFC_LOG) << "Failed to get device info for free disk usage" << ret;
+        sonicWarning() << "Failed to get device info for free disk usage" << ret;
         return;
     }
 

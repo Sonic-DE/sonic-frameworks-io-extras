@@ -19,16 +19,7 @@ target_sources(kio_mtp PRIVATE
 )
 
 target_include_directories(kio_mtp PRIVATE shared)
-target_link_libraries(kio_mtp kmtp Qt::Core KF6::KIOCore KF6::I18n KF6::DBusAddons)
-
-ecm_qt_declare_logging_category(kio_mtp
-    HEADER kio_mtp_debug.h
-    IDENTIFIER LOG_KIO_MTP
-    CATEGORY_NAME kf.kio.workers.mtp
-    OLD_CATEGORY_NAMES kde.kio-mtp kf.kio.slaves.mtp
-    DESCRIPTION "KIO mtp"
-    EXPORT KIO_EXTRAS
-)
+target_link_libraries(kio_mtp kmtp Qt::Core KF6::KIOCore KF6::I18n KF6::DBusAddons Sonic::Logging)
 
 if (BUILD_TESTING)
     add_subdirectory(autotests)

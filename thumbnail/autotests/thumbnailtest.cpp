@@ -13,6 +13,10 @@
 #include <KConfigGroup>
 #include <KIO/PreviewJob>
 
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.io-extras.thumbnail.tests")
+
 // Returns where actual differs from expected by more than tolerance levels in a channel, or an empty
 // string. Versions of Qt round the antialiased edges differently, by a level or two.
 static QString imageDifference(const QImage &actual, const QImage &expected, int tolerance = 2)
@@ -126,10 +130,10 @@ private Q_SLOTS:
             // thumbnail empty, which arrives here as a plain failed() with no error set. Report what
             // this process sees of the same lookup, since the two share an environment.
             const QString themeFile = themeDir + QStringLiteral("/icons/kio-extras-test/index.theme");
-            qWarning() << "no folder thumbnail. theme file" << themeFile << "exists:" << QFileInfo::exists(themeFile)
-                       << "| icon search paths:" << QIcon::themeSearchPaths() << "| theme:" << QIcon::themeName()
-                       << "| fallback theme:" << QIcon::fallbackThemeName()
-                       << "| inode-directory resolves here:" << !QIcon::fromTheme(QStringLiteral("inode-directory")).isNull();
+            sonicWarning() << "no folder thumbnail. theme file" << themeFile << "exists:" << QFileInfo::exists(themeFile)
+                           << "| icon search paths:" << QIcon::themeSearchPaths() << "| theme:" << QIcon::themeName()
+                           << "| fallback theme:" << QIcon::fallbackThemeName()
+                           << "| inode-directory resolves here:" << !QIcon::fromTheme(QStringLiteral("inode-directory")).isNull();
             QSKIP("the worker found no icon to draw the folder with");
         }
         QVERIFY2(failedSpy.empty(), qPrintable(job->errorString()));
@@ -138,7 +142,7 @@ private Q_SLOTS:
         // The expected images hold for the folder icon this test ships, a plain square with a darker
         // border, so a theme answering ahead of it makes them meaningless rather than wrong.
         if (rendered.pixelColor(1, 1) != QColor(60, 80, 110)) {
-            qWarning() << "the folder was drawn from" << QIcon::themeName() << "rather than the icon shipped with this test";
+            sonicWarning() << "the folder was drawn from" << QIcon::themeName() << "rather than the icon shipped with this test";
             QSKIP("another icon theme answered for the folder icon");
         }
 

@@ -37,7 +37,7 @@ struct FakeWorker {
     void debugErrors()
     {
         for (const auto &error : std::as_const(m_errors)) {
-            qDebug() << "ERROR{" << KIO::buildErrorString(error.id, error.message) << "}";
+            sonicDebug() << "ERROR{" << KIO::buildErrorString(error.id, error.message) << "}";
         }
     }
 

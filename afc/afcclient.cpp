@@ -7,7 +7,7 @@
 
 #include <optional>
 
-#include "afc_debug.h"
+#include <Sonic/Logging/Log>
 
 #include "afcdevice.h"
 #include "afcfile.h"
@@ -47,7 +47,7 @@ WorkerResult AfcClient::init(lockdownd_client_t lockdowndClient, const QString &
     lockdownd_service_descriptor_t service = nullptr;
     auto ret = lockdownd_start_service(lockdowndClient, serviceName, &service);
     if (ret != LOCKDOWN_E_SUCCESS) {
-        qCWarning(KIO_AFC_LOG) << "Failed to start" << serviceName << "service through lockdownd" << ret;
+        sonicWarning() << "Failed to start" << serviceName << "service through lockdownd" << ret;
         return AfcUtils::Result::from(ret, m_device->id());
     }
 
@@ -55,7 +55,7 @@ WorkerResult AfcClient::init(lockdownd_client_t lockdowndClient, const QString &
     if (appId.isEmpty()) {
         auto afcRet = afc_client_new(m_device->device(), service, &m_client);
         if (afcRet != AFC_E_SUCCESS) {
-            qCWarning(KIO_AFC_LOG) << "Failed to create AFC client" << afcRet;
+            sonicWarning() << "Failed to create AFC client" << afcRet;
             return AfcUtils::Result::from(afcRet, m_device->id());
         }
         m_appId = appId;
@@ -66,7 +66,7 @@ WorkerResult AfcClient::init(lockdownd_client_t lockdowndClient, const QString &
     if (!m_houseArrestClient) {
         auto houseArrestRet = house_arrest_client_new(m_device->device(), service, &m_houseArrestClient);
         if (houseArrestRet != HOUSE_ARREST_E_SUCCESS) {
-            qCWarning(KIO_AFC_LOG) << "Failed to create House Arrest client" << houseArrestRet;
+            sonicWarning() << "Failed to create House Arrest client" << houseArrestRet;
             return AfcUtils::Result::from(houseArrestRet);
         }
 
@@ -78,14 +78,14 @@ WorkerResult AfcClient::init(lockdownd_client_t lockdowndClient, const QString &
         const char houseArrestCommand[] = "VendDocuments";
         houseArrestRet = house_arrest_send_command(m_houseArrestClient, houseArrestCommand, appId.toUtf8().constData());
         if (houseArrestRet != HOUSE_ARREST_E_SUCCESS) {
-            qCWarning(KIO_AFC_LOG) << "Failed to send House Arrest" << houseArrestCommand << "command" << houseArrestRet;
+            sonicWarning() << "Failed to send House Arrest" << houseArrestCommand << "command" << houseArrestRet;
             return AfcUtils::Result::from(houseArrestRet);
         }
 
         plist_t resultPlist = nullptr;
         houseArrestRet = house_arrest_get_result(m_houseArrestClient, &resultPlist);
         if (houseArrestRet != HOUSE_ARREST_E_SUCCESS) {
-            qCWarning(KIO_AFC_LOG) << "Failed to get House Arrest result for" << houseArrestCommand << houseArrestRet;
+            sonicWarning() << "Failed to get House Arrest result for" << houseArrestCommand << houseArrestRet;
             return AfcUtils::Result::from(houseArrestRet);
         }
 
@@ -107,7 +107,7 @@ WorkerResult AfcClient::init(lockdownd_client_t lockdowndClient, const QString &
                 return WorkerResult::fail(ERR_ACCESS_DENIED, appId);
             }
 
-            qCWarning(KIO_AFC_LOG) << "House Arrest returned error" << errorString;
+            sonicWarning() << "House Arrest returned error" << errorString;
             return WorkerResult::fail(ERR_INTERNAL, QString::fromUtf8(errorString));
         }
 
@@ -116,7 +116,7 @@ WorkerResult AfcClient::init(lockdownd_client_t lockdowndClient, const QString &
 
     auto afcRet = afc_client_new_from_house_arrest_client(m_houseArrestClient, &m_client);
     if (afcRet != AFC_E_SUCCESS) {
-        qCWarning(KIO_AFC_LOG) << "Failed to create AFC client from House Arrest client" << afcRet;
+        sonicWarning() << "Failed to create AFC client from House Arrest client" << afcRet;
         return AfcUtils::Result::from(afcRet);
     }
 
@@ -206,7 +206,7 @@ WorkerResult AfcClient::entry(const QString &path, UDSEntry &entry)
             if (type) {
                 fileType = type;
             } else {
-                qCWarning(KIO_AFC_LOG) << "Encountered unknown" << key << "of" << value << "for" << path;
+                sonicWarning() << "Encountered unknown" << key << "of" << value << "for" << path;
             }
             // is returned in nanoseconds
         } else if (strcmp(key, "st_mtime") == 0) {
@@ -217,7 +217,7 @@ WorkerResult AfcClient::entry(const QString &path, UDSEntry &entry)
             // TODO figure out why afc_make_link fails with AFC_E_OP_NOT_SUPPORTED and then implement this
             // entry.fastInsert(UDSEntry::UDS_LINK_DEST, QString::fromUtf8(value));
         } else {
-            qCDebug(KIO_AFC_LOG) << "Encountered unrecognized file info key" << key << "for" << path;
+            sonicDebug() << "Encountered unrecognized file info key" << key << "for" << path;
         }
     }
 

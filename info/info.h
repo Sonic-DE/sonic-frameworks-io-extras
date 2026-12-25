@@ -3,8 +3,6 @@
 #ifndef __info_h__
 #define __info_h__
 
-#include "kio_info_debug.h"
-
 #include <KIO/WorkerBase>
 
 class InfoProtocol : public KIO::WorkerBase
