@@ -19,14 +19,30 @@ KCMUtils.SimpleKCM {
 
     signal autoDetect
 
-    // The system and the manual configuration share the same settings. This is true while the
-    // system configuration is stored, so that the manual one keeps its own values.
-    property bool storingSystemProxy: false
+    // True while this page stores a proxy. The manual fields then keep their own values: the system
+    // configuration uses the same settings, and so does the proxy that is used for all protocols.
+    property bool storing: false
 
-    function storeSystemProxy(settingName: string, value: string): void {
-        storingSystemProxy = true;
+    function storeProxy(settingName: string, value: string): void {
+        storing = true;
         kcm.proxySettings[settingName] = value;
-        storingSystemProxy = false;
+        storing = false;
+    }
+
+    function storeManualProxies(): void {
+        if (kcm.proxySettings.proxyType !== Private.KCM.ManualProxy) {
+            return;
+        }
+        for (const proxy of [manualHttp, manualSsl, manualFtp, manualSocks]) {
+            storeProxy(proxy.settingName, useGlobalCheckBox.checked ? manualHttp.value : proxy.value);
+        }
+    }
+
+    Connections {
+        target: kcm.proxySettings
+        function onProxyTypeChanged(): void {
+            root.storeManualProxies();
+        }
     }
 
     readonly property KI18nContext i18nContext: KI18nContext {
@@ -226,9 +242,12 @@ KCMUtils.SimpleKCM {
                     id: useGlobalCheckBox
                     enabled: manualHttp.urlValue.length > 0
                     text: root.i18nContext.i18nc("@label", "Use this proxy server for all protocols")
-                    Component.onCompleted: checked = enabled && (kcm.proxySettings.httpProxy === kcm.proxySettings.httpsProxy
-                        && kcm.proxySettings.httpProxy === kcm.proxySettings.ftpProxy
-                        && kcm.proxySettings.httpProxy === kcm.proxySettings.socksProxy)
+                    onToggled: root.storeManualProxies()
+
+                    function load(): void {
+                        checked = manualHttp.value.length > 0
+                            && [manualSsl, manualFtp, manualSocks].every(proxy => proxy.value === manualHttp.value);
+                    }
                 }
             }
 
@@ -347,26 +366,21 @@ KCMUtils.SimpleKCM {
 
         // Follows the setting, so that Reset and Defaults reach the fields after they were edited.
         readonly property string storedValue: kcm.proxySettings[settingName]
-        property bool loading: false
 
-        onStoredValueChanged: if (!root.storingSystemProxy) {
-            // The address and the port change one after the other: don't store the state in between.
-            loading = true;
+        onStoredValueChanged: if (!root.storing) {
             value = storedValue;
-            loading = false;
+            useGlobalCheckBox.load();
         }
 
         visible: manualRadio.checked
 
         function updateValue(): void  {
-            if (manualRadio.checked && !loading) {
-                if (urlField.text.length > 0) {
-                    configuration.value = urlField.text + (portField.value !== 0 ? (" " + portField.value)  : "");
-                } else {
-                    configuration.value = "";
-                }
-                kcm.proxySettings[configuration.settingName] = value;
+            if (urlField.text.length > 0) {
+                configuration.value = urlField.text + (portField.value !== 0 ? (" " + portField.value)  : "");
+            } else {
+                configuration.value = "";
             }
+            root.storeManualProxies();
         }
 
         contentItem: QQC2.TextField {
@@ -405,14 +419,7 @@ KCMUtils.SimpleKCM {
             from: 0
             to: 65535
             value: parseInt(manualProxyPort.urlField.value.split(" ")[1])
-            onValueChanged: manualProxyPort.urlField.updateValue()
-
-            Connections {
-                target: kcm.proxySettings
-                function onProxyTypeChanged(): void {
-                    portSpinBox.valueChanged();
-                }
-            }
+            onValueModified: manualProxyPort.urlField.updateValue()
 
             KCMUtils.SettingStateBinding {
                 configObject: kcm.proxySettings
@@ -451,7 +458,7 @@ KCMUtils.SimpleKCM {
 
             onTextChanged: if (!showEnvValue.checked) {
                 value = text;
-                root.storeSystemProxy(systemProxy.configKey, textField.text);
+                root.storeProxy(systemProxy.configKey, textField.text);
             }
 
             text: showEnvValue.checked ? resolvedValue : value
@@ -461,7 +468,7 @@ KCMUtils.SimpleKCM {
                 target: kcm.proxySettings
                 function onProxyTypeChanged(): void {
                     if (kcm.proxySettings.proxyType === 4) {
-                        root.storeSystemProxy(systemProxy.configKey, textField.value);
+                        root.storeProxy(systemProxy.configKey, textField.value);
                     }
                 }
             }
