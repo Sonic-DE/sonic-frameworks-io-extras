@@ -203,7 +203,10 @@ KCMUtils.SimpleKCM {
                     id: manualRadio
                     text: root.i18nContext.i18nc("@label", "Use manually-specified proxy configuration")
                     checked: kcm.proxySettings.proxyType === Private.KCM.ManualProxy
-                    onClicked: if (checked) kcm.proxySettings.proxyType = Private.KCM.ManualProxy
+                    onClicked: if (checked) {
+                        kcm.proxySettings.proxyType = Private.KCM.ManualProxy;
+                        exceptions.store();
+                    }
 
                     KCMUtils.SettingStateBinding {
                         configObject: kcm.proxySettings
@@ -327,8 +330,31 @@ KCMUtils.SimpleKCM {
                 contentItem: QQC2.TextField {
                     id: exceptions
                     Kirigami.FormData.label: root.i18nContext.i18nc("@label", "Exceptions:")
-                    text: kcm.proxySettings.noProxyFor
-                    onTextChanged: kcm.proxySettings.noProxyFor = text
+
+                    // The system configuration uses the same setting, so this list keeps its own value.
+                    property string value
+
+                    function load(): void {
+                        value = kcm.proxySettings.proxyType === Private.KCM.EnvVarProxy ? "" : kcm.proxySettings.noProxyFor;
+                    }
+
+                    function store(): void {
+                        root.storeProxy("noProxyFor", value);
+                    }
+
+                    text: value
+                    onTextEdited: {
+                        value = text;
+                        store();
+                    }
+                    Component.onCompleted: load()
+
+                    Connections {
+                        target: kcm
+                        function onSettingsLoaded(): void {
+                            exceptions.load();
+                        }
+                    }
 
                     KCMUtils.SettingStateBinding {
                         configObject: kcm.proxySettings
