@@ -418,6 +418,12 @@ KCMUtils.SimpleKCM {
             Kirigami.FormData.label: root.i18nContext.i18nc("@label", "Port:")
             from: 0
             to: 65535
+            // Not every style leaves out the group separators: a port is "8080", never "8,080".
+            locale: {
+                const portLocale = Qt.locale();
+                portLocale.numberOptions |= Locale.OmitGroupSeparator;
+                return portLocale;
+            }
             value: parseInt(manualProxyPort.urlField.value.split(" ")[1])
             onValueModified: manualProxyPort.urlField.updateValue()
 
