@@ -19,29 +19,30 @@ KCMUtils.SimpleKCM {
 
     signal autoDetect
 
-    // True while this page stores a proxy. The manual fields then keep their own values: the system
-    // configuration uses the same settings, and so does the proxy that is used for all protocols.
-    property bool storing: false
-
-    function storeProxy(settingName: string, value: string): void {
-        storing = true;
-        kcm.proxySettings[settingName] = value;
-        storing = false;
+    // The system configuration uses the same settings, so the manual fields keep their own values.
+    // They are loaded only when all settings have changed, because the proxy type changes last.
+    function loadManualProxies(): void {
+        const isSystemProxy = kcm.proxySettings.proxyType === Private.KCM.EnvVarProxy;
+        const proxies = [manualHttp, manualSsl, manualFtp, manualSocks];
+        for (const proxy of proxies) {
+            proxy.value = isSystemProxy ? "" : kcm.proxySettings[proxy.settingName];
+            proxy.portField.value = proxy.storedPort;
+        }
+        useGlobalCheckBox.checked = manualHttp.value.length > 0 && proxies.every(proxy => proxy.value === manualHttp.value);
     }
 
     function storeManualProxies(): void {
-        if (kcm.proxySettings.proxyType !== Private.KCM.ManualProxy) {
-            return;
-        }
         for (const proxy of [manualHttp, manualSsl, manualFtp, manualSocks]) {
-            storeProxy(proxy.settingName, useGlobalCheckBox.checked ? manualHttp.value : proxy.value);
+            kcm.proxySettings[proxy.settingName] = useGlobalCheckBox.checked ? manualHttp.value : proxy.value;
         }
     }
 
+    Component.onCompleted: loadManualProxies()
+
     Connections {
-        target: kcm.proxySettings
-        function onProxyTypeChanged(): void {
-            root.storeManualProxies();
+        target: kcm
+        function onSettingsLoaded(): void {
+            root.loadManualProxies();
         }
     }
 
@@ -205,6 +206,7 @@ KCMUtils.SimpleKCM {
                     checked: kcm.proxySettings.proxyType === Private.KCM.ManualProxy
                     onClicked: if (checked) {
                         kcm.proxySettings.proxyType = Private.KCM.ManualProxy;
+                        root.storeManualProxies();
                         exceptions.store();
                     }
 
@@ -246,11 +248,6 @@ KCMUtils.SimpleKCM {
                     enabled: manualHttp.urlValue.length > 0
                     text: root.i18nContext.i18nc("@label", "Use this proxy server for all protocols")
                     onToggled: root.storeManualProxies()
-
-                    function load(): void {
-                        checked = manualHttp.value.length > 0
-                            && [manualSsl, manualFtp, manualSocks].every(proxy => proxy.value === manualHttp.value);
-                    }
                 }
             }
 
@@ -339,7 +336,7 @@ KCMUtils.SimpleKCM {
                     }
 
                     function store(): void {
-                        root.storeProxy("noProxyFor", value);
+                        kcm.proxySettings.noProxyFor = value;
                     }
 
                     text: value
@@ -390,13 +387,7 @@ KCMUtils.SimpleKCM {
         readonly property string urlValue: urlField.text
         readonly property int portValue: portField.value
 
-        // Follows the setting, so that Reset and Defaults reach the fields after they were edited.
-        readonly property string storedValue: kcm.proxySettings[settingName]
-
-        onStoredValueChanged: if (!root.storing) {
-            value = storedValue;
-            useGlobalCheckBox.load();
-        }
+        readonly property int storedPort: parseInt(value.split(" ")[1]) || 0
 
         visible: manualRadio.checked
 
@@ -437,9 +428,10 @@ KCMUtils.SimpleKCM {
         contentItem: QQC2.SpinBox {
             id: portSpinBox
 
+            // The desktop style assigns the value while the user types, which would remove a plain binding.
             Binding {
-                when: useGlobalCheckBox.checked && !manualProxyPort.urlField.ignoreGlobal
-                portSpinBox.value: manualHttp.portValue
+                portSpinBox.value: useGlobalCheckBox.checked && !manualProxyPort.urlField.ignoreGlobal
+                    ? manualHttp.portValue : manualProxyPort.urlField.storedPort
             }
             Kirigami.FormData.label: root.i18nContext.i18nc("@label", "Port:")
             from: 0
@@ -450,7 +442,6 @@ KCMUtils.SimpleKCM {
                 portLocale.numberOptions |= Locale.OmitGroupSeparator;
                 return portLocale;
             }
-            value: parseInt(manualProxyPort.urlField.value.split(" ")[1])
             onValueModified: manualProxyPort.urlField.updateValue()
 
             KCMUtils.SettingStateBinding {
@@ -499,7 +490,7 @@ KCMUtils.SimpleKCM {
             // Only what the user types is stored here, not what load() shows.
             onTextEdited: {
                 value = text;
-                root.storeProxy(systemProxy.configKey, value);
+                kcm.proxySettings[systemProxy.configKey] = value;
             }
 
             text: showEnvValue.checked ? resolvedValue : value
@@ -510,7 +501,7 @@ KCMUtils.SimpleKCM {
         Connections {
             target: useSystemRadio
             function onClicked(): void {
-                root.storeProxy(systemProxy.configKey, textField.value);
+                kcm.proxySettings[systemProxy.configKey] = textField.value;
             }
         }
 
@@ -526,7 +517,7 @@ KCMUtils.SimpleKCM {
             function onAutoDetect(): void {
                 textField.value = kcm.autoDetect(systemProxy.envs);
                 textField.resolvedValue = kcm.autoDetectResolve(systemProxy.envs);
-                root.storeProxy(systemProxy.configKey, textField.value);
+                kcm.proxySettings[systemProxy.configKey] = textField.value;
             }
         }
     }
