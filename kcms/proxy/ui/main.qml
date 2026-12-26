@@ -19,6 +19,16 @@ KCMUtils.SimpleKCM {
 
     signal autoDetect
 
+    // The system and the manual configuration share the same settings. This is true while the
+    // system configuration is stored, so that the manual one keeps its own values.
+    property bool storingSystemProxy: false
+
+    function storeSystemProxy(settingName: string, value: string): void {
+        storingSystemProxy = true;
+        kcm.proxySettings[settingName] = value;
+        storingSystemProxy = false;
+    }
+
     readonly property KI18nContext i18nContext: KI18nContext {
         translationDomain: "kio-extras_kcms"
     }
@@ -200,7 +210,6 @@ KCMUtils.SimpleKCM {
             ManualProxyUrl {
                 id: manualHttp
                 ignoreGlobal: true
-                value: kcm.proxySettings.httpProxy
                 settingName: "httpProxy"
                 portField: manualHttpPort
 
@@ -236,7 +245,6 @@ KCMUtils.SimpleKCM {
 
             ManualProxyUrl {
                 id: manualSsl
-                value: kcm.proxySettings.httpsProxy
                 settingName: "httpsProxy"
                 portField: manualSslPort
             }
@@ -259,7 +267,6 @@ KCMUtils.SimpleKCM {
 
             ManualProxyUrl {
                 id: manualFtp
-                value: kcm.proxySettings.ftpProxy
                 settingName: "ftpProxy"
                 portField: manualFtpPort
             }
@@ -282,7 +289,6 @@ KCMUtils.SimpleKCM {
 
             ManualProxyUrl {
                 id: manualSocks
-                value: kcm.proxySettings.socksProxy
                 settingName: "socksProxy"
                 portField: manualSocksPort
             }
@@ -339,10 +345,21 @@ KCMUtils.SimpleKCM {
         readonly property string urlValue: urlField.text
         readonly property int portValue: portField.value
 
+        // Follows the setting, so that Reset and Defaults reach the fields after they were edited.
+        readonly property string storedValue: kcm.proxySettings[settingName]
+        property bool loading: false
+
+        onStoredValueChanged: if (!root.storingSystemProxy) {
+            // The address and the port change one after the other: don't store the state in between.
+            loading = true;
+            value = storedValue;
+            loading = false;
+        }
+
         visible: manualRadio.checked
 
         function updateValue(): void  {
-            if (manualRadio.checked) {
+            if (manualRadio.checked && !loading) {
                 if (urlField.text.length > 0) {
                     configuration.value = urlField.text + (portField.value !== 0 ? (" " + portField.value)  : "");
                 } else {
@@ -434,7 +451,7 @@ KCMUtils.SimpleKCM {
 
             onTextChanged: if (!showEnvValue.checked) {
                 value = text;
-                kcm.proxySettings[systemProxy.configKey] = textField.text
+                root.storeSystemProxy(systemProxy.configKey, textField.text);
             }
 
             text: showEnvValue.checked ? resolvedValue : value
@@ -444,7 +461,7 @@ KCMUtils.SimpleKCM {
                 target: kcm.proxySettings
                 function onProxyTypeChanged(): void {
                     if (kcm.proxySettings.proxyType === 4) {
-                        kcm.proxySettings[systemProxy.configKey] = textField.value
+                        root.storeSystemProxy(systemProxy.configKey, textField.value);
                     }
                 }
             }
