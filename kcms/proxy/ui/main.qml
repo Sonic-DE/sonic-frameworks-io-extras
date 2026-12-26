@@ -450,10 +450,18 @@ KCMUtils.SimpleKCM {
         required property string configKey
         required property list<string> envs
 
-        Component.onCompleted: if (useSystemRadio.checked) {
-            textField.value = kcm.proxySettings[configKey]
-            textField.resolvedValue = kcm.autoDetectResolve(systemProxy.envs);
+        // The settings hold a system proxy only if that type is selected. Otherwise they belong to the
+        // manual configuration, and this field starts empty.
+        function load(): void {
+            if (kcm.proxySettings.proxyType === Private.KCM.EnvVarProxy) {
+                textField.value = kcm.proxySettings[configKey];
+                textField.resolvedValue = kcm.autoDetectResolve(systemProxy.envs);
+            } else {
+                textField.value = "";
+            }
         }
+
+        Component.onCompleted: load()
 
         visible: useSystemRadio.checked
         contentItem: QQC2.TextField {
@@ -462,21 +470,28 @@ KCMUtils.SimpleKCM {
             property string resolvedValue
             property string value
 
-            onTextChanged: if (!showEnvValue.checked) {
+            // Only what the user types is stored here, not what load() shows.
+            onTextEdited: {
                 value = text;
-                root.storeProxy(systemProxy.configKey, textField.text);
+                root.storeProxy(systemProxy.configKey, value);
             }
 
             text: showEnvValue.checked ? resolvedValue : value
             enabled: !showEnvValue.checked
+        }
 
-            Connections {
-                target: kcm.proxySettings
-                function onProxyTypeChanged(): void {
-                    if (kcm.proxySettings.proxyType === 4) {
-                        root.storeProxy(systemProxy.configKey, textField.value);
-                    }
-                }
+        // The type also changes when the settings are loaded, but only the user's choice stores the fields.
+        Connections {
+            target: useSystemRadio
+            function onClicked(): void {
+                root.storeProxy(systemProxy.configKey, textField.value);
+            }
+        }
+
+        Connections {
+            target: kcm
+            function onSettingsLoaded(): void {
+                systemProxy.load();
             }
         }
 
@@ -485,6 +500,7 @@ KCMUtils.SimpleKCM {
             function onAutoDetect(): void {
                 textField.value = kcm.autoDetect(systemProxy.envs);
                 textField.resolvedValue = kcm.autoDetectResolve(systemProxy.envs);
+                root.storeProxy(systemProxy.configKey, textField.value);
             }
         }
     }

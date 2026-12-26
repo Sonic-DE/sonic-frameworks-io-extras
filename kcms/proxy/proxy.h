@@ -42,7 +42,9 @@ public:
 
     Proxy(QObject *parent, const KPluginMetaData &data);
 
+    void load() override;
     void save() override;
+    void defaults() override;
     [[nodiscard]] ProxySettings *proxySettings();
 
     Q_INVOKABLE QString autoDetect(const QByteArrayList &envVars) const;
@@ -50,6 +52,8 @@ public:
 
 Q_SIGNALS:
     void showRestartWarning();
+    // All settings were replaced by the saved or the default ones, the proxy type included.
+    void settingsLoaded();
 
 private:
     ProxySettings *m_settings;

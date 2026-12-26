@@ -28,11 +28,23 @@ ProxySettings *Proxy::proxySettings()
     return m_settings;
 }
 
+void Proxy::load()
+{
+    KQuickManagedConfigModule::load();
+    Q_EMIT settingsLoaded();
+}
+
 void Proxy::save()
 {
     KQuickManagedConfigModule::save();
     Q_EMIT showRestartWarning();
     KSaveIOConfig::updateRunningWorkers();
+}
+
+void Proxy::defaults()
+{
+    KQuickManagedConfigModule::defaults();
+    Q_EMIT settingsLoaded();
 }
 
 QString Proxy::autoDetect(const QByteArrayList &envVars) const
